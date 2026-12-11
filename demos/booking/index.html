@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#0f1115;--ink2:#2a2e37;--mute:#6b7080;--paper:#f5f4f0;--card:#fff;--line:#e5e3dd;--acc:#0b7a6f;--acc2:#e6f3f1;--hot:#ff5a36;--warn:#d97706;--ok:#16a34a;--r:20px;--ease:cubic-bezier(.2,.7,.1,1)}
+:root{color-scheme:light;--ink:#0f1115;--ink2:#2a2e37;--mute:#5c6170;--paper:#f5f4f0;--card:#fff;--line:#e5e3dd;--acc:#0b7a6f;--acc2:#e6f3f1;--hot:#ff5a36;--warn:#d97706;--ok:#16a34a;--r:20px;--ease:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -399,8 +399,9 @@ const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
 const hm=m=>`${pad(Math.floor(m/60)%24)}:${pad(m%60)}`;
 const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],DS=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
-const nowMin=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
-const TODAY=()=>ymd(new Date());
+const IL=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{d:`${g('year')}-${g('month')}-${g('day')}`,m:(+g('hour'))*60+(+g('minute'))}};
+const nowMin=()=>IL().m;
+const TODAY=()=>IL().d;
 const dLabel=s=>{const t=TODAY();if(s===t)return'היום';if(s===addD(t,1))return'מחר';const d=pd(s);return`יום ${DN[d.getDay()]}`};
 const dFull=s=>{const d=pd(s);return`${dLabel(s)}${dLabel(s).startsWith('יום')?'':`, יום ${DN[d.getDay()]}`} · ${d.getDate()}.${d.getMonth()+1}`};
 const ICON={
@@ -418,7 +419,7 @@ const BIZ={
   res:[
    {id:'n',name:'ד״ר נועה לוי',role:'פיזיותרפיסטית',col:'#0b7a6f',hrs:[[480,1140],[480,1140],[480,1140],[600,1140],[480,1080],[480,780],null]},
    {id:'y',name:'יואב כהן',role:'עיסוי רפואי',col:'#4f46e5',hrs:[[600,1140],[480,1020],[600,1140],[480,1020],[600,1140],null,null]},
-   {id:'m',name:'מאיה פרץ',role:'דיקור סיני',col:'#d97706',hrs:[[480,960],null,[480,960],[480,1080],null,[480,780],null]}
+   {id:'m',name:'מאיה פרץ',role:'דיקור סיני',col:'#b45309',hrs:[[480,960],null,[480,960],[480,1080],null,[480,780],null]}
   ],
   brk:[780,810],
   svc:[
@@ -440,7 +441,7 @@ const BIZ={
 const turn=p=>p<=2?90:p<=4?105:120;
 
 /* ---------- storage ---------- */
-const KEY='bzman-v4';
+const KEY='bzman-v5';
 let DB;
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const FN=['רוני','דנה','אבי','מיכל','עומר','שירה','תמר','איתי','נועם','ליאור','יעל','גיל','הדר','אורי','רותם','עדי','בן','מאיה','שי','ענבל'];
@@ -483,7 +484,7 @@ function busy(type,date,res,exceptHold){
   holds().filter(h=>h.type===type&&h.date===date&&h.res===res&&h.id!==exceptHold).forEach(h=>out.push([h.s,h.e+buf]));
   return out;
 }
-function hoursOf(type,date,r){const wd=pd(date).getDay();return type==='clinic'?r.hrs[wd]:BIZ.rest.open[wd]}
+function hoursOf(type,date,r){if((DB.set[type].closed||[]).includes(date))return null;const wd=pd(date).getDay();return type==='clinic'?r.hrs[wd]:BIZ.rest.open[wd]}
 function isFree(type,date,r,s,e,exceptHold){
   const h=hoursOf(type,date,r);if(!h)return false;
   if(s<h[0])return false;
@@ -509,7 +510,7 @@ function slots(type,date,sel,exceptHold){
   return out;
 }
 function dayState(type,date,sel){const n=slots(type,date,sel).length;if(!hasOpen(type,date))return'closed';return n===0?'full':n<=5?'few':'ok'}
-function hasOpen(type,date){const wd=pd(date).getDay();return type==='clinic'?BIZ.clinic.res.some(r=>r.hrs[wd]):!!BIZ.rest.open[wd]}
+function hasOpen(type,date){if((DB.set[type].closed||[]).includes(date))return false;const wd=pd(date).getDay();return type==='clinic'?BIZ.clinic.res.some(r=>r.hrs[wd]):!!BIZ.rest.open[wd]}
 function log(k,x){DB.log.unshift({t:Date.now(),k,x,fresh:true,ty:TYPE});DB.log=DB.log.slice(0,40)}
 
 /* ---------- customer widget ---------- */
@@ -543,8 +544,10 @@ function renderW(soft){
     const sl=slots(TYPE,ws.date,sel(),ws.hold&&ws.hold.id);
     const grp=[['בוקר',0,720],['צהריים',720,1020],['ערב',1020,1500]].map(([n,a,b])=>[n,sl.filter(x=>x.t>=a&&x.t<b)]).filter(g=>g[1].length);
     body=`<div class="step">
+      ${ws.moveFrom?`<div class="hold" style="background:var(--acc2);color:var(--acc)">${ICON.move}<span>בוחרים מועד חדש. התור הקיים נשאר שמור עד שתאשרו את החדש.</span></div>`:''}
       ${clin?`<p class="q">אצל מי?</p><div class="staff">${cand.length>1?`<button type="button" class="stf" data-staff="any" aria-pressed="${ws.staff==='any'}">הראשון שפנוי</button>`:''}${cand.map(r=>`<button type="button" class="stf" data-staff="${r.id}" aria-pressed="${ws.staff===r.id||cand.length===1}"><span class="av" style="background:${r.col}">${r.name.replace('ד״ר ','')[0]}</span>${r.name}</button>`).join('')}</div>`:
       `<p class="q">כמה תהיו?</p><div class="party">${[1,2,3,4,5,6,7,8].map(p=>`<button type="button" data-party="${p}" aria-pressed="${ws.party===p}">${p}</button>`).join('')}</div>`}
+      ${ws.err?`<div class="err" style="margin-top:12px">${esc(ws.err)}</div>`:''}
       <p class="q" style="margin-top:18px">באיזה יום?</p>
       <div class="days" id="days">${ds.map(d=>{const st=dayState(TYPE,d,sel());const dd=pd(d);return`<button type="button" class="day" data-date="${d}" aria-pressed="${ws.date===d}" ${st==='closed'?'disabled':''} aria-label="${dFull(d)}"><small>${d===TODAY()?'היום':DS[dd.getDay()]}</small><b>${dd.getDate()}</b><i class="${st==='few'?'few':st==='full'||st==='closed'?'full':''}"></i></button>`}).join('')}</div>
       <div class="legend"><span style="--c:var(--ok)">פנוי</span><span style="--c:var(--warn)">כמעט מלא</span><span style="--c:#d4d2cc">מלא או סגור</span></div>
@@ -610,7 +613,7 @@ W.addEventListener('click',e=>{
   if(b.dataset.staff){ws.staff=b.dataset.staff;ws.slot=null;renderW(true);return}
   if(b.dataset.party){ws.party=+b.dataset.party;ws.slot=null;renderW(true);return}
   if(b.dataset.date){ws.date=b.dataset.date;ws.slot=null;renderW(true);return}
-  if(b.dataset.t){ws.slot={t:+b.dataset.t,res:b.dataset.res};renderW(true);
+  if(b.dataset.t){ws.err='';ws.slot={t:+b.dataset.t,res:b.dataset.res};renderW(true);
     const nx=W.querySelector('[data-act=next]');nx&&nx.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:350});return}
   const a=b.dataset.act;if(!a)return;
   if(a==='next'){
@@ -626,7 +629,7 @@ W.addEventListener('click',e=>{
     ws.step++;ws.err='';renderW();return}
   if(a==='back'){keepFields();if((clin?['svc','when','det']:['when','det'])[ws.step]==='det')releaseHold();ws.step--;ws.err='';renderW();renderDash();return}
   if(a==='book'){
-    keepFields();const ph=ws.phone.replace(/\D/g,'');let bad=false;
+    keepFields();let ph=ws.phone.replace(/\D/g,'');if(ph.startsWith('972'))ph='0'+ph.slice(3);let bad=false;
     $('#eNm').textContent=ws.name.trim().length<2?(bad=true,'צריך שם מלא'):'';
     $('#ePh').textContent=!/^05\d{8}$/.test(ph)?(bad=true,'מספר נייד ישראלי, 10 ספרות'):'';
     if(bad)return;
@@ -636,6 +639,7 @@ W.addEventListener('click',e=>{
     const bk={id:Math.random().toString(36).slice(2),code:code(),date:ws.hold.date,s:ws.hold.s,e:ws.hold.e,res:ws.hold.res,name:ws.name.trim(),phone:ph.replace(/(\d{3})(\d{7})/,'$1-$2'),note:ws.note.trim(),st:'ok',src:'online',at:Date.now(),mine:true};
     if(clin)bk.svc=ws.svc;else bk.party=ws.party;
     DB[TYPE].push(bk);DB.holds=DB.holds.filter(h=>h.id!==ws.hold.id);
+    if(ws.moveFrom){const old=DB[TYPE].find(x=>x.id===ws.moveFrom);if(old&&old.st==='ok'){old.st='cancel';log('move',`${bk.name} העביר/ה ${clin?'תור':'הזמנה'} מ־${dLabel(old.date)} ${hm(old.s)} ל־${dLabel(bk.date)} ${hm(bk.s)}`)}}
     const B=BIZ[TYPE];
     log('new',`${clin?'תור חדש':'הזמנה חדשה'}: ${bk.name}, ${dLabel(bk.date)} ${hm(bk.s)} · ${clin?B.svc.find(x=>x.id===bk.svc).name:bk.party+' סועדים'}`);
     log('msg',`נשלח אישור בהודעה ל־\u2066${bk.phone}\u2069. תזכורת תוזמנה ליום שלפני.`);
@@ -651,8 +655,8 @@ W.addEventListener('click',e=>{
     const f=DB[TYPE].find(x=>x.code===ws.mcode&&x.phone.replace(/\D/g,'')===ws.mphone.replace(/\D/g,''));
     if(!f){ws.err='לא מצאנו הזמנה עם הקוד והטלפון האלה.';renderW();return}ws.err='';ws.found=f;renderW();return}
   if(a==='cancelB'){const f=DB[TYPE].find(x=>x.id===ws.found.id);f.st='cancel';log('cancel',`בוטל/ה: ${f.name}, ${dLabel(f.date)} ${hm(f.s)}. השעה חזרה להיות פנויה.`);save();ws.found=f;dash.date=f.date;renderW();renderDash();renderTop();toast('בוטל. השעה פנויה עכשיו לאחרים.');return}
-  if(a==='resched'){const f=DB[TYPE].find(x=>x.id===ws.found.id);f.st='cancel';log('move',`${f.name} מעביר/ה ${clin?'תור':'הזמנה'} למועד אחר`);save();
-    const keep={name:f.name,phone:f.phone,note:f.note||''};resetW();Object.assign(ws,keep);if(clin){ws.svc=f.svc;ws.staff=f.res}else ws.party=f.party;ws.date=f.date;ws.step=clin?1:0;renderW();renderDash();return}
+  if(a==='resched'){const f=DB[TYPE].find(x=>x.id===ws.found.id);
+    const keep={name:f.name,phone:f.phone,note:f.note||'',moveFrom:f.id};resetW();Object.assign(ws,keep);if(clin){ws.svc=f.svc;ws.staff=f.res}else ws.party=f.party;ws.date=f.date;ws.step=clin?1:0;renderW();renderDash();return}
 });
 setInterval(()=>{const h=$('#hl');if(h&&ws.hold){const l=holdLeft();h.textContent=`${Math.floor(l/60)}:${pad(l%60)}`;if(l<=0){ws.err='עברו 5 דקות והשעה שוחררה. בחרו שוב שעה.';keepFields();releaseHold();ws.step--;ws.slot=null;renderW();renderDash()}}},1000);
 
@@ -690,7 +694,7 @@ function renderDash(){
       ${dash.date===TODAY()&&nowMin()>a&&nowMin()<b?`<i class="now" style="inset-inline-start:calc(120px + (100% - 120px) * ${(nowMin()-a)/span})"></i>`:''}
     </div>
     <div class="tlf"><div class="lg"><span><i style="--c:${clin?'#0b7a6f':'#ff5a36'}"></i>${clin?'תור':'הזמנה'}</span><span><i style="--c:repeating-linear-gradient(-45deg,#3f4350 0 3px,#4b505e 3px 6px)"></i>חסום</span><span><i style="--c:transparent;border:2px dashed var(--warn)"></i>שמור זמנית</span><span><i style="--c:repeating-linear-gradient(-45deg,#f3f2ee 0 3px,#e3e1db 3px 6px)"></i>סגור / הפסקה</span></div>
-    <button class="btn sm ghost" type="button" id="blockBtn">${ICON.lock.replace('<svg','<svg width="16" height="16"')}חסימת שעה</button></div></div>`;
+    <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm ghost" type="button" id="closeDay">${(DB.set[TYPE].closed||[]).includes(dash.date)?'פתיחת היום מחדש':'סגירת היום (חג, חופשה)'}</button><button class="btn sm ghost" type="button" id="blockBtn">${ICON.lock.replace('<svg','<svg width="16" height="16"')}חסימת שעה</button></span></div></div>`;
     const nw=M.querySelector('.bk.new');if(nw){setTimeout(()=>nw.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'}),100);setTimeout(()=>{lastNew=null},1700)}
   }
   if(dash.tab==='li'){
@@ -722,6 +726,10 @@ $('.dash').addEventListener('click',e=>{
   if(b.dataset.v&&b.parentElement.dataset.k){DB.set[TYPE][b.parentElement.dataset.k]=+b.dataset.v;log('info','ההגדרות עודכנו. השעות הפנויות חושבו מחדש.');save();renderDash();renderW(true);renderTop();return}
   if(b.id==='resetDemo'){localStorage.removeItem(KEY);DB=seed();save();resetW();dash.date=TODAY();renderAll();toast('ההדגמה אופסה');return}
   if(b.id==='blockBtn'){openBlock();return}
+  if(b.id==='closeDay'){const S=DB.set[TYPE];S.closed=S.closed||[];const i=S.closed.indexOf(dash.date);
+    if(i>=0){S.closed.splice(i,1);log('info',`${dFull(dash.date)} נפתח מחדש להזמנות.`)}
+    else{const n=DB[TYPE].filter(x=>x.date===dash.date&&x.st==='ok'&&!x.blk).length;S.closed.push(dash.date);log('block',`${dFull(dash.date)} נסגר להזמנות חדשות${n?`. שימו לב: ${n} ${TYPE==='clinic'?'תורים קיימים':'הזמנות קיימות'} נשארו, כדאי לעדכן את הלקוחות`:''}.`)}
+    save();renderDash();renderW(true);renderTop();return}
 });
 $('#dPrev').onclick=()=>{dash.date=addD(dash.date,-1);renderDash()};
 $('#dNext').onclick=()=>{dash.date=addD(dash.date,1);renderDash()};
