@@ -762,9 +762,9 @@ DP.addEventListener('click',e=>{
 function renderTop(){
   const t=TODAY();const act=d=>DB[TYPE].filter(b=>b.date===d&&b.st!=='cancel'&&!b.blk).length;
   let wk=0;for(let i=0;i<7;i++)wk+=act(addD(t,i));
-  const tm=addD(t,1);let free=0;
+  let tm=addD(t,1);for(let i=0;i<7&&!hasOpen(TYPE,tm);i++)tm=addD(tm,1);let free=0;
   if(TYPE==='clinic'){const seen=new Set();BIZ.clinic.svc.forEach(s=>slots('clinic',tm,{svc:s.id,staff:'any'}).forEach(x=>seen.add(x.t)));free=seen.size}else free=slots('rest',tm,{party:2}).length;
-  $('#kToday').textContent=act(t);$('#kWeek').textContent=wk;$('#kFree').textContent=free;$('#liveBiz').textContent=BIZ[TYPE].name;
+  $('#kToday').textContent=act(t);$('#kWeek').textContent=wk;$('#kFree').textContent=free;$('#kFree').nextElementSibling.textContent=`שעות פנויות ${tm===addD(t,1)?'מחר':'ב'+dLabel(tm).replace('יום ','יום ')}`;$('#liveBiz').textContent=BIZ[TYPE].name;
 }
 function renderAll(soft){renderW(soft);renderDash();renderTop()}
 
