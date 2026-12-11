@@ -597,6 +597,12 @@ html.a11y-contrast{--mu:#e5e5ea;--ln:rgba(255,255,255,.4)}
 .demo .go{margin-top:8px;display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--c)}
 .demo .go svg{width:16px;height:16px;transition:transform .4s}
 .demo:hover .go svg{transform:translateX(-5px)}
+.demo.sys{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);min-height:420px}
+.demo.sys .dv{height:auto;min-height:340px;border-bottom:0;border-inline-end:1px solid var(--ln)}
+.demo.sys .dinfo{align-content:center;padding:clamp(24px,3vw,40px)}
+.demo.sys h3{font-size:clamp(26px,2.6vw,36px)}
+.demo.sys iframe{transform:scale(.42)}
+@media(max-width:900px){.demo.sys{grid-template-columns:1fr}.demo.sys .dv{min-height:300px;border-inline-end:0;border-bottom:1px solid var(--ln)}}
 </style>
 <section class="sec wrap" id="work" aria-labelledby="pk">
   <div class="feat-head rv">
@@ -656,6 +662,13 @@ html.a11y-contrast{--mu:#e5e5ea;--ln:rgba(255,255,255,.4)}
       <div class="dinfo"><div class="tags"><span>דף נחיתה</span><span>לידים</span></div><h3>נועה · כוח ב־8 שבועות</h3><p>אימון חי בטלפון, סיפור של 8 שבועות ושאלון קצר.</p><span class="go">לצפייה באתר<svg aria-hidden="true"><use href="#arr"/></svg></span></div>
     </a>
   </div>
+  <a class="card demo sys rv" href="demos/booking/" style="--c:#7ee0d3;margin-top:16px">
+    <div class="dv" aria-hidden="true"><iframe src="demos/booking/" loading="lazy" tabindex="-1" title=""></iframe></div>
+    <div class="dinfo"><div class="tags"><span>מערכת</span><span>קליניקות</span><span>מסעדות</span><span>עובד באמת</span></div>
+      <h3>בזמן · מערכת תורים והזמנות</h3>
+      <p>הלקוח רואה רק שעות שבאמת פנויות, השעה ננעלת לו, מקבל אישור ותזכורת, ובעל העסק רואה הכול ביומן בזמן אמת. כולל הסבר פשוט איך כל התהליך עובד.</p>
+      <span class="go">לנסות לקבוע תור<svg aria-hidden="true"><use href="#arr"/></svg></span></div>
+  </a>
   <p class="sub" style="margin-top:12px;font-size:13px">העסקים באתרים האלה בדויים. התמונות מ־Unsplash.</p>
 </section>
 

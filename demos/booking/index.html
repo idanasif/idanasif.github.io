@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בזמן · מערכת תורים והזמנות</title>
+<meta name="description" content="הדגמה חיה של מערכת לקביעת תורים לקליניקות ולהזמנת שולחנות במסעדות: רק שעות פנויות באמת, נעילת שעה, אישור מיידי ולוח ניהול בזמן אמת.">
+<meta name="claude:search" content="הדגמה חיה של מערכת תורים והזמנות בשם בזמן: צד לקוח שמציג רק שעות פנויות, לוח ניהול לבעל העסק עם יומן לפי מטפלים או שולחנות, והסבר פשוט איך התהליך עובד. מתאים לקליניקות ולמסעדות. booking system, appointment scheduler, table reservations demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0f1115;--ink2:#2a2e37;--mute:#6b7080;--paper:#f5f4f0;--card:#fff;--line:#e5e3dd;--acc:#0b7a6f;--acc2:#e6f3f1;--hot:#ff5a36;--warn:#d97706;--ok:#16a34a;--r:20px;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;line-height:1.05;letter-spacing:-.025em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.px{padding-inline:max(4vw,16px)}
+.wrap{max-width:1360px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:14px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(15,17,21,.6)}
+.btn.acc{background:var(--acc)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.sm{height:40px;padding:0 14px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:500;background:var(--acc2);color:var(--acc)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:40;background:rgba(245,244,240,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;text-decoration:none;letter-spacing:-.03em}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--ink);display:grid;place-items:center}
+.logo svg{width:18px;height:18px}
+.top nav{display:flex;gap:26px;font-size:15px}
+.top nav a{text-decoration:none;color:var(--mute);transition:color .2s}
+.top nav a:hover{color:var(--ink)}
+.back{font-size:13px;color:var(--mute);text-decoration:none;border:1px solid var(--line);padding:7px 12px;border-radius:999px;white-space:nowrap}
+.back:hover{color:var(--ink);border-color:var(--ink)}
+@media(max-width:800px){.top nav{display:none}}
+</style>
+<header class="top">
+  <div class="wrap px">
+    <a class="logo" href="#top"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 7.5V12l3 2" stroke="#7ee0d3" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></i>בזמן</a>
+    <nav aria-label="ניווט"><a href="#demo">הדגמה חיה</a><a href="#how">איך זה עובד</a><a href="#rules">מאחורי הקלעים</a><a href="#biz">לבעלי עסקים</a></nav>
+    <a class="back" href="../../">← לתיק העבודות</a>
+  </div>
+</header>
+
+<style>
+.hero{padding-block:clamp(40px,6vw,80px) clamp(24px,3vw,40px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(44px,7vw,104px);font-weight:900;letter-spacing:-.045em}
+.hero h1 span{display:block;color:var(--acc)}
+.hero p{font-size:clamp(18px,1.6vw,21px);color:var(--ink2);max-width:40ch;margin:20px 0 28px;font-weight:300}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.live{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:14px}
+.live .lh{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.live .lh b{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:500}
+.live .lh b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(22,163,74,.15)}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kp div{background:var(--paper);border-radius:14px;padding:12px}
+.kp b{display:block;font-size:30px;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.kp span{font-size:13px;color:var(--mute)}
+.demoNote{font-size:13px;color:var(--mute);margin:0}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="hero px" id="top">
+  <div class="wrap">
+    <div>
+      <span class="chip">הדגמה חיה · עובדת באמת</span>
+      <h1 style="margin-top:16px">תורים והזמנות,<span>בלי טלפונים.</span></h1>
+      <p>הלקוח רואה רק שעות שבאמת פנויות, קובע לבד ומקבל אישור מיד. בעל העסק רואה הכול בלוח אחד, בזמן אמת.</p>
+      <div class="acts"><a class="btn acc" href="#demo">לנסות לקבוע תור</a><a class="btn ghost" href="#how">איך זה עובד?</a></div>
+    </div>
+    <div class="live" aria-live="polite">
+      <div class="lh"><b>המערכת פעילה</b><span id="liveBiz">—</span></div>
+      <div class="kp"><div><b id="kToday">0</b><span>הזמנות היום</span></div><div><b id="kWeek">0</b><span>השבוע</span></div><div><b id="kFree">0</b><span>שעות פנויות מחר</span></div></div>
+      <p class="demoNote">העסקים בהדגמה בדויים. ההזמנות שתעשו נשמרות בדפדפן שלכם בלבד.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.switch{display:flex;justify-content:center;padding-block:10px 22px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px;gap:4px;flex-wrap:wrap;justify-content:center}
+.seg button{border:0;background:transparent;height:46px;padding:0 20px;border-radius:12px;font-weight:500;display:flex;align-items:center;gap:8px;transition:background .25s,color .25s}
+.seg button svg{width:18px;height:18px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.stage{display:grid;grid-template-columns:390px minmax(0,1fr);gap:20px;align-items:start}
+.vtabs{display:none}
+@media(max-width:1100px){.stage{grid-template-columns:1fr}.vtabs{display:flex;justify-content:center;margin-bottom:14px}.stage[data-v=c] .dash,.stage[data-v=d] .cust{display:none}}
+</style>
+<section id="demo" class="px" style="padding-top:20px">
+  <div class="wrap">
+    <div class="switch"><div class="seg" role="group" aria-label="סוג העסק">
+      <button type="button" data-type="clinic" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>קליניקה · תורים</button>
+      <button type="button" data-type="rest" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8M7 3v5M11 3v5M9 3v5M17 3c-2 2-2 6 0 8v10" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg>מסעדה · שולחנות</button>
+    </div></div>
+    <div class="vtabs"><div class="seg" role="group" aria-label="תצוגה">
+      <button type="button" data-v="c" aria-pressed="true">מה הלקוח רואה</button>
+      <button type="button" data-v="d" aria-pressed="false">מה בעל העסק רואה</button>
+    </div></div>
+    <div class="stage" id="stage" data-v="c">
+
+<style>
+.cust{position:sticky;top:84px}
+.lbl{font-size:13px;color:var(--mute);font-weight:500;margin:0 4px 8px;display:flex;justify-content:space-between}
+.phone{background:var(--ink);border-radius:40px;padding:10px;box-shadow:0 40px 80px -40px rgba(15,17,21,.6)}
+.scr{background:var(--card);border-radius:31px;overflow:hidden;height:min(760px,calc(100svh - 150px));min-height:600px;display:flex;flex-direction:column;position:relative}
+.wh{padding:18px 18px 12px;border-bottom:1px solid var(--line);display:grid;gap:12px}
+.wh .bz{display:flex;align-items:center;gap:12px}
+.av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;flex:none}
+.wh h3{font-size:18px;letter-spacing:-.01em}
+.wh small{display:block;color:var(--mute);font-size:13px}
+.prog{display:flex;gap:6px}
+.prog i{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background .4s}
+.prog i.on{background:var(--acc)}
+.wb{flex:1;overflow-y:auto;padding:16px 18px 18px;overscroll-behavior:contain}
+.wf{padding:12px 18px 16px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;background:var(--card)}
+.wf .btn{flex:1}
+.step{animation:stin .45s var(--ease)}
+@keyframes stin{from{opacity:0;transform:translateX(-24px)}}
+.q{font-size:15px;font-weight:700;margin:4px 0 10px}
+.svcs{display:grid;gap:8px}
+.svc{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:start;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:14px;transition:border-color .2s,background .2s,transform .2s}
+.svc:hover{border-color:#bfbcb3;transform:translateY(-1px)}
+.svc b{font-size:15.5px}
+.svc em{font-style:normal;font-weight:700;grid-row:1;grid-column:2}
+.svc span{color:var(--mute);font-size:13px}
+.svc[aria-pressed=true]{border-color:var(--acc);background:var(--acc2)}
+.staff{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.staff::-webkit-scrollbar{display:none}
+.stf{flex:none;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px 5px 6px;font-size:14px;transition:border-color .2s,background .2s}
+.stf .av{width:30px;height:30px;border-radius:50%;font-size:13px}
+.stf[aria-pressed=true]{border-color:var(--acc);background:var(--acc2)}
+.days{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;scroll-snap-type:x proximity}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:56px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:8px 0;text-align:center;scroll-snap-align:start;transition:border-color .2s,background .2s}
+.day small{display:block;font-size:11px;color:var(--mute)}
+.day b{display:block;font-size:19px;font-weight:800}
+.day i{display:block;width:6px;height:6px;border-radius:50%;margin:4px auto 0;background:var(--ok)}
+.day i.few{background:var(--warn)}.day i.full{background:#d4d2cc}
+.day[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.day[aria-pressed=true] small{color:#c9c9cf}
+.day:disabled{opacity:.4;cursor:not-allowed}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--mute);margin:2px 0 14px}
+.legend span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-inline-end:5px;background:var(--c)}
+.part{font-size:12.5px;color:var(--mute);margin:14px 0 8px;font-weight:500}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.slot{height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:500;font-variant-numeric:tabular-nums;transition:border-color .2s,background .2s,transform .2s}
+.slot:hover{border-color:var(--acc);transform:translateY(-1px)}
+.slot[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.empty{text-align:center;color:var(--mute);padding:26px 10px;font-size:14px;background:var(--paper);border-radius:16px}
+.party{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.party button{height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:18px}
+.party button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hold{display:flex;align-items:center;gap:10px;background:#fff7ed;color:#9a3412;border-radius:14px;padding:10px 12px;font-size:13.5px;margin-bottom:14px}
+.hold b{font-variant-numeric:tabular-nums}
+.hold svg{width:18px;height:18px;flex:none}
+.sum{background:var(--paper);border-radius:16px;padding:14px;display:grid;gap:8px;margin-bottom:16px;font-size:14px}
+.sum div{display:flex;justify-content:space-between;gap:10px}
+.sum span{color:var(--mute)}
+.fld{display:grid;gap:6px;margin-bottom:12px;font-size:13.5px;font-weight:500}
+.fld input,.fld textarea{height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 14px;font-size:16px;transition:border-color .2s}
+.fld textarea{height:74px;padding:12px 14px;resize:none}
+.fld input:focus,.fld textarea:focus{outline:0;border-color:var(--acc)}
+.fld .e{color:#b91c1c;font-size:12.5px;min-height:1em}
+.ck{display:flex;gap:8px;font-size:13px;color:var(--mute);align-items:flex-start}
+.ck input{width:18px;height:18px;margin-top:2px;accent-color:var(--acc)}
+.done{text-align:center;padding-top:6px}
+.tick{width:76px;height:76px;margin:6px auto 14px}
+.tick circle{stroke-dasharray:240;stroke-dashoffset:240;animation:draw .7s .1s var(--ease) forwards}
+.tick path{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s .6s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h4{font-size:24px;margin-bottom:6px}
+.code{display:inline-block;font-size:22px;font-weight:900;letter-spacing:.12em;background:var(--paper);border-radius:12px;padding:6px 14px;margin:6px 0 14px;direction:ltr}
+.msg{text-align:start;background:#e7f8e9;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:13.5px;margin:12px 0;position:relative}
+.msg small{display:block;color:#3f6b47;font-size:11.5px;margin-bottom:4px;font-weight:500}
+.links{display:grid;gap:8px;margin-top:8px}
+.linkbtn{background:none;border:0;color:var(--acc);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:8px}
+.err{background:#fef2f2;color:#991b1b;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+</style>
+<div class="cust">
+  <div class="lbl"><span>מה הלקוח רואה (באתר או בטלפון)</span></div>
+  <div class="phone"><div class="scr" id="w"></div></div>
+</div>
+
+<style>
+.dash{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.dh{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:20px}
+.dh small{color:var(--mute);font-size:13px;display:block;margin-top:2px}
+.dnav{display:flex;align-items:center;gap:6px}
+.ib{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.ib svg{width:16px;height:16px}
+.dnav .cur{min-width:150px;text-align:center;font-weight:700;font-size:15px}
+.dtabs{display:flex;gap:4px;background:var(--paper);border-radius:12px;padding:4px}
+.dtabs button{border:0;background:transparent;height:36px;padding:0 14px;border-radius:9px;font-size:14px;font-weight:500}
+.dtabs button[aria-selected=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.kpis>div{padding:16px 20px;border-inline-start:1px solid var(--line)}
+.kpis>div:first-child{border:0}
+.kpis b{display:block;font-size:28px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpis span{font-size:13px;color:var(--mute)}
+.bar{height:6px;border-radius:3px;background:var(--paper);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .6s var(--ease)}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis>div:nth-child(3){border-inline-start:0}.kpis>div{border-top:1px solid var(--line)}.kpis>div:nth-child(-n+2){border-top:0}}
+.dbody{display:grid;grid-template-columns:1fr}
+.tlw{padding:16px 20px 20px;overflow-x:auto}
+.tl{min-width:760px;position:relative}
+.hrs{display:grid;margin-inline-start:120px;font-size:11.5px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:6px}
+.hrs span{text-align:start}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:stretch;border-bottom:1px solid var(--line)}
+.rn{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;padding:8px 0}
+.rn .av{width:28px;height:28px;border-radius:8px;font-size:12px}
+.rn small{display:block;color:var(--mute);font-size:11.5px;font-weight:400}
+.lane{position:relative;height:62px;background:repeating-linear-gradient(to left,transparent 0,transparent calc(var(--hw) - 1px),var(--line) calc(var(--hw) - 1px),var(--line) var(--hw))}
+.off{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(-45deg,#f3f2ee 0 6px,#ebe9e3 6px 12px)}
+.bk{position:absolute;top:6px;bottom:6px;border-radius:9px;padding:6px 7px;font-size:11.5px;line-height:1.25;color:#fff;background:var(--c);overflow:hidden;border:0;text-align:start;transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.bk:hover{transform:translateY(-1px);box-shadow:0 8px 16px -8px rgba(0,0,0,.5);z-index:3}
+.bk b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.bk.arr{opacity:.55}
+.bk.ns{background:repeating-linear-gradient(-45deg,#9ca3af 0 6px,#a8aeb8 6px 12px)}
+.bk.blk{background:repeating-linear-gradient(-45deg,#3f4350 0 6px,#4b505e 6px 12px)}
+.bk.hld{background:transparent;border:2px dashed var(--warn);color:var(--warn)}
+.bk.new{animation:pop 1.6s var(--ease)}
+@keyframes pop{0%{transform:scale(.4);opacity:0}30%{transform:scale(1.08);opacity:1;box-shadow:0 0 0 8px rgba(255,90,54,.35)}100%{transform:none;box-shadow:0 0 0 0 rgba(255,90,54,0)}}
+.now{position:absolute;top:-6px;bottom:0;width:2px;background:var(--hot);z-index:4;pointer-events:none}
+.now::before{content:"";position:absolute;top:-4px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--hot)}
+.tlf{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center;justify-content:space-between}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute)}
+.lg span{display:flex;align-items:center;gap:6px}
+.lg i{width:14px;height:10px;border-radius:3px;background:var(--c)}
+.side{border-top:1px solid var(--line);padding:16px 20px 20px;display:grid;gap:12px;align-content:start}
+.feed{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.feed{grid-template-columns:1fr}}
+.side h4{font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.feed{display:grid;gap:8px}
+.ev{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:13px;padding:8px;border-radius:12px;transition:background .6s}
+.ev.fresh{background:#fff1ec}
+.ev i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--paper)}
+.ev i svg{width:14px;height:14px}
+.ev small{display:block;color:var(--mute);font-size:11.5px}
+.list{padding:8px 20px 20px}
+.li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.li .t{font-weight:800;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.li small{display:block;color:var(--mute);font-size:12.5px}
+.st{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--acc2);color:var(--acc);font-weight:500;white-space:nowrap}
+.st.c{background:#fee2e2;color:#991b1b}.st.a{background:#e0e7ff;color:#3730a3}.st.n{background:#f3f4f6;color:#4b5563}
+.set{padding:18px 20px 22px;display:grid;gap:18px;max-width:640px}
+.set label{display:grid;gap:8px;font-weight:500;font-size:14.5px}
+.set small{color:var(--mute);font-weight:400;font-size:13px}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opts button{height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:14px}
+.opts button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.drawer{position:fixed;inset:0;z-index:80;display:none}
+.drawer.on{display:block}
+.drawer .bg{position:absolute;inset:0;background:rgba(15,17,21,.4);backdrop-filter:blur(3px);animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.drawer .pn{position:absolute;top:0;bottom:0;left:0;width:min(420px,100vw);background:var(--card);padding:22px;display:flex;flex-direction:column;gap:14px;animation:slide .4s var(--ease);overflow-y:auto}
+@keyframes slide{from{transform:translateX(-100%)}}
+.pn .x{align-self:flex-end}
+.pn h3{font-size:24px}
+.pn .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,140%);z-index:90;background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;display:flex;gap:10px;align-items:center;transition:transform .5s var(--ease);box-shadow:0 20px 40px -20px rgba(0,0,0,.6);max-width:calc(100vw - 32px)}
+.toast.on{transform:translate(-50%,0)}
+.toast i{width:8px;height:8px;border-radius:50%;background:var(--hot);flex:none}
+</style>
+<div class="dash" aria-label="לוח הניהול של בעל העסק">
+  <div class="dh">
+    <div><h3 id="dTitle">לוח ניהול</h3><small id="dSub">—</small></div>
+    <div class="dnav"><button class="ib" type="button" id="dPrev" aria-label="יום קודם"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><span class="cur" id="dDate">—</span><button class="ib" type="button" id="dNext" aria-label="יום הבא"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button class="btn sm ghost" type="button" id="dToday">היום</button></div>
+    <div class="dtabs" role="tablist"><button role="tab" aria-selected="true" data-t="tl">יומן</button><button role="tab" aria-selected="false" data-t="li">רשימה</button><button role="tab" aria-selected="false" data-t="set">הגדרות</button></div>
+  </div>
+  <div class="kpis"><div><b id="k1">0</b><span id="k1l">תורים ביום</span></div><div><b id="k2">0%</b><span>תפוסה</span><div class="bar"><i id="k2b" style="width:0"></i></div></div><div><b id="k3">0</b><span id="k3l">הכנסה צפויה</span></div><div><b id="k4">0</b><span>ביטולים</span></div></div>
+  <div class="dbody">
+    <div id="dMain"></div>
+    <aside class="side"><h4>פעילות אחרונה <span class="chip" id="liveDot">חי</span></h4><div class="feed" id="feed"></div></aside>
+  </div>
+</div>
+
+    </div>
+  </div>
+</section>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drT"><div class="bg" data-close></div><div class="pn" id="drPn"></div></div>
+<div class="toast" id="toast" role="status"><i></i><span id="toastT"></span></div>
+
+<style>
+.how{padding-block:clamp(80px,10vw,140px) 0}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:36px}
+.sh h2{font-size:clamp(40px,5.5vw,76px);font-weight:900;letter-spacing:-.04em}
+.sh p{color:var(--ink2);max-width:42ch;margin:0;font-size:18px;font-weight:300}
+.flow{background:var(--ink);color:#fff;border-radius:32px;padding:clamp(20px,3vw,36px);overflow:hidden}
+.flow svg{width:100%;height:auto;display:block}
+.flow .dotm{offset-rotate:0deg}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:grid;gap:10px;align-content:start;opacity:0;transform:translateY(30px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.sc.in{opacity:1;transform:none}
+.sc .n{width:40px;height:40px;border-radius:12px;background:var(--acc2);color:var(--acc);display:grid;place-items:center;font-weight:900;font-size:18px}
+.sc h3{font-size:22px}
+.sc p{margin:0;color:var(--ink2);font-size:15.5px}
+.sc .who{font-size:12.5px;color:var(--mute);font-weight:500}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+.rules{padding-block:clamp(80px,10vw,140px) 0}
+.rg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ru{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;display:grid;gap:10px;align-content:start}
+.ru svg{width:36px;height:36px;color:var(--acc)}
+.ru h3{font-size:19px}
+.ru p{margin:0;color:var(--ink2);font-size:14.5px}
+.ru .try{font-size:13px;color:var(--acc);font-weight:500}
+@media(max-width:1000px){.rg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rg{grid-template-columns:1fr}}
+.biz{padding-block:clamp(80px,10vw,140px)}
+.bz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.bzc{border-radius:28px;padding:clamp(24px,3vw,36px);display:grid;gap:14px;align-content:start}
+.bzc.a{background:var(--acc);color:#fff}
+.bzc.b{background:var(--card);border:1px solid var(--line)}
+.bzc h3{font-size:clamp(26px,2.6vw,34px)}
+.bzc ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.bzc li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.bzc li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z'/%3E%3C/svg%3E") center/contain no-repeat}
+.bzc.a li::before{background:#9ff0e4}
+@media(max-width:900px){.bz{grid-template-columns:1fr}}
+.cta{background:var(--ink);color:#fff;border-radius:32px;padding:clamp(32px,5vw,64px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;margin-top:14px}
+.cta h3{font-size:clamp(30px,4vw,52px);font-weight:900;letter-spacing:-.03em;max-width:18ch}
+.cta .btn{background:#fff;color:var(--ink)}
+footer{padding:26px max(4vw,16px);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+</style>
+<section class="how px" id="how">
+  <div class="wrap">
+    <div class="sh"><h2>איך זה עובד?</h2><p>שישה שלבים פשוטים. החלק של הלקוח לוקח פחות מדקה, ואת כל השאר המערכת עושה לבד.</p></div>
+    <div class="flow" aria-hidden="true">
+      <svg viewBox="0 0 1200 300">
+        <defs><linearGradient id="fl" x1="0" x2="1"><stop offset="0" stop-color="#7ee0d3"/><stop offset="1" stop-color="#ff8a6a"/></linearGradient></defs>
+        <path id="fp" d="M1060 150 C 900 40, 760 40, 600 150 S 300 260, 140 150" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3" stroke-dasharray="6 10"/>
+        <g font-family="Heebo,sans-serif" text-anchor="middle">
+          <g transform="translate(1060 150)"><circle r="70" fill="#1c1f26" stroke="#7ee0d3" stroke-width="2"/><rect x="-18" y="-34" width="36" height="58" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cy="15" r="3" fill="#fff"/><text y="100" fill="#fff" font-size="22" font-weight="700">הלקוח</text><text y="126" fill="#9aa0ad" font-size="16">בוחר שעה פנויה</text></g>
+          <g transform="translate(600 150)"><circle r="84" fill="#0b7a6f"/><circle r="30" fill="none" stroke="#fff" stroke-width="4"/><path d="M0-16V0l10 8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><text y="116" fill="#fff" font-size="22" font-weight="700">המערכת</text><text y="142" fill="#9aa0ad" font-size="16">בודקת, נועלת ומאשרת</text></g>
+          <g transform="translate(140 150)"><circle r="70" fill="#1c1f26" stroke="#ff8a6a" stroke-width="2"/><rect x="-30" y="-24" width="60" height="44" rx="6" fill="none" stroke="#fff" stroke-width="3"/><path d="M-30-10h60M-14-32v14M14-32v14" stroke="#fff" stroke-width="3"/><text y="100" fill="#fff" font-size="22" font-weight="700">בעל העסק</text><text y="126" fill="#9aa0ad" font-size="16">רואה ביומן מיד</text></g>
+        </g>
+        <circle r="9" fill="url(#fl)" class="flowdot"><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#fp"/></animateMotion></circle>
+        <circle r="6" fill="#7ee0d3" opacity=".6"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite"><mpath href="#fp"/></animateMotion></circle>
+      </svg>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="rules px" id="rules">
+  <div class="wrap">
+    <div class="sh"><h2>מאחורי הקלעים.</h2><p>החוקים שהמערכת שומרת בכל רגע, כדי שלא תצטרכו לחשוב עליהם.</p></div>
+    <div class="rg" id="rg"></div>
+  </div>
+</section>
+
+<section class="biz px" id="biz">
+  <div class="wrap">
+    <div class="sh"><h2>מה העסק מקבל.</h2><p>ההדגמה כאן עובדת באמת. בגרסה לעסק שלכם היא מתחברת גם לשרת, להודעות ולתשלומים.</p></div>
+    <div class="bz">
+      <div class="bzc a"><h3>כבר בהדגמה הזו</h3><ul>
+        <li>רק שעות שבאמת פנויות, לפי שעות פעילות, הפסקות וזמן כל שירות</li>
+        <li>נעילת השעה לחמש דקות בזמן שהלקוח ממלא פרטים</li>
+        <li>אישור מיידי, קוד הזמנה והוספה ליומן</li>
+        <li>ביטול ושינוי עצמאי של הלקוח, והשעה חוזרת להיות פנויה</li>
+        <li>לוח ניהול לפי מטפלים או שולחנות, עם תפוסה והכנסה צפויה</li>
+        <li>חסימת שעות, סימון "הגיע" או "לא הגיע", ושינוי הגדרות בלחיצה</li>
+      </ul></div>
+      <div class="bzc b"><h3>בגרסה לעסק שלכם</h3><ul>
+        <li>שמירה בשרת מאובטח, אותו יומן לכל הצוות ולכל המכשירים</li>
+        <li>אישור ותזכורת אמיתיים ב־SMS או בוואטסאפ</li>
+        <li>חיבור ליומן גוגל של כל איש צוות</li>
+        <li>מקדמה או דמי ביטול בכרטיס אשראי, למי שרוצה</li>
+        <li>עיצוב בצבעים ובשפה של העסק, בתוך האתר שלכם</li>
+        <li>דוח שבועי: שעות עמוסות, שירותים פופולריים ולקוחות חוזרים</li>
+      </ul></div>
+    </div>
+    <div class="cta"><h3>רוצים מערכת כזו לעסק שלכם?</h3><a class="btn" href="../../#contact">בואו נדבר</a></div>
+  </div>
+</section>
+<footer><span>בזמן · מערכת לדוגמה שנבנתה לתיק העבודות של עידן</span><span>העסקים, השמות והמספרים בהדגמה בדויים</span></footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const hm=m=>`${pad(Math.floor(m/60)%24)}:${pad(m%60)}`;
+const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],DS=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const nowMin=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
+const TODAY=()=>ymd(new Date());
+const dLabel=s=>{const t=TODAY();if(s===t)return'היום';if(s===addD(t,1))return'מחר';const d=pd(s);return`יום ${DN[d.getDay()]}`};
+const dFull=s=>{const d=pd(s);return`${dLabel(s)}${dLabel(s).startsWith('יום')?'':`, יום ${DN[d.getDay()]}`} · ${d.getDate()}.${d.getMonth()+1}`};
+const ICON={
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>',
+ bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg>',
+ chk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+ move:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>'
+};
+
+/* ---------- business configs ---------- */
+const BIZ={
+ clinic:{name:'קליניקת אלה',sub:'פיזיותרפיה וטיפולי גוף · רמת גן',ini:'א',col:'#0b7a6f',unit:'תורים',resLbl:'מטפלים',
+  res:[
+   {id:'n',name:'ד״ר נועה לוי',role:'פיזיותרפיסטית',col:'#0b7a6f',hrs:[[480,1140],[480,1140],[480,1140],[600,1140],[480,1080],[480,780],null]},
+   {id:'y',name:'יואב כהן',role:'עיסוי רפואי',col:'#4f46e5',hrs:[[600,1140],[480,1020],[600,1140],[480,1020],[600,1140],null,null]},
+   {id:'m',name:'מאיה פרץ',role:'דיקור סיני',col:'#d97706',hrs:[[480,960],null,[480,960],[480,1080],null,[480,780],null]}
+  ],
+  brk:[780,810],
+  svc:[
+   {id:'a',name:'אבחון ראשוני',dur:60,price:350,res:['n']},
+   {id:'p',name:'טיפול פיזיותרפיה',dur:45,price:280,res:['n']},
+   {id:'r',name:'עיסוי רפואי',dur:60,price:320,res:['y']},
+   {id:'q',name:'עיסוי ממוקד',dur:30,price:180,res:['y']},
+   {id:'d',name:'דיקור סיני',dur:45,price:300,res:['m']}
+  ]},
+ rest:{name:'זעתר',sub:'מטבח שכונתי · תל אביב',ini:'ז',col:'#ff5a36',unit:'הזמנות',resLbl:'שולחנות',
+  open:[[720,1380],[720,1380],[720,1380],[720,1380],[720,1440],[540,900],null],
+  res:[
+   {id:'t1',name:'שולחן 1',role:'חלון · 2',seats:2,col:'#ff5a36'},{id:'t2',name:'שולחן 2',role:'חלון · 2',seats:2,col:'#ff5a36'},
+   {id:'t3',name:'שולחן 3',role:'בר · 2',seats:2,col:'#ff5a36'},{id:'t4',name:'שולחן 4',role:'פנים · 4',seats:4,col:'#c2410c'},
+   {id:'t5',name:'שולחן 5',role:'פנים · 4',seats:4,col:'#c2410c'},{id:'t6',name:'שולחן 6',role:'פנים · 4',seats:4,col:'#c2410c'},
+   {id:'t7',name:'שולחן 7',role:'פינה · 6',seats:6,col:'#7c2d12'},{id:'t8',name:'שולחן ארוך',role:'ארוך · 8',seats:8,col:'#7c2d12'}
+  ]}
+};
+const turn=p=>p<=2?90:p<=4?105:120;
+
+/* ---------- storage ---------- */
+const KEY='bzman-v4';
+let DB;
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const FN=['רוני','דנה','אבי','מיכל','עומר','שירה','תמר','איתי','נועם','ליאור','יעל','גיל','הדר','אורי','רותם','עדי','בן','מאיה','שי','ענבל'];
+const LN=['כהן','לוי','מזרחי','פרץ','ביטון','אברהם','פרידמן','שושן','דהן','אזולאי','גולן','רוזן'];
+const code=()=>{const c='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];return s};
+function seed(){
+  const db={v:3,set:{clinic:{buffer:10,step:15,lead:60},rest:{buffer:0,step:15,lead:30}},clinic:[],rest:[],log:[]};
+  const R=rng(42),t=TODAY();
+  for(let k=-1;k<12;k++){
+    const ds=addD(t,k),wd=pd(ds).getDay();
+    // clinic
+    BIZ.clinic.res.forEach(r=>{const h=r.hrs[wd];if(!h)return;let m=h[0];
+      while(m<h[1]){const svcs=BIZ.clinic.svc.filter(s=>s.res.includes(r.id));const s=svcs[Math.floor(R()*svcs.length)];
+        if(m+s.dur>h[1])break;if(m<810&&m+s.dur>780){m=810;continue}
+        const fill=k<=1?.5:k<=4?.4:.24;
+        if(R()<fill){db.clinic.push(mk('clinic',ds,m,m+s.dur,r.id,{svc:s.id},R,k<0||(k===0&&m+s.dur<nowMin())?'arrived':'ok'));m+=s.dur+10}else m+=[15,30,45][Math.floor(R()*3)]}});
+    // restaurant
+    const o=BIZ.rest.open[wd];if(o){BIZ.rest.res.forEach(r=>{let m=o[0]+[0,30,60][Math.floor(R()*3)];
+      while(m+90<=o[1]-30){const p=Math.max(1,Math.min(r.seats,r.seats-Math.floor(R()*2)));const peak=(m>=1110&&m<=1290)||(wd===5);
+        const fill=(peak?.6:.28)*(k<=2?1:.6);
+        if(R()<fill){db.rest.push(mk('rest',ds,m,m+turn(p),r.id,{party:p},R,k<0||(k===0&&m+turn(p)<nowMin())?'arrived':'ok'));m+=turn(p)+15}else m+=[30,45,60][Math.floor(R()*3)]}})}
+  }
+  db.log.push({t:Date.now()-60000*7,k:'info',x:'המערכת מוכנה. נסו לקבוע תור בצד ימין ותראו אותו מופיע כאן.'});
+  return db;
+}
+function mk(type,date,s,e,res,extra,R,st){const f=FN[Math.floor(R()*FN.length)],l=LN[Math.floor(R()*LN.length)];
+  return Object.assign({id:Math.random().toString(36).slice(2),code:code(),date,s,e,res,name:`${f} ${l}`,phone:`05${Math.floor(R()*9)}-555-${String(1000+Math.floor(R()*8999))}`,st,src:R()<.7?'online':'phone',at:Date.now()},extra)}
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===3)return j}catch(e){}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}try{bc&&bc.postMessage('u')}catch(e){}}
+DB=load();save();
+let bc=null;try{bc=new BroadcastChannel('bzman');bc.onmessage=()=>{DB=load();renderAll(true)}}catch(e){}
+addEventListener('storage',e=>{if(e.key===KEY){DB=load();renderAll(true)}});
+
+/* ---------- engine ---------- */
+let TYPE='clinic';
+const holds=()=>{const n=Date.now();(DB.holds||[]).forEach(h=>{});DB.holds=(DB.holds||[]).filter(h=>h.exp>n);return DB.holds};
+function busy(type,date,res,exceptHold){
+  const buf=DB.set[type].buffer;
+  const out=DB[type].filter(b=>b.date===date&&b.res===res&&b.st!=='cancel').map(b=>[b.s,b.e+(b.blk?0:buf)]);
+  holds().filter(h=>h.type===type&&h.date===date&&h.res===res&&h.id!==exceptHold).forEach(h=>out.push([h.s,h.e+buf]));
+  return out;
+}
+function hoursOf(type,date,r){const wd=pd(date).getDay();return type==='clinic'?r.hrs[wd]:BIZ.rest.open[wd]}
+function isFree(type,date,r,s,e,exceptHold){
+  const h=hoursOf(type,date,r);if(!h)return false;
+  if(s<h[0])return false;
+  if(type==='clinic'){if(e>h[1])return false;const b=BIZ.clinic.brk;if(s<b[1]&&e>b[0])return false}
+  else{if(s>h[1]-60)return false}
+  if(date===TODAY()&&s<nowMin()+DB.set[type].lead)return false;
+  if(date<TODAY())return false;
+  const buf=DB.set[type].buffer;
+  return !busy(type,date,r.id,exceptHold).some(([a,b])=>s<b&&e+buf>a);
+}
+/* returns [{t, res}] */
+function slots(type,date,sel,exceptHold){
+  const step=DB.set[type].step,out=[];
+  if(type==='clinic'){
+    const sv=BIZ.clinic.svc.find(x=>x.id===sel.svc);if(!sv)return out;
+    const cand=BIZ.clinic.res.filter(r=>sv.res.includes(r.id)&&(sel.staff==='any'||!sel.staff||sel.staff===r.id));
+    for(let t=360;t<=1320;t+=step){const ok=cand.filter(r=>isFree(type,date,r,t,t+sv.dur,exceptHold));if(ok.length)out.push({t,res:ok[0].id,dur:sv.dur})}
+  }else{
+    const p=sel.party||2,dur=turn(p);
+    const cand=BIZ.rest.res.filter(r=>r.seats>=p).sort((a,b)=>a.seats-b.seats);
+    for(let t=540;t<=1440;t+=step){const ok=cand.find(r=>isFree(type,date,r,t,t+dur,exceptHold));if(ok)out.push({t,res:ok.id,dur})}
+  }
+  return out;
+}
+function dayState(type,date,sel){const n=slots(type,date,sel).length;if(!hasOpen(type,date))return'closed';return n===0?'full':n<=5?'few':'ok'}
+function hasOpen(type,date){const wd=pd(date).getDay();return type==='clinic'?BIZ.clinic.res.some(r=>r.hrs[wd]):!!BIZ.rest.open[wd]}
+function log(k,x){DB.log.unshift({t:Date.now(),k,x,fresh:true,ty:TYPE});DB.log=DB.log.slice(0,40)}
+
+/* ---------- customer widget ---------- */
+const W=$('#w');
+let ws=null;
+function resetW(){ws={step:0,svc:null,staff:'any',party:2,date:null,slot:null,hold:null,name:'',phone:'',note:'',err:''}}
+resetW();
+function firstOpen(){for(const want of ['ok','few'])for(let k=0;k<14;k++){const d=addD(TODAY(),k);if(dayState(TYPE,d,sel())===want)return d}return TODAY()}
+const sel=()=>({svc:ws.svc,staff:ws.staff,party:ws.party});
+function holdLeft(){return ws.hold?Math.max(0,Math.ceil((ws.hold.exp-Date.now())/1000)):0}
+function releaseHold(){if(ws.hold){DB.holds=(DB.holds||[]).filter(h=>h.id!==ws.hold.id);ws.hold=null;save()}}
+function head(){
+  const B=BIZ[TYPE],n=TYPE==='clinic'?4:3,cur=Math.min(ws.step,n-1);
+  return `<div class="wh"><div class="bz"><span class="av" style="background:${B.col}">${B.ini}</span><div><h3>${B.name}</h3><small>${B.sub}</small></div></div><div class="prog" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i class="${i<=cur||ws.step===9?'on':''}"></i>`).join('')}</div></div>`;
+}
+function renderW(soft){
+  const B=BIZ[TYPE];let body='',foot='';
+  const clin=TYPE==='clinic';
+  const S=clin?['svc','when','det']:['when','det'];
+  const k=ws.step===9?'done':ws.step===8?'manage':S[ws.step];
+  if(k==='svc'){
+    body=`<div class="step"><p class="q">איזה טיפול תרצו?</p><div class="svcs">${B.svc.map(s=>`<button type="button" class="svc" data-svc="${s.id}" aria-pressed="${ws.svc===s.id}"><b>${s.name}</b><em>₪${s.price}</em><span>${s.dur} דקות · ${s.res.map(r=>B.res.find(x=>x.id===r).name).join(', ')}</span></button>`).join('')}</div>
+    <div style="text-align:center;margin-top:14px"><button class="linkbtn" type="button" data-act="manage">יש לי כבר תור</button></div></div>`;
+    foot=`<button class="btn acc" type="button" data-act="next" ${ws.svc?'':'disabled'}>המשך לבחירת שעה</button>`;
+  }
+  if(k==='when'){
+    if(!ws.date)ws.date=firstOpen();
+    const sv=clin?B.svc.find(x=>x.id===ws.svc):null;
+    const cand=clin?B.res.filter(r=>sv.res.includes(r.id)):[];
+    const ds=Array.from({length:14},(_,i)=>addD(TODAY(),i));
+    const sl=slots(TYPE,ws.date,sel(),ws.hold&&ws.hold.id);
+    const grp=[['בוקר',0,720],['צהריים',720,1020],['ערב',1020,1500]].map(([n,a,b])=>[n,sl.filter(x=>x.t>=a&&x.t<b)]).filter(g=>g[1].length);
+    body=`<div class="step">
+      ${clin?`<p class="q">אצל מי?</p><div class="staff">${cand.length>1?`<button type="button" class="stf" data-staff="any" aria-pressed="${ws.staff==='any'}">הראשון שפנוי</button>`:''}${cand.map(r=>`<button type="button" class="stf" data-staff="${r.id}" aria-pressed="${ws.staff===r.id||cand.length===1}"><span class="av" style="background:${r.col}">${r.name.replace('ד״ר ','')[0]}</span>${r.name}</button>`).join('')}</div>`:
+      `<p class="q">כמה תהיו?</p><div class="party">${[1,2,3,4,5,6,7,8].map(p=>`<button type="button" data-party="${p}" aria-pressed="${ws.party===p}">${p}</button>`).join('')}</div>`}
+      <p class="q" style="margin-top:18px">באיזה יום?</p>
+      <div class="days" id="days">${ds.map(d=>{const st=dayState(TYPE,d,sel());const dd=pd(d);return`<button type="button" class="day" data-date="${d}" aria-pressed="${ws.date===d}" ${st==='closed'?'disabled':''} aria-label="${dFull(d)}"><small>${d===TODAY()?'היום':DS[dd.getDay()]}</small><b>${dd.getDate()}</b><i class="${st==='few'?'few':st==='full'||st==='closed'?'full':''}"></i></button>`}).join('')}</div>
+      <div class="legend"><span style="--c:var(--ok)">פנוי</span><span style="--c:var(--warn)">כמעט מלא</span><span style="--c:#d4d2cc">מלא או סגור</span></div>
+      <p class="q">באיזו שעה? <span style="font-weight:400;color:var(--mute);font-size:13px">${dFull(ws.date)}${sv?` · ${sv.dur} דק׳`:` · ${turn(ws.party)} דק׳`}</span></p>
+      ${grp.length?grp.map(([n,a])=>`<p class="part">${n}</p><div class="slots">${a.map(x=>`<button type="button" class="slot" data-t="${x.t}" data-res="${x.res}" aria-pressed="${ws.slot&&ws.slot.t===x.t}">${hm(x.t)}</button>`).join('')}</div>`).join(''):`<div class="empty">אין שעות פנויות ביום הזה.<br>נסו יום אחר.</div>`}
+      ${!clin?`<div style="text-align:center;margin-top:14px"><button class="linkbtn" type="button" data-act="manage">יש לי כבר הזמנה</button></div>`:''}
+    </div>`;
+    foot=`${clin?`<button class="btn ghost sm" type="button" data-act="back" style="flex:none">חזרה</button>`:''}<button class="btn acc" type="button" data-act="next" ${ws.slot?'':'disabled'}>${ws.slot?`המשך · ${hm(ws.slot.t)}`:'בחרו שעה'}</button>`;
+  }
+  if(k==='det'){
+    const sv=clin?B.svc.find(x=>x.id===ws.svc):null,r=B.res.find(x=>x.id===ws.slot.res);
+    body=`<div class="step">
+      <div class="hold">${ICON.lock}<span>השעה שמורה לכם עוד <b id="hl">${Math.floor(holdLeft()/60)}:${pad(holdLeft()%60)}</b>. אף אחד אחר לא יכול לקבוע אותה.</span></div>
+      ${ws.err?`<div class="err">${esc(ws.err)}</div>`:''}
+      <div class="sum">${clin?`<div><span>טיפול</span><b>${sv.name}</b></div><div><span>מטפל/ת</span><b>${r.name}</b></div>`:`<div><span>סועדים</span><b>${ws.party}</b></div><div><span>שולחן</span><b>${r.role.split(' · ')[0]}</b></div>`}<div><span>מתי</span><b>${dFull(ws.date)} · ${hm(ws.slot.t)}</b></div>${clin?`<div><span>מחיר</span><b>₪${sv.price}</b></div>`:''}</div>
+      <label class="fld">שם מלא<input id="fNm" autocomplete="name" value="${esc(ws.name)}"><span class="e" id="eNm"></span></label>
+      <label class="fld">טלפון נייד<input id="fPh" type="tel" inputmode="tel" autocomplete="tel" value="${esc(ws.phone)}" placeholder="050-0000000"><span class="e" id="ePh"></span></label>
+      <label class="fld">${clin?'משהו שחשוב שנדע? (לא חובה)':'בקשה מיוחדת? (לא חובה)'}<textarea id="fNt" placeholder="${clin?'למשל: כאב בגב התחתון כבר שבועיים':'למשל: יום הולדת, כיסא תינוק'}">${esc(ws.note)}</textarea></label>
+      <label class="ck"><input type="checkbox" id="fOk" checked> אני מאשר/ת לקבל אישור ותזכורת בהודעה</label>
+    </div>`;
+    foot=`<button class="btn ghost sm" type="button" data-act="back" style="flex:none">חזרה</button><button class="btn acc" type="button" data-act="book">${clin?'קביעת התור':'אישור ההזמנה'}</button>`;
+  }
+  if(k==='done'){
+    const b=ws.booked,r=B.res.find(x=>x.id===b.res),sv=clin?B.svc.find(x=>x.id===b.svc):null;
+    const first=b.name.split(' ')[0];
+    body=`<div class="step done">
+      <svg class="tick" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="none" stroke="var(--acc)" stroke-width="5"/><path d="m24 41 11 11 22-24" fill="none" stroke="var(--acc)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h4>${clin?'התור נקבע':'השולחן שמור'}, ${esc(first)}!</h4>
+      <p style="margin:0;color:var(--ink2)">${dFull(b.date)} בשעה ${hm(b.s)}<br>${clin?`${sv.name} אצל ${r.name}`:`${b.party} סועדים`}</p>
+      <div class="code" aria-label="קוד הזמנה">${b.code}</div>
+      <div class="msg"><small>הודעת אישור שנשלחת ללקוח</small>שלום ${esc(first)}, ${clin?`התור שלך ל${sv.name}`:`השולחן שלך ל־${b.party}`} ב${B.name} נקבע ל${dFull(b.date)} בשעה ${hm(b.s)}. קוד: ${b.code}. לביטול או שינוי: לחצו על הקישור.</div>
+      <div class="msg" style="background:#eef2ff"><small>תזכורת אוטומטית · יום לפני, ב־10:00</small>תזכורת: מחר בשעה ${hm(b.s)} ${clin?'יש לך תור':'יש לך הזמנה'} ב${B.name}. מחכים לך!</div>
+      <div class="links"><a class="btn ghost" id="ics" download="${clin?'appointment':'reservation'}.ics" href="#">הוספה ליומן</a><button class="linkbtn" type="button" data-act="manage">ביטול או שינוי</button></div>
+    </div>`;
+    foot=`<button class="btn" type="button" data-act="again">${clin?'קביעת תור נוסף':'הזמנה נוספת'}</button>`;
+  }
+  if(k==='manage'){
+    const f=ws.found;
+    body=`<div class="step"><p class="q">ניהול ${clin?'התור':'ההזמנה'}</p>
+      ${!f?`<p style="color:var(--mute);font-size:14px;margin:0 0 14px">הכניסו את קוד ההזמנה מהודעת האישור ואת מספר הטלפון.</p>
+      <label class="fld">קוד הזמנה<input id="mC" dir="ltr" style="text-transform:uppercase;letter-spacing:.1em" value="${esc(ws.mcode||'')}"></label>
+      <label class="fld">טלפון<input id="mP" type="tel" inputmode="tel" value="${esc(ws.mphone||'')}"></label>${ws.err?`<div class="err">${esc(ws.err)}</div>`:''}`:
+      `<div class="sum"><div><span>שם</span><b>${esc(f.name)}</b></div><div><span>מתי</span><b>${dFull(f.date)} · ${hm(f.s)}</b></div><div><span>${clin?'טיפול':'סועדים'}</span><b>${clin?B.svc.find(x=>x.id===f.svc).name:f.party}</b></div><div><span>מצב</span><b>${f.st==='cancel'?'בוטל':'מאושר'}</b></div></div>
+      ${f.st!=='cancel'?`<div style="display:grid;gap:8px"><button class="btn ghost" type="button" data-act="resched">שינוי מועד</button><button class="btn" type="button" data-act="cancelB" style="background:#b91c1c">ביטול ${clin?'התור':'ההזמנה'}</button></div><p style="font-size:12.5px;color:var(--mute);margin-top:10px">ביטול משחרר את השעה מיד, והיא חוזרת להיות פנויה לאחרים.</p>`:`<p>${clin?'התור':'ההזמנה'} בוטל/ה. השעה חזרה להיות פנויה.</p>`}`}
+    </div>`;
+    foot=`<button class="btn ghost sm" type="button" data-act="home" style="flex:none">חזרה</button>${!f?`<button class="btn acc" type="button" data-act="find">חיפוש</button>`:''}`;
+  }
+  const scroll=W.querySelector('.wb')?.scrollTop||0;
+  W.innerHTML=head()+`<div class="wb">${body}</div><div class="wf">${foot}</div>`;
+  if(soft){const wb=W.querySelector('.wb');wb.scrollTop=scroll;wb.querySelectorAll('.step').forEach(s=>s.style.animation='none')}
+  const dd=W.querySelector('.day[aria-pressed=true]');if(dd&&!soft)dd.scrollIntoView({inline:'center',block:'nearest'});
+  if(k==='done')makeIcs(ws.booked);
+}
+function makeIcs(b){const a=$('#ics');if(!a)return;const B=BIZ[TYPE];const d=b.date.replace(/-/g,'');const t=m=>`${d}T${pad(Math.floor(m/60)%24)}${pad(m%60)}00`;
+  const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//bzman//demo//HE','BEGIN:VEVENT',`UID:${b.id}@bzman`,`DTSTART:${t(b.s)}`,`DTEND:${t(b.e)}`,`SUMMARY:${B.name}${TYPE==='clinic'?' · '+BIZ.clinic.svc.find(x=>x.id===b.svc).name:' · שולחן ל-'+b.party}`,`DESCRIPTION:קוד הזמנה ${b.code}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}))}
+function toast(t){$('#toastT').textContent=t;const e=$('#toast');e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),3600)}
+function keepFields(){['Nm','Ph','Nt'].forEach(k=>{const e=$('#f'+k);if(e)ws[{Nm:'name',Ph:'phone',Nt:'note'}[k]]=e.value})}
+W.addEventListener('click',e=>{
+  const b=e.target.closest('button,a');if(!b||!W.contains(b))return;
+  const clin=TYPE==='clinic';
+  if(b.dataset.svc){ws.svc=b.dataset.svc;const sv=BIZ.clinic.svc.find(x=>x.id===ws.svc);ws.staff=sv.res.length>1?'any':sv.res[0];ws.slot=null;renderW(true);return}
+  if(b.dataset.staff){ws.staff=b.dataset.staff;ws.slot=null;renderW(true);return}
+  if(b.dataset.party){ws.party=+b.dataset.party;ws.slot=null;renderW(true);return}
+  if(b.dataset.date){ws.date=b.dataset.date;ws.slot=null;renderW(true);return}
+  if(b.dataset.t){ws.slot={t:+b.dataset.t,res:b.dataset.res};renderW(true);
+    const nx=W.querySelector('[data-act=next]');nx&&nx.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:350});return}
+  const a=b.dataset.act;if(!a)return;
+  if(a==='next'){
+    const S=clin?['svc','when','det']:['when','det'];
+    if(S[ws.step]==='when'){
+      const ok=slots(TYPE,ws.date,sel()).find(x=>x.t===ws.slot.t);
+      if(!ok){toast('השעה הזו נתפסה הרגע. בחרו שעה אחרת.');ws.slot=null;renderW(true);return}
+      ws.slot.res=ok.res;
+      const dur=clin?BIZ.clinic.svc.find(x=>x.id===ws.svc).dur:turn(ws.party);
+      ws.hold={id:'h'+Math.random().toString(36).slice(2),type:TYPE,date:ws.date,s:ws.slot.t,e:ws.slot.t+dur,res:ok.res,exp:Date.now()+5*60000};
+      DB.holds=holds();DB.holds.push(ws.hold);save();renderDash();
+    }
+    ws.step++;ws.err='';renderW();return}
+  if(a==='back'){keepFields();if((clin?['svc','when','det']:['when','det'])[ws.step]==='det')releaseHold();ws.step--;ws.err='';renderW();renderDash();return}
+  if(a==='book'){
+    keepFields();const ph=ws.phone.replace(/\D/g,'');let bad=false;
+    $('#eNm').textContent=ws.name.trim().length<2?(bad=true,'צריך שם מלא'):'';
+    $('#ePh').textContent=!/^05\d{8}$/.test(ph)?(bad=true,'מספר נייד ישראלי, 10 ספרות'):'';
+    if(bad)return;
+    if(holdLeft()<=0){ws.err='עברו 5 דקות והשעה שוחררה. בחרו שוב שעה.';releaseHold();ws.step--;ws.slot=null;renderW();return}
+    DB=load();const r=BIZ[TYPE].res.find(x=>x.id===ws.hold.res);
+    if(!isFree(TYPE,ws.hold.date,r,ws.hold.s,ws.hold.e,ws.hold.id)){ws.err='מישהו הספיק לקבוע את השעה הזו. בחרו שעה אחרת.';releaseHold();ws.step--;ws.slot=null;renderW();return}
+    const bk={id:Math.random().toString(36).slice(2),code:code(),date:ws.hold.date,s:ws.hold.s,e:ws.hold.e,res:ws.hold.res,name:ws.name.trim(),phone:ph.replace(/(\d{3})(\d{7})/,'$1-$2'),note:ws.note.trim(),st:'ok',src:'online',at:Date.now(),mine:true};
+    if(clin)bk.svc=ws.svc;else bk.party=ws.party;
+    DB[TYPE].push(bk);DB.holds=DB.holds.filter(h=>h.id!==ws.hold.id);
+    const B=BIZ[TYPE];
+    log('new',`${clin?'תור חדש':'הזמנה חדשה'}: ${bk.name}, ${dLabel(bk.date)} ${hm(bk.s)} · ${clin?B.svc.find(x=>x.id===bk.svc).name:bk.party+' סועדים'}`);
+    log('msg',`נשלח אישור בהודעה ל־\u2066${bk.phone}\u2069. תזכורת תוזמנה ליום שלפני.`);
+    save();ws.booked=bk;ws.hold=null;ws.step=9;lastNew=bk.id;dash.date=bk.date;
+    renderW();renderDash();renderTop();
+    if(matchMedia('(max-width:1100px)').matches)toast('נקבע! עברו ל"מה בעל העסק רואה" כדי לראות את זה ביומן.');
+    else toast(`${clin?'התור':'ההזמנה'} הופיע/ה עכשיו ביומן של בעל העסק`);
+    return}
+  if(a==='again'){resetW();renderW();return}
+  if(a==='home'){releaseHold();resetW();renderW();return}
+  if(a==='manage'){releaseHold();const last=ws.booked;resetW();ws.step=8;if(last){ws.mcode=last.code;ws.mphone=last.phone}renderW();return}
+  if(a==='find'){ws.mcode=$('#mC').value.trim().toUpperCase();ws.mphone=$('#mP').value.trim();
+    const f=DB[TYPE].find(x=>x.code===ws.mcode&&x.phone.replace(/\D/g,'')===ws.mphone.replace(/\D/g,''));
+    if(!f){ws.err='לא מצאנו הזמנה עם הקוד והטלפון האלה.';renderW();return}ws.err='';ws.found=f;renderW();return}
+  if(a==='cancelB'){const f=DB[TYPE].find(x=>x.id===ws.found.id);f.st='cancel';log('cancel',`בוטל/ה: ${f.name}, ${dLabel(f.date)} ${hm(f.s)}. השעה חזרה להיות פנויה.`);save();ws.found=f;dash.date=f.date;renderW();renderDash();renderTop();toast('בוטל. השעה פנויה עכשיו לאחרים.');return}
+  if(a==='resched'){const f=DB[TYPE].find(x=>x.id===ws.found.id);f.st='cancel';log('move',`${f.name} מעביר/ה ${clin?'תור':'הזמנה'} למועד אחר`);save();
+    const keep={name:f.name,phone:f.phone,note:f.note||''};resetW();Object.assign(ws,keep);if(clin){ws.svc=f.svc;ws.staff=f.res}else ws.party=f.party;ws.date=f.date;ws.step=clin?1:0;renderW();renderDash();return}
+});
+setInterval(()=>{const h=$('#hl');if(h&&ws.hold){const l=holdLeft();h.textContent=`${Math.floor(l/60)}:${pad(l%60)}`;if(l<=0){ws.err='עברו 5 דקות והשעה שוחררה. בחרו שוב שעה.';keepFields();releaseHold();ws.step--;ws.slot=null;renderW();renderDash()}}},1000);
+
+/* ---------- dashboard ---------- */
+const dash={date:TODAY(),tab:'tl'};let lastNew=null;
+function range(type,date){const wd=pd(date).getDay();if(type==='clinic'){const h=BIZ.clinic.res.map(r=>r.hrs[wd]).filter(Boolean);return h.length?[Math.min(...h.map(x=>x[0])),Math.max(...h.map(x=>x[1]))]:[480,1140]}const o=BIZ.rest.open[wd];return o||[720,1380]}
+function stats(type,date){
+  const L=DB[type].filter(b=>b.date===date&&!b.blk);const act=L.filter(b=>b.st!=='cancel');
+  let cap=0,used=0;BIZ[type].res.forEach(r=>{const h=hoursOf(type,date,r);if(!h)return;cap+=h[1]-h[0]-(type==='clinic'?30:0);act.filter(b=>b.res===r.id).forEach(b=>used+=b.e-b.s)});
+  const rev=type==='clinic'?act.reduce((a,b)=>a+BIZ.clinic.svc.find(s=>s.id===b.svc).price,0):act.reduce((a,b)=>a+b.party,0);
+  return{n:act.length,occ:cap?Math.min(100,Math.round(used/cap*100)):0,rev,can:L.filter(b=>b.st==='cancel').length};
+}
+function renderDash(){
+  const B=BIZ[TYPE],clin=TYPE==='clinic';
+  $('#dTitle').textContent=`לוח ניהול · ${B.name}`;$('#dSub').textContent=clin?'יומן לפי מטפלים':'יומן לפי שולחנות';
+  $('#dDate').textContent=dFull(dash.date);
+  const s=stats(TYPE,dash.date);
+  $('#k1').textContent=s.n;$('#k1l').textContent=clin?'תורים ביום':'הזמנות ביום';$('#k2').textContent=s.occ+'%';$('#k2b').style.width=s.occ+'%';
+  $('#k3').textContent=clin?'₪'+s.rev.toLocaleString('he-IL'):s.rev;$('#k3l').textContent=clin?'הכנסה צפויה':'סועדים צפויים';$('#k4').textContent=s.can;
+  $$('.dtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===dash.tab));
+  const M=$('#dMain');
+  if(dash.tab==='tl'){
+    const[a,b]=range(TYPE,dash.date),span=b-a,hrs=[];for(let m=Math.ceil(a/60)*60;m<b;m+=60)hrs.push(m);
+    const pct=m=>((m-a)/span*100);
+    const hh=holds().filter(h=>h.type===TYPE&&h.date===dash.date);
+    M.innerHTML=`<div class="tlw"><div class="tl" style="--hw:${100/(span/60)}%">
+      <div class="hrs" style="grid-template-columns:repeat(${hrs.length},1fr)">${hrs.map(m=>`<span>${hm(m)}</span>`).join('')}</div>
+      ${B.res.map(r=>{const h=hoursOf(TYPE,dash.date,r);const offs=[];if(!h)offs.push([a,b]);else{if(h[0]>a)offs.push([a,h[0]]);if(h[1]<b)offs.push([h[1],b]);if(clin)offs.push(BIZ.clinic.brk)}
+        const L=DB[TYPE].filter(x=>x.date===dash.date&&x.res===r.id&&x.st!=='cancel');
+        return `<div class="row"><div class="rn"><span class="av" style="background:${r.col}">${clin?r.name.replace('ד״ר ','')[0]:r.seats}</span><div>${r.name}<small>${r.role}</small></div></div><div class="lane">
+          ${offs.map(([s,e])=>`<i class="off" style="inset-inline-start:${pct(s)}%;width:${pct(e)-pct(s)}%"></i>`).join('')}
+          ${L.map(x=>`<button type="button" class="bk ${x.blk?'blk':''} ${x.st==='arrived'?'arr':''} ${x.st==='noshow'?'ns':''} ${x.id===lastNew?'new':''}" data-bk="${x.id}" style="--c:${r.col};inset-inline-start:${pct(x.s)}%;width:calc(${pct(Math.min(x.e,b))-pct(x.s)}% - 3px)" title="${esc(x.name)} ${hm(x.s)}"><b>${x.blk?'חסום':esc(x.name)}</b>${hm(x.s)}${x.blk?'':clin?' · '+BIZ.clinic.svc.find(s=>s.id===x.svc).name:' · '+x.party}</button>`).join('')}
+          ${hh.filter(x=>x.res===r.id).map(x=>`<span class="bk hld" style="inset-inline-start:${pct(x.s)}%;width:calc(${pct(x.e)-pct(x.s)}% - 3px)"><b>שמור ללקוח</b>ממלא פרטים…</span>`).join('')}
+        </div></div>`}).join('')}
+      ${dash.date===TODAY()&&nowMin()>a&&nowMin()<b?`<i class="now" style="inset-inline-start:calc(120px + (100% - 120px) * ${(nowMin()-a)/span})"></i>`:''}
+    </div>
+    <div class="tlf"><div class="lg"><span><i style="--c:${clin?'#0b7a6f':'#ff5a36'}"></i>${clin?'תור':'הזמנה'}</span><span><i style="--c:repeating-linear-gradient(-45deg,#3f4350 0 3px,#4b505e 3px 6px)"></i>חסום</span><span><i style="--c:transparent;border:2px dashed var(--warn)"></i>שמור זמנית</span><span><i style="--c:repeating-linear-gradient(-45deg,#f3f2ee 0 3px,#e3e1db 3px 6px)"></i>סגור / הפסקה</span></div>
+    <button class="btn sm ghost" type="button" id="blockBtn">${ICON.lock.replace('<svg','<svg width="16" height="16"')}חסימת שעה</button></div></div>`;
+    const nw=M.querySelector('.bk.new');if(nw){setTimeout(()=>nw.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'}),100);setTimeout(()=>{lastNew=null},1700)}
+  }
+  if(dash.tab==='li'){
+    const L=DB[TYPE].filter(x=>x.date===dash.date&&!x.blk).sort((x,y)=>x.s-y.s);
+    M.innerHTML=`<div class="list">${L.length?L.map(x=>{const r=B.res.find(z=>z.id===x.res);return`<div class="li"><span class="t">${hm(x.s)}</span><div><b>${esc(x.name)}</b>${x.mine?' <span class="chip" style="font-size:11px">ההזמנה שלכם</span>':''}<small>${clin?BIZ.clinic.svc.find(s=>s.id===x.svc).name+' · '+r.name:x.party+' סועדים · '+r.name} · ${x.src==='online'?'מהאתר':'בטלפון'}</small></div><button type="button" class="st ${x.st==='cancel'?'c':x.st==='arrived'?'a':x.st==='noshow'?'n':''}" data-bk="${x.id}" style="border:0">${{ok:'מאושר',cancel:'בוטל',arrived:'הגיע',noshow:'לא הגיע'}[x.st]}</button></div>`}).join(''):'<div class="empty" style="margin-top:12px">אין הזמנות ביום הזה</div>'}</div>`;
+  }
+  if(dash.tab==='set'){
+    const S=DB.set[TYPE];
+    M.innerHTML=`<div class="set">
+      <label>מרווח בין ${clin?'תורים':'הזמנות'}<small>זמן לניקיון והתארגנות. המערכת לא תאפשר לקבוע תור צמוד מדי.</small><div class="opts" data-k="buffer">${[0,5,10,15].map(v=>`<button type="button" data-v="${v}" aria-pressed="${S.buffer===v}">${v?v+' דק׳':'בלי'}</button>`).join('')}</div></label>
+      <label>כל כמה זמן מתחילה שעה פנויה<small>למשל 15 דקות: 10:00, 10:15, 10:30.</small><div class="opts" data-k="step">${[15,30,60].map(v=>`<button type="button" data-v="${v}" aria-pressed="${S.step===v}">${v} דק׳</button>`).join('')}</div></label>
+      <label>כמה זמן מראש אפשר לקבוע<small>מונע הפתעות של תור בעוד חמש דקות.</small><div class="opts" data-k="lead">${[0,30,60,120].map(v=>`<button type="button" data-v="${v}" aria-pressed="${S.lead===v}">${v?(v>=60?v/60+' שע׳':v+' דק׳'):'מיד'}</button>`).join('')}</div></label>
+      <p style="margin:0;font-size:13.5px;color:var(--mute)">כל שינוי כאן משנה מיד את השעות שהלקוח רואה. נסו ותראו.</p>
+      <div><button class="btn sm ghost" type="button" id="resetDemo">איפוס ההדגמה</button></div>
+    </div>`;
+  }
+  renderFeed();
+}
+function renderFeed(){
+  const ic={new:['plus','#e6f3f1','#0b7a6f'],msg:['bell','#eef2ff','#4338ca'],cancel:['x','#fee2e2','#b91c1c'],move:['move','#fff7ed','#c2410c'],info:['chk','#f3f4f6','#374151'],status:['chk','#e0e7ff','#3730a3'],block:['lock','#f3f4f6','#374151']};
+  const ago=t=>{const s=Math.round((Date.now()-t)/1000);return s<60?'עכשיו':s<3600?`לפני ${Math.round(s/60)} דק׳`:`לפני ${Math.round(s/3600)} שע׳`};
+  $('#feed').innerHTML=DB.log.filter(l=>!l.ty||l.ty===TYPE).slice(0,6).map(l=>{const c=ic[l.k]||ic.info;return`<div class="ev ${l.fresh?'fresh':''}"><i style="background:${c[1]};color:${c[2]}">${ICON[c[0]]}</i><div>${esc(l.x)}<small>${ago(l.t)}</small></div></div>`}).join('');
+  if(DB.log.some(l=>l.fresh)){setTimeout(()=>{DB.log.forEach(l=>delete l.fresh);try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){};$$('.ev.fresh').forEach(e=>e.classList.remove('fresh'))},2500)}
+}
+$('.dash').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t&&b.closest('.dtabs')){dash.tab=b.dataset.t;renderDash();return}
+  if(b.dataset.bk){openBk(b.dataset.bk);return}
+  if(b.dataset.v&&b.parentElement.dataset.k){DB.set[TYPE][b.parentElement.dataset.k]=+b.dataset.v;log('info','ההגדרות עודכנו. השעות הפנויות חושבו מחדש.');save();renderDash();renderW(true);renderTop();return}
+  if(b.id==='resetDemo'){localStorage.removeItem(KEY);DB=seed();save();resetW();dash.date=TODAY();renderAll();toast('ההדגמה אופסה');return}
+  if(b.id==='blockBtn'){openBlock();return}
+});
+$('#dPrev').onclick=()=>{dash.date=addD(dash.date,-1);renderDash()};
+$('#dNext').onclick=()=>{dash.date=addD(dash.date,1);renderDash()};
+$('#dToday').onclick=()=>{dash.date=TODAY();renderDash()};
+const DR=$('#drawer'),DP=$('#drPn');
+function openDr(h){DP.innerHTML=`<button class="ib x" type="button" data-close aria-label="סגירה">${ICON.x.replace('<svg','<svg width="16" height="16"')}</button>`+h;DR.classList.add('on');DP.querySelector('button:not(.x),input,select')?.focus()}
+function closeDr(){DR.classList.remove('on')}
+DR.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeDr()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeDr()});
+function openBk(id){
+  const x=DB[TYPE].find(z=>z.id===id),B=BIZ[TYPE],r=B.res.find(z=>z.id===x.res),clin=TYPE==='clinic';
+  if(x.blk){openDr(`<h3 id="drT">שעה חסומה</h3><div class="sum"><div><span>${clin?'מטפל/ת':'שולחן'}</span><b>${r.name}</b></div><div><span>מתי</span><b>${hm(x.s)}–${hm(x.e)}</b></div></div><div class="acts"><button class="btn" type="button" data-do="unblock" data-id="${x.id}">שחרור החסימה</button></div>`);return}
+  openDr(`<span class="chip">${x.src==='online'?'נקבע באתר':'נקבע בטלפון'}</span><h3 id="drT">${esc(x.name)}</h3>
+   <div class="sum"><div><span>מתי</span><b>${dFull(x.date)} · ${hm(x.s)}–${hm(x.e)}</b></div><div><span>${clin?'טיפול':'סועדים'}</span><b>${clin?BIZ.clinic.svc.find(s=>s.id===x.svc).name:x.party}</b></div><div><span>${clin?'מטפל/ת':'שולחן'}</span><b>${r.name}</b></div><div><span>טלפון</span><b dir="ltr">${esc(x.phone)}</b></div><div><span>קוד</span><b dir="ltr">${x.code}</b></div><div><span>מצב</span><b>${{ok:'מאושר',cancel:'בוטל',arrived:'הגיע',noshow:'לא הגיע'}[x.st]}</b></div></div>
+   ${x.note?`<div class="sum"><div><span>הערה</span></div><div>${esc(x.note)}</div></div>`:''}
+   ${x.st!=='cancel'?`<div class="acts"><button class="btn acc" type="button" data-do="arrived" data-id="${x.id}">הגיע</button><button class="btn ghost" type="button" data-do="noshow" data-id="${x.id}">לא הגיע</button><button class="btn" type="button" data-do="cancel" data-id="${x.id}" style="grid-column:1/-1;background:#b91c1c">ביטול ושליחת הודעה ללקוח</button></div>`:''}`);
+}
+function openBlock(){
+  const B=BIZ[TYPE],[a,b]=range(TYPE,dash.date),opts=[];for(let m=a;m<b;m+=30)opts.push(m);
+  openDr(`<h3 id="drT">חסימת שעה</h3><p style="margin:0;color:var(--mute)">לפגישה, חופשה או תיקון. בזמן החסום לא יופיעו שעות פנויות ללקוחות.</p>
+   <label class="fld">${TYPE==='clinic'?'מטפל/ת':'שולחן'}<select id="bR" style="height:50px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;background:#fff">${B.res.map(r=>`<option value="${r.id}">${r.name}</option>`).join('')}</select></label>
+   <label class="fld">משעה<select id="bS" style="height:50px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;background:#fff">${opts.map(m=>`<option value="${m}">${hm(m)}</option>`).join('')}</select></label>
+   <label class="fld">למשך<select id="bL" style="height:50px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;background:#fff"><option value="30">חצי שעה</option><option value="60" selected>שעה</option><option value="120">שעתיים</option><option value="240">ארבע שעות</option></select></label>
+   <div class="acts"><button class="btn acc" type="button" data-do="block" style="grid-column:1/-1">חסימה</button></div>`);
+}
+DP.addEventListener('click',e=>{
+  const b=e.target.closest('[data-do]');if(!b)return;const d=b.dataset.do;
+  if(d==='block'){const s=+$('#bS').value,L=+$('#bL').value,r=$('#bR').value;
+    DB[TYPE].push({id:Math.random().toString(36).slice(2),blk:true,date:dash.date,s,e:s+L,res:r,st:'ok',name:'חסום'});
+    log('block',`נחסמה שעה: ${BIZ[TYPE].res.find(x=>x.id===r).name}, ${hm(s)}–${hm(s+L)}`);save();closeDr();renderDash();renderW(true);renderTop();return}
+  const x=DB[TYPE].find(z=>z.id===b.dataset.id);if(!x)return;
+  if(d==='unblock'){DB[TYPE]=DB[TYPE].filter(z=>z.id!==x.id);log('block','חסימה שוחררה. השעות חזרו להיות פנויות.')}
+  else{x.st=d==='cancel'?'cancel':d;log(d==='cancel'?'cancel':'status',d==='cancel'?`בעל העסק ביטל: ${x.name}. נשלחה הודעה ללקוח.`:`${x.name} סומן/ה: ${d==='arrived'?'הגיע':'לא הגיע'}`)}
+  save();closeDr();renderDash();renderW(true);renderTop();
+});
+
+/* ---------- top KPIs ---------- */
+function renderTop(){
+  const t=TODAY();const act=d=>DB[TYPE].filter(b=>b.date===d&&b.st!=='cancel'&&!b.blk).length;
+  let wk=0;for(let i=0;i<7;i++)wk+=act(addD(t,i));
+  const tm=addD(t,1);let free=0;
+  if(TYPE==='clinic'){const seen=new Set();BIZ.clinic.svc.forEach(s=>slots('clinic',tm,{svc:s.id,staff:'any'}).forEach(x=>seen.add(x.t)));free=seen.size}else free=slots('rest',tm,{party:2}).length;
+  $('#kToday').textContent=act(t);$('#kWeek').textContent=wk;$('#kFree').textContent=free;$('#liveBiz').textContent=BIZ[TYPE].name;
+}
+function renderAll(soft){renderW(soft);renderDash();renderTop()}
+
+/* ---------- switches ---------- */
+$$('[data-type]').forEach(b=>b.addEventListener('click',()=>{if(TYPE===b.dataset.type)return;releaseHold();TYPE=b.dataset.type;$$('[data-type]').forEach(x=>x.setAttribute('aria-pressed',x===b));resetW();dash.date=TODAY();renderAll()}));
+$$('[data-v]').forEach(b=>{if(!b.closest('.vtabs'))return;b.addEventListener('click',()=>{$('#stage').dataset.v=b.dataset.v;$$('.vtabs [data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b))})});
+setInterval(()=>{if(dash.tab==='tl'&&!DR.classList.contains('on'))renderDash()},60000);
+
+/* ---------- explainer ---------- */
+const STEPS=[
+ ['בעל העסק מגדיר פעם אחת','שעות פעילות, הפסקות, שירותים ואורך כל אחד, מי מהצוות נותן מה. במסעדה: אילו שולחנות יש וכמה מקומות בכל אחד.','בעל העסק'],
+ ['הלקוח רואה רק מה שפנוי באמת','המערכת מחשבת בכל רגע: שעות הפעילות, פחות התורים שכבר נקבעו, פחות הפסקות ומרווחים. מה שנשאר זה מה שהלקוח רואה.','המערכת'],
+ ['השעה ננעלת ללקוח','ברגע שהלקוח בוחר שעה, היא שמורה לו לחמש דקות. בזמן הזה אף אחד אחר לא יכול לקחת אותה, וגם לא יהיו שני תורים באותה שעה.','המערכת'],
+ ['אישור מיידי ותזכורת','הלקוח מקבל אישור עם קוד, כפתור להוספה ליומן ותזכורת אוטומטית יום לפני. ככה פחות אנשים שוכחים להגיע.','הלקוח'],
+ ['בעל העסק רואה הכול בלוח אחד','התור מופיע ביומן ברגע שנקבע, לפי מטפלים או שולחנות, עם תפוסה והכנסה צפויה. אפשר לסמן הגיע או לא הגיע, ולחסום שעות.','בעל העסק'],
+ ['ביטול ושינוי בלי טלפונים','הלקוח מבטל או מזיז לבד עם הקוד שקיבל. השעה חוזרת להיות פנויה מיד, ומישהו אחר יכול לקבוע אותה.','הלקוח']
+];
+$('#steps').innerHTML=STEPS.map(([h,p,w],i)=>`<article class="sc" style="transition-delay:${(i%3)*.08}s"><span class="n">${i+1}</span><span class="who">${w}</span><h3>${h}</h3><p>${p}</p></article>`).join('');
+const RULES=[
+ ['<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="7" width="26" height="23" rx="4"/><path d="M5 14h26M12 4v6M24 4v6M13 22l4 4 7-8" stroke-linecap="round"/></svg>','אין תור כפול, אף פעם','לפני שהתור נשמר המערכת בודקת שוב שהשעה עדיין פנויה. אם מישהו הספיק לפניכם, תקבלו הודעה ותבחרו שעה אחרת.','נסו: פתחו את הדף בשני חלונות וקבעו באותה שעה'],
+ ['<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 18h8M24 18h8M14 12v12M22 12v12"/></svg>','מרווח בין תורים','אפשר להגדיר כמה דקות של התארגנות אחרי כל תור. המערכת לא תציע שעה שמתחילה צמוד מדי.','נסו: בהגדרות שנו את המרווח'],
+ ['<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="18" cy="18" r="13"/><path d="M18 10v8l6 4"/></svg>','זמן כל שירות','אבחון של שעה תופס שעה, עיסוי קצר תופס חצי שעה. במסעדה, שולחן לזוג תפוס שעה וחצי ולשישה שעתיים.','נסו: בחרו טיפולים באורך שונה'],
+ ['<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="14" width="10" height="8" rx="2"/><rect x="20" y="10" width="10" height="16" rx="2"/></svg>','השולחן הכי מתאים','במסעדה המערכת בוחרת את השולחן הקטן ביותר שמתאים, כדי שהשולחן הגדול יישאר פנוי לקבוצה.','נסו: הזמינו לזוג ואז לשמונה'],
+ ['<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 5v5M18 26v5M5 18h5M26 18h5"/><circle cx="18" cy="18" r="6"/></svg>','לא מאוחר מדי','אי אפשר לקבוע תור שמתחיל בעוד חמש דקות. בעל העסק קובע כמה זמן מראש צריך להזמין.','נסו: בהגדרות שנו את "כמה זמן מראש"'],
+ ['<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 6h16M10 30h16M12 6c0 8 12 8 12 12s-12 4-12 12M24 6c0 8-12 8-12 12"/></svg>','הפסקות וימים סגורים','הפסקת צהריים, שבת וימים שאיש צוות לא עובד, כל אלה לא מופיעים ללקוח.','נסו: עברו לשבת בבחירת היום'],
+ ['<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="15" width="20" height="15" rx="3"/><path d="M12 15v-4a6 6 0 0 1 12 0v4"/></svg>','חסימה בלחיצה','בעל העסק חוסם שעה לפגישה או לחופשה, והיא נעלמת מיד מהשעות הפנויות.','נסו: "חסימת שעה" בלוח הניהול'],
+ ['<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 8h24v16H14l-8 6z"/></svg>','כל שינוי מתועד','כל תור חדש, ביטול, הודעה שנשלחה או חסימה מופיעים ב"פעילות אחרונה", כדי שתמיד יהיה ברור מה קרה.','נסו: בטלו תור ותראו מה מופיע']
+];
+$('#rg').innerHTML=RULES.map(([i,h,p,t])=>`<article class="ru sc">${i}<h3>${h}</h3><p>${p}</p><span class="try">${t}</span></article>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.sc').forEach(e=>io.observe(e));
+setTimeout(()=>$$('.sc').forEach(e=>e.classList.add('in')),4000);
+
+renderAll();
+})();
+</script>
+</body>
+</html>
