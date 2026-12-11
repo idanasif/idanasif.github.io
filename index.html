@@ -81,9 +81,9 @@ button{cursor:pointer}
 
 <style>
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:130px;padding-bottom:clamp(30px,5vh,60px);overflow:hidden}
-.orb{position:absolute;width:min(70vw,900px);aspect-ratio:1;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none;z-index:-1}
-.o1{background:var(--p);top:-25%;left:-20%;animation:dr1 16s ease-in-out infinite alternate}
-.o2{background:var(--y);bottom:-45%;right:-15%;opacity:.35;animation:dr2 18s ease-in-out infinite alternate}
+.orb{position:absolute;width:min(60vw,780px);aspect-ratio:1;border-radius:50%;filter:blur(70px);opacity:.7;pointer-events:none;z-index:-1}
+.o1{background:radial-gradient(circle,var(--p),rgba(155,92,255,.4) 50%,transparent 70%);top:-20%;left:-12%;animation:dr1 16s ease-in-out infinite alternate}
+.o2{background:radial-gradient(circle,var(--y),rgba(232,169,12,.3) 50%,transparent 70%);bottom:-40%;right:-10%;opacity:.45;animation:dr2 18s ease-in-out infinite alternate}
 @keyframes dr1{to{transform:translate(18%,12%) scale(1.1)}}
 @keyframes dr2{to{transform:translate(-14%,-10%) scale(1.15)}}
 .spot{position:absolute;inset:0;z-index:-1;background:radial-gradient(500px circle at var(--mx,50%) var(--my,40%),rgba(155,92,255,.22),transparent 60%);pointer-events:none}
