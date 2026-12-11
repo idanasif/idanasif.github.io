@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>זעתר מטבח שכונתי</title>
+<meta name="claude:search" content="אתר דמו יוקרתי עם צילומי אוכל אמיתיים למסעדה בדויה בשם זעתר: פתיח קולנועי עם עשן אש מונפש, תפריט שנגלל לרוחב, סיפור שנצבע בגלילה והזמנת שולחן עם כרטיס הזמנה חי. עיצוב כהה בצבע אספרסו, שנהב וגחלים כתומות. restaurant website demo, premium dining site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#140f0b;--ink2:#1e1712;--bone:#f2ebe0;--mute:#9a8c7c;--ember:#ff5a2c;--line:rgba(242,235,224,.14);--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--bone);font:400 17px/1.6 Heebo,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:900;line-height:.92;letter-spacing:-.035em;margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ember);outline-offset:4px}
+.px{padding-inline:max(5vw,20px)}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.w>span{display:inline-block}
+.cta{position:relative;display:inline-flex;align-items:center;gap:14px;height:60px;padding:0 10px 0 28px;padding-inline-start:28px;padding-inline-end:8px;border-radius:999px;background:var(--ember);color:#160b05;font-weight:800;font-size:17px;overflow:hidden;cursor:pointer;border:0;isolation:isolate}
+.cta::before{content:"";position:absolute;inset:0;background:var(--bone);transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1;border-radius:inherit}
+.cta:hover::before{transform:none}
+.cta i{width:44px;height:44px;border-radius:50%;background:#160b05;color:var(--ember);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.cta:hover i{transform:rotate(-45deg)}
+.cta svg{width:18px;height:18px}
+.ghost{display:inline-flex;align-items:center;gap:10px;height:60px;font-weight:500;color:var(--bone);background:linear-gradient(currentColor,currentColor) no-repeat 100% 78%/0 1px;transition:background-size .5s var(--ease)}
+.ghost:hover{background-size:100% 1px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>@media(max-width:700px){.backp{display:none}}</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<style>
+#intro{position:fixed;inset:0;z-index:100;background:var(--ember);display:grid;place-items:center;color:#160b05;animation:introOut 0s 3.2s forwards}
+#intro b{font:900 clamp(80px,18vw,240px)/1 Heebo,sans-serif;letter-spacing:-.05em;display:flex;overflow:hidden}
+#intro b span{display:inline-block}
+#intro small{position:absolute;bottom:32px;font-size:14px;letter-spacing:.02em}
+@keyframes introOut{to{visibility:hidden}}
+</style>
+<a class="backp" href="../../" style="position:fixed;bottom:16px;left:16px;z-index:70;background:#f2ebe0;color:#140f0b;font:500 13px Heebo,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.3)">← חזרה לתיק העבודות</a>
+<div id="intro" aria-hidden="true"><b id="introWord"><span>ז</span><span>ע</span><span>ת</span><span>ר</span></b><small>מטבח שכונתי</small></div>
+
+<style>
+nav{position:fixed;top:0;inset-inline:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px;transition:transform .5s var(--ease),background .4s}
+nav.hide{transform:translateY(-100%)}
+nav.solid{background:rgba(20,15,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.logo{font-weight:900;font-size:28px;letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
+.logo svg{width:26px;height:26px}
+nav ul{display:flex;gap:34px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{color:var(--mute);transition:color .3s}
+nav ul a:hover{color:var(--bone)}
+.navr{justify-self:end;display:flex;align-items:center;gap:20px}
+.open{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.open b{width:8px;height:8px;border-radius:50%;background:#7bd389}
+.open.closed b{background:var(--mute)}
+nav .cta{height:48px;font-size:15px;padding-inline-start:22px;padding-inline-end:6px}
+nav .cta i{width:36px;height:36px}
+@media(max-width:900px){nav{grid-template-columns:1fr auto}nav ul,.open{display:none}}
+</style>
+<nav class="px" id="nav">
+  <a class="logo" href="#top" aria-label="זעתר, לראש העמוד"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V6" stroke="#ff5a2c" stroke-width="2" stroke-linecap="round"/><g fill="#ff5a2c"><ellipse cx="11" cy="11" rx="5" ry="2.2" transform="rotate(35 11 11)"/><ellipse cx="21" cy="11" rx="5" ry="2.2" transform="rotate(-35 21 11)"/><ellipse cx="11" cy="18" rx="5" ry="2.2" transform="rotate(35 11 18)"/><ellipse cx="21" cy="18" rx="5" ry="2.2" transform="rotate(-35 21 18)"/></g></svg>זעתר</a>
+  <ul><li><a href="#menu">תפריט</a></li><li><a href="#story">הסיפור</a></li><li><a href="#visit">שעות ומיקום</a></li></ul>
+  <div class="navr"><span class="open" id="openNow"><b></b><span></span></span><a class="cta mag" href="#book">הזמנת שולחן<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
+</nav>
+
+<style>
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(28px,5vh,56px)}
+.hp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:30% 60%;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.12) translate(-1%,1%)}}
+#fx{position:absolute;inset:0;width:100%;height:100%;display:block;mix-blend-mode:screen;opacity:.55;pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(270deg,rgba(20,15,11,.92) 0,rgba(20,15,11,.6) 45%,rgba(20,15,11,.15) 100%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--ink) 0,transparent 40%);pointer-events:none}
+.hero>*:not(.hp):not(#fx){position:relative;z-index:2}
+.hero::after{z-index:1}
+.hero h1{font-size:clamp(64px,13.5vw,228px)}
+.hero h1 .l2{display:block;font-weight:300;color:#d9cfc2;letter-spacing:-.045em}
+.hrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px;margin-top:clamp(24px,4vh,44px);padding-top:24px;border-top:1px solid var(--line)}
+.hrow p{margin:0;max-width:34ch;color:#d9cfc2;font-size:clamp(17px,1.4vw,19px);font-weight:300}
+.hrow .acts{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.badge{position:absolute;top:clamp(110px,18vh,170px);inset-inline-start:auto;left:max(5vw,20px);width:clamp(120px,13vw,170px);aspect-ratio:1;z-index:2}
+.ring{position:absolute;inset:0;animation:spin 20s linear infinite}
+.ring span{position:absolute;left:50%;top:0;height:50%;transform-origin:50% 100%;font-size:13px;font-weight:500;color:var(--bone);width:1em;margin-left:-.5em;text-align:center}
+.badge b{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:var(--ember)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.badge{display:none}}
+</style>
+<header class="hero px" id="top">
+  <img class="hp" src="https://images.unsplash.com/photo-1780704664094-1595bf7c9a46?auto=format&fit=crop&w=2000&q=75" alt="שקשוקה מבעבעת במחבת ברזל עם עשבי תיבול" fetchpriority="high"><canvas id="fx" aria-hidden="true"></canvas>
+  <div class="badge" aria-hidden="true">
+    <div class="ring" id="ring"></div>
+    <b>✦</b>
+  </div>
+  <h1 class="split" aria-label="אוכל של בית, באמצע העיר."><span class="l1">אוכל של בית,</span><span class="l2">באמצע העיר.</span></h1>
+  <div class="hrow">
+    <p class="fade">שקשוקה מהמחבת, לחם שיוצא מהטאבון כל בוקר וירקות מהשוק. ארבעים מקומות בלבד, אז כדאי לשריין.</p>
+    <div class="acts fade">
+      <a class="cta mag" href="#book">שריון שולחן להערב<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      <a class="ghost" href="#menu">לראות מה מבשלים</a>
+    </div>
+  </div>
+</header>
+
+<style>
+.mq{border-block:1px solid var(--line);overflow:hidden;padding-block:clamp(18px,3vw,34px);direction:ltr}
+.mq .t{display:flex;width:max-content;gap:0;will-change:transform}
+.mq span{font:900 clamp(44px,8vw,120px)/1 Heebo,sans-serif;letter-spacing:-.04em;white-space:nowrap;padding-inline:.35em;direction:rtl}
+.mq span:nth-child(4n+1){font-weight:300;color:var(--mute)}
+.mq span.s{color:var(--ember);-webkit-text-stroke:0;font-size:clamp(28px,4vw,60px);align-self:center}
+</style>
+<div class="mq" aria-hidden="true"><div class="t" id="mq"></div></div>
+
+<style>
+.story{padding-block:clamp(90px,16vw,220px);display:grid;grid-template-columns:minmax(0,.35fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+.eyebrow{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--ember)}
+.story p{margin:0;font-size:clamp(28px,4vw,58px);line-height:1.12;font-weight:800;letter-spacing:-.025em}
+.story p .wd{color:rgba(242,235,224,.16);transition:color .2s}
+@media(max-width:800px){.story{grid-template-columns:1fr}}
+</style>
+<section class="story px" id="story">
+  <span class="eyebrow">הסיפור שלנו</span>
+  <p id="storyText">כל בוקר בשש וחצי הטאבון נדלק. עד שאתם מגיעים, הבצק כבר תפח, העגבניות כבר מבעבעות, ומישהו מהמשפחה כבר טעם הכול פעמיים. אין פה מטבח מרכזי ואין קפואים. יש מחבת אחת, אש אחת, ושולחן ארוך.</p>
+</section>
+
+<style>
+.menu{position:relative}
+.mhead{display:flex;justify-content:space-between;align-items:end;gap:20px;padding-bottom:40px;flex-wrap:wrap}
+.mhead h2{font-size:clamp(56px,9vw,140px)}
+.mhead .r{display:flex;align-items:center;gap:22px}
+.count{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.count b{color:var(--bone);font-weight:500}
+.pin{overflow:hidden}
+.track{display:flex;gap:clamp(16px,2vw,28px);width:max-content;padding-inline:max(5vw,20px);will-change:transform}
+.dish{position:relative;width:clamp(300px,38vw,560px);aspect-ratio:4/5;border-radius:28px;background:var(--c);color:var(--fg,#160b05);padding:clamp(22px,2.4vw,34px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;isolation:isolate}
+.dish .no{font-size:14px;font-weight:500;display:flex;justify-content:space-between;position:absolute;top:22px;inset-inline:22px;z-index:2;color:#fff}
+.dish .no .tg{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);border-color:rgba(255,255,255,.5)}
+.dish .ph{position:absolute;inset:0 0 auto 0;height:60%;overflow:hidden;border-radius:28px 28px 0 0}
+.dish .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.2s var(--ease)}
+.dish:hover .ph img{transform:scale(1.16)}
+.dish .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.25),transparent 40%,rgba(0,0,0,.35))}
+.dish{justify-content:flex-end}
+.dish h3{font-size:clamp(40px,4.4vw,68px)}
+.dish p{margin:8px 0 0;font-size:15px;max-width:34ch;opacity:.8}
+.dish h3{font-size:clamp(32px,3.2vw,48px)!important}
+.dish .pr{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid currentColor;border-color:color-mix(in srgb,currentColor 25%,transparent)}
+.dish .pr b{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.dish .tg{font-size:13px;font-weight:500;padding:4px 12px;border-radius:999px;border:1px solid currentColor}
+.plate{display:none;position:absolute;z-index:-1;width:70%;aspect-ratio:1;top:9%;left:-12%;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--s1) 0 34%,var(--s2) 35% 48%,#f6f0e6 49% 62%,#e2d8ca 63% 66%,#f8f3ea 67% 100%);box-shadow:30px 40px 60px -20px rgba(0,0,0,.35),inset -12px -16px 30px rgba(0,0,0,.08)}
+.plate::before{content:"";position:absolute;inset:18%;border-radius:50%;background:var(--top);mix-blend-mode:normal}
+.plate::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),transparent 35%)}
+.mfoot{display:flex;justify-content:center;padding-top:48px}
+.more{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 28px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:500;transition:background .3s,color .3s}
+.more:hover{background:var(--bone);color:var(--ink)}
+@media(max-width:768px){.pin{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.pin::-webkit-scrollbar{display:none}.dish{scroll-snap-align:center;width:82vw}}
+</style>
+
+<style>
+.band{position:relative;height:clamp(420px,80vh,780px);overflow:hidden;margin-inline:max(5vw,20px);border-radius:32px}
+.band img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,15,11,.85),transparent 55%)}
+.band figcaption{position:absolute;z-index:2;bottom:clamp(24px,4vw,48px);inset-inline-start:clamp(24px,4vw,48px);max-width:30ch}
+.band figcaption b{display:block;font-size:clamp(36px,5vw,72px);font-weight:900;letter-spacing:-.04em;line-height:.95;margin-bottom:10px}
+.band figcaption span{color:#d9cfc2;font-weight:300;font-size:18px}
+.gal{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto;gap:16px;padding:clamp(70px,10vw,140px) max(5vw,20px) 0}
+.gal figure{margin:0;position:relative;overflow:hidden;border-radius:28px;min-height:280px}
+.gal figure:first-child{grid-row:span 2;min-height:560px}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;bottom:16px;inset-inline-start:16px;background:rgba(20,15,11,.7);backdrop-filter:blur(8px);padding:8px 16px;border-radius:999px;font-size:14px;z-index:2}
+@media(max-width:800px){.gal{grid-template-columns:1fr}.gal figure:first-child{grid-row:auto;min-height:380px}}
+</style>
+<figure class="band" aria-label="הטאבון"><img id="ovenImg" src="https://images.unsplash.com/photo-1777315388484-f999eb67d74c?auto=format&fit=crop&w=2000&q=75" alt="אופה מוציא לחם חם מתנור אבן" loading="lazy"><figcaption><b>06:30.<br>הטאבון נדלק.</b><span>כל לחם יוצא ישר מהאש לשולחן שלכם.</span></figcaption></figure>
+<section class="menu" id="menu" style="padding-top:clamp(90px,12vw,170px)">
+  <div class="mhead px">
+    <div><span class="eyebrow">מה מבשלים היום</span><h2 class="split" style="margin-top:14px">המנות שלנו</h2></div>
+    <div class="r"><span class="count"><b id="cur">01</b> / 06</span><button class="more" type="button" id="openMenu">לתפריט המלא</button></div>
+  </div>
+  <div class="pin" id="pin"><div class="track" id="track"></div></div>
+</section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin-top:clamp(80px,12vw,160px)}
+.nums div{padding:clamp(28px,4vw,56px) max(2.5vw,16px);border-inline-start:1px solid var(--line)}
+.nums div:first-child{border-inline-start:0}
+.nums b{display:block;font-size:clamp(56px,8vw,128px);font-weight:900;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.nums b em{font-style:normal;color:var(--ember)}
+.nums span{color:var(--mute);font-size:16px}
+@media(max-width:700px){.nums{grid-template-columns:1fr}.nums div{border-inline-start:0;border-top:1px solid var(--line)}.nums div:first-child{border-top:0}}
+</style>
+<section class="nums px" aria-label="מספרים">
+  <div><b dir="ltr" style="text-align:right">06<em>:</em>30</b><span>הטאבון נדלק כל בוקר</span></div>
+  <div><b data-n="40">0</b><span>מקומות ישיבה, לא יותר</span></div>
+  <div><b data-n="0">0</b><span>מוצרים קפואים במטבח</span></div>
+</section>
+
+<style>
+.book{padding-block:clamp(90px,14vw,200px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,90px);align-items:start}
+.book h2{font-size:clamp(52px,7.5vw,116px);margin:14px 0 18px}
+.book .lead{color:#d9cfc2;font-weight:300;font-size:19px;margin:0 0 40px;max-width:36ch}
+.grp{margin-bottom:30px}
+.grp>span{display:block;font-size:14px;color:var(--mute);margin-bottom:12px}
+.days,.slots{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-width:64px;height:auto;min-height:48px;padding:8px 14px;border-radius:16px;border:1px solid var(--line);background:transparent;cursor:pointer;text-align:center;line-height:1.2;transition:background .25s,border-color .25s,color .25s,transform .25s}
+.chip:hover:not(:disabled){border-color:var(--bone);transform:translateY(-2px)}
+.chip small{display:block;font-size:12px;color:var(--mute)}
+.chip b{font-size:18px;font-weight:800}
+.chip[aria-pressed=true]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.chip[aria-pressed=true] small{color:#6b5d4f}
+.chip:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.step button{width:52px;height:52px;border-radius:50%;border:0;background:transparent;font-size:22px;cursor:pointer}
+.step button:hover{background:var(--ink2)}
+.step output{min-width:48px;text-align:center;font-size:22px;font-weight:800}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px}
+.fields label{display:grid;gap:8px;font-size:14px;color:var(--mute)}
+.fields input{height:56px;border-radius:16px;border:1px solid var(--line);background:var(--ink2);color:var(--bone);padding:0 18px;font:16px Heebo,sans-serif;transition:border-color .25s}
+.fields input:focus{border-color:var(--ember);outline:0}
+.err{color:var(--ember);min-height:1.4em;margin:-14px 0 14px;font-size:15px}
+.ticket{position:sticky;top:110px;background:var(--bone);color:var(--ink);border-radius:28px;padding:34px 30px 30px;overflow:hidden;transform-origin:50% 0}
+.ticket::before,.ticket::after{content:"";position:absolute;top:62%;width:34px;height:34px;border-radius:50%;background:var(--ink)}
+.ticket::before{right:-17px}.ticket::after{left:-17px}
+.ticket .tt{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#6b5d4f}
+.ticket .tt b{font-size:24px;color:var(--ink);letter-spacing:-.03em}
+.ticket .big{font-size:clamp(54px,6vw,84px);font-weight:900;letter-spacing:-.05em;line-height:1;margin:28px 0 6px;font-variant-numeric:tabular-nums}
+.ticket .sub{font-size:20px;font-weight:500}
+.ticket hr{border:0;border-top:2px dashed #cfc3b2;margin:34px 0 22px}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0;font-size:15px}
+.ticket dt{color:#6b5d4f}.ticket dd{margin:0;font-weight:500;text-align:left}
+.stamp{position:absolute;top:30px;left:24px;border:3px solid var(--ember);color:var(--ember);border-radius:12px;padding:6px 14px;font-weight:900;font-size:22px;transform:rotate(-12deg) scale(2);opacity:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.ticket.ok .stamp{transform:rotate(-12deg) scale(1);opacity:1}
+.ticket .note{font-size:13px;color:#6b5d4f;margin:18px 0 0}
+@media(max-width:900px){.book{grid-template-columns:1fr}.ticket{position:relative;top:0}}
+@media(max-width:480px){.fields{grid-template-columns:1fr}}
+</style>
+<section class="gal" aria-label="המקום">
+  <figure><img src="https://images.unsplash.com/photo-1748540459503-19efc015143b?auto=format&fit=crop&w=1400&q=75" alt="שולחן ארוך מלא במנות, פיתות וממרחים" loading="lazy"><figcaption>שולחן ארוך, כמו בבית</figcaption></figure>
+  <figure><img src="https://images.unsplash.com/photo-1776763255189-3c8237aec808?auto=format&fit=crop&w=1000&q=75" alt="פינת ישיבה חמימה במסעדה" loading="lazy"><figcaption>40 מקומות בלבד</figcaption></figure>
+  <figure><img src="https://images.unsplash.com/photo-1783447036642-90a65ff85a0f?auto=format&fit=crop&w=1000&q=75" alt="המסעדה מלאה בערב, עם בר ותאורה חמה" loading="lazy"><figcaption>הערב פה מתחמם</figcaption></figure>
+</section>
+<section class="book px" id="book">
+  <form id="bf" novalidate>
+    <span class="eyebrow">הזמנת שולחן</span>
+    <h2 class="split">שומרים לכם מקום.</h2>
+    <p class="lead">שלושה צעדים קצרים, והכרטיס שלכם מוכן.</p>
+    <div class="grp"><span id="dl">יום</span><div class="days" id="days" role="group" aria-labelledby="dl"></div></div>
+    <div class="grp"><span id="sl">שעה</span><div class="slots" id="slots" role="group" aria-labelledby="sl"></div></div>
+    <div class="grp"><span>כמה תהיו</span><div class="step"><button type="button" id="minus" aria-label="פחות סועדים">−</button><output id="gn" aria-live="polite">2</output><button type="button" id="plus" aria-label="יותר סועדים">+</button></div></div>
+    <div class="fields"><label>שם<input id="nm" autocomplete="name"></label><label>טלפון<input id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="rtl"></label></div>
+    <p class="err" id="err" aria-live="polite"></p>
+    <button class="cta mag" type="submit">אישור ההזמנה<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
+  </form>
+  <aside class="ticket" id="ticket" aria-live="polite">
+    <span class="stamp">מאושר</span>
+    <div class="tt"><b>זעתר</b><span>כרטיס הזמנה</span></div>
+    <div class="big" id="tTime">19:30</div>
+    <div class="sub" id="tDay">מחר</div>
+    <hr>
+    <dl><dt>סועדים</dt><dd id="tG">2</dd><dt>על שם</dt><dd id="tN">—</dd><dt>שולחן</dt><dd>ליד הטאבון</dd></dl>
+    <p class="note" id="tNote">אתר לדוגמה. ההזמנה לא נשלחת באמת.</p>
+  </aside>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding-top:clamp(60px,8vw,110px);overflow:hidden}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.fgrid h4{margin:0 0 14px;font-size:14px;font-weight:500;color:var(--mute)}
+.fgrid p,.fgrid li{margin:0;font-size:17px;line-height:1.8}
+.fgrid ul{list-style:none;margin:0;padding:0}
+.fgrid li{display:flex;justify-content:space-between;gap:12px;max-width:240px}
+.fgrid li.today{color:var(--ember)}
+.wa{display:inline-flex;align-items:center;gap:10px;margin-top:10px;height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);transition:background .3s,color .3s}
+.wa:hover{background:#25d366;color:#06210f;border-color:#25d366}
+.huge{font-size:clamp(120px,31vw,520px);font-weight:900;letter-spacing:-.06em;line-height:.78;margin-top:clamp(40px,6vw,80px);color:var(--ember);text-align:center;white-space:nowrap;transform:translateY(12%)}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--mute);padding-block:20px;border-top:1px solid var(--line);position:relative;z-index:2;background:var(--ink)}
+@media(max-width:800px){.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.fgrid{grid-template-columns:1fr}}
+</style>
+<footer class="px" id="visit">
+  <div class="fgrid">
+    <div><h4>כתובת</h4><p>רחוב הזית 12<br>תל אביב</p></div>
+    <div><h4>שעות פתיחה</h4><ul id="hours"></ul></div>
+    <div><h4>דברו איתנו</h4><p dir="ltr" style="text-align:right">03-555-0142</p><a class="wa" href="https://wa.me/972000000000">וואטסאפ</a></div>
+    <div><h4>מתאים גם ל־</h4><p>ימי הולדת, ארוחות משפחה ואירועי חברה קטנים</p></div>
+  </div>
+  <div class="huge" aria-hidden="true">זעתר</div>
+  <div class="legal"><span>מסעדה בדויה · פרויקט לדוגמה לתיק עבודות</span><span>הכתובת והטלפון אינם אמיתיים</span></div>
+</footer>
+
+<style>
+dialog{border:0;padding:0;margin:0;margin-inline-start:auto;height:100%;max-height:none;width:min(560px,100vw);background:var(--bone);color:var(--ink)}
+dialog::backdrop{background:rgba(10,7,5,.6);backdrop-filter:blur(4px)}
+dialog[open]{animation:slide .5s var(--ease)}
+@keyframes slide{from{transform:translateX(-100%)}}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:28px 32px;border-bottom:1px solid #ddd2c2;position:sticky;top:0;background:var(--bone)}
+.dh h3{font-size:40px}
+.x{width:48px;height:48px;border-radius:50%;border:1px solid #cfc3b2;background:transparent;cursor:pointer;font-size:22px;color:var(--ink)}
+.dc{padding:12px 32px 40px}
+.dc h4{font-size:14px;font-weight:500;color:#6b5d4f;margin:28px 0 8px}
+.it{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid #e3d9ca}
+.it b{font-size:19px;font-weight:800}
+.it span{grid-column:1;color:#6b5d4f;font-size:15px}
+.it em{grid-row:1;grid-column:2;font-style:normal;font-weight:800}
+</style>
+<dialog id="dlg" aria-labelledby="dlgT">
+  <div class="dh"><h3 id="dlgT">התפריט המלא</h3><button class="x" type="button" id="closeMenu" aria-label="סגירה">×</button></div>
+  <div class="dc" id="full"></div>
+</dialog>
+
+<style>
+.dot{position:fixed;top:0;left:0;z-index:95;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ember);pointer-events:none;mix-blend-mode:difference;transition:width .3s,height .3s,margin .3s,opacity .3s;opacity:0}
+.dot.big{width:64px;height:64px;margin:-32px 0 0 -32px}
+@media(hover:none){.dot{display:none}}
+.mbar{display:none}
+@media(max-width:700px){.mbar{display:flex;position:fixed;bottom:14px;inset-inline:14px;z-index:60;transform:translateY(140%);transition:transform .5s var(--ease)}.mbar.on{transform:none}.mbar .cta{width:100%;justify-content:space-between}}
+</style>
+<div class="dot" id="dot" aria-hidden="true"></div>
+<div class="mbar" id="mbar"><a class="cta" href="#book">שריון שולחן<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G=window.gsap,ST=window.ScrollTrigger;
+const days=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const HRS=[[12,23],[12,23],[12,23],[12,23],[12,24],[9,15],null];
+
+/* data */
+const dishes=[
+ ['שקשוקה במחבת','עגבניות שמבשלות שעה, פלפל חריף וביצים. מגיע עם לחם חם.',58,'הכי אהוב','#ff5a2c','#160b05','photo-1590412200988-a436970781fa'],
+ ['חומוס חם','גרגירים חמים, טחינה גולמית, שמן זית ופפריקה מעושנת.',38,'טבעוני','#e9dcc4','#160b05','photo-1697126248475-a537cc5cce28'],
+ ['לחם טאבון','יוצא מהטאבון כל עשר דקות, עם שומשום וחמאת שום.',22,'יוצא חם','#2f3a24','#f2ebe0','photo-1772758632889-b3518f24a4a7'],
+ ['קציצות ברוטב','בקר טחון במקום, רוטב עגבניות עם בהרט ועשבי תיבול.',74,'','#f2ebe0','#160b05','photo-1781941622549-1a54f4364845'],
+ ['פלאפל של הבית','כדורים פריכים מהשמן, טחינה ולפת כבושה ורודה.',36,'טבעוני','#b8a37f','#160b05','photo-1786174045076-1cd880429ef1'],
+ ['טבולה','הרבה פטרוזיליה, עגבניות, בורגול ולימון סחוט.',34,'קליל','#ffb648','#160b05','photo-1786174044919-c2119725afa1']
+];
+const full={'פתיחים':[['חומוס חם','טחינה גולמית ושמן זית',38],['לחם טאבון','זעתר וחמאת שום',22],['טבולה','פטרוזיליה, בורגול ולימון',34],['כרובית צלויה','טחינה וצנוברים',42]],'עיקריות':[['שקשוקה במחבת','עגבניות, פלפל ושתי ביצים',58],['שקשוקה ירוקה','תרד, פטה ושום ירוק',62],['קציצות ברוטב','בקר, בהרט ואורז',74],['פלאפל של הבית','טחינה ולפת כבושה',36],['מג׳דרה','עדשים ובצל מקורמל',52]],'קינוחים':[['כנאפה','גבינה מתוקה ופיסטוק',42],['מלבי','מי ורדים וסירופ',32]],'שתייה':[['לימונענע','לימונים ונענע טרייה',18],['קפה שחור עם הל','בפינג׳אן',12]]};
+
+/* render */
+$('#track').innerHTML=dishes.map(([n,d,p,t,c,fg,ph],i)=>`<article class="dish" style="--c:${c};--fg:${fg}"><div class="ph"><img src="https://images.unsplash.com/${ph}?auto=format&fit=crop&w=900&h=760&q=75" alt="${n}" loading="lazy"></div><div class="no"><span>${String(i+1).padStart(2,'0')}</span>${t?`<span class="tg">${t}</span>`:''}</div><div><h3>${n}</h3><p>${d}</p><div class="pr"><b>₪${p}</b><span>ישר מהמטבח</span></div></div></article>`).join('');
+$('#full').innerHTML=Object.entries(full).map(([k,v])=>`<h4>${k}</h4>`+v.map(([n,d,p])=>`<div class="it"><b>${n}</b><em>₪${p}</em><span>${d}</span></div>`).join('')).join('');
+const words=['שקשוקה','✦','לחם טאבון','✦','חומוס חם','✦','פלאפל','✦','טבולה','✦'];
+$('#mq').innerHTML=[...words,...words,...words,...words].map(w=>`<span class="${w==='✦'?'s':''}">${w}</span>`).join('');
+{const t=[...'לחם מהטאבון · אוכל של בית · מטבח פתוח · '];$('#ring').innerHTML=t.map((c,i)=>`<span style="transform:rotate(${-i*360/t.length}deg)">${c===' '?'&nbsp;':c}</span>`).join('')}
+$('#storyText').innerHTML=$('#storyText').textContent.split(' ').map(w=>`<span class="wd">${w}</span>`).join(' ');
+
+/* open now + hours */
+const now=new Date(),td=now.getDay(),h=now.getHours()+now.getMinutes()/60,H=HRS[td];
+const isOpen=H&&h>=H[0]&&h<H[1];
+const op=$('#openNow');op.classList.toggle('closed',!isOpen);
+op.lastElementChild.textContent=isOpen?`פתוח עכשיו · עד ${String(H[1]%24).padStart(2,'0')}:00`:'סגור כרגע';
+const fmt=r=>r?`${String(r[0]).padStart(2,'0')}:00–${String(r[1]%24).padStart(2,'0')}:00`:'סגור';
+$('#hours').innerHTML=days.map((d,i)=>`<li class="${i===td?'today':''}"><span>${d}</span><span dir="ltr">${fmt(HRS[i])}</span></li>`).join('');
+
+/* booking */
+const st={day:null,slot:'19:30',g:2,name:''};
+const pad=x=>String(x).padStart(2,'0');
+const dl=[];for(let i=0;i<8;i++){const d=new Date(now);d.setDate(now.getDate()+i);dl.push(d)}
+const label=(d,i)=>i===0?'היום':i===1?'מחר':days[d.getDay()];
+st.day=dl.findIndex((d,i)=>i>0&&HRS[d.getDay()]);
+function drawDays(){$('#days').innerHTML=dl.map((d,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${st.day===i}" ${HRS[d.getDay()]?'':'disabled'}><small>${label(d,i)}</small><b>${d.getDate()}.${d.getMonth()+1}</b></button>`).join('')}
+function slotsFor(){const r=HRS[dl[st.day].getDay()];const out=[];for(let t=r[0]+.5;t<=r[1]-1.5;t+=1)out.push(`${pad(Math.floor(t))}:${t%1?'30':'00'}`);return out}
+function drawSlots(){const s=slotsFor();if(!s.includes(st.slot))st.slot=s[Math.min(s.length-1,Math.floor(s.length*.7))];$('#slots').innerHTML=s.map(x=>`<button type="button" class="chip" aria-pressed="${x===st.slot}"><b>${x}</b></button>`).join('')}
+function tick(){const d=dl[st.day];$('#tTime').textContent=st.slot;$('#tDay').textContent=`${label(d,st.day)==='היום'||label(d,st.day)==='מחר'?label(d,st.day)+', ':'יום '}${label(d,st.day)==='היום'||label(d,st.day)==='מחר'?'יום '+days[d.getDay()]:days[d.getDay()]} · ${d.getDate()}.${d.getMonth()+1}`;$('#tG').textContent=st.g===1?'סועד אחד':`${st.g} סועדים`;$('#tN').textContent=st.name||'—';
+  if(G&&!RM)G.fromTo('#tTime',{yPercent:30,opacity:.2},{yPercent:0,opacity:1,duration:.4,ease:'power3.out'})}
+$('#days').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st.day=+b.dataset.i;drawDays();drawSlots();tick()};
+$('#slots').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.slot=b.textContent;drawSlots();tick()};
+$('#minus').onclick=()=>{st.g=Math.max(1,st.g-1);$('#gn').textContent=st.g;tick()};
+$('#plus').onclick=()=>{st.g=Math.min(12,st.g+1);$('#gn').textContent=st.g;tick()};
+$('#nm').oninput=e=>{st.name=e.target.value.trim();$('#tN').textContent=st.name||'—'};
+drawDays();drawSlots();tick();
+$('#bf').onsubmit=e=>{e.preventDefault();
+  const ph=$('#ph').value.replace(/\D/g,'');
+  if(!st.name||ph.length<9){$('#err').textContent=!st.name?'איך קוראים לכם?':'צריך מספר טלפון תקין';return}
+  $('#err').textContent='';
+  const t=$('#ticket');t.classList.add('ok');$('#tNote').textContent=`נתראה, ${st.name}! זה אתר לדוגמה, לכן ההזמנה לא נשלחה באמת.`;
+  if(G&&!RM)G.fromTo(t,{rotate:-2,scale:.96},{rotate:0,scale:1,duration:.8,ease:'elastic.out(1,.5)'});
+  t.scrollIntoView({behavior:'smooth',block:'center'});
+};
+
+/* dialog */
+const dlg=$('#dlg');
+$('#openMenu').onclick=()=>{dlg.showModal?dlg.showModal():dlg.setAttribute('open','')};
+$('#closeMenu').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* shader */
+(function(){
+  const c=$('#fx'),gl=c.getContext('webgl',{antialias:false,alpha:false});if(!gl)return;
+  const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs=`precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+  void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.)*2.2;
+   p+=(m-.5)*.25;
+   vec2 q=vec2(fb(p+vec2(0.,-t*.12)),fb(p+vec2(5.2,1.3-t*.1)));
+   float f=fb(p+2.2*q+vec2(0.,-t*.18));
+   float rise=smoothstep(1.05,-.1,uv.y);
+   float e=pow(f,2.2)*rise*1.9;
+   vec3 ink=vec3(.078,.059,.043);
+   vec3 col=mix(ink,vec3(.42,.12,.04),e);
+   col=mix(col,vec3(1.,.36,.12),smoothstep(.55,1.05,e));
+   col+=vec3(1.,.55,.2)*pow(smoothstep(.85,1.4,e),2.)*.6;
+   col*=1.-.55*smoothstep(.4,1.,length((uv-vec2(.5,.35))*vec2(1.1,.9)));
+   gl_FragColor=vec4(col,1.);}`;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t'),um=gl.getUniformLocation(pr,'m');
+  let mx=.5,my=.5,tx=.5,ty=.5,vis=true;
+  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth;ty=1-e.clientY/innerHeight});
+  const io=new IntersectionObserver(([en])=>vis=en.isIntersecting);io.observe(c);
+  function size(){const d=Math.min(devicePixelRatio,1.25)*.6;c.width=c.clientWidth*d;c.height=c.clientHeight*d;gl.viewport(0,0,c.width,c.height)}
+  size();addEventListener('resize',size);
+  const t0=performance.now();
+  function f(){if(vis){mx+=(tx-mx)*.04;my+=(ty-my)*.04;gl.uniform2f(ur,c.width,c.height);gl.uniform1f(ut,RM?8:(performance.now()-t0)/1000);gl.uniform2f(um,mx,my);gl.drawArrays(gl.TRIANGLES,0,3)}if(!RM)requestAnimationFrame(f)}
+  f();
+})();
+
+/* nav behaviour + mobile bar */
+let ly=0;const nav=$('#nav'),mbar=$('#mbar');
+function onScroll(y){nav.classList.toggle('solid',y>40);nav.classList.toggle('hide',y>ly&&y>400);ly=y;const bk=document.getElementById('book').getBoundingClientRect();mbar.classList.toggle('on',y>innerHeight*.8&&(bk.top>innerHeight||bk.bottom<0))}
+addEventListener('scroll',()=>onScroll(scrollY),{passive:true});
+
+/* cursor + magnetic */
+const dot=$('#dot');
+if(matchMedia('(hover:hover)').matches){
+  let x=0,y=0,X=0,Y=0;addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;dot.style.opacity=1});
+  (function loop(){X+=(x-X)*.2;Y+=(y-Y)*.2;dot.style.transform=`translate(${X}px,${Y}px)`;requestAnimationFrame(loop)})();
+  document.addEventListener('pointerover',e=>dot.classList.toggle('big',!!e.target.closest('a,button,.dish')));
+  $$('.mag').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});el.addEventListener('pointerleave',()=>{el.style.transform='';})});
+}
+
+/* split helper */
+function split(el){
+  const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}const o=document.createElement('span');o.className='w';o.setAttribute('aria-hidden','true');o.innerHTML=`<span>${esc(w)}</span>`;f.appendChild(o)});c.replaceWith(f)}else walk(c)})};
+  walk(el);return el.querySelectorAll('.w>span');
+}
+
+/* intro + gsap */
+const intro=$('#intro');
+if(!G||RM){intro.remove();$('#storyText').querySelectorAll('.wd').forEach(w=>w.style.color='var(--bone)');return}
+G.registerPlugin(ST);
+let lenis=null;
+if(window.Lenis){lenis=new Lenis({lerp:.09});window.__lenis=lenis;lenis.on('scroll',e=>{ST.update();onScroll(e.scroll)});G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-20,duration:1.4})}}));}
+
+const heroWords=split($('.hero h1'));
+$$('.split').forEach(s=>{if(!s.closest('.hero'))split(s)});
+G.set(heroWords,{yPercent:110});G.set('.hero .fade',{opacity:0,y:30});G.set('.badge',{scale:0,rotate:-90});
+const tl=G.timeline();
+tl.from('#introWord span',{yPercent:110,duration:.8,stagger:.07,ease:'power4.out'})
+  .to('#introWord span',{yPercent:-110,duration:.6,stagger:.05,ease:'power3.in'},'+=.35')
+  .to(intro,{yPercent:-100,duration:.9,ease:'power4.inOut'},'-=.2')
+  .set(intro,{display:'none'})
+  .to(heroWords,{yPercent:0,duration:1.1,stagger:.08,ease:'power4.out'},'-=.45')
+  .to('.hero .fade',{opacity:1,y:0,duration:.9,stagger:.1,ease:'power3.out'},'-=.8')
+  .to('.badge',{scale:1,rotate:0,duration:1.2,ease:'elastic.out(1,.6)'},'-=.9')
+  .from('nav',{yPercent:-100,duration:.8,ease:'power3.out'},'-=1.1');
+
+G.to('.hero h1',{yPercent:-18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+G.to('#fx',{scale:1.15,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+/* marquee with velocity */
+const mq=$('#mq');let mx=0,vel=0;
+ST.create({onUpdate:s=>{vel=s.getVelocity()/300}});
+G.ticker.add(()=>{const w=mq.scrollWidth/4;mx-=(1+Math.abs(vel))*1.1*(vel<0?-1:1);vel*=.92;if(mx<=-w)mx+=w;if(mx>0)mx-=w;mq.style.transform=`translateX(${mx}px)`});
+
+/* story colour scrub */
+G.to('#storyText .wd',{color:'#f2ebe0',stagger:.1,ease:'none',scrollTrigger:{trigger:'#storyText',start:'top 80%',end:'bottom 45%',scrub:true}});
+
+/* reveals */
+$$('.split:not(.hero h1)').forEach(s=>G.from(s.querySelectorAll('.w>span'),{yPercent:110,duration:1,stagger:.06,ease:'power4.out',scrollTrigger:{trigger:s,start:'top 85%'}}));
+G.from('.eyebrow',{opacity:0,x:20,duration:.8,stagger:.1,scrollTrigger:{trigger:'.story',start:'top 85%'}});
+
+/* horizontal menu */
+const mm=G.matchMedia();
+mm.add('(min-width:769px)',()=>{
+  const tr=$('#track');
+  const dist=()=>tr.scrollWidth-innerWidth;
+  const tw=G.to(tr,{x:()=>dist(),ease:'none',scrollTrigger:{trigger:'#pin',start:'center center',end:()=>'+='+dist(),pin:true,scrub:.8,invalidateOnRefresh:true,onUpdate:s=>{$('#cur').textContent=String(Math.min(6,1+Math.floor(s.progress*5.99))).padStart(2,'0')}}});
+  $$('.dish').forEach(d=>{
+    G.fromTo(d.querySelector('.ph img'),{xPercent:-6},{xPercent:6,ease:'none',scrollTrigger:{trigger:d,containerAnimation:tw,start:'left right',end:'right left',scrub:true}});
+  });
+});
+mm.add('(max-width:768px)',()=>{
+  const pin=$('#pin');pin.addEventListener('scroll',()=>{const i=Math.round(Math.abs(pin.scrollLeft)/(pin.scrollWidth-pin.clientWidth||1)*5)+1;$('#cur').textContent='0'+i},{passive:true});
+});
+
+/* counters */
+$$('[data-n]').forEach(el=>{const n=+el.dataset.n;const o={v:n===0?24:0};
+  ST.create({trigger:el,start:'top 85%',once:true,onEnter:()=>G.to(o,{v:n,duration:n===0?1.6:1.8,ease:'power3.out',onUpdate:()=>el.textContent=Math.round(o.v)})})});
+
+G.from('.ticket',{y:120,rotate:6,opacity:0,duration:1.2,ease:'power4.out',scrollTrigger:{trigger:'.book',start:'top 70%'}});
+G.from('.book .grp,.book .fields,.book .cta',{y:40,opacity:0,duration:.9,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'#bf',start:'top 70%'}});
+G.fromTo('#ovenImg',{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:'.band',start:'top bottom',end:'bottom top',scrub:true}});
+G.from('.gal figure',{y:80,opacity:0,duration:1.1,stagger:.12,ease:'power4.out',scrollTrigger:{trigger:'.gal',start:'top 80%'}});
+G.from('.huge',{yPercent:60,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+addEventListener('load',()=>ST.refresh());
+})();
+</script>
+</body>
+</html>

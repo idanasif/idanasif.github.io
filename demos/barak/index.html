@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ברק שירותי חשמל</title>
+<meta name="claude:search" content="אתר דמו לחשמלאי בדוי בשם ברק: פתיח כהה עם ברקים חשמליים חיים, רשימת שירותים, תהליך עבודה עם חוט שנמתח בגלילה ומחשבון הצעת מחיר חי. עיצוב נקי בשחור, לבן וכחול חשמלי. electrician website demo, tradesman site, quote calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0a0c11;--ink2:#141821;--paper:#f3f4f6;--white:#fff;--mute:#6b7280;--blue:#2b4dff;--spark:#ffe14d;--line:#e2e4e9;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "IBM Plex Sans Hebrew",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:700;line-height:.98;letter-spacing:-.03em;margin:0}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.px{padding-inline:max(5vw,20px)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}.w>span{display:inline-block}
+.btn{position:relative;display:inline-flex;align-items:center;gap:14px;height:62px;padding-inline:28px 8px;border-radius:14px;background:var(--blue);color:#fff;font-weight:500;font-size:17px;overflow:hidden;isolation:isolate;border:0;cursor:pointer;white-space:nowrap}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease);z-index:-1}
+.btn:hover::before{transform:none}
+.btn i{width:46px;height:46px;border-radius:10px;background:rgba(255,255,255,.14);display:grid;place-items:center;transition:background .3s}
+.btn svg{width:20px;height:20px}
+.btn.light{background:#fff;color:var(--ink)}.btn.light::before{background:var(--spark)}.btn.light i{background:var(--paper)}
+.eyebrow{font-size:14px;color:var(--mute);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:8px;height:8px;background:var(--blue);border-radius:2px;transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>@media(max-width:700px){.backp{display:none}}</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;top:0;inset-inline:0;z-index:50;height:80px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:#fff;transition:transform .5s var(--ease),background .4s,color .4s}
+nav.solid{background:rgba(255,255,255,.86);color:var(--ink);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+nav.hide{transform:translateY(-100%)}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;letter-spacing:-.03em}
+.logo i{width:36px;height:36px;border-radius:9px;background:var(--blue);display:grid;place-items:center}
+.logo svg{width:18px;height:18px}
+nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0;font-size:15px;opacity:.75}
+nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.tel{display:flex;align-items:center;gap:12px;font-weight:500}
+.tel b{font-size:18px;letter-spacing:.01em}
+.tel i{width:44px;height:44px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center}
+.tel svg{width:18px;height:18px}
+@media(max-width:900px){nav ul{display:none}}
+@media(max-width:520px){.tel b{display:none}}
+</style>
+<a class="backp" href="../../" style="position:fixed;bottom:16px;left:16px;z-index:70;background:#fff;color:#0a0c11;font:500 13px 'IBM Plex Sans Hebrew',sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.25)">← חזרה לתיק העבודות</a>
+<nav class="px" id="nav">
+  <a class="logo" href="#top"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 14h7l-1.5 8L19 10h-7z" fill="#fff"/></svg></i>ברק</a>
+  <ul><li><a href="#services">שירותים</a></li><li><a href="#how">איך זה עובד</a></li><li><a href="#calc">מחשבון מחיר</a></li></ul>
+  <a class="tel" href="tel:0505550199" aria-label="חיוג 050-555-0199"><b dir="ltr">050-555-0199</b><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i></a>
+</nav>
+
+<style>
+.hero{position:relative;min-height:100svh;background:var(--ink);color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-top:120px;padding-bottom:40px}
+.hp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 40%;opacity:.55;filter:saturate(.8)}
+.hero .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(270deg,var(--ink) 0,rgba(10,12,17,.85) 40%,rgba(10,12,17,.2) 100%),linear-gradient(to top,var(--ink) 0,transparent 40%);pointer-events:none}
+#arc{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 30% 30%,rgba(43,77,255,.28),transparent 70%);pointer-events:none}
+.hero>*:not(.hp):not(#arc):not(.shade){position:relative;z-index:2}
+.live{display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:14px;color:#c9cfdb;margin-bottom:28px;width:max-content;max-width:100%}
+.live b{width:10px;height:10px;border-radius:50%;background:#45e07a;box-shadow:0 0 0 0 rgba(69,224,122,.6);animation:ping 2s infinite}
+.live strong{color:#fff;font-weight:500}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(69,224,122,0)}100%{box-shadow:0 0 0 0 rgba(69,224,122,0)}}
+.hero h1{font-size:clamp(56px,10.5vw,170px);font-weight:700}
+.hero h1 .l2{display:block;font-weight:300;color:#9aa3b5}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;margin-top:44px}
+.hb p{margin:0;color:#b6bdcb;font-size:19px;font-weight:300;max-width:38ch}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;border-top:1px solid rgba(255,255,255,.12)}
+.trust div{padding:22px 0 0;display:flex;gap:14px;align-items:baseline}
+.trust b{font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-.03em;color:#fff}
+.trust span{color:#9aa3b5;font-size:15px}
+@media(max-width:900px){.hb{grid-template-columns:1fr}.trust{grid-template-columns:1fr}.trust div{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}}
+</style>
+<header class="hero px" id="top">
+  <img class="hp" src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=2000&q=75" alt="חשמלאי עם קסדה מתקין חיווט" fetchpriority="high"><div class="shade" aria-hidden="true"></div><canvas id="arc" aria-hidden="true"></canvas>
+  <div class="live"><b></b><span>טכנאי פנוי באזור שלך · <strong>הגעה תוך כ־<span id="eta">40</span> דק׳</strong></span></div>
+  <h1 class="split"><span class="l1">תקלה בחשמל?</span><span class="l2">אנחנו כבר בדרך.</span></h1>
+  <div class="hb">
+    <p class="fade">חשמלאי לבית ולעסק במרכז. מגיעים מהר, אומרים מחיר לפני שמתחילים, ומשאירים אחרינו לוח מסודר.</p>
+    <div class="acts fade">
+      <a class="btn mag" href="tel:0505550199">התקשרו עכשיו<i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i></a>
+      <a class="btn light mag" href="#calc">מחיר ב־60 שניות<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+    </div>
+  </div>
+  <div class="trust fade">
+    <div><b>24/7</b><span>גם בלילה ובשבת</span></div>
+    <div><b>₪0</b><span>על הגעה, אם עובדים איתנו</span></div>
+    <div><b>12 ח׳</b><span>אחריות על כל עבודה</span></div>
+  </div>
+</header>
+
+<style>
+.svc{background:var(--white);padding-block:clamp(90px,12vw,170px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.sh h2{font-size:clamp(48px,7vw,104px);margin-top:14px}
+.sh p{margin:0;color:var(--mute);max-width:32ch}
+.rows{border-top:1px solid var(--line)}
+.row{position:relative;display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr) 140px 56px;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);overflow:hidden;isolation:isolate;cursor:pointer;transition:color .45s var(--ease),padding .45s var(--ease)}
+.row::before{content:"";position:absolute;inset:0;background:var(--blue);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:-1}
+.row:hover{color:#fff;padding-inline:24px}
+.row:hover::before{transform:none}
+.row .n{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;transition:color .4s}
+.row .th{display:none;width:44px;height:44px;border-radius:10px;object-fit:cover}
+@media(max-width:900px){.row .th{display:block}.row .n b{display:none}}
+.peek{position:fixed;top:0;left:0;z-index:40;width:300px;height:220px;border-radius:18px;overflow:hidden;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .3s,transform .4s var(--ease);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.peek.on{opacity:1;transform:scale(1)}
+.peek img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.peek img.on{opacity:1}
+.row:hover .n,.row:hover .d,.row:hover .p small{color:rgba(255,255,255,.75)}
+.row h3{font-size:clamp(28px,3.6vw,52px);font-weight:500;letter-spacing:-.03em}
+.row .d{color:var(--mute);font-size:16px;transition:color .4s}
+.row .p{font-weight:700;font-size:20px;text-align:left}
+.row .p small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.row .ar{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .5s var(--ease),background .4s,border-color .4s}
+.row:hover .ar{transform:rotate(-45deg);background:#fff;border-color:#fff;color:var(--blue)}
+.row svg{width:20px;height:20px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:900px){.row{grid-template-columns:44px minmax(0,1fr) auto;gap:14px}.row .d,.row .ar{display:none}}
+</style>
+<section class="svc px" id="services">
+  <div class="sh"><div><span class="eyebrow">שירותים</span><h2 class="split">מה אנחנו מתקנים.</h2></div><p>מתקלה קטנה בשקע ועד חשמל חדש לכל הדירה.</p></div>
+  <div class="rows" id="rows"></div>
+  <p class="note">המחירים לדוגמה בלבד.</p>
+  <div class="peek" id="peek" aria-hidden="true"></div>
+</section>
+
+<style>
+.how{background:var(--ink);color:#fff;padding-block:clamp(90px,12vw,170px);position:relative}
+.how .sh h2{color:#fff}.how .sh p{color:#9aa3b5}
+.hpic{margin:0 0 clamp(60px,8vw,110px);height:clamp(300px,55vh,560px);border-radius:28px;overflow:hidden;position:relative}
+.hpic img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover}
+.steps{position:relative;display:grid;gap:clamp(60px,10vw,140px);padding-inline-start:clamp(60px,9vw,140px)}
+.wire{position:absolute;top:0;bottom:0;inset-inline-start:clamp(20px,3vw,50px);width:4px}
+.wire svg{width:100%;height:100%;overflow:visible}
+.spark{position:absolute;inset-inline-start:calc(clamp(20px,3vw,50px) - 10px);top:0;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#fff 0 20%,var(--spark) 35%,rgba(255,225,77,0) 70%);filter:blur(.3px)}
+.st{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:start;opacity:.35;transition:opacity .5s}
+.st.on{opacity:1}
+.st .k{font-size:clamp(80px,12vw,180px);font-weight:300;line-height:.8;letter-spacing:-.05em;color:var(--blue);font-variant-numeric:tabular-nums}
+.st h3{font-size:clamp(32px,4vw,58px);margin-bottom:14px}
+.st p{margin:0;color:#b6bdcb;max-width:44ch;font-size:18px;font-weight:300}
+.st .tag{display:inline-block;margin-top:18px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-size:14px;color:#dfe3ea}
+</style>
+<section class="how px" id="how">
+  <div class="sh"><div><span class="eyebrow">איך זה עובד</span><h2 class="split">שלושה צעדים, בלי הפתעות.</h2></div><p>ככה נראית כל קריאה, מהטלפון ועד שהאור חוזר.</p></div>
+  <figure class="hpic"><img id="howImg" src="https://images.unsplash.com/photo-1788855865596-6507bff9fa8b?auto=format&fit=crop&w=1400&q=75" alt="טכנאי בודק לוח חשמל בבית" loading="lazy"></figure>
+  <div class="steps" id="steps">
+    <div class="wire" aria-hidden="true"><svg preserveAspectRatio="none" viewBox="0 0 4 100"><line x1="2" y1="0" x2="2" y2="100" stroke="rgba(255,255,255,.12)" stroke-width="2" vector-effect="non-scaling-stroke"/><line id="wl" x1="2" y1="0" x2="2" y2="100" stroke="#2b4dff" stroke-width="3" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div>
+    <div class="spark" id="spark" aria-hidden="true"></div>
+    <div class="st"><span class="k">1</span><div><h3>מתקשרים או שולחים תמונה</h3><p>מספרים לנו מה קרה. אם אפשר, שולחים תמונה של הלוח בוואטסאפ ואנחנו כבר יודעים מה להביא.</p><span class="tag">מענה תוך דקות</span></div></div>
+    <div class="st"><span class="k">2</span><div><h3>מחיר סגור, לפני שנוגעים</h3><p>הטכנאי בודק במקום ואומר מחיר אחד. מה שסיכמנו הוא מה שמשלמים.</p><span class="tag">בלי תוספות באמצע</span></div></div>
+    <div class="st"><span class="k">3</span><div><h3>מתקנים, מסמנים, מנקים</h3><p>אחרי התיקון כל מפסק מסומן, והמקום נשאר נקי כמו שהיה. אחריות מלאה ל־12 חודשים.</p><span class="tag">אחריות 12 חודשים</span></div></div>
+  </div>
+</section>
+
+<style>
+.calc{background:var(--paper);padding-block:clamp(90px,12vw,170px)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:start}
+.q{margin-bottom:34px}
+.q>span{display:block;font-size:15px;font-weight:500;margin-bottom:14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px}
+.opt{text-align:start;padding:18px;border-radius:16px;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;gap:12px;transition:border-color .3s,transform .3s,box-shadow .3s}
+.opt:hover{transform:translateY(-3px);box-shadow:0 14px 30px -20px rgba(10,12,17,.35)}
+.opt svg{width:30px;height:30px;color:var(--blue)}
+.opt b{font-weight:500;font-size:16px}
+.opt[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+.qty{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.qty input:disabled{opacity:.35}
+.qty input[type=range]{flex:1;min-width:200px;accent-color:var(--blue);height:44px}
+.qty output{font-size:28px;font-weight:700;min-width:3ch}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;flex-wrap:wrap}
+.seg button{height:48px;padding:0 20px;border-radius:10px;border:0;background:transparent;cursor:pointer;font-weight:500;transition:background .3s,color .3s}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.res{position:sticky;top:100px;background:var(--ink);color:#fff;border-radius:24px;padding:clamp(24px,3vw,36px);overflow:hidden}
+.res::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(43,77,255,.55),transparent 70%);top:-120px;left:-100px;pointer-events:none}
+.res>*{position:relative;z-index:1}
+.res small{color:#9aa3b5;font-size:14px}
+.price{font-size:clamp(48px,5.5vw,76px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:12px 0 6px;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.res ul{list-style:none;padding:0;margin:22px 0;display:grid;gap:10px;font-size:15px;color:#c9cfdb}
+.res li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:10px}
+.res li b{color:#fff;font-weight:500}
+.res label{display:grid;gap:6px;font-size:14px;color:#9aa3b5;margin-bottom:12px}
+.res input{height:54px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;padding:0 16px;font:16px "IBM Plex Sans Hebrew",sans-serif}
+.res input:focus{outline:0;border-color:var(--blue)}
+.res .btn{width:100%;justify-content:space-between}
+.err{color:#ff8a7a;min-height:1.3em;font-size:14px;margin:0 0 10px}
+.done{text-align:center;padding:20px 0}
+.done svg{width:64px;height:64px}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}.res{position:relative;top:0}}
+</style>
+<section class="calc px" id="calc">
+  <div class="sh"><div><span class="eyebrow">מחשבון מחיר</span><h2 class="split">כמה זה יעלה?</h2></div><p>בוחרים, ורואים טווח מחיר כבר עכשיו. את המחיר הסגור נותן הטכנאי במקום.</p></div>
+  <div class="cgrid">
+    <div>
+      <div class="q"><span>מה צריך?</span><div class="opts" id="opts"></div></div>
+      <div class="q"><span id="qtyL">כמה יחידות?</span><div class="qty"><input type="range" id="qty" min="1" max="12" value="2" aria-labelledby="qtyL"><output id="qo">2</output></div></div>
+      <div class="q"><span>מתי?</span><div class="seg" id="when"><button type="button" aria-pressed="false" data-m="1.35">עכשיו, דחוף</button><button type="button" aria-pressed="true" data-m="1">השבוע</button><button type="button" aria-pressed="false" data-m=".92">לא דחוף</button></div></div>
+    </div>
+    <form class="res" id="rf" novalidate>
+      <small>טווח מחיר משוער</small>
+      <div class="price" id="price">₪0</div>
+      <small>כולל מע״מ · מחירים לדוגמה בלבד</small>
+      <ul><li><span>עבודה</span><b id="rS">—</b></li><li><span>כמות</span><b id="rQ">—</b></li><li><span>מתי</span><b id="rW">—</b></li></ul>
+      <label>שם<input id="nm" autocomplete="name"></label>
+      <label>טלפון<input id="ph" type="tel" inputmode="tel" autocomplete="tel"></label>
+      <p class="err" id="err" aria-live="polite"></p>
+      <button class="btn" type="submit">שלחו לי מחיר סגור<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
+    </form>
+  </div>
+</section>
+
+<style>
+.area{background:var(--white);padding-block:clamp(70px,9vw,120px);overflow:hidden}
+.area h2{font-size:clamp(36px,4.5vw,64px);margin:14px 0 28px}
+.cities{display:flex;flex-wrap:wrap;gap:10px}
+.cities span{padding:12px 20px;border-radius:999px;border:1px solid var(--line);font-size:17px;transition:background .3s,color .3s,border-color .3s}
+.cities span:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+</style>
+<section class="area px">
+  <span class="eyebrow">אזורי שירות</span>
+  <h2 class="split">מגיעים לכל המרכז.</h2>
+  <div class="cities" id="cities"></div>
+</section>
+
+<style>
+footer{background:var(--blue);color:#fff;padding-top:clamp(80px,10vw,140px);overflow:hidden;position:relative}
+footer .big{display:block;font-size:clamp(52px,11.5vw,190px);font-weight:700;letter-spacing:-.04em;line-height:.9;direction:ltr;text-align:right;transition:letter-spacing .6s var(--ease)}
+footer .big:hover{letter-spacing:-.02em}
+footer p{font-size:clamp(20px,2vw,26px);font-weight:300;margin:0 0 24px;max-width:28ch}
+.fl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid rgba(255,255,255,.25);margin-top:clamp(50px,7vw,90px);padding-block:22px;font-size:14px;color:rgba(255,255,255,.8)}
+.mbar{display:none}
+@media(max-width:700px){footer{padding-bottom:84px}.mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;bottom:0;inset-inline:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--line);transform:translateY(110%);transition:transform .5s var(--ease)}.mbar.on{transform:none}.mbar .btn{height:54px;justify-content:center;padding:0 12px}}
+</style>
+<footer class="px">
+  <p>הבית בחושך? אל תחכו.</p>
+  <a class="big" href="tel:0505550199">050-555-0199</a>
+  <div class="fl"><span>ברק שירותי חשמל · עסק בדוי · פרויקט לדוגמה לתיק עבודות</span><span>מספר הטלפון אינו אמיתי</span></div>
+</footer>
+<div class="mbar" id="mbar"><a class="btn" href="tel:0505550199">התקשרו</a><a class="btn light" href="#calc" style="box-shadow:inset 0 0 0 1px var(--line)">מחיר מהיר</a></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G=window.gsap,ST=window.ScrollTrigger;
+const ARW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ic={
+ bolt:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M18 3 6 18h9l-2 11 13-16h-9z"/></svg>',
+ plug:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="5" width="20" height="22" rx="5"/><circle cx="12.5" cy="15" r="1.6" fill="currentColor"/><circle cx="19.5" cy="15" r="1.6" fill="currentColor"/><path d="M14 21h4" stroke-linecap="round"/></svg>',
+ panel:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="4" width="22" height="24" rx="3"/><path d="M10 11v8M16 11v8M22 11v8" stroke-linecap="round"/><path d="M5 23h22"/></svg>',
+ lamp:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 14a6 6 0 1 1 12 0c0 3-2 4-2.5 7h-7c-.5-3-2.5-4-2.5-7z"/><path d="M13 25h6M14 28h4"/></svg>',
+ car:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 21v-5l3-6h13l4 6h2v5z"/><circle cx="10" cy="22" r="2.5"/><circle cx="21" cy="22" r="2.5"/><path d="M26 6v6h3" stroke-linecap="round"/></svg>',
+ shield:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M16 3 6 7v8c0 7 4.5 11.5 10 14 5.5-2.5 10-7 10-14V7z"/><path d="m11.5 16 3 3 6-6" stroke-linecap="round"/></svg>'
+};
+const S=[['bolt','תקלה דחופה','קצר, הפסקת חשמל או ריח שרוף',350,[280,520],'קריאה','photo-1758101755915-462eddc23f57'],['plug','שקעים ונקודות','הוספה, העברה ושקעי USB',180,[160,260],'נקודה','photo-1788245741531-27d3ee7bf319'],['panel','החלפת לוח חשמל','לוח חדש, מסודר ומסומן',2400,[2200,3800],'לוח','photo-1544724569-5f546fd6f2b5'],['lamp','תאורה','גופי תאורה, ספוטים ולדים',150,[120,220],'גוף תאורה','photo-1765696300578-daae659572c4'],['car','עמדת טעינה לרכב','בבית או בחניון המשותף',1900,[1800,2900],'עמדה','photo-1646753005675-bb29b53507f5'],['shield','בדיקת בטיחות','בדיקה מלאה ודוח מסודר',450,[420,650],'בדיקה','photo-1553873002-785d775854c9']];
+$('#rows').innerHTML=S.map(([i,n,d,p,r,u,ph],k)=>`<a class="row" href="#calc" data-k="${k}" data-ph="${ph}"><span class="n"><img class="th" src="https://images.unsplash.com/${ph}?auto=format&fit=crop&w=200&h=200&q=70" alt="" loading="lazy"><b>0${k+1}</b></span><h3>${n}</h3><span class="d">${d}</span><span class="p"><small>החל מ־</small>₪${p.toLocaleString('he-IL')}</span><span class="ar">${ARW}</span></a>`).join('');
+$('#opts').innerHTML=S.map(([i,n],k)=>`<button type="button" class="opt" aria-pressed="${k===1}" data-k="${k}">${ic[i]}<b>${n}</b></button>`).join('');
+$('#cities').innerHTML=['תל אביב','רמת גן','גבעתיים','חולון','בת ים','פתח תקווה','בני ברק','הרצליה','רעננה','ראשון לציון','חולון','קריית אונו','אור יהודה'].filter((c,i,a)=>a.indexOf(c)===i).map(c=>`<span>${c}</span>`).join('');
+
+/* hover peek */
+{const pk=$('#peek');pk.innerHTML=S.map(r=>`<img src="https://images.unsplash.com/${r[6]}?auto=format&fit=crop&w=600&h=440&q=75" alt="" loading="lazy" data-ph="${r[6]}">`).join('');
+ if(matchMedia('(hover:hover)').matches){let x=0,y=0,X=0,Y=0;
+  $('#rows').addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY});
+  $('#rows').addEventListener('pointerover',e=>{const r=e.target.closest('.row');if(!r)return;pk.classList.add('on');pk.querySelectorAll('img').forEach(i=>i.classList.toggle('on',i.dataset.ph===r.dataset.ph))});
+  $('#rows').addEventListener('pointerleave',()=>pk.classList.remove('on'));
+  (function L(){X+=(x-X)*.15;Y+=(y-Y)*.15;pk.style.transform=`translate(${X-150}px,${Y-260}px) ${pk.classList.contains('on')?'scale(1)':'scale(.6)'}`;requestAnimationFrame(L)})();}}
+/* eta */
+$('#eta').textContent=30+(new Date().getMinutes()%4)*5;
+
+/* calculator */
+const st={k:1,q:2,m:1,w:'השבוע'};let shown=0;
+function calc(animate=true){
+  const one=![1,3].includes(st.k);const s=S[st.k],multi=one?1:st.q;
+  const lo=Math.round(s[4][0]*(multi===1?1:1+(multi-1)*.55)*st.m/10)*10,hi=Math.round(s[4][1]*(multi===1?1:1+(multi-1)*.6)*st.m/10)*10;
+  $('#rS').textContent=s[1];$('#rQ').textContent=one?`${s[5]} אחת`:`${st.q} × ${s[5]}`;$('#rW').textContent=st.w;
+  $('#qtyL').textContent=one?'כמות (לא רלוונטי לעבודה הזו)':'כמה יחידות?';
+  $('#qty').disabled=one;
+  const el=$('#price'),fmt=v=>'₪'+Math.round(v).toLocaleString('he-IL');
+  if(G&&!RM&&animate){const o={a:shown};G.to(o,{a:lo,duration:.7,ease:'power3.out',onUpdate:()=>el.textContent=`${fmt(o.a)}–${fmt(o.a*hi/lo)}`});}
+  else el.textContent=`${fmt(lo)}–${fmt(hi)}`;
+  shown=lo;
+}
+$('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;st.k=+b.dataset.k;$$('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()};
+$('#qty').oninput=e=>{st.q=+e.target.value;$('#qo').textContent=st.q;calc(false)};
+$('#when').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.m=+b.dataset.m;st.w=b.textContent;$$('#when button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()};
+$('#rows').addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;st.k=+r.dataset.k;$$('.opt').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.k===st.k));calc(false)});
+calc(false);
+$('#qty').closest('.q').style.transition='opacity .3s';
+$('#rf').onsubmit=e=>{e.preventDefault();const n=$('#nm').value.trim(),p=$('#ph').value.replace(/\D/g,'');
+  if(!n||p.length<9){$('#err').textContent=!n?'איך קוראים לך?':'צריך מספר טלפון תקין';return}
+  $('#rf').innerHTML=`<div class="done"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#2b4dff"/><path d="M35 14 20 36h11l-3 14 16-22H33z" fill="#ffe14d"/></svg><h3 style="font-size:34px;margin:18px 0 10px">קיבלנו, ${esc(n)}.</h3><p style="color:#b6bdcb;margin:0 0 6px">נחזור אליך תוך 15 דקות עם מחיר סגור ל${esc(S[st.k][1])}.</p><small>זה אתר לדוגמה, לכן הבקשה לא נשלחה באמת.</small></div>`;
+  if(G&&!RM)G.from('.done>*',{y:20,opacity:0,stagger:.08,duration:.6,ease:'power3.out'});
+};
+
+/* lightning canvas */
+(function(){
+  const c=$('#arc'),x=c.getContext('2d');let W,H,d,mx=-1,my=-1,vis=true,bolts=[],next=0;
+  function size(){d=Math.min(devicePixelRatio,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+  size();addEventListener('resize',size);
+  c.parentElement.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+  c.parentElement.addEventListener('pointerleave',()=>{mx=-1});
+  new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(c);
+  function path(x1,y1,x2,y2,dsp){let pts=[[x1,y1],[x2,y2]];for(let i=0;i<7;i++){const n=[pts[0]];for(let j=0;j<pts.length-1;j++){const[a,b]=pts[j],[p,q]=pts[j+1];const nx=-(q-b),ny=p-a,l=Math.hypot(nx,ny)||1,o=(Math.random()-.5)*dsp;n.push([(a+p)/2+nx/l*o,(b+q)/2+ny/l*o],pts[j+1])}pts=n;dsp*=.55}return pts}
+  function spawn(){
+    const tx=mx>0?mx:W*(.15+Math.random()*.7),ty=mx>0?my:H*(.35+Math.random()*.3);
+    const sx=W*(.1+Math.random()*.8),main=path(sx,-10,tx,ty,Math.min(W,H)*.25);
+    const br=[];for(let i=0;i<3;i++){const p=main[Math.floor(main.length*(.3+Math.random()*.5))];br.push(path(p[0],p[1],p[0]+(Math.random()-.5)*240,p[1]+80+Math.random()*160,90))}
+    bolts.push({main,br,life:1});
+  }
+  function line(p,w,a){x.beginPath();x.moveTo(p[0][0],p[0][1]);for(const q of p)x.lineTo(q[0],q[1]);x.lineWidth=w;x.strokeStyle=`rgba(${a})`;x.stroke()}
+  let flash=0;
+  function f(t){
+    if(vis){
+      x.clearRect(0,0,W,H);
+      if(t>next){spawn();next=t+(mx>0?380:900)+Math.random()*1400;flash=.18}
+      if(flash>0){x.fillStyle=`rgba(43,77,255,${flash})`;x.fillRect(0,0,W,H);flash*=.85;if(flash<.01)flash=0}
+      x.globalCompositeOperation='lighter';x.lineCap='round';x.lineJoin='round';
+      bolts.forEach(b=>{const a=b.life;line(b.main,14,`43,77,255,${.12*a}`);line(b.main,6,`120,150,255,${.35*a}`);line(b.main,1.6,`255,255,255,${.95*a}`);b.br.forEach(p=>{line(p,4,`43,77,255,${.25*a}`);line(p,1,`220,230,255,${.7*a}`)});b.life-=.045});
+      bolts=bolts.filter(b=>b.life>0);x.globalCompositeOperation='source-over';
+    }
+    if(!RM)requestAnimationFrame(f);
+  }
+  if(RM){spawn();f(0)}else requestAnimationFrame(f);
+})();
+
+/* nav + mbar */
+let ly=0;const nav=$('#nav'),mbar=$('#mbar');
+function onScroll(y){nav.classList.toggle('solid',y>innerHeight-80);nav.classList.toggle('hide',y>ly&&y>300);ly=y;const c=$('#calc').getBoundingClientRect();mbar.classList.toggle('on',y>innerHeight*.7&&(c.top>innerHeight||c.bottom<0))}
+addEventListener('scroll',()=>onScroll(scrollY),{passive:true});
+
+/* magnetic */
+if(matchMedia('(hover:hover)').matches)$$('.mag').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`});el.addEventListener('pointerleave',()=>el.style.transform='')});
+
+function split(el){const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}const o=document.createElement('span');o.className='w';o.innerHTML=`<span>${esc(w)}</span>`;f.appendChild(o)});c.replaceWith(f)}else walk(c)})};walk(el);return el.querySelectorAll('.w>span')}
+
+if(!G||RM){$$('.st').forEach(s=>s.classList.add('on'));$('#wl').style.strokeDashoffset=0;return}
+G.registerPlugin(ST);
+if(window.Lenis){const l=new Lenis({lerp:.1});window.__lenis=l;l.on('scroll',e=>{ST.update();onScroll(e.scroll)});G.ticker.add(t=>l.raf(t*1000));G.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();l.scrollTo(t,{offset:-10,duration:1.3})}}));}
+
+const hw=split($('.hero h1'));
+G.set(hw,{yPercent:115});
+G.timeline({delay:.15})
+ .from('.live',{y:-20,opacity:0,duration:.7,ease:'power3.out'})
+ .to(hw,{yPercent:0,duration:1.1,stagger:.07,ease:'power4.out'},'-=.4')
+ .from('.hero .fade',{y:30,opacity:0,duration:.9,stagger:.1,ease:'power3.out'},'-=.7')
+ .from('nav',{yPercent:-100,duration:.8,ease:'power3.out'},'-=1');
+$$('.split:not(.hero h1)').forEach(s=>G.from(split(s),{yPercent:115,duration:1,stagger:.05,ease:'power4.out',scrollTrigger:{trigger:s,start:'top 86%'}}));
+G.from('.row',{y:40,opacity:0,duration:.8,stagger:.07,ease:'power3.out',scrollTrigger:{trigger:'#rows',start:'top 80%'}});
+G.from('.cities span',{y:20,opacity:0,duration:.5,stagger:.04,ease:'power2.out',scrollTrigger:{trigger:'#cities',start:'top 88%'}});
+G.from('.opt',{y:30,opacity:0,duration:.6,stagger:.05,scrollTrigger:{trigger:'#opts',start:'top 85%'}});
+G.from('.res',{y:80,opacity:0,duration:1,ease:'power4.out',scrollTrigger:{trigger:'.cgrid',start:'top 75%'}});
+
+/* wire */
+const steps=$$('.st');
+ST.create({trigger:'#steps',start:'top 65%',end:'bottom 55%',scrub:.4,onUpdate:s=>{
+  const p=s.progress;$('#wl').style.strokeDashoffset=1-p;
+  const h=$('#steps').offsetHeight;$('#spark').style.transform=`translateY(${p*h-12}px)`;
+  steps.forEach((el,i)=>el.classList.toggle('on',p>=i/steps.length-.02));
+}});
+G.fromTo('#howImg',{yPercent:-7},{yPercent:7,ease:'none',scrollTrigger:{trigger:'.hpic',start:'top bottom',end:'bottom top',scrub:true}});
+G.to('.hero h1',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+G.from('footer .big',{yPercent:40,opacity:0,duration:1.2,ease:'power4.out',scrollTrigger:{trigger:'footer',start:'top 80%'}});
+addEventListener('load',()=>ST.refresh());
+})();
+</script>
+</body>
+</html>
