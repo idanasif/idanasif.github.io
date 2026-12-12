@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מֶלַח · טיפוח ממינרלים של ים המלח</title>
+<meta name="description" content="מלח – מותג טיפוח ישראלי ממינרלים של ים המלח. סרומים, קרמים, מסכות בוץ וסבונים טבעיים. משלוח חינם מ-249 ₪. (אתר לדוגמה)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#f3ede4;--sand2:#e9e0d3;--paper:#fbf8f3;--ink:#1f1a16;--ink2:#4a423b;--mute:#7a6f64;--clay:#a24b26;--clay2:#c2643a;--olive:#3c4836;--line:rgba(31,26,22,.12);--serif:"Frank Ruhl Libre",Georgia,serif;--sans:Heebo,Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--sand);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:max(4vw,18px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ltr{direction:ltr;unicode-bidi:isolate}
+/* announce */
+.ann{background:var(--olive);color:#ece6da;font-size:13.5px;overflow:hidden;white-space:nowrap}
+.ann .tr{display:inline-flex;gap:56px;padding:9px 0;animation:mq 38s linear infinite}
+.ann span{display:inline-flex;align-items:center;gap:10px}
+.ann span::before{content:"";width:5px;height:5px;border-radius:50%;background:#d9a77f}
+@keyframes mq{to{transform:translateX(50%)}}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(243,237,228,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.sc{border-color:var(--line)}
+.hd{display:flex;align-items:center;gap:28px;height:72px}
+.logo{font-family:var(--serif);font-weight:900;font-size:30px;letter-spacing:.02em;text-decoration:none;line-height:1}
+.logo small{display:block;font:500 10.5px var(--sans);letter-spacing:.32em;color:var(--mute);margin-top:3px;text-align:center}
+nav.mn{display:flex;gap:26px;font-size:15px}
+nav.mn a{text-decoration:none;position:relative;padding:4px 0}
+nav.mn a::after{content:"";position:absolute;right:0;bottom:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+nav.mn a:hover::after{transform:scaleX(1)}
+.hacts{margin-inline-start:auto;display:flex;align-items:center;gap:6px}
+.icb{width:44px;height:44px;border-radius:50%;border:0;background:none;display:grid;place-items:center;position:relative;transition:background .2s}
+.icb:hover{background:rgba(31,26,22,.06)}
+.cnt{position:absolute;top:4px;left:4px;min-width:19px;height:19px;border-radius:99px;background:var(--clay);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.cnt.on{transform:scale(1)}
+.cnt.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.4)}}
+@media(max-width:820px){nav.mn{display:none}.hd{height:64px}.logo{font-size:26px}}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:min(5vw,64px);align-items:center;padding-block:clamp(28px,5vw,64px) clamp(48px,7vw,96px)}
+.eyb{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--clay);margin-bottom:18px}
+.eyb::before{content:"";width:28px;height:1px;background:currentColor}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,7.4vw,104px);line-height:.98;letter-spacing:-.02em;margin:0}
+.hero h1 em{font-style:normal;color:var(--clay)}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .l>span{display:block;transform:translateY(105%);animation:lup 1.1s var(--ease) forwards}
+.hero h1 .l:nth-child(2)>span{animation-delay:.12s}
+.hero h1 .l:nth-child(3)>span{animation-delay:.24s}
+@keyframes lup{to{transform:none}}
+.hero p.lead{font-size:clamp(17px,1.4vw,19px);color:var(--ink2);max-width:46ch;margin:26px 0 32px;opacity:0;animation:fin .9s .5s var(--ease) forwards}
+@keyframes fin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fin .9s .65s var(--ease) forwards}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:600;font-size:15.5px;text-decoration:none;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.btn:hover{background:var(--clay);border-color:var(--clay)}
+.btn:active{transform:scale(.98)}
+.btn.gh{background:transparent;color:var(--ink)}
+.btn.gh:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn svg{transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(-4px)}
+.proof{display:flex;gap:28px;margin-top:40px;opacity:0;animation:fin .9s .8s var(--ease) forwards;flex-wrap:wrap}
+.proof div{font-size:13.5px;color:var(--mute);line-height:1.35}
+.proof b{display:block;font-family:var(--serif);font-size:30px;font-weight:500;color:var(--ink)}
+.hv{position:relative;aspect-ratio:4/5;border-radius:220px 220px 18px 18px;overflow:hidden;clip-path:inset(100% 0 0 0 round 220px 220px 18px 18px);animation:rev 1.4s .15s var(--ease) forwards}
+@keyframes rev{to{clip-path:inset(0 0 0 0 round 220px 220px 18px 18px)}}
+.hv img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);animation:zo 2.2s .15s var(--ease) forwards}
+@keyframes zo{to{transform:scale(1)}}
+.hv .tag{position:absolute;bottom:22px;right:22px;left:22px;display:flex;align-items:center;gap:14px;background:rgba(251,248,243,.9);backdrop-filter:blur(10px);border-radius:14px;padding:12px 14px;text-decoration:none;opacity:0;animation:fin .8s 1.1s var(--ease) forwards}
+.hv .tag img{width:52px;height:52px;border-radius:10px;object-fit:cover;transform:none;animation:none}
+.hv .tag b{display:block;font-size:15px}
+.hv .tag small{color:var(--mute);font-size:13px}
+.hv .tag .pr{margin-inline-start:auto;font-family:var(--serif);font-size:20px}
+.stamp{position:absolute;top:-14px;left:-14px;width:118px;height:118px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center;text-align:center;font-size:12.5px;font-weight:600;line-height:1.3;box-shadow:0 20px 40px -18px rgba(162,75,38,.7);animation:spin 18s linear infinite;z-index:2}
+.stamp b{display:block;font-family:var(--serif);font-size:26px;font-weight:700}
+@keyframes spin{50%{transform:rotate(8deg) scale(1.04)}}
+.hvw{position:relative}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hvw{order:-1;max-width:480px;width:100%;margin-inline:auto}.stamp{width:96px;height:96px;font-size:11px;left:-6px}.stamp b{font-size:21px}}
+/* values */
+.vals{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.vals div{display:flex;align-items:center;gap:14px;padding:22px 18px;font-size:14.5px;line-height:1.35}
+.vals div+div{border-inline-start:1px solid var(--line)}
+.vals svg{flex:none;color:var(--clay)}
+.vals b{display:block;font-size:15px}
+.vals small{color:var(--mute)}
+@media(max-width:900px){.vals{grid-template-columns:1fr 1fr}.vals div:nth-child(3){border-inline-start:0}.vals div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:480px){.vals div{padding:16px 10px;gap:10px;font-size:13px}.vals b{font-size:13.5px}}
+/* section heads */
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sh h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.4vw,58px);line-height:1;margin:0;letter-spacing:-.015em}
+.sh p{margin:10px 0 0;color:var(--mute);max-width:52ch}
+section.blk{padding-block:clamp(64px,9vw,120px)}
+/* shop */
+.bar{position:sticky;top:72px;z-index:20;background:var(--sand);padding:14px 0;margin-bottom:22px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:820px){.bar{top:64px}}
+.cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:14.5px;font-weight:500;transition:.25s}
+.cat:hover{border-color:var(--ink)}
+.cat[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cat i{font-style:normal;opacity:.55;font-size:12.5px;margin-inline-start:4px}
+.fl{display:flex;gap:8px;align-items:center}
+.srch{position:relative}
+.srch input{height:40px;width:220px;border-radius:999px;border:1px solid var(--line);background:var(--paper);padding:0 40px 0 14px;font-size:14.5px;transition:border-color .2s,width .3s var(--ease)}
+.srch input:focus{outline:0;border-color:var(--ink);width:260px}
+.srch svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.sel{height:40px;border-radius:999px;border:1px solid var(--line);background:var(--paper);padding:0 14px 0 34px;font-size:14.5px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231f1a16' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:14px center}
+.sel:focus{outline:0;border-color:var(--ink)}
+@media(max-width:820px){.bar{gap:10px}.cats{flex-basis:100%;order:2}.fl{flex:1 1 100%;order:1}.srch{flex:1}.srch input,.srch input:focus{width:100%}.sel{flex:none;max-width:44%}}
+.skin{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 22px;font-size:14px;color:var(--mute);align-items:center}
+.skin button{border:0;background:none;padding:4px 2px;color:var(--mute);border-bottom:1px solid transparent;transition:.2s}
+.skin button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.skin .rc{margin-inline-start:auto}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,26px) clamp(12px,1.6vw,22px)}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
+.pc{position:relative;display:flex;flex-direction:column;text-decoration:none;animation:pin .6s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes pin{from{opacity:0;transform:translateY(18px)}}
+.pim{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--sand2)}
+.pim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s var(--ease),transform 1s var(--ease)}
+.pim img+img{opacity:0}
+.pc:hover .pim img:first-child{transform:scale(1.05)}
+@media(hover:hover){.pc:hover .pim img+img{opacity:1;transform:scale(1.03)}}
+.badge{position:absolute;top:12px;right:12px;z-index:2;background:var(--paper);font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.badge.new{background:var(--olive);color:#fff}
+.badge.sale{background:var(--clay);color:#fff}
+.qa{position:absolute;bottom:12px;left:12px;right:12px;z-index:2;height:46px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font-weight:600;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px;transform:translateY(calc(100% + 14px));transition:transform .45s var(--ease),background .25s}
+.qa:hover{background:var(--clay)}
+.pc:hover .qa,.qa:focus-visible{transform:none}
+@media(hover:none){.qa{transform:none;left:auto;width:46px;height:46px;padding:0}.qa span{display:none}}
+.pinf{display:flex;justify-content:space-between;gap:10px;margin-top:12px;align-items:flex-start}
+.pinf b{display:block;font-weight:600;font-size:15.5px;line-height:1.3}
+.pinf small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
+.price{font-family:var(--serif);font-size:19px;white-space:nowrap;line-height:1.3}
+.price s{font-family:var(--sans);font-size:13px;color:var(--mute);margin-inline-end:6px}
+.stars{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--mute);margin-top:6px}
+.stars span{color:var(--clay);letter-spacing:1px}
+.empty{grid-column:1/-1;text-align:center;padding:60px 10px;color:var(--mute)}
+.empty b{display:block;font-family:var(--serif);font-size:28px;color:var(--ink);font-weight:500;margin-bottom:6px}
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;min-height:640px;background:var(--olive);color:#ece6da}
+.story .im{position:relative;overflow:hidden}
+.story .im img{position:absolute;inset:0;width:100%;height:115%;object-fit:cover;will-change:transform}
+.story .tx{padding:clamp(40px,7vw,110px) clamp(24px,6vw,96px);display:flex;flex-direction:column;justify-content:center}
+.story .eyb{color:#d9a77f}
+.story h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.2vw,60px);line-height:1.04;margin:0 0 22px}
+.story p{color:#cfc8ba;font-size:17px;max-width:48ch;margin:0 0 14px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;padding-top:28px;border-top:1px solid rgba(236,230,218,.2)}
+.facts b{display:block;font-family:var(--serif);font-size:clamp(30px,3vw,42px);font-weight:500;color:#fff;line-height:1}
+.facts small{font-size:13.5px;color:#b9b2a3}
+@media(max-width:900px){.story{grid-template-columns:1fr}.story .im{min-height:340px}}
+/* routine */
+.rt{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.st{background:var(--paper);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .4s var(--ease),box-shadow .4s}
+.st:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(31,26,22,.35)}
+.st .im{aspect-ratio:16/11;overflow:hidden}
+.st .im img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.st:hover .im img{transform:scale(1.06)}
+.st .bd{padding:20px 22px 24px}
+.st .n{font-family:var(--serif);font-size:15px;color:var(--clay)}
+.st h3{font-family:var(--serif);font-weight:500;font-size:26px;margin:4px 0 6px}
+.st p{margin:0;color:var(--ink2);font-size:15px}
+.st .lk{display:inline-flex;gap:6px;align-items:center;margin-top:14px;font-weight:600;font-size:14.5px}
+@media(max-width:900px){.rt{grid-template-columns:1fr}}
+/* bundle */
+.bund{display:grid;grid-template-columns:1fr 1.1fr;gap:0;background:var(--paper);border-radius:22px;overflow:hidden}
+.bund .im{min-height:420px;position:relative}
+.bund .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bund .tx{padding:clamp(28px,5vw,64px)}
+.bund h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,3.6vw,50px);line-height:1.05;margin:0 0 14px}
+.bund ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px}
+.bund li{display:flex;align-items:center;gap:12px;font-size:15.5px}
+.bund li img{width:46px;height:46px;border-radius:10px;object-fit:cover}
+.bund li .price{margin-inline-start:auto;font-size:16px;color:var(--mute)}
+.bund .tot{display:flex;align-items:baseline;gap:12px;margin-bottom:20px}
+.bund .tot b{font-family:var(--serif);font-size:40px;font-weight:500}
+.bund .tot s{color:var(--mute)}
+.bund .tot span{background:var(--clay);color:#fff;font-size:13px;font-weight:600;border-radius:99px;padding:3px 10px}
+@media(max-width:900px){.bund{grid-template-columns:1fr}.bund .im{min-height:300px}}
+/* reviews */
+.rvs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rv{border-top:1px solid var(--ink);padding-top:22px}
+.rv .stars{font-size:14px;margin:0 0 14px}
+.rv q{display:block;font-family:var(--serif);font-size:clamp(20px,1.8vw,24px);line-height:1.4;quotes:none}
+.rv small{display:block;margin-top:16px;color:var(--mute);font-size:14px}
+@media(max-width:900px){.rvs{grid-template-columns:1fr}}
+/* news */
+.news{background:var(--clay);color:#fff;border-radius:22px;padding:clamp(32px,6vw,72px);display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.news h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.6vw,50px);line-height:1.05;margin:0}
+.news p{margin:10px 0 0;color:#f6dccd}
+.news form{display:flex;gap:8px;background:#fff;border-radius:999px;padding:6px}
+.news input{flex:1;border:0;background:none;padding:0 16px;font-size:15.5px;color:var(--ink);outline:0;height:46px}
+.news .btn{height:46px}
+@media(max-width:820px){.news{grid-template-columns:1fr}}
+footer{padding:64px 0 40px;margin-top:clamp(64px,9vw,120px);border-top:1px solid var(--line)}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
+.ft h4{margin:0 0 12px;font-size:14px;font-weight:600}
+.ft a{display:block;text-decoration:none;color:var(--ink2);font-size:14.5px;padding:3px 0}
+.ft a:hover{color:var(--clay)}
+.ft p{color:var(--mute);font-size:14.5px;max-width:34ch}
+.cpy{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+@media(max-width:820px){.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}}
+/* reveal */
+.rv-in{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv-in.on{opacity:1;transform:none}
+
+/* ===== product page ===== */
+.view{display:none}
+.view.on{display:block;animation:vin .5s var(--ease)}
+@keyframes vin{from{opacity:0}}
+.crumbs{display:flex;gap:8px;font-size:13.5px;color:var(--mute);padding:22px 0}
+.crumbs a{text-decoration:none}
+.crumbs a:hover{color:var(--ink)}
+.pp{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,72px);align-items:start;padding-bottom:40px}
+.gal{display:grid;grid-template-columns:76px 1fr;gap:12px;position:sticky;top:96px}
+.thumbs{display:flex;flex-direction:column;gap:10px}
+.thumbs button{border:1px solid transparent;border-radius:10px;padding:0;overflow:hidden;aspect-ratio:4/5;background:var(--sand2);opacity:.6;transition:.25s}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button[aria-pressed=true]{opacity:1;border-color:var(--ink)}
+.main{aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--sand2);position:relative;cursor:zoom-in}
+.main img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease),opacity .35s}
+.main.zm img{transform:scale(1.8)}
+@media(max-width:900px){.pp{grid-template-columns:1fr}.gal{position:static;grid-template-columns:1fr}.thumbs{flex-direction:row;order:2}.thumbs button{width:64px}}
+.pd h1{font-family:var(--serif);font-weight:500;font-size:clamp(36px,4vw,54px);line-height:1.04;margin:6px 0 10px}
+.pd .sub{color:var(--ink2);font-size:17px;margin:0 0 14px}
+.pd .stars{font-size:14px;margin:0 0 20px}
+.pd .stars a{color:var(--ink2)}
+.pd .bigp{font-family:var(--serif);font-size:34px;margin-bottom:22px;display:flex;align-items:baseline;gap:10px}
+.pd .bigp s{font-family:var(--sans);font-size:17px;color:var(--mute)}
+.lb{font-size:14px;font-weight:600;margin:0 0 10px;display:flex;justify-content:space-between}
+.lb span{font-weight:400;color:var(--mute)}
+.sizes{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.sizes button{min-width:92px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font-size:14.5px;font-weight:500;transition:.2s}
+.sizes button small{display:block;font-size:12px;color:var(--mute);margin-top:-3px}
+.sizes button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.buy{display:flex;gap:10px;margin-bottom:16px}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--paper);height:54px}
+.qty button{width:44px;height:100%;border:0;background:none;font-size:20px;border-radius:999px}
+.qty button:hover{background:rgba(31,26,22,.06)}
+.qty output{width:28px;text-align:center;font-weight:600}
+.buy .btn{flex:1}
+.ship{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink2);background:var(--paper);border-radius:12px;padding:12px 14px;margin-bottom:24px}
+.ship svg{color:var(--olive);flex:none}
+.acc{border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-weight:600;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-size:22px;font-weight:300;transition:transform .3s}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc .in{padding:0 0 18px;color:var(--ink2);font-size:15.5px}
+.acc .in ul{margin:0;padding-inline-start:18px}
+.ings{display:flex;flex-wrap:wrap;gap:8px}
+.ings span{background:var(--paper);border-radius:99px;padding:5px 12px;font-size:13.5px}
+.prv{display:grid;grid-template-columns:280px 1fr;gap:40px;padding-block:60px;border-top:1px solid var(--line)}
+.prv .sum b{font-family:var(--serif);font-size:64px;font-weight:500;line-height:1}
+.prv .row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin-top:6px}
+.prv .row i{flex:1;height:6px;border-radius:9px;background:var(--sand2);overflow:hidden}
+.prv .row i b{display:block;height:100%;background:var(--clay)}
+.prv ul{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.prv li{border-bottom:1px solid var(--line);padding-bottom:22px}
+.prv li .h{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}
+.prv li b{display:block;color:var(--ink);font-size:15.5px;margin:6px 0 4px}
+.prv li p{margin:0;color:var(--ink2)}
+@media(max-width:820px){.prv{grid-template-columns:1fr;gap:24px}}
+
+/* drawer */
+.ov{position:fixed;inset:0;background:rgba(31,26,22,.4);z-index:80;opacity:0;pointer-events:none;transition:opacity .35s}
+.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;bottom:0;left:0;width:min(440px,100vw);background:var(--paper);z-index:90;display:flex;flex-direction:column;transform:translateX(-102%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s;box-shadow:30px 0 60px -30px rgba(0,0,0,.3)}
+.dr.on{transform:none;visibility:visible;transition:transform .5s var(--ease)}
+.drh{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.drh h2{margin:0;font-family:var(--serif);font-weight:500;font-size:26px}
+.fsb{padding:16px 22px;border-bottom:1px solid var(--line);font-size:14px}
+.fsb i{display:block;height:5px;border-radius:9px;background:var(--sand2);margin-top:9px;overflow:hidden}
+.fsb i b{display:block;height:100%;background:var(--olive);border-radius:9px;transition:width .6s var(--ease)}
+.items{flex:1;overflow-y:auto;padding:8px 22px;overscroll-behavior:contain}
+.it{display:grid;grid-template-columns:78px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);animation:pin .4s var(--ease)}
+.it img{width:78px;height:96px;border-radius:10px;object-fit:cover}
+.it b{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.it small{color:var(--mute);font-size:13px}
+.it .qty{height:36px;margin-top:10px;width:max-content}
+.it .qty button{width:32px;font-size:17px}
+.it .r{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between}
+.it .rm{border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline;padding:0}
+.it .rm:hover{color:var(--clay)}
+.dre{padding:60px 10px;text-align:center;color:var(--mute)}
+.dre b{display:block;font-family:var(--serif);font-size:26px;color:var(--ink);font-weight:500;margin-bottom:6px}
+.drf{padding:18px 22px 22px;border-top:1px solid var(--line);background:var(--sand)}
+.ln{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:6px}
+.ln.tt{font-weight:700;font-size:17px;margin:10px 0 16px}
+.ln.tt span:last-child{font-family:var(--serif);font-size:22px;font-weight:500}
+.drf .btn{width:100%}
+.drf .note{text-align:center;font-size:12.5px;color:var(--mute);margin:10px 0 0}
+
+/* checkout */
+.co{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,5vw,64px);padding:10px 0 80px;align-items:start}
+.co h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4vw,50px);margin:0 0 6px}
+.steps{display:flex;gap:6px;margin:18px 0 28px;font-size:13.5px}
+.steps span{display:flex;align-items:center;gap:8px;color:var(--mute)}
+.steps span+span::before{content:"";width:22px;height:1px;background:var(--line);margin-inline-end:2px}
+.steps span.on{color:var(--ink);font-weight:600}
+.steps i{width:24px;height:24px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:12px}
+.steps span.on i{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.steps span.dn i{background:var(--olive);color:#fff;border-color:var(--olive)}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend{font-family:var(--serif);font-size:24px;font-weight:500;margin-bottom:14px;padding:0}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fd{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.fd label{font-size:13.5px;font-weight:600}
+.fd input{height:50px;border-radius:12px;border:1px solid var(--line);background:var(--paper);padding:0 14px;font-size:15.5px;transition:border-color .2s,box-shadow .2s}
+.fd input:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px rgba(31,26,22,.08)}
+.fd.bad input{border-color:#b42318}
+.fd .er{display:none;color:#b42318;font-size:13px}
+.fd.bad .er{display:block}
+.opt{display:flex;align-items:center;gap:14px;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:.2s}
+.opt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt input{accent-color:var(--ink);width:18px;height:18px}
+.opt b{display:block;font-size:15px}
+.opt small{color:var(--mute);font-size:13.5px}
+.opt .pr{margin-inline-start:auto;font-weight:600}
+.demo{display:flex;gap:10px;align-items:flex-start;background:#f7e9dc;border:1px solid #e8c9ad;color:#6b3418;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:18px}
+.demo svg{flex:none;margin-top:2px}
+.coact{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.coact .back{border:0;background:none;text-decoration:underline;color:var(--ink2);font-size:14.5px}
+.sumc{background:var(--paper);border-radius:18px;padding:22px;position:sticky;top:96px}
+.sumc h3{margin:0 0 14px;font-family:var(--serif);font-weight:500;font-size:22px}
+.si{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.si .im{position:relative}
+.si img{width:58px;height:70px;border-radius:9px;object-fit:cover}
+.si .im i{position:absolute;top:-7px;left:-7px;min-width:21px;height:21px;border-radius:99px;background:var(--ink);color:#fff;font-style:normal;font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.si b{font-size:14.5px;font-weight:600;display:block;line-height:1.3}
+.si small{color:var(--mute);font-size:12.5px}
+.cpn{display:flex;gap:8px;margin:16px 0}
+.cpn input{flex:1;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--sand);padding:0 14px;font-size:14.5px;text-transform:uppercase}
+.cpn input:focus{outline:0;border-color:var(--ink)}
+.cpn button{height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--ink);background:none;font-weight:600}
+.cpn button:hover{background:var(--ink);color:var(--paper)}
+.cmsg{font-size:13.5px;margin:-8px 0 12px;min-height:1em}
+.cmsg.ok{color:var(--olive)}.cmsg.no{color:#b42318}
+.hint{font-size:12.5px;color:var(--mute);margin:-6px 0 14px}
+.hint code{background:var(--sand2);border-radius:5px;padding:1px 6px;font-family:inherit;font-weight:600;color:var(--ink)}
+@media(max-width:900px){.co{grid-template-columns:1fr}.sumc{position:static;order:-1}.fr{grid-template-columns:1fr}}
+/* done */
+.done{max-width:640px;margin:0 auto;text-align:center;padding:60px 0 90px}
+.chk{width:96px;height:96px;margin:0 auto 22px}
+.chk circle{stroke-dasharray:290;stroke-dashoffset:290;animation:dash 1s .1s var(--ease) forwards}
+.chk path{stroke-dasharray:60;stroke-dashoffset:60;animation:dash .6s .8s var(--ease) forwards}
+@keyframes dash{to{stroke-dashoffset:0}}
+.done h1{font-family:var(--serif);font-weight:500;font-size:clamp(36px,5vw,56px);margin:0 0 10px;line-height:1.05}
+.done p{color:var(--ink2);font-size:17px}
+.ordc{background:var(--paper);border-radius:18px;padding:22px;margin:26px 0;text-align:start}
+.ordc .ln{font-size:15px}
+.tl{display:flex;justify-content:space-between;margin:22px 0 6px;position:relative}
+.tl::before{content:"";position:absolute;top:13px;right:8%;left:8%;height:2px;background:var(--sand2)}
+.tl div{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);width:25%}
+.tl i{width:28px;height:28px;border-radius:50%;background:var(--sand2);display:grid;place-items:center;font-style:normal;font-size:12px}
+.tl div.on{color:var(--ink);font-weight:600}
+.tl div.on i{background:var(--olive);color:#fff}
+/* toast + fly */
+.toast{position:fixed;bottom:24px;right:50%;transform:translate(50%,30px);opacity:0;background:var(--ink);color:var(--paper);border-radius:999px;padding:12px 20px;font-size:14.5px;z-index:120;transition:.4s var(--ease);display:flex;gap:10px;align-items:center;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(50%,0)}
+.fly{position:fixed;z-index:130;width:64px;height:80px;border-radius:10px;object-fit:cover;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.backp{position:fixed;bottom:16px;left:16px;z-index:70;background:var(--ink);color:var(--paper);font:500 13px var(--sans);padding:8px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.25);text-decoration:none}
+@media(max-width:700px){.backp{display:none}}
+</style>
+</head>
+<body>
+<a href="#shop" class="sr">דילוג לחנות</a>
+<div class="ann" aria-label="הודעות"><div class="tr" id="ann"></div></div>
+<header id="hdr">
+  <div class="wrap hd">
+    <a class="logo" href="#/" aria-label="מלח, לדף הבית">מֶלַח<small>DEAD SEA</small></a>
+    <nav class="mn" aria-label="ניווט ראשי"><a href="#/" data-go="shop">חנות</a><a href="#/" data-go="routine">שגרת טיפוח</a><a href="#/" data-go="story">הסיפור שלנו</a><a href="#/" data-go="reviews">ביקורות</a></nav>
+    <div class="hacts">
+      <button class="icb" type="button" id="sbtn" aria-label="חיפוש"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="icb" type="button" id="cbtn" aria-label="עגלת קניות"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt" id="cnt">0</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HOME ===== -->
+<main class="view on" id="v-home">
+  <div class="wrap hero">
+    <div>
+      <div class="eyb">טיפוח ממינרלים של ים המלח</div>
+      <h1><span class="l"><span>העור שלך</span></span><span class="l"><span>מכיר את <em>הים</em></span></span><span class="l"><span>הכי נמוך בעולם.</span></span></h1>
+      <p class="lead">סרומים, קרמים ומסכות שמבוססים על מלחים ובוץ מים המלח. נוסחאות קצרות, בלי ניחוחות מיותרים, מיוצר בערד.</p>
+      <div class="ctas"><a class="btn" href="#shop" data-go="shop">לכל המוצרים<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a class="btn gh" href="#/" data-go="routine">איזו שגרה מתאימה לי?</a></div>
+      <div class="proof"><div><b>4.9</b>דירוג ממוצע<br>מ-1,280 ביקורות</div><div><b>21</b>מינרלים<br>בכל טיפה</div><div><b>98%</b>מרכיבים<br>ממקור טבעי</div></div>
+    </div>
+    <div class="hvw">
+      <div class="stamp" aria-hidden="true"><div><b>-15%</b>על הזמנה<br>ראשונה</div></div>
+      <div class="hv"><img id="heroImg" alt="בקבוק סרום ענבר על במה, עם צל של עלי דקל" fetchpriority="high"><a class="tag" href="#/p/serum" id="heroTag"></a></div>
+    </div>
+  </div>
+
+  <div class="wrap"><div class="vals rv-in">
+    <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><b>משלוח חינם</b><small>בהזמנה מ-249 ₪</small></span></div>
+    <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c4 4.5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6.5 6-11z"/></svg><span><b>מינרלים אמיתיים</b><small>מים המלח, לא מעבדה</small></span></div>
+    <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><span><b>לא נוסה על בעלי חיים</b><small>טבעוני ברובו</small></span></div>
+    <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/></svg><span><b>30 יום להחזרה</b><small>גם אם נפתח</small></span></div>
+  </div></div>
+
+  <section class="blk wrap" id="shop" aria-labelledby="shopH">
+    <div class="sh rv-in"><div><div class="eyb">החנות</div><h2 id="shopH">כל המוצרים</h2></div><p>מצאו את מה שמתאים לעור שלכם. אפשר לסנן לפי קטגוריה וסוג עור, או פשוט לחפש.</p></div>
+    <div class="bar">
+      <div class="cats" id="cats" role="group" aria-label="קטגוריות"></div>
+      <div class="fl">
+        <label class="srch"><span class="sr">חיפוש מוצר</span><input id="q" type="search" placeholder="חיפוש: סרום, בוץ, ויטמין…" autocomplete="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></label>
+        <label><span class="sr">מיון</span><select class="sel" id="sort"><option value="pop">הכי נמכרים</option><option value="new">חדשים</option><option value="lo">מחיר: מהנמוך</option><option value="hi">מחיר: מהגבוה</option><option value="rt">דירוג</option></select></label>
+      </div>
+    </div>
+    <div class="skin" id="skin" role="group" aria-label="סוג עור"><span>סוג עור:</span></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </section>
+
+  <section class="story" id="story" aria-labelledby="storyH">
+    <div class="im"><img id="storyImg" alt="חוף ים המלח עם גושי מלח לבנים" loading="lazy"></div>
+    <div class="tx rv-in">
+      <div class="eyb">הסיפור שלנו</div>
+      <h2 id="storyH">430 מטר מתחת לפני הים. שם הכול התחיל.</h2>
+      <p>סבתא של מיכל טבלה בים המלח כל קיץ, ויצאה ממנו עם עור של ילדה. אחרי עשר שנים במעבדות קוסמטיקה, מיכל חזרה לערד כדי לבנות נוסחאות שמכבדות את המינרלים, ולא מסתירות אותם.</p>
+      <p>כל מוצר נבדק דרמטולוגית, מיוצר בסדרות קטנות ונשלח ישר מהמעבדה אליכם.</p>
+      <div class="facts"><div><b data-n="21">0</b><small>מינרלים בכל נוסחה</small></div><div><b data-n="34">0</b><small>אחוז מלח במים</small></div><div><b data-n="12">0</b><small>מרכיבים לכל היותר</small></div></div>
+    </div>
+  </section>
+
+  <section class="blk wrap" id="routine" aria-labelledby="rtH">
+    <div class="sh rv-in"><div><div class="eyb">שגרת טיפוח</div><h2 id="rtH">שלושה צעדים. חמש דקות.</h2></div><p>לא צריך מדף שלם. השגרה שלנו בנויה משלושה מוצרים שעובדים יחד.</p></div>
+    <div class="rt" id="rt"></div>
+  </section>
+
+  <section class="wrap"><div class="bund rv-in" id="bund"></div></section>
+
+  <section class="blk wrap" id="reviews" aria-labelledby="rvH">
+    <div class="sh rv-in"><div><div class="eyb">מה אומרים עלינו</div><h2 id="rvH">4.9 מתוך 5</h2></div><p>ממוצע של 1,280 ביקורות מלקוחות שקנו באתר.</p></div>
+    <div class="rvs">
+      <div class="rv rv-in"><div class="stars"><span>★★★★★</span></div><q>מסכת הבוץ החליפה לי טיפול פנים חודשי. העור נראה נקי ורגוע כבר אחרי הפעם השנייה.</q><small>רונית ש., תל אביב · עור מעורב</small></div>
+      <div class="rv rv-in"><div class="stars"><span>★★★★★</span></div><q>סוף סוף קרם שלא שורף לי. יש לי עור רגיש מאוד, וזה הדבר הראשון שאני מורחת בבוקר.</q><small>נוי א., חיפה · עור רגיש</small></div>
+      <div class="rv rv-in"><div class="stars"><span>★★★★★</span></div><q>הזמנתי ביום ראשון וקיבלתי ביום שלישי, באריזה שאפשר לתת כמתנה. כבר הזמנתי שוב.</q><small>דנה ל., באר שבע · עור יבש</small></div>
+    </div>
+  </section>
+
+  <section class="wrap"><div class="news rv-in">
+    <div><h2>15% הנחה להזמנה הראשונה</h2><p>הצטרפו לרשימה וקבלו קוד הנחה, טיפים לשגרת טיפוח והשקות לפני כולם.</p></div>
+    <form id="nf"><label class="sr" for="nfe">אימייל</label><input id="nfe" type="email" placeholder="האימייל שלך" required autocomplete="email"><button class="btn" type="submit">שלחו לי</button></form>
+  </div></section>
+</main>
+
+<!-- ===== PRODUCT ===== -->
+<main class="view wrap" id="v-prod"></main>
+
+<!-- ===== CHECKOUT ===== -->
+<main class="view wrap" id="v-co"></main>
+
+<!-- ===== DONE ===== -->
+<main class="view wrap" id="v-done"></main>
+
+<footer><div class="wrap">
+  <div class="ft">
+    <div><a class="logo" href="#/" style="display:inline-block">מֶלַח<small>DEAD SEA</small></a><p>טיפוח ממינרלים של ים המלח. מיוצר בסדרות קטנות בערד, ישראל.</p></div>
+    <div><h4>חנות</h4><a href="#/" data-cat="face">פנים</a><a href="#/" data-cat="body">גוף</a><a href="#/" data-cat="mask">מסכות</a><a href="#/" data-cat="set">מארזים</a></div>
+    <div><h4>עזרה</h4><a href="#/">משלוחים והחזרות</a><a href="#/">שאלות נפוצות</a><a href="#/">צור קשר</a></div>
+    <div><h4>עקבו</h4><a href="#/">אינסטגרם</a><a href="#/">טיקטוק</a><a href="#/">פייסבוק</a></div>
+  </div>
+  <div class="cpy"><span>© 2026 מלח. כל הזכויות שמורות.</span><span>אתר לדוגמה בתיק העבודות של עידן. המותג והביקורות מומצאים, ולא מתבצעים חיובים.</span></div>
+</div></footer>
+
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="עגלת קניות" aria-hidden="true">
+  <div class="drh"><h2>העגלה שלך <span id="drc" style="font-size:17px;color:var(--mute)"></span></h2><button class="icb" type="button" id="drx" aria-label="סגירת העגלה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="fsb" id="fsb"></div>
+  <div class="items" id="items"></div>
+  <div class="drf" id="drf"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<a class="backp" href="../../">← חזרה לתיק העבודות</a>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const U=(id,w=800,h)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}${h?`&h=${h}`:''}&q=72`;
+const nis=n=>'₪'+(Math.round(n*100)/100).toLocaleString('he-IL',{maximumFractionDigits:2});
+const ARR='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+const BAG='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
+
+const CATS={all:'הכול',face:'פנים',body:'גוף',mask:'מסכות',soap:'סבונים',set:'מארזים'};
+const SKINS={all:'כל סוגי העור',dry:'יבש',oily:'שמן',sensitive:'רגיש',mixed:'מעורב'};
+const P=[
+ {id:'serum',n:'סרום מינרלים יומי',s:'סרום לחות קליל עם 21 מינרלים',c:'face',sk:['dry','oily','sensitive','mixed'],p:169,img:['1781344116880-029945a42b75','1608571423902-eed4a5ad8108'],r:4.9,rc:412,pop:1,b:'הכי נמכר',sizes:[['30 מ״ל',0],['50 מ״ל',60]],ing:['מלחי ים המלח','חומצה היאלורונית','ניאצינמיד','אלוורה'],use:'2–3 טיפות על עור נקי, בוקר וערב, לפני הקרם.',d:'סרום שקוף ומהיר-ספיגה שמחזיר לעור את הלחות שהוא מאבד במהלך היום. המינרלים מחזקים את מחסום העור, והחומצה ההיאלורונית מושכת לחות לשכבות העליונות.'},
+ {id:'cream',n:'קרם לחות מלח ים',s:'קרם יום עשיר שלא משאיר תחושה שמנונית',c:'face',sk:['dry','sensitive','mixed'],p:189,img:['1763503839418-2b45c3d7a3c3','1763503836825-97f5450d155a'],r:4.8,rc:356,pop:2,sizes:[['50 מ״ל',0],['100 מ״ל',80]],ing:['מלחי ים המלח','חמאת שיאה','סקוואלן','ויטמין E'],use:'כמות בגודל אפונה על פנים וצוואר, אחרי הסרום.',d:'קרם עשיר במרקם של קצפת, שנספג מהר ומשאיר את העור רך לאורך כל היום. מתאים גם מתחת לאיפור.'},
+ {id:'mud',n:'מסכת בוץ ים המלח',s:'ניקוי עמוק לנקבוביות, פעמיים בשבוע',c:'mask',sk:['oily','mixed'],p:129,img:['1626783416763-67a92e5e7266','1516815989420-9cb5ef0fce78'],r:4.9,rc:298,pop:3,b:'אהבת הלקוחות',sizes:[['100 מ״ל',0],['250 מ״ל',70]],ing:['בוץ ים המלח','חימר קאולין','קמומיל','שמן חוחובה'],use:'שכבה דקה על עור נקי, 10 דקות, ולשטוף במים פושרים.',d:'בוץ שחור אמיתי מחופי ים המלח, מועשר בחימר עדין. סופג שומן עודף, מנקה נקבוביות ומשאיר את העור חלק ורענן, בלי לייבש.'},
+ {id:'vitc',n:'סרום ויטמין C',s:'הבהרה ואחידות לגוון העור',c:'face',sk:['dry','oily','mixed'],p:199,was:229,img:['1781346325200-61cef7b29d76','1764694187667-f28a05a52c0e'],r:4.7,rc:187,pop:5,b:'מבצע',sizes:[['30 מ״ל',0]],ing:['ויטמין C יציב','מלחי ים המלח','חומצה פרולית','ויטמין E'],use:'בבוקר, 3 טיפות לפני קרם הגנה.',d:'סרום ויטמין C בריכוז 15% שמבהיר כתמים ומעניק לעור זוהר טבעי. הנוסחה יציבה ולא מתחמצנת בבקבוק.'},
+ {id:'night',n:'קרם לילה מחדש',s:'קרם לילה עם רטינול עדין',c:'face',sk:['dry','mixed'],p:219,img:['1763503834047-ac85c4105c0b','1768235146463-328c98e7234d'],r:4.8,rc:143,pop:6,b:'חדש',nw:1,sizes:[['50 מ״ל',0]],ing:['רטינול 0.2%','מלחי ים המלח','פפטידים','שמן ורדים'],use:'בערב על עור נקי. להתחיל פעמיים בשבוע ולהעלות בהדרגה.',d:'קרם לילה שעובד בזמן שאתם ישנים: רטינול עדין לחידוש העור, ופפטידים שתומכים בגמישות. מתאים גם למתחילים ברטינול.'},
+ {id:'oil',n:'שמן גוף ענבר',s:'שמן יבש עם ניחוח עדין של אורן',c:'body',sk:['dry','sensitive','mixed'],p:149,img:['1671493235081-5842463637cd','1608571423902-eed4a5ad8108'],r:4.8,rc:201,pop:4,sizes:[['100 מ״ל',0],['200 מ״ל',60]],ing:['שמן שקדים','שמן חוחובה','מלחי ים המלח','ויטמין E'],use:'על עור לח אחרי המקלחת, בתנועות סיבוביות.',d:'שמן יבש שנספג תוך שניות ומשאיר ברק עדין. מזין עור יבש בלי להכתים בגדים.'},
+ {id:'hand',n:'קרם ידיים מינרלי',s:'הגנה לידיים יבשות, בגודל של תיק',c:'body',sk:['dry','sensitive'],p:69,img:['1620916566398-39f1143ab7be','1608068811588-3a67006b7489'],r:4.7,rc:166,pop:7,sizes:[['75 מ״ל',0]],ing:['מלחי ים המלח','חמאת קקאו','גליצרין','אלנטואין'],use:'בכל פעם שהידיים מרגישות יבשות.',d:'קרם ידיים מרוכז שנספג מהר ולא משאיר ידיים שמנוניות. מושלם לתיק, לרכב ולשולחן העבודה.'},
+ {id:'soap',n:'סבון מלח ובוץ',s:'סבון מוצק בעבודת יד',c:'soap',sk:['oily','mixed'],p:39,img:['1607006344152-62699f97b42c','1546552768-9e3a94b38a59'],r:4.6,rc:240,pop:8,sizes:[['גוש 120 ג׳',0],['שלישייה',70]],ing:['בוץ ים המלח','שמן זית','שמן קוקוס','מלח גס'],use:'לפנים ולגוף, במקום ג׳ל רחצה.',d:'סבון מוצק מבושל בשיטה קרה, עם בוץ שמנקה לעומק ושמן זית שמשאיר את העור רך.'},
+ {id:'grape',n:'סבון אשכולית',s:'סבון מרענן עם קליפת הדרים',c:'soap',sk:['oily','mixed','dry'],p:39,img:['1674053524062-30b8ad746d4b','1546552768-9e3a94b38a59'],r:4.7,rc:118,pop:10,b:'חדש',nw:1,sizes:[['גוש 120 ג׳',0],['שלישייה',70]],ing:['שמן אשכולית','שמן זית','מלחי ים המלח'],use:'לגוף, בבוקר, להתעוררות.',d:'סבון בניחוח הדרים טרי שמעיר את החושים. מקציף יפה ולא מייבש.'},
+ {id:'eye',n:'ג׳ל עיניים מצנן',s:'מפחית נפיחות ושקיות מתחת לעיניים',c:'face',sk:['sensitive','dry','oily','mixed'],p:139,img:['1710410815589-dd83514104d0','1585945037805-5fd82c2e60b1'],r:4.6,rc:92,pop:9,sizes:[['15 מ״ל',0]],ing:['קפאין','מלחי ים המלח','חומצה היאלורונית','מלפפון'],use:'נקודה קטנה מתחת לכל עין, בבוקר ובערב, בטפיחות.',d:'ג׳ל קריר שמעיר את אזור העיניים. הקפאין מפחית נפיחות, והלחות מחליקה קמטוטים.'},
+ {id:'set',n:'מארז שגרת בוקר',s:'סרום + קרם + ג׳ל עיניים',c:'set',sk:['dry','oily','sensitive','mixed'],p:399,was:497,img:['1785581778868-79100f7fe56c','1615397349754-cfa2066a298e'],r:5.0,rc:77,pop:11,b:'חיסכון 98 ₪',sizes:[['מארז',0]],ing:['סרום מינרלים יומי','קרם לחות מלח ים','ג׳ל עיניים מצנן'],use:'סרום, ג׳ל עיניים ואז קרם. כל בוקר.',d:'שלושת המוצרים שהכי מבוקשים אצלנו, באריזת מתנה. מתאים לכל סוגי העור, ומספיק לכחודשיים.'},
+ {id:'scrub',n:'פילינג מלח לגוף',s:'קילוף עם גבישי מלח ושמנים',c:'body',sk:['dry','mixed'],p:119,img:['1612020499718-42096dd1616c','1597620151549-257fc4200e66'],r:4.8,rc:134,pop:12,sizes:[['250 ג׳',0]],ing:['מלח גס מים המלח','שמן שקדים','שמן חוחובה'],use:'פעם-פעמיים בשבוע על עור רטוב, ולשטוף.',d:'גבישי מלח אמיתיים בשמנים מזינים: מקלפים עור מת ומשאירים שכבה רכה ומבריקה.'}
+];
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const COUP={WELCOME15:{t:'p',v:15,l:'15% הנחה להזמנה ראשונה'},MELAH20:{t:'f',v:20,l:'20 ₪ הנחה'}};
+const SHIP=[{id:'home',n:'שליח עד הבית',d:'2–4 ימי עסקים',p:29},{id:'pick',n:'נקודת איסוף',d:'3–5 ימי עסקים',p:15},{id:'arad',n:'איסוף עצמי מערד',d:'כבר מחר',p:0}];
+const FREE=249;
+
+/* ---- state ---- */
+const K='melah-cart-v1';
+let S={cart:[],coupon:null,ship:'home',info:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+S.cart=(S.cart||[]).filter(i=>byId[i.id]);
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const unit=i=>byId[i.id].p+(byId[i.id].sizes[i.sz]||[0,0])[1];
+const sub=()=>S.cart.reduce((a,i)=>a+unit(i)*i.q,0);
+const cnt=()=>S.cart.reduce((a,i)=>a+i.q,0);
+const disc=()=>{const c=COUP[S.coupon];if(!c)return 0;return c.t==='p'?Math.round(sub()*c.v)/100:Math.min(c.v,sub())};
+const shipCost=()=>{const s=SHIP.find(x=>x.id===S.ship)||SHIP[0];return (sub()-disc()>=FREE&&s.p>0)?0:s.p};
+
+/* ---- toast ---- */
+let tt;function toast(h){const t=$('#toast');t.innerHTML=h;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+
+/* ---- announce ---- */
+const AN=['משלוח חינם בהזמנה מ-249 ₪','קוד WELCOME15 ל-15% הנחה בהזמנה ראשונה','מיוצר בערד, ממינרלים של ים המלח','30 יום להחזרה, גם אם נפתח'];
+$('#ann').innerHTML=[...AN,...AN,...AN,...AN].map(t=>`<span>${t}</span>`).join('');
+
+/* ---- hero ---- */
+$('#heroImg').src=U('1608571423902-eed4a5ad8108',900,1125);
+{const p=byId.serum;$('#heroTag').innerHTML=`<img src="${U(p.img[0],120,120)}" alt=""><span><b>${p.n}</b><small>${p.s}</small></span><span class="pr">${nis(p.p)}</span>`}
+$('#storyImg').src=U('1743943932415-947f79353387',1200);
+
+/* ---- filters ---- */
+let F={c:'all',sk:'all',q:'',sort:'pop'};
+function counts(){const o={};for(const k in CATS)o[k]=k==='all'?P.length:P.filter(p=>p.c===k).length;return o}
+const CN=counts();
+$('#cats').innerHTML=Object.entries(CATS).map(([k,v])=>`<button class="cat" type="button" data-c="${k}" aria-pressed="${k==='all'}">${v}<i>${CN[k]}</i></button>`).join('');
+$('#skin').insertAdjacentHTML('beforeend',Object.entries(SKINS).map(([k,v])=>`<button type="button" data-s="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('')+'<span class="rc" id="rc"></span>');
+$('#cats').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;F.c=b.dataset.c;$$('.cat').forEach(x=>x.setAttribute('aria-pressed',x===b));renderGrid()};
+$('#skin').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.sk=b.dataset.s;$$('#skin button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderGrid()};
+let qt;$('#q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{F.q=e.target.value.trim();renderGrid()},120)};
+$('#sort').onchange=e=>{F.sort=e.target.value;renderGrid()};
+const norm=s=>s.toLowerCase().replace(/[׳"״']/g,'');
+function stars(r){return '★★★★★'.slice(0,Math.round(r))+'☆☆☆☆☆'.slice(0,5-Math.round(r))}
+function card(p,i){return `<a class="pc" href="#/p/${p.id}" style="--d:${Math.min(i,8)*.05}s"><div class="pim">${p.b?`<span class="badge ${p.was?'sale':p.nw?'new':''}">${p.b}</span>`:''}<img src="${U(p.img[0],600,750)}" alt="${esc(p.n)}" loading="lazy"><img src="${U(p.img[1],600,750)}" alt="" loading="lazy"><button class="qa" type="button" data-add="${p.id}" aria-label="הוספה לעגלה: ${esc(p.n)}">${BAG}<span>הוספה לעגלה</span></button></div><div class="pinf"><div><b>${p.n}</b><small>${p.s}</small><div class="stars"><span>${stars(p.r)}</span>${p.r} (${p.rc})</div></div><div class="price">${p.was?`<s>${nis(p.was)}</s>`:''}${nis(p.p)}</div></div></a>`}
+function renderGrid(){
+  const q=norm(F.q);
+  let L=P.filter(p=>(F.c==='all'||p.c===F.c)&&(F.sk==='all'||p.sk.includes(F.sk))&&(!q||norm(p.n+' '+p.s+' '+p.ing.join(' ')+' '+CATS[p.c]).includes(q)));
+  const so={pop:(a,b)=>a.pop-b.pop,new:(a,b)=>(b.nw||0)-(a.nw||0)||a.pop-b.pop,lo:(a,b)=>a.p-b.p,hi:(a,b)=>b.p-a.p,rt:(a,b)=>b.r-a.r||b.rc-a.rc}[F.sort];
+  L.sort(so);
+  $('#rc').textContent=`${L.length} מוצרים`;
+  $('#grid').innerHTML=L.length?L.map(card).join(''):`<div class="empty"><b>לא מצאנו מוצר כזה</b>נסו מילה אחרת, או <button type="button" id="clr" style="border:0;background:none;text-decoration:underline;color:var(--ink)">נקו את הסינון</button></div>`;
+  const c=$('#clr');if(c)c.onclick=()=>{F={c:'all',sk:'all',q:'',sort:F.sort};$('#q').value='';$$('.cat').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c==='all'));$$('#skin button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s==='all'));renderGrid()};
+}
+renderGrid();
+
+/* ---- routine + bundle ---- */
+const RT=[['serum','01','ניקוי ולחות','סרום המינרלים מחזיר לחות ומכין את העור.','1617778368431-f97343a411ac'],['eye','02','אזור העיניים','ג׳ל מצנן מפחית נפיחות כבר בבוקר.','1555820585-c5ae44394b79'],['cream','03','נעילת הלחות','קרם הלחות שומר על העור רך לאורך היום.','1581182800629-7d90925ad072']];
+$('#rt').innerHTML=RT.map(([id,n,h,t,im])=>`<a class="st rv-in" href="#/p/${id}"><div class="im"><img src="${U(im,700,480)}" alt="" loading="lazy"></div><div class="bd"><span class="n">צעד ${n}</span><h3>${h}</h3><p>${t}</p><span class="lk">${byId[id].n} · ${nis(byId[id].p)} ${ARR}</span></div></a>`).join('');
+{const b=byId.set;$('#bund').innerHTML=`<div class="im"><img src="${U(b.img[0],1000,900)}" alt="${esc(b.n)}" loading="lazy"></div><div class="tx"><div class="eyb">מארז מתנה</div><h2>${b.n}</h2><p style="color:var(--ink2);margin:0">${b.d}</p><ul>${['serum','cream','eye'].map(id=>`<li><img src="${U(byId[id].img[0],120,120)}" alt="">${byId[id].n}<span class="price">${nis(byId[id].p)}</span></li>`).join('')}</ul><div class="tot"><b>${nis(b.p)}</b><s>${nis(b.was)}</s><span>חוסכים ${nis(b.was-b.p)}</span></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" data-add="set">${BAG}הוספת המארז לעגלה</button><a class="btn gh" href="#/p/set">פרטים נוספים</a></div></div>`}
+
+/* ---- cart ---- */
+function add(id,sz=0,q=1,fromEl){
+  const ex=S.cart.find(i=>i.id===id&&i.sz===sz);if(ex)ex.q=Math.min(ex.q+q,20);else S.cart.push({id,sz,q});
+  save();renderCart();
+  const c=$('#cnt');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');
+  if(fromEl&&!matchMedia('(prefers-reduced-motion: reduce)').matches)fly(fromEl,byId[id].img[0]);
+  toast(`${BAG}<span>${esc(byId[id].n)} נוסף לעגלה</span>`);
+}
+function fly(el,img){const r=el.getBoundingClientRect(),t=$('#cbtn').getBoundingClientRect();const f=document.createElement('img');f.className='fly';f.src=U(img,120,150);f.alt='';
+  f.style.left=(r.left+r.width/2-32)+'px';f.style.top=(r.top+r.height/2-40)+'px';document.body.appendChild(f);
+  f.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${t.left+t.width/2-(r.left+r.width/2)}px,${t.top+t.height/2-(r.top+r.height/2)}px) scale(.2)`,opacity:.3}],{duration:750,easing:'cubic-bezier(.6,-0.2,.7,.4)'}).onfinish=()=>f.remove()}
+function setQ(idx,q){if(q<=0)S.cart.splice(idx,1);else S.cart[idx].q=Math.min(q,20);save();renderCart();if(route().v==='co')renderCo()}
+function renderCart(){
+  const n=cnt(),st=sub();const c=$('#cnt');c.textContent=n;c.classList.toggle('on',n>0);
+  $('#cbtn').setAttribute('aria-label',`עגלת קניות, ${n} פריטים`);
+  $('#drc').textContent=n?`(${n})`:'';
+  const left=FREE-(st-disc());
+  $('#fsb').innerHTML=n?(left>0?`עוד <b>${nis(left)}</b> ומקבלים משלוח חינם`:'<b>מגיע לכם משלוח חינם!</b>')+`<i><b style="width:${Math.min(100,(st-disc())/FREE*100)}%"></b></i>`:'';
+  $('#fsb').style.display=n?'':'none';
+  $('#items').innerHTML=n?S.cart.map((i,k)=>{const p=byId[i.id];return `<div class="it"><img src="${U(p.img[0],160,200)}" alt=""><div><b>${p.n}</b><small>${p.sizes[i.sz][0]}</small><div class="qty"><button type="button" data-q="${k}" data-d="-1" aria-label="הפחתה">−</button><output>${i.q}</output><button type="button" data-q="${k}" data-d="1" aria-label="הוספה">+</button></div></div><div class="r"><span class="price">${nis(unit(i)*i.q)}</span><button class="rm" type="button" data-rm="${k}">הסרה</button></div></div>`}).join(''):`<div class="dre"><b>העגלה ריקה</b>הגיע הזמן לפנק את העור.<br><br><button class="btn" type="button" id="dshop">למוצרים</button></div>`;
+  $('#drf').innerHTML=n?`<div class="ln"><span>סכום ביניים</span><span>${nis(st)}</span></div>${disc()?`<div class="ln" style="color:var(--olive)"><span>הנחה (${S.coupon})</span><span>−${nis(disc())}</span></div>`:''}<div class="ln tt"><span>סה״כ</span><span>${nis(st-disc())}</span></div><a class="btn" href="#/checkout" id="gco">לתשלום ${ARR}</a><p class="note">משלוח וקוד הנחה בשלב הבא</p>`:'';
+  $('#drf').style.display=n?'':'none';
+  const ds=$('#dshop');if(ds)ds.onclick=()=>{closeCart();go('shop')};
+}
+$('#items').onclick=e=>{const b=e.target.closest('[data-q]');if(b){const k=+b.dataset.q;setQ(k,S.cart[k].q+ +b.dataset.d);return}const r=e.target.closest('[data-rm]');if(r)setQ(+r.dataset.rm,0)};
+$('#drf').onclick=e=>{if(e.target.closest('#gco'))closeCart()};
+let lastF;
+function openCart(){lastF=document.activeElement;$('#dr').classList.add('on');$('#ov').classList.add('on');$('#dr').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>$('#drx').focus(),100)}
+function closeCart(){$('#dr').classList.remove('on');$('#ov').classList.remove('on');$('#dr').setAttribute('aria-hidden','true');document.body.style.overflow='';lastF&&lastF.focus&&lastF.focus()}
+$('#cbtn').onclick=openCart;$('#drx').onclick=closeCart;$('#ov').onclick=closeCart;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#dr').classList.contains('on'))closeCart()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){e.preventDefault();e.stopPropagation();add(a.dataset.add,0,1,a)}},true);
+renderCart();
+
+/* ---- product page ---- */
+function renderProd(id){
+  const p=byId[id];if(!p){location.hash='#/';return}
+  let sz=0,q=1,im=0;
+  const imgs=[...p.img];
+  const rel=P.filter(x=>x.id!==p.id&&(x.c===p.c||x.sk.some(s=>p.sk.includes(s)))).sort((a,b)=>a.pop-b.pop).slice(0,4);
+  const RV=[['מיכל ר.','עור יבש',5,'מרגישים הבדל מהשבוע הראשון','העור שלי הפסיק להימתח אחרי המקלחת. נספג מהר ולא משאיר שכבה.'],['יעל ב.','עור רגיש',5,'לא גרם לי לשום אדמומיות','בדרך כלל כל מוצר חדש מגרה לי את העור. כאן ממש לא.'],['אורית מ.','עור מעורב',4,'טוב מאוד, הייתי שמחה לגודל גדול יותר','המוצר מצוין, נגמר לי מהר כי אני משתמשת פעמיים ביום.']];
+  $('#v-prod').innerHTML=`<nav class="crumbs" aria-label="מיקום"><a href="#/">חנות</a><span>/</span><a href="#/" data-cat="${p.c}">${CATS[p.c]}</a><span>/</span><span>${p.n}</span></nav>
+  <div class="pp"><div class="gal"><div class="thumbs" role="group" aria-label="תמונות המוצר">${imgs.map((g,k)=>`<button type="button" data-im="${k}" aria-pressed="${k===0}" aria-label="תמונה ${k+1}"><img src="${U(g,160,200)}" alt=""></button>`).join('')}</div><div class="main" id="mainIm"><img src="${U(imgs[0],1000,1250)}" alt="${esc(p.n)}"></div></div>
+  <div class="pd"><div class="eyb">${CATS[p.c]}</div><h1>${p.n}</h1><p class="sub">${p.s}</p><div class="stars"><span>${stars(p.r)}</span>${p.r} · <a href="#prv">${p.rc} ביקורות</a></div>
+  <div class="bigp"><span id="pp">${nis(p.p)}</span>${p.was?`<s>${nis(p.was)}</s>`:''}</div>
+  ${p.sizes.length>1?`<p class="lb">גודל <span id="szl">${p.sizes[0][0]}</span></p><div class="sizes" role="group" aria-label="גודל">${p.sizes.map((s,k)=>`<button type="button" data-sz="${k}" aria-pressed="${k===0}">${s[0]}<small>${nis(p.p+s[1])}</small></button>`).join('')}</div>`:''}
+  <div class="buy"><div class="qty"><button type="button" id="qm" aria-label="הפחתה">−</button><output id="qv" aria-live="polite">1</output><button type="button" id="qp" aria-label="הוספה">+</button></div><button class="btn" type="button" id="addp">${BAG}הוספה לעגלה · <span id="tp">${nis(p.p)}</span></button></div>
+  <div class="ship"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>הזמנה עד 14:00 יוצאת היום. משלוח חינם מ-249 ₪.</span></div>
+  <div class="acc"><details open><summary>על המוצר</summary><div class="in">${p.d}<br><br><b>מתאים ל:</b> ${p.sk.map(s=>SKINS[s]).join(', ')}</div></details><details><summary>מרכיבים עיקריים</summary><div class="in"><div class="ings">${p.ing.map(i=>`<span>${i}</span>`).join('')}</div></div></details><details><summary>איך משתמשים</summary><div class="in">${p.use}</div></details><details><summary>משלוחים והחזרות</summary><div class="in"><ul><li>שליח עד הבית: 2–4 ימי עסקים, 29 ₪ (חינם מ-249 ₪)</li><li>נקודת איסוף: 15 ₪</li><li>30 יום להחזרה, גם אם המוצר נפתח</li></ul></div></details></div></div></div>
+  <section class="prv" id="prv" aria-label="ביקורות"><div class="sum"><b>${p.r}</b><div class="stars" style="font-size:16px;margin:8px 0 4px"><span>${stars(p.r)}</span></div><small style="color:var(--mute)">${p.rc} ביקורות</small>${[[5,82],[4,13],[3,4],[2,1],[1,0]].map(([s,v])=>`<div class="row">${s}★<i><b style="width:${v}%"></b></i>${v}%</div>`).join('')}</div><ul>${RV.map(r=>`<li><div class="h"><span><span style="color:var(--clay)">${stars(r[2])}</span> · ${r[0]} · ${r[1]}</span><span>רכישה מאומתת</span></div><b>${r[3]}</b><p>${r[4]}</p></li>`).join('')}</ul></section>
+  <section style="padding-bottom:40px"><div class="sh"><div><h2 style="font-size:clamp(28px,3vw,40px)">אולי יתאים לך גם</h2></div></div><div class="grid">${rel.map(card).join('')}</div></section>`;
+  const upd=()=>{const u=p.p+p.sizes[sz][1];$('#pp').textContent=nis(u);$('#tp').textContent=nis(u*q);$('#qv').textContent=q;const l=$('#szl');if(l)l.textContent=p.sizes[sz][0]};
+  $$('#v-prod [data-sz]').forEach(b=>b.onclick=()=>{sz=+b.dataset.sz;$$('#v-prod [data-sz]').forEach(x=>x.setAttribute('aria-pressed',x===b));upd()});
+  $('#qm').onclick=()=>{q=Math.max(1,q-1);upd()};$('#qp').onclick=()=>{q=Math.min(20,q+1);upd()};
+  $('#addp').onclick=e=>{add(p.id,sz,q,$('#mainIm'));};
+  $$('#v-prod [data-im]').forEach(b=>b.onclick=()=>{im=+b.dataset.im;const m=$('#mainIm img');m.style.opacity=0;setTimeout(()=>{m.src=U(imgs[im],1000,1250);m.style.opacity=1},180);$$('#v-prod [data-im]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  const mi=$('#mainIm');mi.onclick=()=>mi.classList.toggle('zm');mi.onmousemove=e=>{if(!mi.classList.contains('zm'))return;const r=mi.getBoundingClientRect();mi.querySelector('img').style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`};
+  mi.onmouseleave=()=>mi.classList.remove('zm');
+  document.title=`${p.n} · מֶלַח`;
+}
+
+/* ---- checkout ---- */
+let step=1;
+function renderCo(){
+  const n=cnt();
+  if(!n){$('#v-co').innerHTML=`<div class="done"><h1>העגלה ריקה</h1><p>אין עדיין מה לשלם עליו.</p><a class="btn" href="#/">חזרה לחנות</a></div>`;return}
+  const st=sub(),d=disc(),sh=shipCost(),tot=st-d+sh,I=S.info||{};
+  const steps=['פרטים','משלוח','תשלום'].map((t,k)=>`<span class="${k+1===step?'on':k+1<step?'dn':''}"><i>${k+1<step?'✓':k+1}</i>${t}</span>`).join('');
+  let body='';
+  if(step===1)body=`<fieldset><legend>פרטים אישיים</legend><div class="fr"><div class="fd" data-f="fn"><label for="fn">שם פרטי</label><input id="fn" autocomplete="given-name" value="${esc(I.fn)}"><span class="er">צריך שם פרטי</span></div><div class="fd" data-f="ln"><label for="ln">שם משפחה</label><input id="ln" autocomplete="family-name" value="${esc(I.ln)}"><span class="er">צריך שם משפחה</span></div></div><div class="fr"><div class="fd" data-f="em"><label for="em">אימייל</label><input id="em" type="email" dir="ltr" autocomplete="email" value="${esc(I.em)}"><span class="er">כתובת אימייל לא תקינה</span></div><div class="fd" data-f="ph"><label for="ph">טלפון נייד</label><input id="ph" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="050-1234567" value="${esc(I.ph)}"><span class="er">מספר נייד ישראלי, למשל 050-1234567</span></div></div></fieldset><fieldset><legend>כתובת למשלוח</legend><div class="fr"><div class="fd" data-f="ct"><label for="ct">עיר</label><input id="ct" autocomplete="address-level2" value="${esc(I.ct)}"><span class="er">צריך עיר</span></div><div class="fd" data-f="ad"><label for="ad">רחוב ומספר</label><input id="ad" autocomplete="street-address" value="${esc(I.ad)}"><span class="er">צריך רחוב ומספר בית</span></div></div></fieldset>`;
+  if(step===2)body=`<fieldset><legend>איך לשלוח?</legend>${SHIP.map(s=>{const free=s.p>0&&st-d>=FREE;return `<label class="opt"><input type="radio" name="sh" value="${s.id}" ${S.ship===s.id?'checked':''}><span><b>${s.n}</b><small>${s.d}</small></span><span class="pr">${s.p===0?'חינם':free?`<s style="color:var(--mute);font-weight:400">${nis(s.p)}</s> חינם`:nis(s.p)}</span></label>`}).join('')}</fieldset><p style="color:var(--ink2);font-size:14.5px">נשלח אל: <b>${esc(I.fn)} ${esc(I.ln)}</b>, ${esc(I.ad)}, ${esc(I.ct)} · <button type="button" class="back" id="ed1" style="border:0;background:none;text-decoration:underline;padding:0">שינוי</button></p>`;
+  if(step===3)body=`<fieldset><legend>אמצעי תשלום</legend><div class="demo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span><b>זה אתר לדוגמה.</b> אין כאן תשלום אמיתי ולא צריך להקליד פרטי אשראי. באתר אמיתי מחברים כאן סליקה מאובטחת (למשל כרטיס אשראי, ביט או Apple Pay).</span></div>${[['card','כרטיס אשראי','ויזה, מאסטרקארד, אמריקן אקספרס'],['bit','ביט','אישור באפליקציה'],['apple','Apple Pay','בלחיצה אחת']].map((m,k)=>`<label class="opt"><input type="radio" name="pm" value="${m[0]}" ${k===0?'checked':''}><span><b>${m[1]}</b><small>${m[2]}</small></span></label>`).join('')}</fieldset>`;
+  $('#v-co').innerHTML=`<div class="co"><div><nav class="crumbs" aria-label="מיקום"><a href="#/">חנות</a><span>/</span><span>תשלום</span></nav><h1>סיום הזמנה</h1><div class="steps" aria-label="שלבים">${steps}</div><form id="cof" novalidate>${body}<div class="coact"><button class="btn" type="submit">${step===3?`תשלום ${nis(tot)}`:'המשך'} ${ARR}</button>${step>1?'<button class="back" type="button" id="cob">חזרה</button>':'<a class="back" href="#/" style="color:var(--ink2)">המשך קניות</a>'}</div></form></div>
+  <aside class="sumc" aria-label="סיכום הזמנה"><h3>סיכום ההזמנה</h3>${S.cart.map(i=>{const p=byId[i.id];return `<div class="si"><span class="im"><img src="${U(p.img[0],120,140)}" alt=""><i>${i.q}</i></span><span><b>${p.n}</b><small>${p.sizes[i.sz][0]}</small></span><span class="price" style="font-size:16px">${nis(unit(i)*i.q)}</span></div>`}).join('')}
+  <form class="cpn" id="cpf"><label class="sr" for="cpi">קוד קופון</label><input id="cpi" placeholder="קוד קופון" value="${esc(S.coupon||'')}" autocomplete="off"><button type="submit">${S.coupon?'הסרה':'הפעלה'}</button></form><p class="cmsg" id="cmsg"></p>${S.coupon?'':'<p class="hint">לניסיון: <code>WELCOME15</code></p>'}
+  <div class="ln"><span>סכום ביניים</span><span>${nis(st)}</span></div>${d?`<div class="ln" style="color:var(--olive)"><span>${COUP[S.coupon].l}</span><span>−${nis(d)}</span></div>`:''}<div class="ln"><span>משלוח</span><span>${step<2?'בשלב הבא':sh===0?'חינם':nis(sh)}</span></div><div class="ln tt"><span>לתשלום</span><span>${nis(tot)}</span></div></aside></div>`;
+  if(S.coupon){const m=$('#cmsg');m.className='cmsg ok';m.textContent='✓ '+COUP[S.coupon].l+' הופעלה'}
+  $('#cpf').onsubmit=e=>{e.preventDefault();if(S.coupon){S.coupon=null;save();renderCart();renderCo();return}const v=$('#cpi').value.trim().toUpperCase();if(COUP[v]){S.coupon=v;save();renderCart();renderCo()}else{const m=$('#cmsg');m.className='cmsg no';m.textContent=v?'הקוד לא קיים או שפג תוקפו':'כתבו קוד קופון'}};
+  const cb=$('#cob');if(cb)cb.onclick=()=>{step--;renderCo();scrollTo({top:0})};
+  const e1=$('#ed1');if(e1)e1.onclick=()=>{step=1;renderCo()};
+  $('#cof').addEventListener('input',e=>{if(step===1&&e.target.id){S.info={...(S.info||{}),[e.target.id]:e.target.value};save()}});
+  $$('input[name=sh]').forEach(r=>r.onchange=()=>{S.ship=r.value;save();renderCo()});
+  $('#cof').onsubmit=e=>{e.preventDefault();
+    if(step===1){const v={fn:$('#fn').value.trim(),ln:$('#ln').value.trim(),em:$('#em').value.trim(),ph:$('#ph').value.trim(),ct:$('#ct').value.trim(),ad:$('#ad').value.trim()};
+      const ok={fn:v.fn.length>1,ln:v.ln.length>1,em:/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.em),ph:/^(?:\+972|0)5\d{8}$/.test(v.ph.replace(/[\s-]/g,'')),ct:v.ct.length>1,ad:/\d/.test(v.ad)&&v.ad.length>3};
+      let first=null;for(const k in ok){const f=$(`[data-f=${k}]`);f.classList.toggle('bad',!ok[k]);if(!ok[k]&&!first)first=$('#'+k)}
+      S.info=v;save();if(first){first.focus();return}
+      step=2;renderCo();scrollTo({top:0,behavior:'smooth'});return}
+    if(step===2){step=3;renderCo();scrollTo({top:0,behavior:'smooth'});return}
+    const ord={no:'ML-'+String(Date.now()).slice(-6),items:S.cart.map(i=>({...i})),st,d,sh,tot,ship:S.ship,name:S.info.fn,em:S.info.em,when:Date.now()};
+    try{localStorage.setItem('melah-last-order',JSON.stringify(ord))}catch(e){}
+    S.cart=[];S.coupon=null;step=1;save();renderCart();location.hash='#/done';};
+}
+function renderDone(){
+  let o=null;try{o=JSON.parse(localStorage.getItem('melah-last-order'))}catch(e){}
+  if(!o){location.hash='#/';return}
+  const s=SHIP.find(x=>x.id===o.ship)||SHIP[0];
+  $('#v-done').innerHTML=`<div class="done"><svg class="chk" viewBox="0 0 100 100" fill="none" stroke="var(--olive)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path d="M31 52l13 13 26-28"/></svg><h1>תודה, ${esc(o.name)}! ההזמנה התקבלה.</h1><p>אישור נשלח ל-<span class="ltr">${esc(o.em)}</span>. מספר ההזמנה: <b class="ltr">${o.no}</b></p>
+  <div class="ordc"><div class="tl"><div class="on"><i>✓</i>התקבלה</div><div><i>2</i>באריזה</div><div><i>3</i>בדרך</div><div><i>4</i>אצלך</div></div><p style="text-align:center;font-size:14.5px;color:var(--mute);margin:12px 0 18px">${s.n} · ${s.d}</p>${o.items.map(i=>{const p=byId[i.id];return `<div class="si"><span class="im"><img src="${U(p.img[0],120,140)}" alt=""><i>${i.q}</i></span><span><b>${p.n}</b><small>${p.sizes[i.sz][0]}</small></span><span>${nis((p.p+p.sizes[i.sz][1])*i.q)}</span></div>`}).join('')}<div style="height:12px"></div>${o.d?`<div class="ln" style="color:var(--olive)"><span>הנחה</span><span>−${nis(o.d)}</span></div>`:''}<div class="ln"><span>משלוח</span><span>${o.sh?nis(o.sh):'חינם'}</span></div><div class="ln tt"><span>שולם</span><span>${nis(o.tot)}</span></div></div>
+  <p style="font-size:13.5px;color:var(--mute)">זו הזמנה לדוגמה. לא בוצע חיוב ולא יישלח מוצר.</p><a class="btn" href="#/">חזרה לחנות</a></div>`;
+}
+
+/* ---- router ---- */
+function route(){const h=location.hash.replace(/^#\/?/,'');if(h.startsWith('p/'))return{v:'prod',id:h.slice(2)};if(h==='checkout')return{v:'co'};if(h==='done')return{v:'done'};return{v:'home'}}
+let pending=null;
+function go(id){if(route().v!=='home'){pending=id;location.hash='#/';}else{const el=document.getElementById(id);el&&el.scrollIntoView({behavior:'smooth'})}}
+function onRoute(){
+  const r=route();
+  $$('.view').forEach(v=>v.classList.remove('on'));
+  const v=$('#v-'+r.v);v.classList.add('on');
+  if(r.v==='prod')renderProd(r.id);
+  else{document.title='מֶלַח · טיפוח ממינרלים של ים המלח'}
+  if(r.v==='co'){step=1;renderCo()}
+  if(r.v==='done')renderDone();
+  if(r.v==='home'){reveal();if(pending){const id=pending;pending=null;requestAnimationFrame(()=>{const el=document.getElementById(id);el&&el.scrollIntoView({behavior:'instant'in document.documentElement.style?'instant':'auto'})});return}}
+  if(r.v!=='home'||!location.hash.startsWith('#shop'))scrollTo({top:0});
+}
+addEventListener('hashchange',onRoute);
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return}
+  const c=e.target.closest('[data-cat]');if(c){e.preventDefault();F.c=c.dataset.cat;$$('.cat').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===F.c));renderGrid();go('shop')}
+});
+$('#sbtn').onclick=()=>{go('shop');setTimeout(()=>$('#q').focus({preventScroll:true}),route().v==='home'?500:100)};
+$('#nf').onsubmit=e=>{e.preventDefault();const em=$('#nfe');if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())){em.focus();toast('כתובת אימייל לא תקינה');return}toast('נרשמת! הקוד שלך: <b style="direction:ltr">WELCOME15</b>');em.value=''};
+
+/* ---- scroll fx ---- */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+function reveal(){$$('.rv-in:not(.on)').forEach(el=>io.observe(el))}
+const fio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;fio.unobserve(x.target);const el=x.target,to=+el.dataset.n,t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.6});
+$$('[data-n]').forEach(el=>fio.observe(el));
+const hdr=$('#hdr'),simg=$('#storyImg');
+addEventListener('scroll',()=>{hdr.classList.toggle('sc',scrollY>10);
+  if(route().v==='home'){const r=simg.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){simg.style.transform=`translateY(${-(1-(r.top+r.height)/(innerHeight+r.height))*13}%)`}}},{passive:true});
+onRoute();
+})();
+</script>
+</body>
+</html>
