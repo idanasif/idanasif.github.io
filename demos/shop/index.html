@@ -606,7 +606,7 @@ function startSalt(){if(saltStarted)return;saltStarted=true;
   const cv=$('#salt'),cx=cv.getContext('2d');let W,H,dpr,pts=[],mx=-9999,my=-9999,vis=true,raf=null;
   const build=()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
     const o=document.createElement('canvas'),ox=o.getContext('2d');o.width=W;o.height=H;
-    const fs=Math.min(W*.42,H*.6);ox.fillStyle='#fff';ox.textAlign='center';ox.textBaseline='middle';ox.font=`900 ${fs}px "Frank Ruhl Libre", Georgia, serif`;ox.direction='rtl';
+    const fs=Math.min(W*(W<700?.62:.42),H*.6);ox.fillStyle='#fff';ox.textAlign='center';ox.textBaseline='middle';ox.font=`900 ${fs}px "Frank Ruhl Libre", Georgia, serif`;ox.direction='rtl';
     ox.fillText('מֶלַח',W/2,H*.46);
     const d=ox.getImageData(0,0,W,H).data,step=W<700?4:5,old=pts;pts=[];
     for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){if(d[(y*W+x)*4+3]>128){const q=old[pts.length];pts.push({hx:x+(Math.random()-.5)*step*1.2,hy:y+(Math.random()-.5)*step*1.2,x:q?q.x:Math.random()*W,y:q?q.y:H+Math.random()*H*.5,vx:0,vy:0,s:Math.random()<.08?Math.random()*2+2.2:Math.random()*1.5+.7,a:Math.random()*.55+.45})}}
