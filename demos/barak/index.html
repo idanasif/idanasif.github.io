@@ -2,6 +2,9 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>if(/[?&]preview/.test(location.search))document.documentElement.classList.add("pv")</script>
+<style>.pv .backp,.pv #cur,.pv .cur,.pv #ld,.pv .grain,.pv .cursor,.pv #cursor{display:none!important}.pv,.pv body{scrollbar-width:none}.pv ::-webkit-scrollbar{display:none}</style>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ברק שירותי חשמל</title>
 <meta name="claude:search" content="אתר דמו לחשמלאי בדוי בשם ברק: פתיח כהה עם ברקים חשמליים חיים, רשימת שירותים, תהליך עבודה עם חוט שנמתח בגלילה ומחשבון הצעת מחיר חי. עיצוב נקי בשחור, לבן וכחול חשמלי. electrician website demo, tradesman site, quote calculator.">
@@ -245,6 +248,7 @@ footer p{font-size:clamp(20px,2vw,26px);font-weight:300;margin:0 0 24px;max-widt
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>if(document.documentElement.classList.contains("pv"))window.Lenis=undefined</script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];

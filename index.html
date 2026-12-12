@@ -39,6 +39,21 @@ button{cursor:pointer}
 .ghost:hover{background-size:100% 1px}
 .grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* live previews */
+.pic .frw{position:absolute;inset:0;opacity:0;transition:opacity .6s var(--ease);z-index:1;pointer-events:none;overflow:hidden}
+.pic .frw.on{opacity:1}
+.pic .frw iframe{position:absolute;top:0;right:0;border:0;transform-origin:top right;background:#fff;pointer-events:none}
+.pic .lng{position:absolute!important;inset:0 0 auto 0;width:100%!important;height:auto!important;object-fit:initial!important;opacity:0;z-index:1;transform:none!important;transition:opacity .5s}
+.card.act .pic .lng{opacity:1}
+.card .pic::after{z-index:2}.card.act .pic::after{opacity:1;background:linear-gradient(to top,rgba(9,9,11,.97) 0,rgba(9,9,11,.75) 22%,transparent 50%)}
+.pic .spin{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:var(--y);z-index:2;opacity:0;animation:spn .8s linear infinite;pointer-events:none;transition:opacity .3s}
+.card.ld .pic .spin{opacity:1}
+@keyframes spn{to{transform:rotate(360deg)}}
+.pvh{position:absolute;top:18px;inset-inline-end:18px;z-index:2;font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(9,9,11,.6);backdrop-filter:blur(10px);color:#cfcbd8;transition:opacity .4s}
+.card.act .pvh{opacity:0}
+.card .pic::after{transition:opacity .5s}
+@media(max-width:760px){.card .pic.isfr{aspect-ratio:9/15}.card .pic.isfr>img:first-child{object-position:top}}
 </style>
 </head>
 <body>
@@ -151,7 +166,7 @@ button{cursor:pointer}
 .arrow svg{width:22px;height:22px}
 .card:hover .arrow{transform:none;opacity:1}
 .card .hit{position:absolute;inset:0;z-index:3;border:0;background:transparent}
-@media(max-width:760px){.panel{grid-template-columns:1fr}.panel .card:first-child .pic,.card .pic{aspect-ratio:4/5}.arrow{opacity:1;transform:none;width:48px;height:48px}}
+@media(max-width:760px){.panel{grid-template-columns:1fr}.panel .card:first-child .pic,.card .pic{aspect-ratio:16/10}.card .pic img,.card .pic video{transform:none!important}.card .pic::after{display:none}.card .meta{position:relative;padding:18px 20px 20px;align-items:center}.card h3{font-size:28px}.card p{font-size:15px;margin-top:6px}.arrow{opacity:1;transform:none;width:48px;height:48px;flex:none}}
 </style>
 <section class="work" id="work"><div class="wrap">
   <div class="wh">
@@ -264,16 +279,16 @@ const ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const CATS=[['web','אתרים לעסקים'],['sys','מערכות'],['vid','אנימציה']];
 const P={
  web:[
-  {t:'POPO KIDS',d:'אתר מותג אמיתי, 32 עמודים, באוויר.',img:'img/w-popo.webp',tag:'באוויר',live:1,url:'https://www.popo-kids.com',hd:'img/popo-long.webp',pts:['32 עמודים, כל אחד בנוי להופיע בגוגל','סצנות וידאו במסך מלא, נגיש לפי החוק','מחובר ל־Analytics, לפיקסלים ולחנות'],gal:['img/pk-animals.webp','img/pk-meet.webp']},
-  {t:'מלח',d:'חנות לדוגמה למותג קוסמטיקה מים המלח.',img:'img/w-shop.webp',tag:'חנות לדוגמה',url:'demos/shop/',pts:['הכותרת עשויה מגרגרי מלח שזזים עם העכבר','לוחצים על מינרל ורואים אילו מוצרים מכילים אותו','עגלה, קוד קופון וקופה עד אישור הזמנה'],gal:['img/shop-col.webp','img/shop-per.webp']},
-  {t:'זעתר',d:'אתר למסעדה עם הזמנת שולחן.',img:'img/w-zaatar.webp',tag:'אתר לדוגמה',url:'demos/zaatar/',pts:['צילומי אוכל ותפריט שנגלל לרוחב','הזמנת שולחן עם כרטיס חי','כפתור הזמנה קבוע בטלפון']},
-  {t:'ברק',d:'אתר לחשמלאי עם מחשבון מחיר.',img:'img/w-barak.webp',tag:'אתר לדוגמה',url:'demos/barak/',pts:['ברקים חיים שמגיבים לעכבר','מחשבון שמראה מחיר מיד','"התקשרו עכשיו" בכל מסך']},
-  {t:'נועה',d:'דף נחיתה למאמנת כושר.',img:'img/w-fit.webp',tag:'אתר לדוגמה',url:'demos/fit/',pts:['טלפון עם אימון שרץ בזמן אמת','שאלון של שלוש שאלות במקום טופס ארוך','מחיר ושאלות נפוצות במקום אחד']}
+  {t:'POPO KIDS',d:'אתר מותג אמיתי, 32 עמודים, באוויר.',img:'img/w-popo.webp',tag:'באוויר',live:1,url:'https://www.popo-kids.com',hd:'img/popo-long.webp',lg:'img/popo-long.webp',pts:['32 עמודים, כל אחד בנוי להופיע בגוגל','סצנות וידאו במסך מלא, נגיש לפי החוק','מחובר ל־Analytics, לפיקסלים ולחנות'],gal:['img/pk-animals.webp','img/pk-meet.webp']},
+  {t:'מלח',d:'חנות לדוגמה למותג קוסמטיקה מים המלח.',img:'img/w-shop.webp',tag:'חנות לדוגמה',url:'demos/shop/',fr:'demos/shop/',pts:['הכותרת עשויה מגרגרי מלח שזזים עם העכבר','לוחצים על מינרל ורואים אילו מוצרים מכילים אותו','עגלה, קוד קופון וקופה עד אישור הזמנה'],gal:['img/shop-col.webp','img/shop-per.webp']},
+  {t:'זעתר',d:'אתר למסעדה עם הזמנת שולחן.',img:'img/w-zaatar.webp',tag:'אתר לדוגמה',url:'demos/zaatar/',fr:'demos/zaatar/',pts:['צילומי אוכל ותפריט שנגלל לרוחב','הזמנת שולחן עם כרטיס חי','כפתור הזמנה קבוע בטלפון']},
+  {t:'ברק',d:'אתר לחשמלאי עם מחשבון מחיר.',img:'img/w-barak.webp',tag:'אתר לדוגמה',url:'demos/barak/',fr:'demos/barak/',pts:['ברקים חיים שמגיבים לעכבר','מחשבון שמראה מחיר מיד','"התקשרו עכשיו" בכל מסך']},
+  {t:'נועה',d:'דף נחיתה למאמנת כושר.',img:'img/w-fit.webp',tag:'אתר לדוגמה',url:'demos/fit/',fr:'demos/fit/',pts:['טלפון עם אימון שרץ בזמן אמת','שאלון של שלוש שאלות במקום טופס ארוך','מחיר ושאלות נפוצות במקום אחד']}
  ],
  sys:[
-  {t:'בזמן · מערכת תורים',d:'תורים לקליניקות ושולחנות למסעדות. אפשר לנסות עכשיו.',img:'img/w-booking.webp',tag:'הדגמה חיה',live:1,url:'demos/booking/',pts:['רק שעות שבאמת פנויות','השעה ננעלת ללקוח, בלי תורים כפולים','יומן לבעל העסק בזמן אמת']},
+  {t:'בזמן · מערכת תורים',d:'תורים לקליניקות ושולחנות למסעדות. אפשר לנסות עכשיו.',img:'img/w-booking.webp',tag:'הדגמה חיה',live:1,url:'demos/booking/',fr:'demos/booking/',pts:['רק שעות שבאמת פנויות','השעה ננעלת ללקוח, בלי תורים כפולים','יומן לבעל העסק בזמן אמת']},
   {t:'דשבורד ובוט',d:'כל המספרים במסך אחד, ובוט שבודק את האתר לבד.',img:'img/proof-dash.webp',tag:'בשימוש',pts:['צפיות ועוקבים מכל הפלטפורמות','עלות הקמפיינים מול התוצאות','בוט שבודק את האתר כל 3 שעות'],gal:['img/proof-score.webp','img/proof-paid.webp'],note:'פרטים מזהים הוסתרו.'},
-  {t:'FixByYourself',d:'מצלמים תקלה בבית ומקבלים הסבר.',img:'img/fix-site.webp',tag:'בבדיקות',url:'https://claude.ai/artifact/FMfHdxi8vwdyJM2iDN7nTX',pts:['מצלמים ומקבלים מדריך','שלבים פשוטים עם רשימת כלים','אזהרה כשצריך איש מקצוע']}
+  {t:'FixByYourself',d:'מצלמים תקלה בבית ומקבלים הסבר.',img:'img/fix-site.webp',tag:'בבדיקות',url:'https://claude.ai/artifact/FMfHdxi8vwdyJM2iDN7nTX',lg:'img/fix-long.webp',pts:['מצלמים ומקבלים מדריך','שלבים פשוטים עם רשימת כלים','אזהרה כשצריך איש מקצוע']}
  ],
  vid:[
   {t:'POPO · סדרת אנימציה',d:'דמויות, תסריט, קול ומוזיקה. מעל 100 אלף צפיות.',img:'img/reel-poster.webp',vid:'img/reel.mp4',tag:'ביוטיוב',live:1,url:'https://www.youtube.com/@popo-kids12',pts:['דמויות קבועות וסגנון אחיד','תסריט, קריינות ומוזיקה לכל פרק','מעל 100 אלף צפיות בכל הפלטפורמות']},
@@ -286,15 +301,42 @@ const tabs=$('#tabs'),ind=$('#ind'),panel=$('#panel');
 tabs.insertAdjacentHTML('beforeend',CATS.map(([id,n])=>`<button role="tab" type="button" data-c="${id}" aria-selected="${id===cur}">${n}</button>`).join(''));
 function moveInd(){const b=tabs.querySelector('[aria-selected=true]');ind.style.left=b.offsetLeft+'px';ind.style.width=b.offsetWidth+'px'}
 function tilt(){if(!matchMedia('(hover:hover)').matches||RM)return;$$('.card').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(1200px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`};c.onpointerleave=()=>{c.style.transform=''}})}
+
+/* ===== live previews: real site scrolls inside the card ===== */
+const MOB=matchMedia('(max-width:760px)').matches||matchMedia('(hover:none)').matches;
+let pvCur=null;
+function stopPv(c){if(!c)return;c.classList.remove('act','ld');cancelAnimationFrame(c._raf);c._raf=null;const w=c.querySelector('.frw');if(w){w.classList.remove('on');const f=w.querySelector('iframe');if(f){try{f.contentWindow.scrollTo(0,0)}catch(e){}if(MOB)setTimeout(()=>{if(!c.classList.contains('act'))w.innerHTML=''},700)}}const l=c.querySelector('.lng');if(l)l.style.transform=''}
+function runScroll(c,getY,setY,max){let last=performance.now(),y=getY(),wait=0;const sp=MOB?110:520;
+  const step=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;const M=max();
+    if(wait>0){wait-=dt;if(wait<=0&&y>=M-2){y=0;setY(0)}}
+    else{y=Math.min(M,y+sp*dt);setY(y);if(y>=M-1)wait=1.4}
+    c._raf=requestAnimationFrame(step)};c._raf=requestAnimationFrame(step)}
+function startPv(c){if(RM)return;if(pvCur&&pvCur!==c)stopPv(pvCur);pvCur=c;c.classList.add('act');
+  const pic=c.querySelector('.pic'),w=c.querySelector('.frw'),l=c.querySelector('.lng');
+  if(l){const go=()=>{const s=pic.clientWidth/l.naturalWidth;runScroll(c,()=>0,y=>{l.style.transform=`translateY(${-y*s}px)`},()=>Math.max(0,l.naturalHeight-pic.clientHeight/s))};l.complete&&l.naturalWidth?go():l.onload=go;return}
+  if(!w)return;
+  const VW=MOB?390:1440,sc=pic.clientWidth/VW,VH=Math.round(pic.clientHeight/sc);
+  let f=w.querySelector('iframe');
+  const begin=()=>{c.classList.remove('ld');if(!c.classList.contains('act'))return;w.classList.add('on');let win;try{win=f.contentWindow;win.document}catch(e){return}
+    setTimeout(()=>{if(!c.classList.contains('act'))return;runScroll(c,()=>win.scrollY,y=>win.scrollTo(0,y),()=>Math.max(0,win.document.documentElement.scrollHeight-VH))},MOB?900:700)};
+  if(!f){f=document.createElement('iframe');f.setAttribute('tabindex','-1');f.setAttribute('aria-hidden','true');f.title='';f.loading='eager';
+    f.style.cssText=`width:${VW}px;height:${VH}px;transform:scale(${sc})`;f.src=w.dataset.fr+'?preview=1';w.appendChild(f);c.classList.add('ld');f.onload=()=>setTimeout(begin,600)}
+  else{f.style.cssText=`width:${VW}px;height:${VH}px;transform:scale(${sc})`;begin()}}
+function previews(){const cards=$$('.card').filter(c=>c.querySelector('.isfr,.islg'));
+  if(!MOB){cards.forEach(c=>{c.addEventListener('pointerenter',()=>startPv(c));c.addEventListener('pointerleave',()=>stopPv(c))})}
+  else{if(window.__pvio)__pvio.disconnect();const vis=new Map();
+    window.__pvio=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.intersectionRatio));let best=null,br=.6;vis.forEach((r,c)=>{if(r>br&&document.contains(c)){br=r;best=c}});
+      if(best!==pvCur){if(best)startPv(best);else{stopPv(pvCur);pvCur=null}}},{threshold:[0,.3,.6,.8,1]});cards.forEach(c=>__pvio.observe(c))}}
+
 function draw(anim){
   panel.innerHTML=P[cur].map((p,i)=>`<article class="card" data-i="${i}">
-    <div class="pic">${p.vid?`<video src="${p.vid}" poster="${p.img}" muted loop playsinline preload="none" aria-hidden="true"></video>`:`<img src="${p.img}" alt="" loading="lazy">`}</div>
+    <div class="pic${p.fr?' isfr':''}${p.lg?' islg':''}">${p.vid?`<video src="${p.vid}" poster="${p.img}" muted loop playsinline preload="none" aria-hidden="true"></video>`:`<img src="${p.img}" alt="" loading="lazy">`}${p.lg?`<img class="lng" src="${p.lg}" alt="" loading="lazy">`:''}${p.fr?`<div class="frw" data-fr="${p.fr}"></div><span class="spin" aria-hidden="true"></span>`:''}${p.fr||p.lg?`<span class="pvh" aria-hidden="true">${matchMedia('(hover:none)').matches?'תצוגה חיה':'העבירו את העכבר לגלילה'}</span>`:''}</div>
     <span class="tag ${p.live?'live':''}">${p.tag}</span>
     <div class="meta"><div><h3>${p.t}</h3><p>${p.d}</p></div><span class="arrow" aria-hidden="true">${ARR}</span></div>
     <button class="hit" type="button" data-i="${i}" aria-label="פרטים על ${esc(p.t)}"></button></article>`).join('');
   $$('.card video').forEach(v=>{const c=v.closest('.card');c.addEventListener('pointerenter',()=>v.play().catch(()=>{}));c.addEventListener('pointerleave',()=>v.pause())});
   if(matchMedia('(hover:none)').matches)$$('.card video').forEach(v=>v.play().catch(()=>{}));
-  tilt();
+  tilt();previews();
   if(anim&&G&&!RM)G.from('.card',{y:70,opacity:0,rotateX:-8,duration:.9,stagger:.08,ease:'power4.out'});
 }
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.c===cur)return;cur=b.dataset.c;$$('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));moveInd();

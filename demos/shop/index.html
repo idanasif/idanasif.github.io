@@ -2,6 +2,9 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>if(/[?&]preview/.test(location.search))document.documentElement.classList.add("pv")</script>
+<style>.pv .backp,.pv #cur,.pv .cur,.pv #ld,.pv .grain,.pv .cursor,.pv #cursor{display:none!important}.pv,.pv body{scrollbar-width:none}.pv ::-webkit-scrollbar{display:none}</style>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מֶלַח · 430 מטר מתחת לפני הים</title>
 <meta name="description" content="מלח – טיפוח ממינרלים של ים המלח. צוללים לנקודה הנמוכה בעולם: סרומים, קרמים, מסכות בוץ וסבונים. (אתר לדוגמה)">
@@ -631,6 +634,7 @@ body{background:var(--cream);color:var(--plum)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>if(document.documentElement.classList.contains("pv"))window.Lenis=undefined</script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -703,7 +707,7 @@ function grains(from){if(RM||!from)return;const r=from.getBoundingClientRect(),t
     const ang=Math.random()*Math.PI*2,sp=40+Math.random()*90,mx=Math.cos(ang)*sp,my=Math.sin(ang)*sp-60;
     g.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${mx}px,${my}px) rotate(180deg)`,opacity:1,offset:.35},{transform:`translate(${tx-sx}px,${ty-sy}px) rotate(400deg) scale(.4)`,opacity:.2}],{duration:900+Math.random()*500,delay:i*12,easing:'cubic-bezier(.5,0,.75,.3)'}).onfinish=()=>g.remove()}}
 
-(function(){const n=$('#ldn'),b=$('#ldb'),t0=performance.now(),D=RM?50:1500;let done=false;
+(function(){const n=$('#ldn'),b=$('#ldb'),t0=performance.now(),D=(RM||document.documentElement.classList.contains('pv'))?50:1500;let done=false;
   const fin=()=>{if(done)return;done=true;n.innerHTML='−430<small> m</small>';b.style.width='100%';$('#ld').classList.add('out');setTimeout(()=>{$('#ld').remove();startSalt()},RM?0:500)};
   setTimeout(fin,D+600);
   (function f(t){if(done)return;const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);n.innerHTML=`−${Math.round(430*e)}<small> m</small>`;b.style.width=e*100+'%';

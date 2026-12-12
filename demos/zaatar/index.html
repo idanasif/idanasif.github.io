@@ -2,6 +2,9 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>if(/[?&]preview/.test(location.search))document.documentElement.classList.add("pv")</script>
+<style>.pv .backp,.pv #cur,.pv .cur,.pv #ld,.pv .grain,.pv .cursor,.pv #cursor{display:none!important}.pv,.pv body{scrollbar-width:none}.pv ::-webkit-scrollbar{display:none}</style>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>זעתר מטבח שכונתי</title>
 <meta name="claude:search" content="אתר דמו יוקרתי עם צילומי אוכל אמיתיים למסעדה בדויה בשם זעתר: פתיח קולנועי עם עשן אש מונפש, תפריט שנגלל לרוחב, סיפור שנצבע בגלילה והזמנת שולחן עם כרטיס הזמנה חי. עיצוב כהה בצבע אספרסו, שנהב וגחלים כתומות. restaurant website demo, premium dining site.">
@@ -325,6 +328,7 @@ dialog[open]{animation:slide .5s var(--ease)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>if(document.documentElement.classList.contains("pv"))window.Lenis=undefined</script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
