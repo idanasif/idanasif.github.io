@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מֶלַח · 430 מטר מתחת לפני הים</title>
 <meta name="description" content="מלח – טיפוח ממינרלים של ים המלח. צוללים לנקודה הנמוכה בעולם: סרומים, קרמים, מסכות בוץ וסבונים. (אתר לדוגמה)">
-<meta name="theme-color" content="#0e1110">
+<meta name="theme-color" content="#c7b6f2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Heebo:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&family=Heebo:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--night:#0e1110;--brine:#16191a;--salt:#f2eee6;--salt2:#e6dfd2;--clay:#b8612e;--copper:#d98a4e;--amber:#c99a5b;--mud:#2a211b;--ink:#15120f;--mute:#8d867b;--serif:"Frank Ruhl Libre",Georgia,serif;--sans:Heebo,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--e:cubic-bezier(.2,.7,.2,1);--e2:cubic-bezier(.76,0,.24,1)}
 *{box-sizing:border-box;min-width:0}
@@ -416,6 +416,115 @@ legend{font:400 28px var(--serif);margin-bottom:16px;padding:0}
 .gr{position:fixed;z-index:260;width:5px;height:5px;background:var(--salt);pointer-events:none;border-radius:1px;box-shadow:0 0 6px rgba(255,255,255,.6)}
 .backp{position:fixed;bottom:16px;right:16px;z-index:120;background:var(--salt);color:var(--ink);font:500 13px var(--sans);padding:9px 15px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 @media(max-width:860px){.backp{display:none}}
+
+/* ===== bright sunrise theme ===== */
+:root{--plum:#2b1b3f;--coral:#ff5d3a;--peach:#ffb48f;--lilac:#c7b6f2;--cream:#fdf7f0;--sun:#ffd166;--ink:#2b1b3f;--salt:#fdf7f0;--salt2:#fde9dc;--clay:#ff5d3a;--copper:#ff5d3a;--mute:#7a6a86;--serif:Rubik,Heebo,Arial,sans-serif;--sans:Heebo,Rubik,Arial,sans-serif}
+body{background:var(--cream);color:var(--plum)}
+.grain{opacity:.05;mix-blend-mode:multiply}
+#ld{background:linear-gradient(180deg,var(--lilac),var(--peach));color:var(--plum)}
+#ld p,#ld .d small{color:rgba(43,27,63,.6)}#ld .bar{background:rgba(43,27,63,.15)}#ld .bar i{background:var(--plum)}
+#ld .d{font-weight:300}
+.hdr{mix-blend-mode:normal;color:var(--plum)}
+.logo,.hdr nav a,.jar{color:var(--plum)}
+.logo{font-weight:900;letter-spacing:-.04em;font-size:32px}
+.jar .v{border-color:var(--plum)}.jar .v i{background:var(--coral)}
+.dm{mix-blend-mode:normal;color:var(--plum)}
+.dm .rule{background:repeating-linear-gradient(to bottom,var(--plum) 0 1px,transparent 1px 9px);opacity:.35}
+.dm .rule::after{background:repeating-linear-gradient(to bottom,var(--plum) 0 1px,transparent 1px 45px)}
+.dm .mk{background:var(--coral);height:2px}
+.hero{background:linear-gradient(180deg,#bba9ef 0%,#e6c4ea 36%,#ffc8a6 68%,#fff2e5 100%);color:var(--plum)}
+.hero::before{content:"";position:absolute;left:50%;top:56%;width:72vmin;height:72vmin;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fffbe9 0,#ffe0a8 34%,rgba(255,190,150,.35) 58%,rgba(255,180,143,0) 72%);animation:sun 9s ease-in-out infinite alternate}
+@keyframes sun{to{transform:translate(-50%,-53%) scale(1.06)}}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:32%;background:linear-gradient(180deg,rgba(255,242,229,0),#fff2e5 80%);pointer-events:none}
+.hero .bg{display:none}
+.hero .top,.hero .bot,#salt,.hero .hint{z-index:1}
+.hero .top .wrap{color:rgba(43,27,63,.55)}
+.hero .bot{z-index:2}
+.hero .hint{color:rgba(43,27,63,.55)}
+.dive{color:var(--plum)}
+.dive .c{border-color:rgba(43,27,63,.35);background:rgba(255,255,255,.35)}
+.dive .c::before{background:var(--coral)}
+.dive:hover .c{color:#fff;border-color:var(--coral)}
+.mani{background:var(--cream);color:var(--plum)}
+.mani p.big{font-weight:600;letter-spacing:-.035em;line-height:1.1}
+.mani p.big .w.k{color:var(--coral)}
+.nums{border-color:rgba(43,27,63,.12)}
+.nums b{font-weight:300;letter-spacing:-.04em}
+.nums small{color:var(--mute)}
+.per{background:#fff0e6;color:var(--plum)}
+.sh h2{font-weight:800;letter-spacing:-.045em;line-height:.98}
+.sh h2 em{color:var(--coral)}
+.sh p{color:#6e5d78}
+.sh .eyb{color:var(--coral)}
+.el{border-color:rgba(43,27,63,.16);background:#fff;border-radius:16px}
+.el:hover,.el[aria-pressed=true]{color:var(--plum)}
+.el .sym{font-weight:300}
+.col{background:linear-gradient(180deg,#cdbdf6 0%,#e9e0ff 100%);color:var(--plum)}
+.col .sh p{color:#5d4d6e}.col .sh .eyb{color:var(--coral)}
+.pan+.pan{border-color:rgba(43,27,63,.1)}
+.port .ring span{color:rgba(43,27,63,.55)}
+.port .lens{background:#fff;box-shadow:0 0 0 10px rgba(255,255,255,.55),0 50px 80px -30px rgba(43,27,63,.45)}
+.port .no{background:var(--coral);color:#fff}
+.pt .cat{color:var(--coral)}
+.pt h3{font-weight:800;letter-spacing:-.045em}
+.pt p{color:#4d3d5e}
+.mins i{background:rgba(43,27,63,.12)}.mins i u{background:var(--coral)}.mins span{color:#6e5d78}
+.mins div b{font-weight:700}
+.buyrow .pr{font-weight:300}
+.pt .more{color:#5d4d6e}
+.bt{--bf:var(--plum);--bc:#fff}
+.bt.sol{background:var(--coral);border-color:var(--coral);color:#fff}
+.bt.sol::before{background:var(--plum)}
+.endp h3{font-weight:800;letter-spacing:-.04em}
+.quiz{background:linear-gradient(180deg,#ffd3bb 0%,#ffb48f 100%);color:var(--plum)}
+.quiz .sh p{color:#6b4250}.quiz .sh .eyb{color:var(--plum)}.quiz .sh h2 em{color:#fff;background:var(--plum);padding:0 .14em;border-radius:.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.qprog i{background:rgba(43,27,63,.15)}.qprog i::after{background:var(--plum)}
+.qstep{color:var(--plum);opacity:.75}
+.qq{font-weight:700;letter-spacing:-.035em}
+.qo button{border-color:rgba(43,27,63,.22);background:rgba(255,255,255,.45)}
+.qo button::before{background:var(--plum)}
+.qo button:hover{color:#fff;border-color:var(--plum)}
+.qo button small{color:#7a5562}.qo button:hover small{color:rgba(255,255,255,.75)}
+.qvis .lbl b{font-weight:300}.qvis .lbl small{color:rgba(43,27,63,.6)}
+.res h3{font-weight:800;letter-spacing:-.04em}
+.res>p{color:#6b4250}
+.rl a{border-color:rgba(43,27,63,.15)}.rl a .k{color:var(--plum)}.rl small{color:#7a5562}.rl .pr{font-weight:300}
+.again{color:rgba(43,27,63,.7)}
+.arc{background:var(--cream);color:var(--plum)}
+.fbar{border-color:rgba(43,27,63,.14)}
+.chip{border-color:rgba(43,27,63,.2)}
+.sp-c .top{border-color:var(--plum);color:var(--mute)}
+.sp-c .im{background:#fde9dc}
+.sp-c h3{font-weight:600;letter-spacing:-.02em}
+.sp-c .sub{color:var(--mute)}
+.sp-c .syms i{border-color:rgba(43,27,63,.22)}
+.sp-c .pr{font-weight:400}
+.sp-c .add{background:var(--plum)}.sp-c .add:hover{background:var(--coral)}
+.deep{background:var(--lilac)}
+.deep .ph::after{background:linear-gradient(180deg,rgba(199,182,242,.55),rgba(255,180,143,.2) 45%,rgba(43,27,63,.55))}
+.deep .num{font-weight:800;-webkit-text-stroke:2px #fff}
+.deep .num.fill{background:linear-gradient(0deg,#fff var(--fp,0%),transparent var(--fp,0%));-webkit-background-clip:text;background-clip:text}
+.deep p{color:#fff;font-weight:500;font-family:var(--sans)}
+.deep small{color:rgba(255,255,255,.85)}
+.end{background:var(--coral);color:#fff}
+.big-cta{border-color:rgba(255,255,255,.35)}
+.big-cta span:first-child{font-weight:800;letter-spacing:-.05em}
+.big-cta em{color:var(--plum)}
+.nl h3{font-weight:700;letter-spacing:-.03em}
+.nl form{border-color:rgba(255,255,255,.7)}
+.nl input{color:#fff}.nl input::placeholder{color:rgba(255,255,255,.7)}
+.nl button{color:var(--plum)}
+.fl{color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.3)}
+.lv{background:var(--cream);color:var(--plum)}
+.pd h1,.co h1,.done h1,.rel h2{font-weight:800;letter-spacing:-.045em}
+.pd .bigp{font-weight:300}
+.pgal .lens2{background:#fde9dc}
+.drh h2{font-weight:700;letter-spacing:-.03em}
+.jarbox b{font-weight:700;letter-spacing:-.02em}
+.it .r .pr,.ln.tt span:last-child{font-weight:400}
+.toast{background:var(--plum);color:#fff}
+.gr{background:var(--coral);box-shadow:none;border-radius:50%}
+.backp{background:var(--plum);color:#fff}
 </style>
 </head>
 <body>
@@ -425,7 +534,7 @@ legend{font:400 28px var(--serif);margin-bottom:16px;padding:0}
 
 <header class="hdr">
   <div class="wrap">
-    <a class="logo" href="#/" data-home>מֶלַח</a>
+    <a class="logo" href="#/" data-home>מלח<span style="color:var(--coral)">.</span></a>
     <nav aria-label="ניווט ראשי"><a href="#/" data-go="collection">הקולקציה</a><a href="#/" data-go="minerals">המינרלים</a><a href="#/" data-go="quiz">אבחון עור</a><a href="#/" data-go="archive">כל המוצרים</a></nav>
     <button class="jar" type="button" id="cbtn" aria-label="הצנצנת שלך"><span class="t">הצנצנת</span><span class="n" id="cnt">00</span><span class="v" aria-hidden="true"><i id="jf"></i></span></button>
   </div>
@@ -474,7 +583,7 @@ legend{font:400 28px var(--serif);margin-bottom:16px;padding:0}
   <section class="quiz" id="quiz" aria-labelledby="qzH">
     <div class="wrap">
       <div class="sh"><div><div class="eyb">04 · אבחון</div><h2 id="qzH">מה העור שלך<br><em>באמת</em> צריך?</h2></div><p>שלוש שאלות, 20 שניות. בסוף תקבלו שגרה שמתאימה בדיוק לכם.</p></div>
-      <div class="qbox"><div class="qvis" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="rgba(242,238,230,.12)" stroke-width="1"/><circle id="qarc" cx="100" cy="100" r="92" fill="none" stroke="#d98a4e" stroke-width="2" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="578" transform="rotate(-90 100 100)" style="transition:stroke-dashoffset 1s cubic-bezier(.2,.7,.2,1)"/><g id="qdots"></g></svg><div class="lbl"><div><b id="qpct">0</b><small id="qlbl">מתחילים</small></div></div></div><div id="qpane" aria-live="polite"></div></div>
+      <div class="qbox"><div class="qvis" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="rgba(43,27,63,.15)" stroke-width="1"/><circle id="qarc" cx="100" cy="100" r="92" fill="none" stroke="#2b1b3f" stroke-width="3" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="578" transform="rotate(-90 100 100)" style="transition:stroke-dashoffset 1s cubic-bezier(.2,.7,.2,1)"/><g id="qdots"></g></svg><div class="lbl"><div><b id="qpct">0</b><small id="qlbl">מתחילים</small></div></div></div><div id="qpane" aria-live="polite"></div></div>
     </div>
   </section>
 
@@ -498,7 +607,7 @@ legend{font:400 28px var(--serif);margin-bottom:16px;padding:0}
 
   <section class="end" aria-label="סיום">
     <div class="wrap">
-      <a class="big-cta" href="#/" data-go="archive" data-cur="לחנות"><span>מוכנים <em>לצלול?</em></span><span style="font-size:.45em;margin-top:14px;font-family:var(--sans);font-weight:300;letter-spacing:0">משלוח חינם מ־249 ₪ · 30 יום להחזרה</span></a>
+      <a class="big-cta" href="#/" data-go="archive" data-cur="לחנות"><span>מוכנים <em>לצלול?</em></span><span style="font-size:clamp(17px,1.7vw,24px);line-height:1.4;margin-top:18px;font-family:var(--sans);font-weight:500;letter-spacing:0">משלוח חינם מ־249 ₪ · 30 יום להחזרה</span></a>
       <div class="nl"><h3>15% הנחה לצלילה הראשונה. השאירו מייל וקבלו קוד.</h3><form id="nf"><label class="sr" for="nfe">אימייל</label><input id="nfe" type="email" dir="ltr" placeholder="you@email.com" autocomplete="email"><button type="submit">שלחו ←</button></form></div>
       <div class="fl"><span>© 2026 מלח · טיפוח מים המלח</span><span>אתר לדוגמה בתיק העבודות של עידן. המותג, המוצרים והביקורות מומצאים, ולא מתבצעים חיובים.</span></div>
     </div>
@@ -512,7 +621,7 @@ legend{font:400 28px var(--serif);margin-bottom:16px;padding:0}
 <div class="ov" id="ov"></div>
 <aside class="dr" id="dr" aria-label="הצנצנת שלך" aria-hidden="true">
   <div class="drh"><h2>הצנצנת שלך</h2><button class="x" type="button" id="drx" aria-label="סגירה"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-  <div class="jarbox"><div class="jarv"><canvas id="jarc" width="168" height="198"></canvas><svg viewBox="0 0 110 130" fill="none" stroke="#15120f" stroke-width="1.5"><rect x="22" y="4" width="66" height="14" rx="3"/><path d="M12 22h86v84a18 18 0 0 1-18 18H30a18 18 0 0 1-18-18z"/></svg></div><div><b id="jt"></b><small id="js"></small></div></div>
+  <div class="jarbox"><div class="jarv"><canvas id="jarc" width="168" height="198"></canvas><svg viewBox="0 0 110 130" fill="none" stroke="#2b1b3f" stroke-width="1.5"><rect x="22" y="4" width="66" height="14" rx="3"/><path d="M12 22h86v84a18 18 0 0 1-18 18H30a18 18 0 0 1-18-18z"/></svg></div><div><b id="jt"></b><small id="js"></small></div></div>
   <div class="items" id="items"></div>
   <div class="drf" id="drf"></div>
 </aside>
@@ -533,13 +642,13 @@ const G=window.gsap,ST=window.ScrollTrigger;
 if(G&&ST)G.registerPlugin(ST);else document.documentElement.classList.add('nogsap');
 
 const MIN={
- Mg:{z:12,n:'מגנזיום',b:'מרגיע ומחזק את מחסום העור',c:'#2f3b35'},
- K:{z:19,n:'אשלגן',b:'שומר על הלחות לאורך היום',c:'#8a4b2a'},
- Ca:{z:20,n:'סידן',b:'עוזר לעור להתחדש',c:'#5d5348'},
- Na:{z:11,n:'נתרן',b:'ניקוי עדין ופילינג טבעי',c:'#9a6a3a'},
- Br:{z:35,n:'ברום',b:'מרגיע גירויים ואדמומיות',c:'#6b2f22'},
- Zn:{z:30,n:'אבץ',b:'מאזן שומניות ונקבוביות',c:'#3c4a52'},
- Si:{z:14,n:'צורן',b:'מחזק ומוצק, מהבוץ',c:'#4a3a2c'}
+ Mg:{z:12,n:'מגנזיום',b:'מרגיע ומחזק את מחסום העור',c:'#c7b6f2'},
+ K:{z:19,n:'אשלגן',b:'שומר על הלחות לאורך היום',c:'#ffb48f'},
+ Ca:{z:20,n:'סידן',b:'עוזר לעור להתחדש',c:'#ffd166'},
+ Na:{z:11,n:'נתרן',b:'ניקוי עדין ופילינג טבעי',c:'#a9dcff'},
+ Br:{z:35,n:'ברום',b:'מרגיע גירויים ואדמומיות',c:'#ffa8c8'},
+ Zn:{z:30,n:'אבץ',b:'מאזן שומניות ונקבוביות',c:'#aee8cc'},
+ Si:{z:14,n:'צורן',b:'מחזק ומוצק, מהבוץ',c:'#ecd5b3'}
 };
 const CATS={all:'הכול',face:'פנים',body:'גוף',mask:'מסכות',soap:'סבונים',set:'מארזים'};
 const P=[
@@ -606,8 +715,8 @@ function startSalt(){if(saltStarted)return;saltStarted=true;
   const cv=$('#salt'),cx=cv.getContext('2d');let W,H,dpr,pts=[],mx=-9999,my=-9999,vis=true,raf=null;
   const build=()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
     const o=document.createElement('canvas'),ox=o.getContext('2d');o.width=W;o.height=H;
-    const fs=Math.min(W*(W<700?.62:.42),H*.6);ox.fillStyle='#fff';ox.textAlign='center';ox.textBaseline='middle';ox.font=`900 ${fs}px "Frank Ruhl Libre", Georgia, serif`;ox.direction='rtl';
-    ox.fillText('מֶלַח',W/2,H*.46);
+    ox.font='900 100px Rubik, Heebo, Arial, sans-serif';const tw=ox.measureText('מלח').width||300;const fs=Math.min(H*.52,(W*(W<700?.9:.62))/tw*100);ox.fillStyle='#fff';ox.textAlign='center';ox.textBaseline='middle';ox.font=`900 ${fs}px Rubik, Heebo, Arial, sans-serif`;ox.direction='rtl';
+    ox.fillText('מלח',W/2,H*.47);
     const d=ox.getImageData(0,0,W,H).data,step=W<700?4:5,old=pts;pts=[];
     for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){if(d[(y*W+x)*4+3]>128){const q=old[pts.length];pts.push({hx:x+(Math.random()-.5)*step*1.2,hy:y+(Math.random()-.5)*step*1.2,x:q?q.x:Math.random()*W,y:q?q.y:H+Math.random()*H*.5,vx:0,vy:0,s:Math.random()<.08?Math.random()*2+2.2:Math.random()*1.5+.7,a:Math.random()*.55+.45})}}
     if(RM)pts.forEach(p=>{p.x=p.hx;p.y=p.hy});
@@ -620,14 +729,14 @@ function startSalt(){if(saltStarted)return;saltStarted=true;
   setTimeout(()=>$('#hint').classList.add('on'),2600);
   new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf&&!RM)raf=requestAnimationFrame(loop)}).observe(hero);
   let t=0;
-  function draw(){cx.clearRect(0,0,W,H);for(const p of pts){const sp=Math.min(1,Math.abs(p.vx)+Math.abs(p.vy));cx.fillStyle=sp>.6?`rgba(217,138,78,${p.a})`:`rgba(242,238,230,${p.a})`;cx.fillRect(p.x,p.y,p.s,p.s)}}
+  function draw(){cx.clearRect(0,0,W,H);for(const p of pts){const sp=Math.min(1,Math.abs(p.vx)+Math.abs(p.vy));cx.fillStyle=sp>.6?`rgba(255,93,58,${p.a})`:`rgba(43,27,63,${p.a*.9})`;cx.fillRect(p.x,p.y,p.s,p.s)}}
   function loop(){raf=null;if(!vis)return;t+=.01;
     const R=W<700?70:120,R2=R*R;
     for(const p of pts){const dx=p.x-mx,dy=p.y-my,dd=dx*dx+dy*dy;
       if(dd<R2){const f=(1-dd/R2)*6/Math.sqrt(dd+1);p.vx+=dx*f;p.vy+=dy*f}
       p.vx+=(p.hx+Math.sin(t+p.hy*.02)*1.2-p.x)*.035;p.vy+=(p.hy-p.y)*.035;p.vx*=.86;p.vy*=.86;p.x+=p.vx;p.y+=p.vy}
     draw();raf=requestAnimationFrame(loop)}
-  if(document.fonts&&document.fonts.load)document.fonts.load('900 80px "Frank Ruhl Libre"').then(()=>{build();RM&&draw()}).catch(()=>{});
+  if(document.fonts&&document.fonts.load)document.fonts.load('900 80px Rubik').then(()=>{build();RM&&draw()}).catch(()=>{});
   if(RM)draw();else raf=requestAnimationFrame(loop);
 }
 
@@ -678,7 +787,7 @@ let qa=[],qs=0;
 const QL=['מתחילים','סוג עור','המטרה','הזמן','השגרה שלך'];
 function qRender(){const pane=$('#qpane');const k=qs/QZ.length;
   $('#qarc').style.strokeDashoffset=578*(1-k);$('#qpct').textContent=Math.round(k*100)+'%';$('#qlbl').textContent=QL[qs]||'';
-  $('#qdots').innerHTML=QZ.map((_,i)=>{const a=((i+1)/QZ.length)*Math.PI*2-Math.PI/2;return `<circle cx="${(100+92*Math.cos(a)).toFixed(1)}" cy="${(100+92*Math.sin(a)).toFixed(1)}" r="${i<qs?4:2.5}" fill="${i<qs?'#d98a4e':'rgba(242,238,230,.35)'}"/>`}).join('');
+  $('#qdots').innerHTML=QZ.map((_,i)=>{const a=((i+1)/QZ.length)*Math.PI*2-Math.PI/2;return `<circle cx="${(100+92*Math.cos(a)).toFixed(1)}" cy="${(100+92*Math.sin(a)).toFixed(1)}" r="${i<qs?4:2.5}" fill="${i<qs?'#ff5d3a':'rgba(43,27,63,.3)'}"/>`}).join('');
   if(qs<QZ.length){const Q=QZ[qs];pane.innerHTML=`<div class="qanim"><div class="qprog">${QZ.map((_,i)=>`<i style="--k:${i<qs?1:i===qs?.35:0}"></i>`).join('')}</div><div class="qstep">שאלה ${qs+1} מתוך ${QZ.length}</div><h3 class="qq">${Q.q}</h3><div class="qo">${Q.o.map((o,i)=>`<button type="button" data-o="${i}">${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</button>`).join('')}</div>${qs?'<p style="margin-top:20px"><button class="again" type="button" id="qb">→ לשאלה הקודמת</button></p>':''}</div>`;
     pane.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{qa[qs]=Q.o[+b.dataset.o][2];qs++;qRender()});const qb=$('#qb');if(qb)qb.onclick=()=>{qs--;qRender()};return}
   const [sk,goal,time]=qa;
@@ -742,7 +851,7 @@ $('#cbtn').onclick=openCart;$('#drx').onclick=closeCart;$('#ov').onclick=closeCa
 addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){e.preventDefault();e.stopPropagation();addItem(a.dataset.add,0,1,a)}},true);
 
-const JC=$('#jarc'),JX=JC.getContext('2d'),JW=168,JH=198,CW=4,NC=Math.floor(JW/CW),MAXR=Math.floor(JH/CW);let hgt=new Array(NC).fill(0),fall=[],target=0,placed=0,jr=null;
+const JC=$('#jarc'),JX=JC.getContext('2d'),JW=168,JH=198,CW=4,NC=Math.floor(JW/CW),MAXR=Math.floor(JH/CW);const JP=['#ffd0b5','#fff1e4','#e2d6fb','#ffb48f','#ffe3a3'];let hgt=new Array(NC).fill(0),fall=[],target=0,placed=0,jr=null;
 function jarPour(){const f=Math.min(1,(sub()-disc())/FREE);target=cnt()?Math.round(Math.max(.08,f)*NC*MAXR*.9):0;if(target<placed){hgt.fill(0);fall=[];placed=0}jarRun()}
 function jarRun(){if(!jr)jr=requestAnimationFrame(jarStep)}
 function settle(c){for(let k=0;k<NC;k++){const h=hgt[c],cand=[];if(c>0&&hgt[c-1]<h)cand.push(c-1);if(c<NC-1&&hgt[c+1]<h)cand.push(c+1);if(!cand.length)break;c=cand[Math.floor(Math.random()*cand.length)]}if(hgt[c]<MAXR)hgt[c]++;placed++}
@@ -752,8 +861,8 @@ function jarStep(){jr=null;
   else for(let i=0;i<8&&placed+fall.length<target;i++)fall.push({c:Math.floor(NC/2+(Math.random()-.5)*NC*.3),y:-Math.random()*30,v:0});
   for(let i=fall.length-1;i>=0;i--){const g=fall[i];g.v+=.4;g.y+=g.v;if(g.y>=JH-hgt[g.c]*CW-CW){fall.splice(i,1);settle(g.c)}}
   JX.clearRect(0,0,JW,JH);
-  for(let c=0;c<NC;c++)for(let r=0;r<hgt[c];r++){const sh=((c*7+r*13)%5)/18;JX.fillStyle=`rgb(${Math.round(226-sh*120)},${Math.round(214-sh*130)},${Math.round(196-sh*140)})`;JX.fillRect(c*CW,JH-(r+1)*CW,CW,CW)}
-  JX.fillStyle='#b8612e';for(const g of fall)JX.fillRect(g.c*CW,g.y,CW-1,CW-1);
+  for(let c=0;c<NC;c++)for(let r=0;r<hgt[c];r++){JX.fillStyle=JP[(c*7+r*13)%5];JX.fillRect(c*CW,JH-(r+1)*CW,CW,CW)}
+  JX.fillStyle='#ff5d3a';for(const g of fall)JX.fillRect(g.c*CW,g.y,CW-1,CW-1);
   if(fall.length||placed<target)jr=requestAnimationFrame(jarStep)}
 
 function renderProd(id){const p=byId[id];if(!p){location.hash='#/';return}
@@ -808,7 +917,7 @@ function renderCo(){const W=$('#coW');
 }
 function renderDone(){let o=null;try{o=JSON.parse(localStorage.getItem('melah-last-order'))}catch(e){}
   if(!o){location.hash='#/';return}const s=SHIP.find(x=>x.id===o.ship)||SHIP[0];
-  $('#doneW').innerHTML=`<div class="done"><svg class="chk" viewBox="0 0 100 100" fill="none" stroke="#b8612e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path d="M31 52l13 13 26-28"/></svg><h1>תודה, ${esc(o.name)}.<br>הצנצנת בדרך אליך.</h1><p>אישור נשלח ל־<span class="ltr">${esc(o.em)}</span> · מספר הזמנה <b class="ltr">${esc(o.no)}</b></p>
+  $('#doneW').innerHTML=`<div class="done"><svg class="chk" viewBox="0 0 100 100" fill="none" stroke="#ff5d3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path d="M31 52l13 13 26-28"/></svg><h1>תודה, ${esc(o.name)}.<br>הצנצנת בדרך אליך.</h1><p>אישור נשלח ל־<span class="ltr">${esc(o.em)}</span> · מספר הזמנה <b class="ltr">${esc(o.no)}</b></p>
   <div class="ordc"><p style="margin:0 0 10px;font:600 12.5px var(--mono);color:#6b6358">${s.n} · ${s.d}</p>${o.items.map(i=>{const p=byId[i.id];if(!p||!p.sizes[i.sz])return'';return `<div class="si"><span class="im"><img src="${U(p.img[0],120,120)}" alt=""><i>${i.q}</i></span><span><b>${p.n}</b><small>${p.sizes[i.sz][0]}</small></span><span>${nis((p.p+p.sizes[i.sz][1])*i.q)}</span></div>`}).join('')}<div style="height:12px"></div>${o.d?`<div class="ln" style="color:#2f6b3a"><span>הנחה</span><span>−${nis(o.d)}</span></div>`:''}<div class="ln"><span>משלוח</span><span>${o.sh?nis(o.sh):'חינם'}</span></div><div class="ln tt"><span>שולם</span><span>${nis(o.tot)}</span></div></div>
   <p style="font-size:13.5px;color:#8d867b">זו הזמנה לדוגמה. לא בוצע חיוב ולא יישלח מוצר.</p><a class="bt" href="#/" style="--bf:var(--ink);--bc:var(--salt)">חזרה לחנות ←</a></div>`}
 
