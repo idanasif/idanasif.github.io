@@ -83,7 +83,7 @@ nav.mn a:hover::after{transform:scaleX(1)}
 .stamp b{display:block;font-family:var(--serif);font-size:26px;font-weight:700}
 @keyframes spin{50%{transform:rotate(8deg) scale(1.04)}}
 .hvw{position:relative}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.hvw{order:-1;max-width:480px;width:100%;margin-inline:auto}.stamp{width:96px;height:96px;font-size:11px;left:-6px}.stamp b{font-size:21px}}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hvw{order:-1;max-width:480px;width:100%;margin-inline:auto}.hv{aspect-ratio:1/1}.stamp{width:96px;height:96px;font-size:11px;left:-6px}.stamp b{font-size:21px}}
 /* values */
 .vals{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
 .vals div{display:flex;align-items:center;gap:14px;padding:22px 18px;font-size:14.5px;line-height:1.35}
@@ -114,14 +114,14 @@ section.blk{padding-block:clamp(64px,9vw,120px)}
 .srch svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mute)}
 .sel{height:40px;border-radius:999px;border:1px solid var(--line);background:var(--paper);padding:0 14px 0 34px;font-size:14.5px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231f1a16' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:14px center}
 .sel:focus{outline:0;border-color:var(--ink)}
-@media(max-width:820px){.bar{gap:10px}.cats{flex-basis:100%;order:2}.fl{flex:1 1 100%;order:1}.srch{flex:1}.srch input,.srch input:focus{width:100%}.sel{flex:none;max-width:44%}}
+@media(max-width:820px){.bar{gap:10px}.cats{flex-basis:100%;order:2}.fl{flex:1 1 100%;order:1}.fl label{flex:none}.fl .srch{flex:1}.srch input,.srch input:focus{width:100%}.sel{padding:0 12px 0 30px;background-position:10px center}}
 .skin{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 22px;font-size:14px;color:var(--mute);align-items:center}
 .skin button{border:0;background:none;padding:4px 2px;color:var(--mute);border-bottom:1px solid transparent;transition:.2s}
 .skin button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
 .skin .rc{margin-inline-start:auto}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,26px) clamp(12px,1.6vw,22px)}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.pinf{flex-direction:column;gap:4px}.pinf .price{order:2;font-size:18px}.pinf small{font-size:13px}}
 .pc{position:relative;display:flex;flex-direction:column;text-decoration:none;animation:pin .6s var(--ease) both;animation-delay:var(--d,0s)}
 @keyframes pin{from{opacity:0;transform:translateY(18px)}}
 .pim{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--sand2)}
@@ -414,7 +414,7 @@ legend{font-family:var(--serif);font-size:24px;font-weight:500;margin-bottom:14p
     <div class="bar">
       <div class="cats" id="cats" role="group" aria-label="קטגוריות"></div>
       <div class="fl">
-        <label class="srch"><span class="sr">חיפוש מוצר</span><input id="q" type="search" placeholder="חיפוש: סרום, בוץ, ויטמין…" autocomplete="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></label>
+        <label class="srch"><span class="sr">חיפוש מוצר</span><input id="q" type="search" placeholder="חיפוש מוצר…" autocomplete="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></label>
         <label><span class="sr">מיון</span><select class="sel" id="sort"><option value="pop">הכי נמכרים</option><option value="new">חדשים</option><option value="lo">מחיר: מהנמוך</option><option value="hi">מחיר: מהגבוה</option><option value="rt">דירוג</option></select></label>
       </div>
     </div>
@@ -563,7 +563,7 @@ function renderGrid(){
 renderGrid();
 
 /* ---- routine + bundle ---- */
-const RT=[['serum','01','ניקוי ולחות','סרום המינרלים מחזיר לחות ומכין את העור.','1617778368431-f97343a411ac'],['eye','02','אזור העיניים','ג׳ל מצנן מפחית נפיחות כבר בבוקר.','1555820585-c5ae44394b79'],['cream','03','נעילת הלחות','קרם הלחות שומר על העור רך לאורך היום.','1581182800629-7d90925ad072']];
+const RT=[['serum','01','ניקוי ולחות','סרום המינרלים מחזיר לחות ומכין את העור.','1761718209708-9ab9ba1c7252'],['eye','02','אזור העיניים','ג׳ל מצנן מפחית נפיחות כבר בבוקר.','1555820585-c5ae44394b79'],['cream','03','נעילת הלחות','קרם הלחות שומר על העור רך לאורך היום.','1581182800629-7d90925ad072']];
 $('#rt').innerHTML=RT.map(([id,n,h,t,im])=>`<a class="st rv-in" href="#/p/${id}"><div class="im"><img src="${U(im,700,480)}" alt="" loading="lazy"></div><div class="bd"><span class="n">צעד ${n}</span><h3>${h}</h3><p>${t}</p><span class="lk">${byId[id].n} · ${nis(byId[id].p)} ${ARR}</span></div></a>`).join('');
 {const b=byId.set;$('#bund').innerHTML=`<div class="im"><img src="${U(b.img[0],1000,900)}" alt="${esc(b.n)}" loading="lazy"></div><div class="tx"><div class="eyb">מארז מתנה</div><h2>${b.n}</h2><p style="color:var(--ink2);margin:0">${b.d}</p><ul>${['serum','cream','eye'].map(id=>`<li><img src="${U(byId[id].img[0],120,120)}" alt="">${byId[id].n}<span class="price">${nis(byId[id].p)}</span></li>`).join('')}</ul><div class="tot"><b>${nis(b.p)}</b><s>${nis(b.was)}</s><span>חוסכים ${nis(b.was-b.p)}</span></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" data-add="set">${BAG}הוספת המארז לעגלה</button><a class="btn gh" href="#/p/set">פרטים נוספים</a></div></div>`}
 
