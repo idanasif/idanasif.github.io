@@ -53,7 +53,7 @@ button{cursor:pointer}
 .pvh{position:absolute;top:18px;inset-inline-end:18px;z-index:2;font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(9,9,11,.6);backdrop-filter:blur(10px);color:#cfcbd8;transition:opacity .4s}
 .card.act .pvh{opacity:0}
 .card .pic::after{transition:opacity .5s}
-@media(max-width:760px){.card .pic.isfr{aspect-ratio:9/15}.card .pic.isfr>img:first-child{object-position:top}}
+@media(max-width:760px){.card .pic.isfr{aspect-ratio:9/15}.card .pic.isfr::before{content:'';position:absolute;inset:-20px;background:var(--bg) center/cover;filter:blur(24px) brightness(.55);transform:scale(1.1)}.card .pic.isfr>img:first-child{position:relative;object-fit:contain!important;object-position:center 30%!important}.card .pic img{max-width:100%}}
 </style>
 </head>
 <body>
@@ -145,7 +145,7 @@ button{cursor:pointer}
 .tabs button{position:relative;z-index:1;height:48px;padding:0 20px;border:0;background:transparent;border-radius:999px;font-weight:700;font-size:15px;color:var(--mute);transition:color .35s;white-space:nowrap}
 .tabs button[aria-selected=true]{color:#0a0a0a}
 .tabs .ind{position:absolute;top:6px;bottom:6px;border-radius:999px;background:var(--y);transition:left .5s var(--ease),width .5s var(--ease)}
-@media(max-width:640px){.tabs{width:100%;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{padding:0 16px;flex:1}}
+@media(max-width:640px){.tabs{width:100%;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{padding:0 10px;flex:1 1 auto;font-size:14px;height:44px}}
 .panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .panel .card:first-child{grid-column:1/-1}
 .card{position:relative;border-radius:28px;overflow:hidden;background:var(--box);border:1px solid var(--line);text-decoration:none;display:block;transform-style:preserve-3d;transition:border-color .4s}
@@ -330,7 +330,7 @@ function previews(){const cards=$$('.card').filter(c=>c.querySelector('.isfr,.is
 
 function draw(anim){
   panel.innerHTML=P[cur].map((p,i)=>`<article class="card" data-i="${i}">
-    <div class="pic${p.fr?' isfr':''}${p.lg?' islg':''}">${p.vid?`<video src="${p.vid}" poster="${p.img}" muted loop playsinline preload="none" aria-hidden="true"></video>`:`<img src="${p.img}" alt="" loading="lazy">`}${p.lg?`<img class="lng" src="${p.lg}" alt="" loading="lazy">`:''}${p.fr?`<div class="frw" data-fr="${p.fr}"></div><span class="spin" aria-hidden="true"></span>`:''}${p.fr||p.lg?`<span class="pvh" aria-hidden="true">${matchMedia('(hover:none)').matches?'תצוגה חיה':'העבירו את העכבר לגלילה'}</span>`:''}</div>
+    <div class="pic${p.fr?' isfr':''}${p.lg?' islg':''}" style="--bg:url('${p.img}')">${p.vid?`<video src="${p.vid}" poster="${p.img}" muted loop playsinline preload="none" aria-hidden="true"></video>`:`<img src="${p.img}" alt="" loading="lazy">`}${p.lg?`<img class="lng" src="${p.lg}" alt="" loading="lazy">`:''}${p.fr?`<div class="frw" data-fr="${p.fr}"></div><span class="spin" aria-hidden="true"></span>`:''}${p.fr||p.lg?`<span class="pvh" aria-hidden="true">${matchMedia('(hover:none)').matches?'תצוגה חיה':'העבירו את העכבר לגלילה'}</span>`:''}</div>
     <span class="tag ${p.live?'live':''}">${p.tag}</span>
     <div class="meta"><div><h3>${p.t}</h3><p>${p.d}</p></div><span class="arrow" aria-hidden="true">${ARR}</span></div>
     <button class="hit" type="button" data-i="${i}" aria-label="פרטים על ${esc(p.t)}"></button></article>`).join('');
