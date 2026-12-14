@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Manrope:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#09090b;--box:#121216;--line:rgba(255,255,255,.08);--ink:#f6f4ef;--mute:#9d9aa6;--y:#e8a90c;--y2:#ffc53d;--p:#9b5cff;--p2:#c084fc;--ease:cubic-bezier(.2,.7,.1,1)}
+:root{color-scheme:dark;--bg:#09090b;--box:#121216;--line:rgba(255,255,255,.08);--ink:#f6f4ef;--mute:#9d9aa6;--y:#e8a90c;--y2:#ffc53d;--p:#ff6a3d;--p2:#ff9a5c;--ease:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Heebo,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -66,13 +66,13 @@ button{cursor:pointer}
 #load span{font-weight:700;font-size:18px}
 @keyframes loadOut{to{visibility:hidden}}
 </style>
-<div id="load" aria-hidden="true"><span class="ldb"><svg class="mono" style="width:56px;height:56px" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgL" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9b5cff"/><stop offset="1" stop-color="#ffc53d"/></linearGradient></defs><rect x="6" y="9" width="5.5" height="30" rx="1" fill="#e8a90c"/><path d="M17 39 27.5 9h3L41 39" fill="none" stroke="url(#lgL)" stroke-width="5.5" stroke-linejoin="miter"/><rect x="3" y="6" width="42" height="2" rx="1" fill="#e8a90c" opacity=".55"/><rect x="3" y="40" width="42" height="2" rx="1" fill="#e8a90c" opacity=".55"/></svg><span class="wm">IDΛN ΛSIF</span></span><b id="num">0</b></div>
+<div id="load" aria-hidden="true"><span class="ldb"><svg class="mono" style="width:56px;height:56px" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgL" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff6a3d"/><stop offset="1" stop-color="#ffc53d"/></linearGradient></defs><rect x="6" y="9" width="5.5" height="30" rx="1" fill="#e8a90c"/><path d="M17 39 27.5 9h3L41 39" fill="none" stroke="url(#lgL)" stroke-width="5.5" stroke-linejoin="miter"/><rect x="3" y="6" width="42" height="2" rx="1" fill="#e8a90c" opacity=".55"/><rect x="3" y="40" width="42" height="2" rx="1" fill="#e8a90c" opacity=".55"/></svg><span class="wm">IDΛN ΛSIF</span></span><b id="num">0</b></div>
 
 <style>
 .dot,.ring{position:fixed;top:0;left:0;z-index:95;pointer-events:none;border-radius:50%;opacity:0}
 .dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--y)}
 .ring{width:44px;height:44px;margin:-22px 0 0 -22px;border:1.5px solid rgba(232,169,12,.6);transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .35s,border-color .35s}
-.ring.big{width:96px;height:96px;margin:-48px 0 0 -48px;background:rgba(155,92,255,.18);border-color:var(--p)}
+.ring.big{width:96px;height:96px;margin:-48px 0 0 -48px;background:rgba(255,106,61,.18);border-color:var(--p)}
 .ring.big::after{content:"צפייה";position:absolute;inset:0;display:grid;place-items:center;font:700 13px Heebo,sans-serif;color:#fff}
 @media(hover:none){.dot,.ring{display:none}}
 </style>
@@ -86,7 +86,7 @@ button{cursor:pointer}
 .logo{display:flex;align-items:center;gap:10px;padding:0 14px 0 6px;height:44px;font-weight:900;font-size:20px;text-decoration:none}
 .mono{width:40px;height:40px;flex:none;display:block;filter:drop-shadow(0 0 10px rgba(255,122,89,.45))}
 .wm{font:800 15px/1 Manrope,Heebo,sans-serif;letter-spacing:.22em;direction:ltr;white-space:nowrap}
-.logo .wm{font-size:14px;background:linear-gradient(90deg,#ffd76a,#ff7a59 55%,#b36bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .wm{font-size:14px;background:linear-gradient(90deg,#ffd76a,#ff7a59 55%,#ff4d2e);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ldb{display:flex;align-items:center;gap:14px}.ldb .wm{font-size:20px;color:#0a0a0a}.ldb .mono rect{fill:#0a0a0a}.ldb .mono path{stroke:#0a0a0a}
 @media(max-width:420px){.logo .wm{font-size:12px;letter-spacing:.16em}}
 .pill a.l{height:44px;display:flex;align-items:center;padding:0 16px;border-radius:999px;text-decoration:none;font-size:15px;color:var(--mute);transition:color .25s,background .25s}
@@ -95,23 +95,30 @@ button{cursor:pointer}
 @media(max-width:760px){.pill a.l{display:none}}
 </style>
 <header class="nav" id="nav"><div class="wrap">
-  <div class="pill"><a class="logo" href="#top" aria-label="עידן אסיף, לראש העמוד"><svg class="mono" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset=".5" stop-color="#ff7a59"/><stop offset="1" stop-color="#b36bff"/></linearGradient></defs><g fill="url(#lgA)"><rect x="3" y="5" width="42" height="2.6" rx="1.3"/><rect x="3" y="40.4" width="42" height="2.6" rx="1.3"/><rect x="7" y="11" width="6" height="26" rx="1"/></g><path d="M18 37 27.4 11h3.2L40 37" fill="none" stroke="url(#lgA)" stroke-width="6"/></svg><span class="wm">IDΛN ΛSIF</span></a></div>
+  <div class="pill"><a class="logo" href="#top" aria-label="עידן אסיף, לראש העמוד"><svg class="mono" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset=".5" stop-color="#ff7a59"/><stop offset="1" stop-color="#ff4d2e"/></linearGradient></defs><g fill="url(#lgA)"><rect x="3" y="5" width="42" height="2.6" rx="1.3"/><rect x="3" y="40.4" width="42" height="2.6" rx="1.3"/><rect x="7" y="11" width="6" height="26" rx="1"/></g><path d="M18 37 27.4 11h3.2L40 37" fill="none" stroke="url(#lgA)" stroke-width="6"/></svg><span class="wm">IDΛN ΛSIF</span></a></div>
   <nav class="pill" aria-label="ניווט ראשי"><a class="l" href="#services">שירותים</a><a class="l" href="#about">מי אני</a><a class="l" href="#how">איך עובדים</a><a class="l" href="#work">עבודות</a><a class="btn mag" href="#contact">בואו נדבר<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></i></a></nav>
 </div></header>
 
 <style>
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:130px;padding-bottom:clamp(30px,5vh,60px);overflow:hidden}
 .orb{position:absolute;width:min(60vw,780px);aspect-ratio:1;border-radius:50%;filter:blur(70px);opacity:.7;pointer-events:none;z-index:-1}
-.o1{background:radial-gradient(circle,var(--p),rgba(155,92,255,.4) 50%,transparent 70%);top:-20%;left:-12%;animation:dr1 16s ease-in-out infinite alternate}
+.o1{background:radial-gradient(circle,var(--p),rgba(255,106,61,.4) 50%,transparent 70%);top:-20%;left:-12%;animation:dr1 16s ease-in-out infinite alternate}
 .o2{background:radial-gradient(circle,var(--y),rgba(232,169,12,.3) 50%,transparent 70%);bottom:-40%;right:-10%;opacity:.45;animation:dr2 18s ease-in-out infinite alternate}
 @keyframes dr1{to{transform:translate(18%,12%) scale(1.1)}}
 @keyframes dr2{to{transform:translate(-14%,-10%) scale(1.15)}}
-.spot{position:absolute;inset:0;z-index:-1;background:radial-gradient(500px circle at var(--mx,50%) var(--my,40%),rgba(155,92,255,.22),transparent 60%);pointer-events:none}
+.spot{position:absolute;inset:0;z-index:-1;background:radial-gradient(500px circle at var(--mx,50%) var(--my,40%),rgba(255,106,61,.22),transparent 60%);pointer-events:none}
 .hero h1{font-size:clamp(58px,11.5vw,188px);font-weight:900;letter-spacing:-.055em;line-height:.88}
 .hero h1 .l2{display:block;color:var(--y);-webkit-text-stroke:0}.hero h1 .l2 *{color:var(--y);-webkit-text-stroke:0}
 .hero h1 .l3{display:block;background:linear-gradient(90deg,var(--p2),var(--p) 40%,var(--y));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sh 6s ease-in-out infinite alternate}
 .hero h1 .l3 .w>span{background:linear-gradient(90deg,var(--p2),var(--p) 45%,var(--y));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
 @keyframes sh{to{background-position:100% 0}}
+.rot{position:relative;display:inline-grid;vertical-align:top;overflow:hidden;padding-bottom:.08em}
+.rot>span{grid-area:1/1;transform:translateY(105%) rotate(4deg);opacity:0;transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .6s;white-space:nowrap}
+.rot>span.on{transform:none;opacity:1}
+.rot>span.out{transform:translateY(-105%) rotate(-4deg);opacity:0}
+.hero h1 .l2::after{content:"";display:inline-block;width:.09em;height:.72em;background:var(--y);margin-inline-start:.08em;vertical-align:baseline;animation:blink 1s steps(2) infinite}
+@keyframes blink{to{opacity:0}}
+
 .hb{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px;margin-top:clamp(28px,4vh,48px);padding-top:26px;border-top:1px solid var(--line)}
 .hb p{max-width:46ch;color:#cfcbd8;font-weight:300;font-size:clamp(18px,1.5vw,20px)}
 .hb .acts{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
@@ -125,7 +132,7 @@ button{cursor:pointer}
   <div class="orb o1"></div><div class="orb o2"></div><div class="spot" id="spot"></div>
   <div class="wrap">
     <span class="eye fd">עידן אסיף · אתרים לעסקים</span>
-    <h1 class="split" style="margin-top:20px" aria-label="תן לעסק שלך לעבוד גם כשאתה ישן"><span class="l1">תן לעסק שלך</span><span class="l2">לעבוד</span><span class="l3">גם כשאתה ישן</span></h1>
+    <h1 class="split" style="margin-top:20px" aria-label="תן לעסק שלך לעבוד, למכור ולצמוח, גם כשאתה ישן"><span class="l1">תן לעסק שלך</span><span class="l2"><span class="rot" id="rot"><span class="on">לעבוד</span><span>למכור</span><span>לצמוח</span><span>לבלוט</span></span></span><span class="l3">גם כשאתה ישן</span></h1>
     <div class="hb">
       <p class="fd">דפי נחיתה, אתרים, חנויות אונליין וסרטוני אנימציה לעסקים.<br>בעיצוב שלקוחות זוכרים, ופונים.</p>
       <div class="acts fd"><a class="btn mag" href="#work">לעבודות<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a><a class="ghost" href="https://wa.me/972506598774" target="_blank" rel="noopener">לשיחה בוואטסאפ</a></div>
@@ -145,14 +152,14 @@ button{cursor:pointer}
 <style>
 .svc{background:#f3efe6;color:#0d0c10;padding-block:clamp(80px,11vw,150px)}
 .svc h2{font-size:clamp(46px,7.4vw,112px);font-weight:900;letter-spacing:-.05em;line-height:.92;margin:0 0 clamp(36px,5vw,60px)}
-.svc h2 em{font-style:normal;background:linear-gradient(90deg,#7c3aed,#ff5f6d 60%,#e8a90c);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
-.svc h2 em .w>span{background:linear-gradient(90deg,#7c3aed,#ff5f6d 60%,#e8a90c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.svc h2 em{font-style:normal;background:linear-gradient(90deg,#d9480f,#ff5f6d 60%,#e8a90c);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.svc h2 em .w>span{background:linear-gradient(90deg,#d9480f,#ff5f6d 60%,#e8a90c);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
 .sv{grid-column:span 2;position:relative;display:flex;flex-direction:column;border-radius:28px;background:#fff;border:1px solid rgba(13,12,16,.08);text-decoration:none;overflow:hidden;isolation:isolate;transition:transform .5s var(--ease),box-shadow .5s}
-.sv.c1,.sv.c2{grid-column:span 3}
+
 .sv:hover{transform:translateY(-8px);box-shadow:0 40px 60px -30px rgba(13,12,16,.35)}
 .sim{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--c)}
-.sv.c1 .sim,.sv.c2 .sim{aspect-ratio:16/9}
+
 .sim img,.sim video{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.2s var(--ease)}
 .sv:hover .sim img,.sv:hover .sim video{transform:scale(1.06)}
 .sim::after{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:var(--c)}
@@ -164,11 +171,11 @@ button{cursor:pointer}
 .sv .ex{margin-top:auto;padding-top:16px;font-weight:800;font-size:15px;display:flex;gap:8px;align-items:center;color:var(--c2,var(--c))}
 .sv .ex svg{width:16px;height:16px;transition:transform .4s var(--ease)}
 .sv:hover .ex svg{transform:translateX(-5px)}
-.sv.c1{--c:#e8a90c;--c2:#b07d00}.sv.c2{--c:#9b5cff;--c2:#7c3aed}.sv.c3{--c:#ff6a3d;--c2:#d9480f}.sv.c4{--c:#22c3a6;--c2:#0f8a74}.sv.c5{--c:#ff4fa3;--c2:#d6247c}
-@media(max-width:1000px){.sg{grid-template-columns:1fr 1fr}.sv,.sv.c1,.sv.c2{grid-column:span 1}.sv.c5{grid-column:1/-1}}
-@media(max-width:560px){.sg{grid-template-columns:1fr}.sv.c5{grid-column:auto}}
+.sv.c1{--c:#e8a90c;--c2:#b07d00}.sv.c2{--c:#3b82f6;--c2:#1d5fd1}.sv.c3{--c:#ff6a3d;--c2:#d9480f}.sv.c4{--c:#22c3a6;--c2:#0f8a74}.sv.c5{--c:#ff4fa3;--c2:#d6247c}.sv.c6{--c:#ff2d2d;--c2:#d11a1a}.badd.yt{color:#fff}
+@media(max-width:1000px){.sg{grid-template-columns:1fr 1fr}.sv{grid-column:span 1}}
+@media(max-width:560px){.sg{grid-template-columns:1fr}}
 /* section colors */
-.how{background:linear-gradient(180deg,#160d2b,#22124a);padding-block:clamp(90px,12vw,170px)!important}
+.how{background:linear-gradient(180deg,#16120d,#231a10);padding-block:clamp(90px,12vw,170px)!important}
 .how .eye{color:var(--y2)}
 .how h2 em{color:var(--y)}
 .how .sp{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
@@ -184,8 +191,8 @@ button{cursor:pointer}
 .fh{font-size:17px}
 </style>
 <section class="svc" id="services"><div class="wrap">
-  <h2 class="split">איך אני יכול<br><em>לעזור לעסק שלך?</em></h2>
-  <div class="sg"><a class="sv c1" href="demos/fit/"><span class="sim"><img src="img/w-fit.webp" alt="" loading="lazy"></span><span class="sb"><span class="n">01</span><h3>דפי נחיתה</h3><p>עמוד אחד שמציג את העסק או המוצר בקצרה ובצורה מושכת, ומביא לכם פניות. הדרך הזולה והמהירה להתחיל.</p><span class="ex">לדוגמה<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a><a class="sv c2" href="demos/zaatar/"><span class="sim"><img src="img/w-zaatar.webp" alt="" loading="lazy"></span><span class="sb"><span class="n">02</span><h3>אתרים לעסקים</h3><p>כמה עמודים: מי אתם, מה אתם עושים, ועמוד מפורט לכל מוצר או שירות. התמונה המלאה של העסק שלכם.</p><span class="ex">לדוגמה<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a><a class="sv c3" href="demos/shop/"><span class="sim"><img src="img/w-shop.webp" alt="" loading="lazy"></span><span class="sb"><span class="n">03</span><h3>חנויות אונליין</h3><p>מוכרים דרך האתר מוצרים פיזיים, מוצרים דיגיטליים או שירותים, עם עגלה ותשלום מאובטח.</p><span class="ex">לדוגמה<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a><a class="sv c4" href="demos/booking/"><span class="sim"><img src="img/w-booking.webp" alt="" loading="lazy"></span><span class="sb"><span class="n">04</span><h3>אתר עם זימון תורים</h3><p>אתר שבו הלקוחות קובעים תור לבד, רק בשעות הפנויות, ואתם רואים הכול ביומן מסודר.</p><span class="ex">לנסות<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a><a class="sv c5" href="https://www.youtube.com/@popo-kids12" target="_blank" rel="noopener"><span class="sim"><video src="img/reel.mp4" poster="img/reel-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video></span><span class="sb"><span class="n">05</span><h3>סרטוני אנימציה</h3><p>סרטון שמספר את הסיפור של העסק או המוצר, עם דמויות, קול ומוזיקה. כמו הסדרה פופו.</p><span class="ex">לצפייה<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a></div>
+  <h2 class="split">ככה נראית<br><em>העבודה שלי בפועל:</em></h2>
+  <div class="sg"><a class="sv c1" href="demos/fit/"><span class="sim"><img src="img/w-fit.webp" alt="" loading="lazy"></span><span class="sb"><span class="n">01</span><h3>דפי נחיתה</h3><p>עמוד אחד שמציג את העסק או המוצר בקצרה ובצורה מושכת, ומביא לכם פניות. הדרך הזולה והמהירה להתחיל.</p><span class="ex">לדוגמה<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a><a class="sv c2" href="demos/zaatar/"><span class="sim"><img src="img/w-zaatar.webp" alt="" loading="lazy"></span><span class="sb"><span class="n">02</span><h3>אתרים לעסקים</h3><p>כמה עמודים: מי אתם, מה אתם עושים, ועמוד מפורט לכל מוצר או שירות. התמונה המלאה של העסק שלכם.</p><span class="ex">לדוגמה<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a><a class="sv c3" href="demos/shop/"><span class="sim"><img src="img/w-shop.webp" alt="" loading="lazy"></span><span class="sb"><span class="n">03</span><h3>חנויות אונליין</h3><p>מוכרים דרך האתר מוצרים פיזיים, מוצרים דיגיטליים או שירותים, עם עגלה ותשלום מאובטח.</p><span class="ex">לדוגמה<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a><a class="sv c4" href="demos/booking/"><span class="sim"><img src="img/w-booking.webp" alt="" loading="lazy"></span><span class="sb"><span class="n">04</span><h3>אתר עם זימון תורים</h3><p>אתר שבו הלקוחות קובעים תור לבד, רק בשעות הפנויות, ואתם רואים הכול ביומן מסודר.</p><span class="ex">לנסות<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a><a class="sv c5" href="https://www.youtube.com/@popo-kids12" target="_blank" rel="noopener"><span class="sim"><video src="img/reel.mp4" poster="img/reel-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video></span><span class="sb"><span class="n">05</span><h3>סרטוני אנימציה</h3><p>סרטון שמספר את הסיפור של העסק או המוצר, עם דמויות, קול ומוזיקה. כמו הסדרה פופו.</p><span class="ex">לצפייה<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a><a class="sv c6" href="https://www.youtube.com/@popo-kids12" target="_blank" rel="noopener"><span class="sim"><img src="img/h4-safari.webp" alt="" loading="lazy"><em class="badd yt">▶ יוטיוב</em></span><span class="sb"><span class="n">06</span><h3>הקמת ערוץ יוטיוב</h3><p>ערוץ מעוצב מאפס: לוגו, באנר, סרטונים ותיאורים שעוזרים למצוא אתכם. כמו הערוץ של פופו.</p><span class="ex">לערוץ של פופו<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a></div>
 </div></section>
 
 <style>
@@ -200,7 +207,7 @@ button{cursor:pointer}
 .panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .panel .card:first-child{grid-column:1/-1}
 .card{position:relative;border-radius:28px;overflow:hidden;background:var(--box);border:1px solid var(--line);text-decoration:none;display:block;transform-style:preserve-3d;transition:border-color .4s}
-.card:hover{border-color:rgba(155,92,255,.6)}
+.card:hover{border-color:rgba(255,106,61,.6)}
 .card .pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
 .panel .card:first-child .pic{aspect-ratio:21/9}
 .card .pic img,.card .pic video{width:100%;height:100%;object-fit:cover;object-position:top;transform:scale(1.06);transition:transform 1.4s var(--ease)}
@@ -221,7 +228,7 @@ button{cursor:pointer}
 </style>
 <section class="work" id="work"><div class="wrap">
   <div class="wh">
-    <div><span class="eye">עבודות</span><h2 class="split">מה בניתי</h2></div>
+    <div><span class="eye">עבודות</span><h2 class="split">כל הפרויקטים</h2></div>
     <div class="tabs" role="tablist" aria-label="תחומים" id="tabs"><span class="ind" id="ind"></span></div>
   </div>
   <div class="panel" id="panel" role="tabpanel"></div>
@@ -229,30 +236,32 @@ button{cursor:pointer}
 
 
 <style>
-.about{background:#efe9ff;color:#120d1f;padding-block:clamp(90px,12vw,160px)}
+.about{background:#fff3df;color:#120d1f;padding-block:clamp(90px,12vw,160px)}
 .ab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px);align-items:center}
-.ph{position:relative;aspect-ratio:4/5;border-radius:32px;overflow:hidden;background:linear-gradient(150deg,#1a1230,#2a1650 55%,#3b1d6e);display:grid;place-items:center;box-shadow:0 50px 80px -40px rgba(60,20,120,.55)}
+.ph{position:relative;aspect-ratio:4/5;border-radius:32px;overflow:hidden;background:linear-gradient(150deg,#1a140d,#2b1f12 55%,#3d2a14);display:grid;place-items:center;box-shadow:0 50px 80px -40px rgba(120,50,10,.55)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph .mono{width:46%;height:auto;filter:drop-shadow(0 0 30px rgba(255,122,89,.5))}
 .ph::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.18);border-radius:22px;pointer-events:none}
 .about h2{font-size:clamp(44px,6.4vw,96px);font-weight:900;letter-spacing:-.05em;line-height:.92}
-.about h2 em{font-style:normal;color:#7c3aed}
+.about h2 em{font-style:normal;color:#d9480f}
 .about .tx{display:grid;gap:16px;margin-top:28px;font-size:clamp(17px,1.35vw,20px);line-height:1.65;color:#3a3348;max-width:52ch}
 .about .tx b{color:#120d1f}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.plinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.plinks a{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;background:#120d08;color:#fff;font-weight:800;text-decoration:none;transition:transform .3s var(--ease)}.plinks a:hover{transform:translateY(-3px)}.plinks a.yt{background:#ff2d2d}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .facts span{background:#fff;border:1px solid rgba(18,13,31,.08);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px}
-.facts span i{font-style:normal;color:#7c3aed;margin-inline-end:6px}
+.facts span i{font-style:normal;color:#d9480f;margin-inline-end:6px}
 @media(max-width:860px){.ab{grid-template-columns:1fr}.ph{max-width:380px;width:100%;margin-inline:auto}}
 </style>
 <section class="about" id="about"><div class="wrap ab">
-  <div class="ph"><svg class="mono" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset=".5" stop-color="#ff7a59"/><stop offset="1" stop-color="#b36bff"/></linearGradient></defs><g fill="url(#lgP)"><rect x="3" y="5" width="42" height="2.6" rx="1.3"/><rect x="3" y="40.4" width="42" height="2.6" rx="1.3"/><rect x="7" y="11" width="6" height="26" rx="1"/></g><path d="M18 37 27.4 11h3.2L40 37" fill="none" stroke="url(#lgP)" stroke-width="6"/></svg></div>
+  <div class="ph"><svg class="mono" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset=".5" stop-color="#ff7a59"/><stop offset="1" stop-color="#ff4d2e"/></linearGradient></defs><g fill="url(#lgP)"><rect x="3" y="5" width="42" height="2.6" rx="1.3"/><rect x="3" y="40.4" width="42" height="2.6" rx="1.3"/><rect x="7" y="11" width="6" height="26" rx="1"/></g><path d="M18 37 27.4 11h3.2L40 37" fill="none" stroke="url(#lgP)" stroke-width="6"/></svg></div>
   <div>
     <h2 class="split">נעים מאוד,<br><em>אני עידן</em></h2>
     <div class="tx">
       <p><b>בן 37 מירושלים.</b> לבניית אתרים נכנסתי כמעט במקרה, ונשביתי. הבסיס הגיע מלימודי שיווק במכללת אקריו, ומשם זה רק גדל.</p>
-      <p>על הדרך יצרתי את <b>POPO KIDS</b>. הילדים שלי נחשפו להרבה תוכן אלים ברשת, אז החלטתי לבנות להם בעצמי, בלי שום ידע מוקדם, סדרה רגועה ונקייה. אנחנו עדיין בהתחלה, ואני רץ עם זה.</p>
+      <p>על הדרך יצרתי את סדרת הילדים <b>POPO KIDS</b>. הילדים שלי נחשפו להרבה תוכן אלים ברשת, אז החלטתי לבנות להם בעצמי, בלי שום ידע מוקדם, סדרה רגועה ונקייה. אנחנו עדיין בהתחלה, ואני רץ עם זה.</p>
     </div>
-    <div class="facts"><span><i>✦</i>שיווק דיגיטלי</span><span><i>✦</i>עיצוב ובניית אתרים</span><span><i>✦</i>אנימציה</span></div>
+    <div class="plinks"><a href="https://www.popo-kids.com" target="_blank" rel="noopener">לאתר של פופו ←</a><a class="yt" href="https://www.youtube.com/@popo-kids12" target="_blank" rel="noopener">▶ לערוץ ביוטיוב</a></div>
+    <div class="facts"><span><i>✦</i>שיווק דיגיטלי</span><span><i>✦</i>עיצוב ובניית אתרים</span><span><i>✦</i>אנימציה</span><span><i>✦</i>ערוצי יוטיוב</span></div>
   </div>
 </div></section>
 <style>
@@ -266,7 +275,7 @@ button{cursor:pointer}
 .stp5 .sp:not(:last-child)::after{content:'';position:absolute;top:50%;left:-14px;width:14px;height:2px;background:rgba(255,197,61,.4)}
 .sp{position:relative;border-radius:28px;padding:30px;background:var(--box);border:1px solid var(--line);overflow:hidden;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;transition:border-color .4s,transform .4s var(--ease)}
 .sp:hover{border-color:rgba(232,169,12,.5);transform:translateY(-6px)}
-.sp b{position:absolute;top:-10px;inset-inline-end:14px;font:900 170px/1 Heebo,sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(155,92,255,.45);letter-spacing:-.06em;transition:-webkit-text-stroke-color .4s}
+.sp b{position:absolute;top:-10px;inset-inline-end:14px;font:900 170px/1 Heebo,sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(255,106,61,.45);letter-spacing:-.06em;transition:-webkit-text-stroke-color .4s}
 .sp:hover b{-webkit-text-stroke-color:var(--y)}
 .sp h3{font-size:26px;font-weight:800;margin-bottom:6px;position:relative}
 .sp p{color:var(--mute);position:relative}
@@ -304,7 +313,7 @@ footer button{background:none;border:0;color:var(--mute);text-decoration:underli
 .huge .hl{display:inline-block;animation:hwave 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*.14s);will-change:transform}
 .huge .hs{display:inline-block;width:.32em}
 @keyframes hwave{0%,100%{transform:translateY(.06em);color:transparent;-webkit-text-stroke-color:rgba(255,122,89,.55)!important;text-shadow:none}
-45%{transform:translateY(-.16em);color:#ff7a59;-webkit-text-stroke-color:#ffd76a!important;text-shadow:0 .08em .5em rgba(255,122,89,.55),0 0 .3em rgba(155,92,255,.35)}}
+45%{transform:translateY(-.16em);color:#ff7a59;-webkit-text-stroke-color:#ffd76a!important;text-shadow:0 .08em .5em rgba(255,122,89,.55),0 0 .3em rgba(255,106,61,.35)}}
 </style>
 <section id="contact">
   <div class="cta">
@@ -331,7 +340,7 @@ footer button{background:none;border:0;color:var(--mute);text-decoration:underli
 <footer><div class="wrap"><span>© <span id="yr">2026</span> עידן אסיף · <a href="https://wa.me/972506598774" target="_blank" rel="noopener" style="color:inherit">וואטסאפ</a> · <a href="mailto:idanasif123@gmail.com" style="color:inherit">idanasif123@gmail.com</a></span><button type="button" id="acc">הצהרת נגישות</button></div></footer>
 
 <style>
-dialog{border:0;padding:0;background:#111115;color:var(--ink);border-radius:30px;width:min(960px,94vw);max-height:90vh;overflow:auto;box-shadow:0 60px 140px -40px rgba(155,92,255,.35);outline:1px solid var(--line)}
+dialog{border:0;padding:0;background:#111115;color:var(--ink);border-radius:30px;width:min(960px,94vw);max-height:90vh;overflow:auto;box-shadow:0 60px 140px -40px rgba(255,106,61,.35);outline:1px solid var(--line)}
 dialog::backdrop{background:rgba(5,5,8,.8);backdrop-filter:blur(8px)}
 dialog[open]{animation:pop .5s var(--ease)}
 @keyframes pop{from{opacity:0;transform:translateY(40px) scale(.96)}}
@@ -366,7 +375,7 @@ const ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const CATS=[['web','אתרים לעסקים'],['sys','מערכות'],['vid','אנימציה']];
 const P={
  web:[
-  {t:'POPO KIDS',d:'אתר מותג אמיתי, 32 עמודים, באוויר.',img:'img/w-popo.webp',tag:'באוויר',live:1,url:'https://www.popo-kids.com',hd:'img/popo-long.webp',lg:'img/popo-long.webp',pts:['32 עמודים, כל אחד בנוי להופיע בגוגל','סצנות וידאו במסך מלא, נגיש לפי החוק','מחובר ל־Analytics, לפיקסלים ולחנות'],gal:['img/pk-animals.webp','img/pk-meet.webp']},
+  {t:'POPO KIDS',d:'אתר מותג אמיתי, 32 עמודים, באוויר.',img:'img/w-popo.webp',tag:'באוויר',live:1,url:'https://www.popo-kids.com',url2:'https://www.youtube.com/@popo-kids12',l2:'לערוץ ביוטיוב',hd:'img/popo-long.webp',lg:'img/popo-long.webp',pts:['32 עמודים, כל אחד בנוי להופיע בגוגל','סצנות וידאו במסך מלא, נגיש לפי החוק','מחובר ל־Analytics, לפיקסלים ולחנות'],gal:['img/pk-animals.webp','img/pk-meet.webp']},
   {t:'מלח',d:'חנות לדוגמה למותג קוסמטיקה מים המלח.',img:'img/w-shop.webp',tag:'חנות לדוגמה',url:'demos/shop/',fr:'demos/shop/',pts:['הכותרת עשויה מגרגרי מלח שזזים עם העכבר','לוחצים על מינרל ורואים אילו מוצרים מכילים אותו','עגלה, קוד קופון וקופה עד אישור הזמנה'],gal:['img/shop-col.webp','img/shop-per.webp']},
   {t:'זעתר',d:'אתר למסעדה עם הזמנת שולחן.',img:'img/w-zaatar.webp',tag:'אתר לדוגמה',url:'demos/zaatar/',fr:'demos/zaatar/',pts:['צילומי אוכל ותפריט שנגלל לרוחב','הזמנת שולחן עם כרטיס חי','כפתור הזמנה קבוע בטלפון']},
   {t:'ברק',d:'אתר לחשמלאי עם מחשבון מחיר.',img:'img/w-barak.webp',tag:'אתר לדוגמה',url:'demos/barak/',fr:'demos/barak/',pts:['ברקים חיים שמגיבים לעכבר','מחשבון שמראה מחיר מיד','"התקשרו עכשיו" בכל מסך']},
@@ -378,7 +387,7 @@ const P={
   {t:'FixByYourself',d:'מצלמים תקלה בבית ומקבלים הסבר.',img:'img/fix-site.webp',tag:'בבדיקות',url:'https://claude.ai/artifact/FMfHdxi8vwdyJM2iDN7nTX',lg:'img/fix-long.webp',pts:['מצלמים ומקבלים מדריך','שלבים פשוטים עם רשימת כלים','אזהרה כשצריך איש מקצוע']}
  ],
  vid:[
-  {t:'POPO · סדרת אנימציה',d:'דמויות, תסריט, קול ומוזיקה. מעל 100 אלף צפיות.',img:'img/reel-poster.webp',vid:'img/reel.mp4',tag:'ביוטיוב',live:1,url:'https://www.youtube.com/@popo-kids12',pts:['דמויות קבועות וסגנון אחיד','תסריט, קריינות ומוזיקה לכל פרק','מעל 100 אלף צפיות בכל הפלטפורמות']},
+  {t:'POPO · סדרת אנימציה',d:'דמויות, תסריט, קול ומוזיקה. מעל 100 אלף צפיות.',img:'img/reel-poster.webp',vid:'img/reel.mp4',tag:'ביוטיוב',live:1,url:'https://www.youtube.com/@popo-kids12',url2:'https://www.popo-kids.com',l2:'לאתר של פופו',pts:['דמויות קבועות וסגנון אחיד','תסריט, קריינות ומוזיקה לכל פרק','מעל 100 אלף צפיות בכל הפלטפורמות']},
   {t:'ספארי',d:'פרק מהסדרה.',img:'img/h4-safari.webp',vid:'img/h4-safari.mp4',tag:'פרק',url:'https://www.youtube.com/@popo-kids12',pts:['סצנה עם תנועה רכה','צבעים חמים ורגועים','מותאם לפעוטות']},
   {t:'יום חורף',d:'פרק מהסדרה.',img:'img/h1-winter.webp',vid:'img/h1-winter.mp4',tag:'פרק',url:'https://www.youtube.com/@popo-kids12',pts:['שלג, מזחלת ומשפחה','קצב איטי וברור','שיר בסוף כל פרק']}
  ]
@@ -434,7 +443,7 @@ const D=$('#dlg');
 panel.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const p=P[cur][+b.dataset.i];
   $('#dlgC').innerHTML=`<div class="dhd">${p.vid?`<video src="${p.vid}" poster="${p.img}" autoplay muted loop playsinline controls></video>`:`<img src="${p.hd||p.img}" alt="">`}</div>
   <div class="dbd"><h3 id="dlgT">${p.t}</h3><p class="lead">${p.d}</p><ul class="pts">${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul>
-  ${p.url?`<div><a class="btn" href="${p.url}" ${p.url.startsWith('http')?'target="_blank" rel="noopener"':''}>${p.live?'לצפייה':'לפתוח ולנסות'}<i>${ARR}</i></a></div>`:''}
+  ${p.url?`<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><a class="btn" href="${p.url}" ${p.url.startsWith('http')?'target="_blank" rel="noopener"':''}>${p.live?'לצפייה':'לפתוח ולנסות'}<i>${ARR}</i></a>${p.url2?`<a class="ghost" href="${p.url2}" target="_blank" rel="noopener">${p.l2} ←</a>`:''}</div>`:''}
   ${p.gal?`<div class="gal">${p.gal.map(g=>`<img src="${g}" alt="צילום מסך: ${esc(p.t)}" loading="lazy">`).join('')}</div>`:''}
   ${p.note?`<p class="dnote">${p.note}</p>`:''}</div>`;
   D.showModal();if(G&&!RM)G.from('.dbd>*',{y:24,opacity:0,stagger:.06,duration:.6,delay:.15,ease:'power3.out'})});
@@ -451,6 +460,8 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#fn').val
   window.open('https://wa.me/972506598774?text='+encodeURIComponent(msg),'_blank','noopener')});
 $('#acc').addEventListener('click',()=>{$('#dlgC').innerHTML='<div class="dbd" style="margin-top:0;padding-top:70px"><h3 id="dlgT">הצהרת נגישות</h3><p class="lead">האתר נבנה כך שיהיה נוח לשימוש לכולם, ברוח תקן ישראלי 5568 והנחיות WCAG 2.2 ברמה AA: ניווט במקלדת, ניגודיות צבעים, טקסט חלופי לתמונות ותמיכה בהפחתת תנועה.</p><p class="lead">נתקלתם בבעיה? כתבו לי: <a href="mailto:idanasif123@gmail.com">idanasif123@gmail.com</a> או <a href="https://wa.me/972506598774" target="_blank" rel="noopener">בוואטסאפ</a>.</p></div>';D.showModal()});
 $('#yr').textContent=new Date().getFullYear();
+{const r=document.getElementById('rot');if(r&&!RM){const s=[...r.children];let k=0;setInterval(()=>{const a=s[k];k=(k+1)%s.length;const b=s[k];a.classList.remove('on');a.classList.add('out');b.classList.remove('out');b.classList.add('on');setTimeout(()=>a.classList.remove('out'),950)},2400)}}
+
 $$('.sv video').forEach(v=>{const c=v.closest('.sv');if(matchMedia('(hover:none)').matches){new IntersectionObserver(es=>es[0].isIntersecting?v.play().catch(()=>{}):v.pause()).observe(c)}else{c.addEventListener('pointerenter',()=>v.play().catch(()=>{}));c.addEventListener('pointerleave',()=>v.pause())}});
 
 if(matchMedia('(hover:hover)').matches&&!RM){
