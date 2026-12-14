@@ -301,6 +301,10 @@ footer{padding:34px 0 40px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
 footer button{background:none;border:0;color:var(--mute);text-decoration:underline;text-underline-offset:4px;padding:6px}
 .huge{font:800 clamp(56px,13vw,220px)/.9 Manrope,Heebo,sans-serif;letter-spacing:.02em;direction:ltr;white-space:nowrap;-webkit-text-stroke-color:rgba(255,122,89,.45)!important;text-align:center;color:transparent;-webkit-text-stroke:1.5px rgba(232,169,12,.35);margin-top:clamp(60px,8vw,110px);user-select:none}
+.huge .hl{display:inline-block;animation:hwave 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*.14s);will-change:transform}
+.huge .hs{display:inline-block;width:.32em}
+@keyframes hwave{0%,100%{transform:translateY(.06em);color:transparent;-webkit-text-stroke-color:rgba(255,122,89,.55)!important;text-shadow:none}
+45%{transform:translateY(-.16em);color:#ff7a59;-webkit-text-stroke-color:#ffd76a!important;text-shadow:0 .08em .5em rgba(255,122,89,.55),0 0 .3em rgba(155,92,255,.35)}}
 </style>
 <section id="contact">
   <div class="cta">
@@ -322,7 +326,7 @@ footer button{background:none;border:0;color:var(--mute);text-decoration:underli
       </form>
     </div>
   </div>
-  <div class="huge" aria-hidden="true">IDΛN ΛSIF</div>
+  <div class="huge" aria-hidden="true"><span class="hl" style="--i:0">I</span><span class="hl" style="--i:1">D</span><span class="hl" style="--i:2">Λ</span><span class="hl" style="--i:3">N</span><span class="hs"></span><span class="hl" style="--i:5">Λ</span><span class="hl" style="--i:6">S</span><span class="hl" style="--i:7">I</span><span class="hl" style="--i:8">F</span></div>
 </section>
 <footer><div class="wrap"><span>© <span id="yr">2026</span> עידן אסיף · <a href="https://wa.me/972506598774" target="_blank" rel="noopener" style="color:inherit">וואטסאפ</a> · <a href="mailto:idanasif123@gmail.com" style="color:inherit">idanasif123@gmail.com</a></span><button type="button" id="acc">הצהרת נגישות</button></div></footer>
 
