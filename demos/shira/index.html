@@ -213,14 +213,14 @@ const CFG={
  name:'שירה אסיף ניילס',
  daysAhead:45,          // כמה ימים קדימה אפשר לקבוע
  minLeadMin:60,         // התור הכי קרוב: שעה מעכשיו
- step:30,               // כל חצי שעה אפשר להתחיל תור
- // 0=ראשון ... 6=שבת. null = סגור. שעות זמניות עד שנקבל את האמיתיות.
- hours:{0:['09:00','18:00'],1:['09:00','18:00'],2:['09:00','18:00'],3:['09:00','18:00'],4:['09:00','18:00'],5:['09:00','13:00'],6:null},
+ step:60,               // תורים של שעה: 17:00 ו־18:00
+ // 0=ראשון ... 6=שבת. null = סגור. כרגע פתוח רק שני ורביעי, 17:00–19:00.
+ hours:{0:null,1:['17:00','19:00'],2:null,3:['17:00','19:00'],4:null,5:null,6:null},
  services:[
   {id:'gel',name:"לק ג'ל",desc:'צבע יציב ומבריק לשבועות',min:60,ic:'💅'},
-  {id:'build',name:"בניית ציפורניים בג'ל",desc:'אורך וצורה, בדיוק כמו שרצית',min:120,ic:'✨'},
-  {id:'fill',name:'מילוי',desc:'חידוש אחרי כמה שבועות',min:90,ic:'🌸'},
-  {id:'remove',name:'הסרה וטיפוח',desc:'הסרה עדינה וטיפוח לציפורן',min:45,ic:'🤍'}
+  {id:'build',name:"בניית ציפורניים בג'ל",desc:'אורך וצורה, בדיוק כמו שרצית',min:60,ic:'✨'},
+  {id:'fill',name:'מילוי',desc:'חידוש אחרי כמה שבועות',min:60,ic:'🌸'},
+  {id:'remove',name:'הסרה וטיפוח',desc:'הסרה עדינה וטיפוח לציפורן',min:60,ic:'🤍'}
  ],
  adminPin:'0000'        // זמני! יוחלף כשנחבר שרת
 };
@@ -361,8 +361,9 @@ function admin(){
  <h3 style="margin-top:18px">חסימת יום</h3><div style="display:flex;gap:8px"><input type="date" id="bd" style="flex:1;height:46px;border-radius:12px;border:1px solid var(--line);padding:0 10px;font:16px Heebo"><button class="btn sm" id="bb">חסימה</button></div>
  ${bl.length?'<div class="bk">'+bl.map(d=>`<div class="it"><span>${fmtDate(new Date(d+'T00:00'))}</span><button data-ub="${d}">שחרור</button></div>`).join('')+'</div>':''}
  <p style="font-size:13px;color:var(--mute);margin-top:14px">שלב בסיס: הנתונים שמורים במכשיר הזה בלבד.</p><p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm ghost" id="demo">טעינת תורים לדוגמה</button><button class="btn sm ghost" id="undemo">מחיקת הדוגמאות</button><button class="btn sm" id="pc">סגירה</button></p>`;
- $('#demo').onclick=()=>{const a=Store.all().filter(x=>!x.id.startsWith('demo'));const mk=(off,t,svc,min,nm,ph)=>{let d=new Date();d.setDate(d.getDate()+off);while(d.getDay()===6)d.setDate(d.getDate()+1);return{id:'demo'+off+t,date:ymd(d),time:t,min,svc,name:nm,phone:ph}};
-  Store.save([...a,mk(1,'10:00',"לק ג'ל",60,'נועה כהן (דוגמה)','0501110001'),mk(1,'13:00','מילוי',90,'מיכל לוי (דוגמה)','0501110002'),mk(2,'09:30',"בניית ציפורניים בג'ל",120,'דנה ביטון (דוגמה)','0501110003'),mk(3,'11:00','הסרה וטיפוח',45,'רוני אברהם (דוגמה)','0501110004')]);admin()};
+ $('#demo').onclick=()=>{const a=Store.all().filter(x=>!x.id.startsWith('demo'));const open=[];for(let i=1;open.length<3&&i<30;i++){const d=new Date();d.setDate(d.getDate()+i);if(CFG.hours[d.getDay()]&&d.getDay()!==6)open.push(ymd(d))}
+  const mk=(i,t,svc,nm,ph)=>({id:'demo'+i+t,date:open[i],time:t,min:60,svc,name:nm,phone:ph});
+  Store.save([...a,mk(0,'17:00',"לק ג'ל",'נועה כהן (דוגמה)','0501110001'),mk(0,'18:00','מילוי','מיכל לוי (דוגמה)','0501110002'),mk(1,'17:00',"בניית ציפורניים בג'ל",'דנה ביטון (דוגמה)','0501110003'),mk(2,'18:00','הסרה וטיפוח','רוני אברהם (דוגמה)','0501110004')]);admin()};
  $('#undemo').onclick=()=>{Store.save(Store.all().filter(x=>!x.id.startsWith('demo')));admin()};
  $('#pc').onclick=()=>pop.close();
  $$('[data-del]').forEach(x=>x.onclick=()=>{Store.del(x.dataset.del);admin()});
