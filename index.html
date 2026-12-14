@@ -55,6 +55,14 @@ button{cursor:pointer}
 .card.act .pvh{opacity:0}
 .card .pic::after{transition:opacity .5s}
 @media(max-width:760px){.card .pic.isfr{aspect-ratio:9/15}.card .pic.isfr::before{content:'';position:absolute;inset:-20px;background:var(--bg) center/cover;filter:blur(24px) brightness(.55);transform:scale(1.1)}.card .pic.isfr>img:first-child{position:relative;object-fit:contain!important;object-position:center 30%!important}.card .pic img{max-width:100%}}
+.svc,.work,.about,.how{position:relative;isolation:isolate}
+.svc::before,.work::before,.about::before,.how::before,.svc::after,.work::after,.about::after,.how::after{content:'';position:absolute;left:0;right:0;height:160px;pointer-events:none;z-index:-1}
+.svc::before{top:0;background:linear-gradient(#09090b,#2a2824 35%,#8c877d 65%,#f3efe6)}
+.svc::after{bottom:0;background:linear-gradient(#f3efe6,#8c877d 35%,#2a2824 65%,#09090b)}
+.work::after{bottom:0;background:linear-gradient(#09090b,#2a2824 35%,#8c877d 65%,#fff3df)}
+.about::after{bottom:0;background:linear-gradient(#fff3df,#8c7f6e 35%,#2e261b 65%,#16120d)}
+.how::after{bottom:0;background:linear-gradient(#231a10,#09090b)}
+@media(max-width:640px){.svc::before,.work::before,.about::before,.how::before,.svc::after,.work::after,.about::after,.how::after{height:140px}}
 .one{white-space:nowrap;font-size:clamp(34px,5.4vw,84px)}
 @media(max-width:640px){.one{font-size:clamp(26px,8vw,40px)}}
 </style>
