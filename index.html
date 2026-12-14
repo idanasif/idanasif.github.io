@@ -45,7 +45,7 @@ button{cursor:pointer}
 .pic .frw{position:absolute;inset:0;opacity:0;transition:opacity .6s var(--ease);z-index:1;pointer-events:none;overflow:hidden}
 .pic .frw.on{opacity:1}
 .pic .frw iframe{position:absolute;top:0;right:0;border:0;transform-origin:top right;background:#fff;pointer-events:none}
-.pic .lng{position:absolute!important;inset:0 0 auto 0;width:100%!important;height:auto!important;object-fit:initial!important;opacity:0;z-index:1;transform:none!important;transition:opacity .5s}
+.card .pic .lng{position:absolute!important;inset:0 0 auto 0;width:100%!important;height:auto!important;object-fit:initial!important;opacity:0;z-index:1;transform:translateY(var(--ty,0px))!important;transition:opacity .5s}
 .card.act .pic .lng{opacity:1}
 .card .pic::after{z-index:2}.card.act .pic::after{opacity:1;background:linear-gradient(to top,rgba(9,9,11,.97) 0,rgba(9,9,11,.75) 22%,transparent 50%)}
 .pic .spin{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:var(--y);z-index:2;opacity:0;animation:spn .8s linear infinite;pointer-events:none;transition:opacity .3s}
@@ -359,7 +359,7 @@ dialog{border:0;padding:0;background:#111115;color:var(--ink);border-radius:30px
 dialog::backdrop{background:rgba(5,5,8,.8);backdrop-filter:blur(8px)}
 dialog[open]{animation:pop .5s var(--ease)}
 @keyframes pop{from{opacity:0;transform:translateY(40px) scale(.96)}}
-.dhd{position:relative;aspect-ratio:21/9;overflow:hidden}
+.dhd{position:relative;aspect-ratio:21/9;max-height:34vh;width:100%;overflow:hidden}
 .dhd img,.dhd video{width:100%;height:100%;object-fit:cover;object-position:top}
 .dhd::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#111115,transparent 60%);pointer-events:none}
 .x{position:absolute;top:16px;left:16px;z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:rgba(9,9,11,.7);backdrop-filter:blur(8px);font-size:24px;line-height:1}
@@ -374,7 +374,7 @@ dialog[open]{animation:pop .5s var(--ease)}
 .gal img{width:100%;border-radius:14px;border:1px solid var(--line)}
 .dnote{font-size:13px;color:var(--mute)}
 </style>
-<dialog id="dlg" aria-labelledby="dlgT"><button class="x" type="button" data-close aria-label="סגירה">×</button><div id="dlgC"></div></dialog>
+<dialog id="dlg" aria-labelledby="dlgT" data-lenis-prevent><button class="x" type="button" data-close aria-label="סגירה">×</button><div id="dlgC"></div></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -420,7 +420,7 @@ function tilt(){if(!matchMedia('(hover:hover)').matches||RM)return;$$('.card').f
 /* ===== live previews: real site scrolls inside the card ===== */
 const MOB=matchMedia('(max-width:760px)').matches||matchMedia('(hover:none)').matches;
 let pvCur=null;
-function stopPv(c){if(!c)return;c.classList.remove('act','ld');cancelAnimationFrame(c._raf);c._raf=null;const w=c.querySelector('.frw');if(w){w.classList.remove('on');const f=w.querySelector('iframe');if(f){try{f.contentWindow.scrollTo(0,0)}catch(e){}if(MOB)setTimeout(()=>{if(!c.classList.contains('act'))w.innerHTML=''},700)}}const l=c.querySelector('.lng');if(l)l.style.transform=''}
+function stopPv(c){if(!c)return;c.classList.remove('act','ld');cancelAnimationFrame(c._raf);c._raf=null;const w=c.querySelector('.frw');if(w){w.classList.remove('on');const f=w.querySelector('iframe');if(f){try{f.contentWindow.scrollTo(0,0)}catch(e){}if(MOB)setTimeout(()=>{if(!c.classList.contains('act'))w.innerHTML=''},700)}}const l=c.querySelector('.lng');if(l)l.style.setProperty('--ty','0px')}
 function runScroll(c,getY,setY,max){let last=performance.now(),y=getY(),wait=0;const sp=MOB?110:520;
   const step=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;const M=max();
     if(wait>0){wait-=dt;if(wait<=0&&y>=M-2){y=0;setY(0)}}
@@ -428,7 +428,7 @@ function runScroll(c,getY,setY,max){let last=performance.now(),y=getY(),wait=0;c
     c._raf=requestAnimationFrame(step)};c._raf=requestAnimationFrame(step)}
 function startPv(c){if(RM)return;if(pvCur&&pvCur!==c)stopPv(pvCur);pvCur=c;c.classList.add('act');
   const pic=c.querySelector('.pic'),w=c.querySelector('.frw'),l=c.querySelector('.lng');
-  if(l){const go=()=>{const s=pic.clientWidth/l.naturalWidth;runScroll(c,()=>0,y=>{l.style.transform=`translateY(${-y*s}px)`},()=>Math.max(0,l.naturalHeight-pic.clientHeight/s))};l.complete&&l.naturalWidth?go():l.onload=go;return}
+  if(l){const go=()=>{const s=pic.clientWidth/l.naturalWidth;runScroll(c,()=>0,y=>{l.style.setProperty('--ty',(-y*s)+'px')},()=>Math.max(0,l.naturalHeight-pic.clientHeight/s))};l.complete&&l.naturalWidth?go():l.onload=go;return}
   if(!w)return;
   const VW=MOB?390:1440,sc=pic.clientWidth/VW,VH=Math.round(pic.clientHeight/sc);
   let f=w.querySelector('iframe');
@@ -461,8 +461,9 @@ draw();requestAnimationFrame(moveInd);addEventListener('resize',moveInd);documen
 const D=$('#dlg');
 panel.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const p=P[cur][+b.dataset.i];
   $('#dlgC').innerHTML=`<div class="dhd">${p.vid?`<video src="${p.vid}" poster="${p.img}" autoplay muted loop playsinline controls></video>`:`<img src="${p.hd||p.img}" alt="">`}</div>
-  <div class="dbd"><h3 id="dlgT">${p.t}</h3><p class="lead">${p.d}</p><ul class="pts">${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul>
-  ${p.url?`<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><a class="btn" href="${p.url}" ${p.url.startsWith('http')?'target="_blank" rel="noopener"':''}>${p.live?'לצפייה':'לפתוח ולנסות'}<i>${ARR}</i></a>${p.url2?`<a class="ghost" href="${p.url2}" target="_blank" rel="noopener">${p.l2} ←</a>`:''}</div>`:''}
+  <div class="dbd"><h3 id="dlgT">${p.t}</h3><p class="lead">${p.d}</p>
+  ${p.url?`<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><a class="btn" href="${p.url}" ${p.url.startsWith('http')?'target="_blank" rel="noopener"':''}>${p.live?(p.vid?'לצפייה בערוץ':'כניסה לאתר'):'לפתוח ולנסות'}<i>${ARR}</i></a>${p.url2?`<a class="ghost" href="${p.url2}" target="_blank" rel="noopener">${p.l2} ←</a>`:''}
+  <ul class="pts">${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
   ${p.gal?`<div class="gal">${p.gal.map(g=>`<img src="${g}" alt="צילום מסך: ${esc(p.t)}" loading="lazy">`).join('')}</div>`:''}
   ${p.note?`<p class="dnote">${p.note}</p>`:''}</div>`;
   D.showModal();if(G&&!RM)G.from('.dbd>*',{y:24,opacity:0,stagger:.06,duration:.6,delay:.15,ease:'power3.out'})});
