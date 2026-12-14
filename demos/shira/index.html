@@ -132,7 +132,7 @@ dialog::backdrop{background:rgba(43,27,31,.55);backdrop-filter:blur(4px)}
 .pop{position:fixed;inset:0;display:grid;place-items:center;padding:18px}
 .pop .p{background:#fff;border-radius:24px;padding:24px;max-width:520px;width:100%;max-height:85vh;overflow:auto;position:relative;animation:up .4s var(--ease)}
 .p h3{font-size:24px;margin-bottom:10px}.p p,.p li{font-size:15px;color:#4a3b3f}
-.hg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.hc{border:2px solid transparent;border-radius:14px;padding:10px 0;font:700 15px Heebo,sans-serif;display:grid;gap:0;transition:transform .15s}.hc small{font-weight:500;font-size:12px}.hc.on{background:#e3f3ea;color:#1f6b49;border-color:#bfe3cf}.hc.off{background:#f1ebe6;color:#9b8f91}.hc.bk{background:var(--rose2);color:var(--wine)}.hc:active:not([disabled]){transform:scale(.95)}.hc[disabled]{cursor:not-allowed}
+.hc em{font-style:normal;font-weight:500;font-size:11px;line-height:1.2;padding:0 3px;overflow-wrap:anywhere}.hg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.hc{border:2px solid transparent;border-radius:14px;padding:10px 0;font:700 15px Heebo,sans-serif;display:grid;gap:0;transition:transform .15s}.hc small{font-weight:500;font-size:12px}.hc.on{background:#e3f3ea;color:#1f6b49;border-color:#bfe3cf}.hc.off{background:#f1ebe6;color:#9b8f91}.hc.bk{background:var(--rose2);color:var(--wine)}.hc:active:not([disabled]){transform:scale(.95)}.hc[disabled]{cursor:not-allowed}
 .bk{display:grid;gap:8px;margin-top:12px}.bk .it{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--bg);border-radius:14px;padding:12px 14px;font-size:15px}
 .bk .it button{border:0;background:#fbe4e4;color:#b3261e;border-radius:10px;padding:8px 12px;font-weight:700}
 @media(min-width:760px){
@@ -330,15 +330,18 @@ function render(){
   n.disabled=!S.time;
  }else if(S.step===3){
   b.innerHTML=`<div class="step"><h4>${STEPS[3]}</h4><p>רק מה שצריך כדי לאשר את התור.</p>
-  <label class="fld">שם מלא<input id="fn" autocomplete="name" value="${S.name||''}"><small id="e1"></small></label>
+  <label class="fld">שם מלא (פרטי ומשפחה)<input id="fn" autocomplete="name" value="${S.name||''}"><small id="e1"></small></label>
   <label class="fld">טלפון<input id="fp" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" value="${S.phone||''}"><small id="e2"></small></label>
   <label class="chk"><input type="checkbox" id="fc"><span>אני מאשרת שהפרטים יישמרו לצורך קביעת התור בלבד. <button type="button" id="pv2">למדיניות הפרטיות</button></span></label></div>`;
   n.textContent='אישור התור';n.disabled=false;
   $('#pv2').onclick=e=>{e.preventDefault();privacy()};
   n.onclick=()=>{
-   const nm=$('#fn').value.trim(),ph=$('#fp').value.replace(/[\s-]/g,'');let ok=true;
-   $('#e1').textContent=nm.length<2?'נא למלא שם':'';if(nm.length<2)ok=false;
-   const pv=/^(\+?972|0)5\d{8}$/.test(ph);$('#e2').textContent=pv?'':'מספר נייד לא תקין';if(!pv)ok=false;
+   const nm=$('#fn').value.trim().replace(/\s+/g,' ');let ph=$('#fp').value.replace(/[\s-]/g,'');let ok=true;
+   const nmOk=/^[\u0590-\u05FFA-Za-z'"״׳.-]{2,}( [\u0590-\u05FFA-Za-z'"״׳.-]{2,})+$/.test(nm);
+   $('#e1').textContent=nmOk?'':'נא למלא שם פרטי ושם משפחה';if(!nmOk)ok=false;
+   ph=ph.replace(/^\+?972/,'0');
+   const pv=/^05\d{8}$/.test(ph)||/^0[23489]\d{7}$/.test(ph)||/^07\d{8}$/.test(ph);
+   $('#e2').textContent=pv?'':'נא למלא מספר טלפון ישראלי תקין (למשל 050-1234567)';if(!pv)ok=false;
    if(!$('#fc').checked){$('#fc').focus();ok=false}
    if(!ok)return;
    S.name=nm;S.phone=ph;
@@ -381,7 +384,7 @@ function admin(){
  const bookedAt=m=>bookings.find(b=>m<toMin(b.time)+b.min&&m+60>toMin(b.time));
  let chips='';
  if(!sat)for(let h=CFG.editFrom;h<CFG.editTo;h++){const m=h*60,bk=bookedAt(m),on=set.has(m);
-  chips+=`<button class="hc ${bk?'bk':on?'on':'off'}" data-h="${h}" ${bk?'disabled':''}>${pad(h)}:00<small>${bk?bk.name.split(' ')[0]:on?'פתוח':'סגור'}</small></button>`}
+  chips+=`<button class="hc ${bk?'bk':on?'on':'off'}" data-h="${h}" ${bk?'disabled':''}>${pad(h)}:00<small>${bk?'תפוס':on?'פתוח':'סגור'}${bk?'<em>'+bk.name+'</em>':''}</small></button>`}
  const status=sat?'שבת: סגור תמיד':blocked?'היום חסום':set.size?'יש שעות פתוחות':'סגור (ללא שעות פתוחות)';
  $('#popC').innerHTML=`<h3>התורים הקרובים</h3>${list.length?'<div class="bk">'+list.map(b=>`<div class="it"><span><b>${fmtDate(new Date(b.date+'T00:00'))} · ${b.time}</b><br>${b.name} · ${b.svc}<br><a href="tel:${b.phone}">${b.phone}</a></span><button data-del="${b.id}">ביטול</button></div>`).join('')+'</div>':'<p>אין תורים קרובים.</p>'}
  <h3 style="margin-top:20px">פתיחה וחסימה של שעות</h3>
