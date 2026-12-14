@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>עידן · בונה אתרים לעסקים קטנים</title>
-<meta name="description" content="עידן בונה אתרים לעסקים קטנים: מסעדות, קליניקות, בעלי מקצוע וחנויות. כאן אפשר לראות מה בניתי.">
-<meta property="og:title" content="עידן · בונה אתרים לעסקים">
-<meta property="og:description" content="אתרים לעסקים קטנים. כאן אפשר לראות מה בניתי.">
+<title>עידן אסיף · אתרים לעסקים</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%2309090b'/%3E%3Crect x='9' y='11' width='5' height='26' fill='%23e8a90c'/%3E%3Cpath d='M18 37 27.5 11h2.5L39 37' fill='none' stroke='%23c084fc' stroke-width='5'/%3E%3C/svg%3E">
+<meta name="description" content="עידן אסיף בונה אתרים לעסקים: דפי נחיתה, אתרי עסק, חנויות אונליין ומערכות תורים. 050-659-8774">
+<meta property="og:title" content="עידן אסיף · אתרים לעסקים">
+<meta property="og:description" content="דפי נחיתה, אתרי עסק, חנויות ומערכות תורים.">
 <meta property="og:image" content="https://idanasif.github.io/img/w-zaatar.webp">
 <meta property="og:locale" content="he_IL">
 <meta name="theme-color" content="#09090b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Manrope:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#09090b;--box:#121216;--line:rgba(255,255,255,.08);--ink:#f6f4ef;--mute:#9d9aa6;--y:#e8a90c;--y2:#ffc53d;--p:#9b5cff;--p2:#c084fc;--ease:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box;min-width:0}
@@ -65,7 +66,7 @@ button{cursor:pointer}
 #load span{font-weight:700;font-size:18px}
 @keyframes loadOut{to{visibility:hidden}}
 </style>
-<div id="load" aria-hidden="true"><span>עידן · אתרים לעסקים</span><b id="num">0</b></div>
+<div id="load" aria-hidden="true"><span class="ldb"><svg class="mono" style="width:56px;height:56px" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgL" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9b5cff"/><stop offset="1" stop-color="#ffc53d"/></linearGradient></defs><rect x="6" y="9" width="5.5" height="30" rx="1" fill="#e8a90c"/><path d="M17 39 27.5 9h3L41 39" fill="none" stroke="url(#lgL)" stroke-width="5.5" stroke-linejoin="miter"/><rect x="3" y="6" width="42" height="2" rx="1" fill="#e8a90c" opacity=".55"/><rect x="3" y="40" width="42" height="2" rx="1" fill="#e8a90c" opacity=".55"/></svg><span class="wm">IDΛN ΛSIF</span></span><b id="num">0</b></div>
 
 <style>
 .dot,.ring{position:fixed;top:0;left:0;z-index:95;pointer-events:none;border-radius:50%;opacity:0}
@@ -83,15 +84,19 @@ button{cursor:pointer}
 .nav .wrap{display:flex;justify-content:space-between;align-items:center}
 .pill{display:flex;align-items:center;gap:6px;background:rgba(18,18,22,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:999px;padding:6px}
 .logo{display:flex;align-items:center;gap:10px;padding:0 14px 0 6px;height:44px;font-weight:900;font-size:20px;text-decoration:none}
-.logo i{width:34px;height:34px;border-radius:50%;background:var(--y);color:#0a0a0a;display:grid;place-items:center;font-style:normal}
+.mono{width:38px;height:38px;flex:none;display:block}
+.wm{font:800 15px/1 Manrope,Heebo,sans-serif;letter-spacing:.22em;direction:ltr;white-space:nowrap}
+.logo .wm{font-size:14px}
+.ldb{display:flex;align-items:center;gap:14px}.ldb .wm{font-size:20px;color:#0a0a0a}.ldb .mono rect{fill:#0a0a0a}.ldb .mono path{stroke:#0a0a0a}
+@media(max-width:420px){.logo .wm{font-size:12px;letter-spacing:.16em}}
 .pill a.l{height:44px;display:flex;align-items:center;padding:0 16px;border-radius:999px;text-decoration:none;font-size:15px;color:var(--mute);transition:color .25s,background .25s}
 .pill a.l:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 .pill .btn{height:44px;padding-inline:18px 5px;font-size:14px}.pill .btn i{width:34px;height:34px}
 @media(max-width:760px){.pill a.l{display:none}}
 </style>
 <header class="nav" id="nav"><div class="wrap">
-  <div class="pill"><a class="logo" href="#top"><i>ע</i>עידן</a></div>
-  <nav class="pill" aria-label="ניווט ראשי"><a class="l" href="#work">עבודות</a><a class="l" href="#how">איך עובדים</a><a class="btn mag" href="#contact">בואו נדבר<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></i></a></nav>
+  <div class="pill"><a class="logo" href="#top" aria-label="עידן אסיף, לראש העמוד"><svg class="mono" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9b5cff"/><stop offset="1" stop-color="#ffc53d"/></linearGradient></defs><rect x="6" y="9" width="5.5" height="30" rx="1" fill="#e8a90c"/><path d="M17 39 27.5 9h3L41 39" fill="none" stroke="url(#lgA)" stroke-width="5.5" stroke-linejoin="miter"/><rect x="3" y="6" width="42" height="2" rx="1" fill="#e8a90c" opacity=".55"/><rect x="3" y="40" width="42" height="2" rx="1" fill="#e8a90c" opacity=".55"/></svg><span class="wm">IDΛN ΛSIF</span></a></div>
+  <nav class="pill" aria-label="ניווט ראשי"><a class="l" href="#services">מה אני בונה</a><a class="l" href="#work">עבודות</a><a class="btn mag" href="#contact">בואו נדבר<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></i></a></nav>
 </div></header>
 
 <style>
@@ -119,23 +124,71 @@ button{cursor:pointer}
 <section class="hero" id="top">
   <div class="orb o1"></div><div class="orb o2"></div><div class="spot" id="spot"></div>
   <div class="wrap">
-    <span class="eye fd">עידן · אתרים לעסקים קטנים</span>
-    <h1 class="split" style="margin-top:20px" aria-label="שלום, אני עידן. אני בונה אתרים לעסקים קטנים."><span class="l1">שלום, אני עידן.</span><span class="l2">בונה אתרים</span><span class="l3">לעסקים קטנים.</span></h1>
+    <span class="eye fd">עידן אסיף · אתרים לעסקים</span>
+    <h1 class="split" style="margin-top:20px" aria-label="אתרים לעסקים, שעובדים."><span class="l1">אתרים</span><span class="l2">לעסקים,</span><span class="l3">שעובדים.</span></h1>
     <div class="hb">
-      <p class="fd">את האתר הראשון שלי בניתי לסדרת הילדים שלי, POPO KIDS. היום אני בונה אתרים למסעדות, לקליניקות, לבעלי מקצוע ולחנויות. אני עובד לבד, אז מדברים ישר איתי, מההתחלה ועד הסוף.</p>
-      <div class="acts fd"><a class="btn mag" href="#work">מה בניתי<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a><a class="ghost" href="#contact">יש לי עסק, בואו נדבר</a></div>
+      <p class="fd">דף נחיתה, אתר לעסק, חנות או מערכת תורים.<br>מתכנון ועד שזה באוויר. מדברים ישר איתי.</p>
+      <div class="acts fd"><a class="btn mag" href="#work">לעבודות<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a><a class="ghost" href="https://wa.me/972506598774" target="_blank" rel="noopener">וואטסאפ: 050-659-8774</a></div>
     </div>
   </div>
   <div class="scroll" aria-hidden="true"><span>גללו</span><i></i></div>
 </section>
 
 <style>
-.mq{overflow:hidden;background:var(--y);color:#0a0a0a;padding-block:16px;transform:rotate(-2deg) scale(1.04);direction:ltr;margin-block:10px}
+.mq{overflow:hidden;color:var(--ink);padding-block:22px;direction:ltr;border-block:1px solid var(--line);background:#0c0c10}
 .mq .t{display:flex;width:max-content;will-change:transform}
-.mq span{font:900 clamp(30px,4vw,56px)/1 Heebo,sans-serif;letter-spacing:-.03em;padding-inline:.5em;white-space:nowrap;direction:rtl}
-.mq span.s{color:var(--p)}
+.mq span{font:800 clamp(22px,2.6vw,36px)/1 Heebo,sans-serif;letter-spacing:-.02em;padding-inline:.7em;white-space:nowrap;direction:rtl;color:#cfcbd8}
+.mq span.s{color:var(--y);font-size:clamp(14px,1.4vw,20px)}
 </style>
 <div class="mq" aria-hidden="true"><div class="t" id="mq"></div></div>
+
+<style>
+.svc{background:#f3efe6;color:#0d0c10;padding-block:clamp(80px,11vw,150px)}
+.svc .eye{color:#7c3aed}.svc .eye::before{background:#7c3aed;box-shadow:none}
+.svc h2{font-size:clamp(44px,7vw,100px);font-weight:900;letter-spacing:-.045em;line-height:.92;margin:14px 0 40px}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sv{position:relative;display:flex;flex-direction:column;min-height:300px;padding:26px;border-radius:26px;background:#fff;border:1px solid rgba(13,12,16,.08);text-decoration:none;overflow:hidden;isolation:isolate;transition:color .45s var(--ease),transform .45s var(--ease)}
+.sv::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);transform:translateY(101%);transition:transform .55s var(--ease)}
+.sv:hover{transform:translateY(-6px)}.sv:hover::before{transform:none}
+.sv .n{font:800 14px Manrope,Heebo,sans-serif;color:#9a96a3;transition:color .45s}
+.sv .ic{width:56px;height:56px;border-radius:16px;background:var(--c);display:grid;place-items:center;margin:18px 0 auto;transition:background .45s}
+.sv .ic svg{width:28px;height:28px}
+.sv h3{font-size:clamp(26px,2.3vw,34px);font-weight:900;letter-spacing:-.03em;line-height:1;margin-top:26px}
+.sv p{color:#55515d;font-size:16px;margin-top:8px;transition:color .45s}
+.sv .ex{margin-top:18px;font-weight:700;font-size:14.5px;display:flex;gap:8px;align-items:center}
+.sv .ex svg{width:16px;height:16px;transition:transform .4s var(--ease)}
+.sv:hover .ex svg{transform:translateX(-5px)}
+.sv:hover p,.sv:hover .n{color:inherit}.sv:hover .ic{background:rgba(255,255,255,.25)}
+.sv.c1{--c:#e8a90c}.sv.c2{--c:#9b5cff}.sv.c3{--c:#ff6a3d}.sv.c4{--c:#22c3a6}
+.sv.c2:hover,.sv.c3:hover{color:#fff}
+@media(max-width:1000px){.sg{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.sg{grid-template-columns:1fr}.sv{min-height:0}.sv .ic{margin-bottom:0}}
+/* section colors */
+.how{background:linear-gradient(180deg,#160d2b,#22124a);padding-block:clamp(90px,12vw,170px)!important}
+.how .eye{color:var(--y2)}
+.how h2 em{color:var(--y)}
+.how .sp{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+.how .sp b{-webkit-text-stroke-color:rgba(255,197,61,.45)}
+.how .sp p{color:#c9c2dc}
+#contact{padding-top:clamp(60px,8vw,110px)}
+.cdirect{display:grid;gap:10px;margin-top:30px;max-width:420px}
+.cd{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:20px;background:#0a0a0a;color:var(--ink);text-decoration:none;transition:transform .35s var(--ease),background .35s}
+.cd:hover{transform:translateX(-6px);background:#17121f}
+.cd svg{width:26px;height:26px;flex:none;color:var(--y)}
+.cd.wa svg{color:#25d366}
+.cd b{display:block;font-size:17px}.cd small{display:block;color:var(--mute);font-size:14px;text-align:right}
+.fh{font-size:17px}
+</style>
+<section class="svc" id="services"><div class="wrap">
+  <span class="eye">מה אני בונה</span>
+  <h2 class="split">ארבעה דברים.</h2>
+  <div class="sg">
+    <a class="sv c1" href="demos/fit/"><span class="n">01</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5M8 16h8"/></svg></span><h3>דף נחיתה</h3><p>עמוד אחד שמביא פניות.</p><span class="ex">לדוגמה<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></a>
+    <a class="sv c2" href="demos/zaatar/"><span class="n">02</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></svg></span><h3>אתר לעסק</h3><p>כמה עמודים, ומופיע בגוגל.</p><span class="ex">לדוגמה<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></a>
+    <a class="sv c3" href="demos/shop/"><span class="n">03</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>חנות אונליין</h3><p>מוצרים, עגלה ותשלום.</p><span class="ex">לדוגמה<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></a>
+    <a class="sv c4" href="demos/booking/"><span class="n">04</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></svg></span><h3>מערכת תורים</h3><p>לקוחות קובעים לבד, אתם רואים ביומן.</p><span class="ex">לדוגמה<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></a>
+  </div>
+</div></section>
 
 <style>
 .work{padding-block:clamp(90px,12vw,170px)}
@@ -170,14 +223,14 @@ button{cursor:pointer}
 </style>
 <section class="work" id="work"><div class="wrap">
   <div class="wh">
-    <div><span class="eye">עבודות</span><h2 class="split">מה בניתי עד עכשיו.</h2></div>
+    <div><span class="eye">עבודות</span><h2 class="split">מה בניתי.</h2></div>
     <div class="tabs" role="tablist" aria-label="תחומים" id="tabs"><span class="ind" id="ind"></span></div>
   </div>
   <div class="panel" id="panel" role="tabpanel"></div>
 </div></section>
 
 <style>
-.how{padding-block:0 clamp(90px,12vw,170px)}
+.how{padding-block:clamp(90px,12vw,170px)}
 .how h2{font-size:clamp(40px,6vw,84px);font-weight:900;letter-spacing:-.045em;line-height:.95;margin:14px 0 40px;max-width:14ch}
 .how h2 em{font-style:normal;color:var(--p2)}
 .stp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -191,11 +244,11 @@ button{cursor:pointer}
 </style>
 <section class="how" id="how"><div class="wrap">
   <span class="eye">איך עובדים</span>
-  <h2 class="split">ככה זה <em>עובד.</em></h2>
+  <h2 class="split">שלושה <em>שלבים.</em></h2>
   <div class="stp">
-    <div class="sp"><b>1</b><h3>מדברים</h3><p>רבע שעה בטלפון. אתם מספרים על העסק, אני שואל שאלות, ובסוף השיחה יש לכם מחיר.</p></div>
-    <div class="sp"><b>2</b><h3>אני בונה, אתם מעירים</h3><p>כל כמה ימים אני שולח קישור לאתר כמו שהוא. אומרים מה לא מתאים, ואני מתקן.</p></div>
-    <div class="sp"><b>3</b><h3>עולים לאוויר</h3><p>האתר עולה עם כתובת משלו ומופיע בגוגל. רוצים לשנות משהו אחר כך? שולחים לי הודעה.</p></div>
+    <div class="sp"><b>1</b><h3>שיחה</h3><p>רבע שעה בטלפון, ובסופה מחיר.</p></div>
+    <div class="sp"><b>2</b><h3>בנייה</h3><p>רואים כל שלב בקישור ומעירים.</p></div>
+    <div class="sp"><b>3</b><h3>באוויר</h3><p>כתובת משלכם, מופיע בגוגל.</p></div>
   </div>
 </div></section>
 
@@ -222,26 +275,31 @@ button{cursor:pointer}
 footer{padding:34px 0 40px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
 footer button{background:none;border:0;color:var(--mute);text-decoration:underline;text-underline-offset:4px;padding:6px}
-.huge{font:900 clamp(90px,26vw,420px)/.8 Heebo,sans-serif;letter-spacing:-.07em;text-align:center;color:transparent;-webkit-text-stroke:1.5px rgba(232,169,12,.35);margin-top:clamp(60px,8vw,110px);user-select:none}
+.huge{font:800 clamp(56px,13vw,220px)/.9 Manrope,Heebo,sans-serif;letter-spacing:.02em;direction:ltr;white-space:nowrap;text-align:center;color:transparent;-webkit-text-stroke:1.5px rgba(232,169,12,.35);margin-top:clamp(60px,8vw,110px);user-select:none}
 </style>
 <section id="contact">
   <div class="cta">
     <div class="wrap">
-      <div><h2 class="split">יש לכם עסק?<br>בואו נדבר.</h2><p class="sub">כתבו לי שתי שורות על העסק ומה חסר לכם. אחזור אליכם עם רעיון ומחיר, בלי התחייבות.</p></div>
+      <div><h2 class="split">בואו<br>נדבר.</h2><p class="sub">בחרו איך נוח לכם.</p>
+        <div class="cdirect">
+          <a class="cd wa" href="https://wa.me/972506598774?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%93%D7%9F%2C%20%D7%90%D7%A0%D7%99%20%D7%A6%D7%A8%D7%99%D7%9A%2F%D7%94%20%D7%90%D7%AA%D7%A8%20%D7%9C%D7%A2%D7%A1%D7%A7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span><b>וואטסאפ</b><small dir="ltr">050-659-8774</small></span></a>
+          <a class="cd" href="tel:+972506598774"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span><b>התקשרו</b><small dir="ltr">050-659-8774</small></span></a>
+          <a class="cd" href="mailto:idanasif123@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><span><b>מייל</b><small dir="ltr">idanasif123@gmail.com</small></span></a>
+        </div>
+      </div>
       <form id="form" novalidate>
-        <div class="chips" id="need" role="group" aria-label="מה צריך"><button type="button" aria-pressed="true">אתר</button><button type="button" aria-pressed="false">מערכת תורים</button><button type="button" aria-pressed="false">סרטון</button></div>
+        <b class="fh">או השאירו פרטים:</b>
+        <div class="chips" id="need" role="group" aria-label="מה צריך"><button type="button" aria-pressed="true">דף נחיתה</button><button type="button" aria-pressed="false">אתר לעסק</button><button type="button" aria-pressed="false">חנות</button><button type="button" aria-pressed="false">מערכת תורים</button></div>
         <label>שם<input id="fn" autocomplete="name"></label>
-        <label>טלפון או אימייל<input id="fc" autocomplete="email"></label>
-        <label>כמה מילים על העסק<textarea id="fm" placeholder="למשל: קליניקה לפיזיותרפיה, רוצה אתר עם קביעת תורים"></textarea></label>
+        <label>על העסק, במשפט<input id="fm" placeholder="למשל: קליניקה לפיזיותרפיה בחיפה"></label>
         <p class="err" id="ferr" aria-live="polite"></p>
-        <button class="btn mag" type="submit">שליחה<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></i></button>
-        <div class="sent" id="sent" role="status"><b>הפנייה מוכנה.</b> העתיקו ושלחו:<pre id="stxt"></pre><button class="btn" type="button" id="copy" style="height:46px;padding-inline:20px">העתקה</button></div>
+        <button class="btn mag" type="submit">שליחה בוואטסאפ<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></i></button>
       </form>
     </div>
   </div>
-  <div class="huge" aria-hidden="true">עידן</div>
+  <div class="huge" aria-hidden="true">IDΛN ΛSIF</div>
 </section>
-<footer><div class="wrap"><span>© <span id="yr">2026</span> עידן · אתרים לעסקים קטנים</span><button type="button" id="acc">הצהרת נגישות</button></div></footer>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> עידן אסיף · <a href="tel:+972506598774" dir="ltr" style="color:inherit">050-659-8774</a> · <a href="mailto:idanasif123@gmail.com" style="color:inherit">idanasif123@gmail.com</a></span><button type="button" id="acc">הצהרת נגישות</button></div></footer>
 
 <style>
 dialog{border:0;padding:0;background:#111115;color:var(--ink);border-radius:30px;width:min(960px,94vw);max-height:90vh;overflow:auto;box-shadow:0 60px 140px -40px rgba(155,92,255,.35);outline:1px solid var(--line)}
@@ -354,15 +412,15 @@ panel.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)re
 D.addEventListener('click',e=>{if(e.target===D||e.target.closest('[data-close]'))D.close()});
 D.addEventListener('close',()=>D.querySelectorAll('video').forEach(v=>v.pause()));
 
-const W=['אתרים לעסקים','✦','מערכות תורים','✦','דפי נחיתה','✦','אנימציה','✦'];
+const W=['מסעדות','✦','קליניקות','✦','בעלי מקצוע','✦','חנויות','✦','מאמנים','✦','משרדים','✦'];
 $('#mq').innerHTML=[...W,...W,...W,...W].map(w=>`<span class="${w==='✦'?'s':''}">${w}</span>`).join('');
 
 $('#need').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$$('#need button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-$('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#fn').value.trim(),c=$('#fc').value.trim(),m=$('#fm').value.trim();
-  if(!n||!c){$('#ferr').textContent='צריך שם ודרך ליצור קשר';return}$('#ferr').textContent='';
-  $('#stxt').textContent=`היי עידן, אני ${n}.\nמחפש/ת: ${$('#need [aria-pressed=true]').textContent}.\n${m?m+'\n':''}אפשר לחזור אליי: ${c}`;$('#sent').classList.add('on')});
-$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#stxt').textContent);$('#copy').textContent='הועתק ✓'}catch(e){$('#copy').textContent='סמנו והעתיקו ידנית'}});
-$('#acc').addEventListener('click',()=>{$('#dlgC').innerHTML='<div class="dbd" style="margin-top:0;padding-top:70px"><h3 id="dlgT">הצהרת נגישות</h3><p class="lead">האתר נבנה כך שיהיה נוח לשימוש לכולם, ברוח תקן ישראלי 5568 והנחיות WCAG 2.2 ברמה AA: ניווט במקלדת, ניגודיות צבעים, טקסט חלופי לתמונות ותמיכה בהפחתת תנועה.</p><p class="lead">נתקלתם בבעיה? כתבו לי דרך טופס יצירת הקשר.</p></div>';D.showModal()});
+$('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#fn').value.trim(),m=$('#fm').value.trim();
+  if(!n){$('#ferr').textContent='כתבו שם';$('#fn').focus();return}$('#ferr').textContent='';
+  const msg=`היי עידן, אני ${n}.\nמחפש/ת: ${$('#need [aria-pressed=true]').textContent}.${m?'\n'+m:''}`;
+  window.open('https://wa.me/972506598774?text='+encodeURIComponent(msg),'_blank','noopener')});
+$('#acc').addEventListener('click',()=>{$('#dlgC').innerHTML='<div class="dbd" style="margin-top:0;padding-top:70px"><h3 id="dlgT">הצהרת נגישות</h3><p class="lead">האתר נבנה כך שיהיה נוח לשימוש לכולם, ברוח תקן ישראלי 5568 והנחיות WCAG 2.2 ברמה AA: ניווט במקלדת, ניגודיות צבעים, טקסט חלופי לתמונות ותמיכה בהפחתת תנועה.</p><p class="lead">נתקלתם בבעיה? כתבו לי: <a href="mailto:idanasif123@gmail.com">idanasif123@gmail.com</a> או <a href="tel:+972506598774" dir="ltr">050-659-8774</a>.</p></div>';D.showModal()});
 $('#yr').textContent=new Date().getFullYear();
 
 if(matchMedia('(hover:hover)').matches&&!RM){
@@ -394,12 +452,13 @@ G.timeline()
  .from('.nav .pill',{y:-80,opacity:0,duration:.8,stagger:.1,ease:'power3.out'},'-=1');
 G.to('.hero h1',{yPercent:-14,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 
-const mq=$('#mq');let mx=0,vel=0;ST.create({onUpdate:s=>{vel=s.getVelocity()/250}});
-G.ticker.add(()=>{const w=mq.scrollWidth/4;mx-=(1.2+Math.abs(vel))*(vel<0?-1:1);vel*=.92;if(mx<=-w)mx+=w;if(mx>0)mx-=w;mq.style.transform=`translateX(${mx}px)`});
+const mq=$('#mq');let mx=0;
+G.ticker.add((t,dt)=>{const w=mq.scrollWidth/4;mx+=(dt||16)*.05;if(mx>=w)mx-=w;mq.style.transform=`translateX(${mx-w}px)`});
 
 $$('.split:not(.hero h1)').forEach(s=>G.from(split(s),{yPercent:120,rotate:4,duration:1.1,stagger:.06,ease:'power4.out',scrollTrigger:{trigger:s,start:'top 85%'}}));
 G.from('.tabs',{y:30,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'.work',start:'top 75%'}});
 G.from('.card',{y:90,opacity:0,rotateX:-10,duration:1.1,stagger:.1,ease:'power4.out',scrollTrigger:{trigger:'#panel',start:'top 82%'}});
+G.from('.sv',{y:70,opacity:0,duration:1,stagger:.1,ease:'power4.out',scrollTrigger:{trigger:'.sg',start:'top 85%'}});
 G.from('.sp',{y:80,opacity:0,duration:1,stagger:.12,ease:'power4.out',scrollTrigger:{trigger:'.stp',start:'top 82%'}});
 G.from('.cta',{scale:.92,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'.cta',start:'top 90%',end:'top 40%',scrub:1}});
 G.from('.huge',{yPercent:40,opacity:0,ease:'none',scrollTrigger:{trigger:'.huge',start:'top bottom',end:'bottom bottom',scrub:true}});
