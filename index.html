@@ -62,16 +62,16 @@ button{cursor:pointer}
 .s2::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#c8900a,#ffc53d);clip-path:polygon(0 80%,100% 8%,100% 22%,0 94%);transform-origin:100% 50%;animation:slash 5s ease-in-out infinite}
 @keyframes slash{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.86)}}
 .s3{background:#16120d;height:96px}
-.s3 i{position:absolute;top:0;background:#fff3df;transform-origin:top;animation:bar 3.4s ease-in-out infinite}
+.s3 i{position:absolute;left:-5%;width:110%;background:#fff3df;animation:strp 7s ease-in-out infinite alternate}
 .s3 i.y{background:#e8a90c}
-@keyframes bar{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.62)}}
+@keyframes strp{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
 .s4{background:#09090b;height:130px}
 .s4 svg{display:block;width:100%;height:130px}
 .s4 .ln{fill:none;stroke:#ffc53d;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.3,.7,.2,1)}
 .s4.in .ln{stroke-dashoffset:0}
 .s4 .pt{position:absolute;left:1.6%;top:9%;width:16px;height:16px;background:#ffc53d;transform:rotate(45deg) scale(0);transition:transform .5s 2s cubic-bezier(.3,1.6,.4,1);box-shadow:0 0 22px #ffc53d}
 .s4.in .pt{transform:rotate(45deg) scale(1)}
-@media(max-width:640px){.s1,.s1 svg{height:50px}.s2{height:70px}.s3{height:60px}.s4,.s4 svg{height:80px}.s4 .pt{width:11px;height:11px}}
+@media(max-width:640px){.s1,.s1 svg{height:56px}.s2{height:70px}.s3{height:60px}.s4,.s4 svg{height:80px}.s4 .pt{width:11px;height:11px}}
 @media(prefers-reduced-motion:reduce){.s2::after,.s3 i{animation:none}.s4 .ln{stroke-dashoffset:0;transition:none}.s4 .pt{transform:rotate(45deg) scale(1);transition:none}}
 .one{white-space:nowrap;font-size:clamp(34px,5.4vw,84px)}
 @media(max-width:640px){.one{font-size:clamp(26px,8vw,40px)}}
@@ -287,7 +287,7 @@ button{cursor:pointer}
 .card .hit{position:absolute;inset:0;z-index:3;border:0;background:transparent}
 @media(max-width:760px){.panel{grid-template-columns:1fr}.panel .card:first-child .pic,.card .pic{aspect-ratio:16/10}.card .pic img,.card .pic video{transform:none!important}.card .pic::after{display:none}.card .meta{position:relative;padding:18px 20px 20px;align-items:center}.card h3{font-size:28px}.card p{font-size:15px;margin-top:6px}.arrow{opacity:1;transform:none;width:48px;height:48px;flex:none}}
 </style>
-<div class="sep s1" aria-hidden="true"><svg preserveAspectRatio="none"><defs><pattern id="zzp" width="72" height="84" patternUnits="userSpaceOnUse"><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="72 0" dur="7s" repeatCount="indefinite"/><path d="M0 0H72V28L36 76 0 28Z" fill="#f3efe6"/><path d="M0 28L36 76 72 28" fill="none" stroke="#e8a90c" stroke-width="3" stroke-linejoin="round"/></pattern></defs><rect width="100%" height="100%" fill="url(#zzp)"/></svg></div>
+<div class="sep s1" aria-hidden="true"><svg viewBox="0 0 1200 90" preserveAspectRatio="none"><path fill="#f3efe6" d="M0 0H1200V30C1000 90 760 -10 560 38S160 82 0 22Z"><animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1" values="M0 0H1200V30C1000 90 760 -10 560 38S160 82 0 22Z;M0 0H1200V50C1000 6 760 80 560 36S160 -6 0 46Z;M0 0H1200V30C1000 90 760 -10 560 38S160 82 0 22Z"/></path><path fill="none" stroke="#e8a90c" stroke-width="3" stroke-linecap="round" d="M0 28C160 88 360 44 560 44S1000 96 1200 36"><animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1" values="M0 28C160 88 360 44 560 44S1000 96 1200 36;M0 52C160 0 360 42 560 42S1000 -4 1200 54;M0 28C160 88 360 44 560 44S1000 96 1200 36"/></path></svg></div>
 <section class="work" id="work"><div class="wrap">
   <div class="wh">
     <div><span class="eye">עבודות</span><h2 class="split">הפרויקטים<br>שעשיתי</h2></div>
@@ -355,7 +355,7 @@ button{cursor:pointer}
 .sp p{color:var(--mute);position:relative}
 @media(max-width:1100px){.stp5{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:860px){.stp,.stp5{grid-template-columns:1fr}.sp,.stp5 .sp{min-height:0;padding-top:70px}.stp5 .sp b{font-size:90px}.stp5 .sp::after{display:none}}
 </style>
-<div class="sep s3" aria-hidden="true" id="bars"></div>
+<div class="sep s3" aria-hidden="true"><i style="top:0;height:30px"></i><i style="top:40px;height:19px;animation-delay:-1s"></i><i class="y" style="top:67px;height:6px;animation-delay:-2s"></i><i style="top:81px;height:3px;animation-delay:-3s"></i></div>
 <section class="how" id="how"><div class="wrap">
   <h2 class="split">מהשיחה הראשונה<br><em>ועד שזה באוויר</em></h2>
   <ol class="stp5"><li class="sp"><i class="ln"></i><b>1</b><h3>שיחה ואפיון</h3><p>מדברים, מבינים מה העסק צריך, ומאפיינים את האתר יחד.</p></li><li class="sp"><i class="ln"></i><b>2</b><h3>סוגרים הכול</h3><p>מחיר, לוחות זמנים וכל הפרטים הקטנים. בלי הפתעות.</p></li><li class="sp"><i class="ln"></i><b>3</b><h3>יוצאים לעבודה</h3><p>עיצוב ובנייה. אתם רואים כל שלב בקישור.</p></li><li class="sp"><i class="ln"></i><b>4</b><h3>תיקונים</h3><p>אתם מעירים, אני מתקן, עד שזה בדיוק כמו שרציתם.</p></li><li class="sp"><i class="ln"></i><b>5</b><h3>המוצר אצלכם</h3><p>האתר באוויר, עם כתובת משלכם, ומופיע בגוגל.</p></li></ol>
@@ -623,7 +623,6 @@ addEventListener('load',()=>ST.refresh());
 })();
 </script>
 <script>document.querySelectorAll('.sp').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}))</script>
-<script>(()=>{const b=document.getElementById('bars');if(b){const N=innerWidth<640?28:64;for(let i=0;i<N;i++){const e=document.createElement('i');const h=18+Math.abs(Math.sin(i*1.7)*Math.cos(i*.6))*74;e.style.cssText=`right:${i*100/N}%;width:${100/N+.05}%;height:${h}%;animation-delay:${(i%9)*-.38}s`;if(i%11===5)e.className='y';b.appendChild(e)}}
-const c=document.getElementById('chart');if(c){new IntersectionObserver((en,o)=>{en.forEach(x=>{if(x.isIntersecting){c.classList.add('in');o.disconnect()}})},{threshold:.4}).observe(c)}})()</script>
+<script>(()=>{const c=document.getElementById('chart');if(c){new IntersectionObserver((en,o)=>{en.forEach(x=>{if(x.isIntersecting){c.classList.add('in');o.disconnect()}})},{threshold:.4}).observe(c)}})()</script>
 </body>
 </html>
