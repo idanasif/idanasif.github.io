@@ -239,6 +239,7 @@ const Store={
  get(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}},
  put(k,a){try{localStorage.setItem(k,JSON.stringify(a))}catch(e){}},
  extra(){return this.get('shira_extra_v1')},setExtra(a){this.put('shira_extra_v1',a)},
+ days(){try{return JSON.parse(localStorage.getItem('shira_days_v1')||'{}')}catch(e){return{}}},setDays(o){try{localStorage.setItem('shira_days_v1',JSON.stringify(o))}catch(e){}},
  bslots(){return this.get('shira_bslots_v1')},setBslots(a){this.put('shira_bslots_v1',a)}
 };
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -265,9 +266,12 @@ function dayOpen(d){                              // האם היום בכלל ב
  const last=new Date(t0);last.setDate(last.getDate()+CFG.daysAhead);
  return d>=t0&&d<=last;
 }
-function openStarts(d){                           // כל שעות ההתחלה הפתוחות ביום: רגיל + שעות שנפתחו - שעות שנחסמו
+function openStarts(d){                           // שעות התחלה פתוחות: אם שירה קבעה ליום הזה ידנית - זה מה שקובע, אחרת שעות רגילות
  const set=new Set(),key=ymd(d);
- if(d.getDay()===6||Store.blocked().includes(key))return set;
+ if(d.getDay()===6)return set;
+ const o=Store.days()[key];
+ if(o){o.forEach(h=>set.add(h*60));return set}
+ if(Store.blocked().includes(key))return set;
  const r=REG(d);if(r)for(let t=r[0];t+60<=r[1];t+=60)set.add(t);
  Store.extra().filter(e=>e.date===key).forEach(e=>set.add(toMin(e.time)));
  Store.bslots().filter(e=>e.date===key).forEach(e=>set.delete(toMin(e.time)));
@@ -377,7 +381,7 @@ function admin(){
  const bookedAt=m=>bookings.find(b=>m<toMin(b.time)+b.min&&m+60>toMin(b.time));
  let chips='';
  if(!sat)for(let h=CFG.editFrom;h<CFG.editTo;h++){const m=h*60,bk=bookedAt(m),on=set.has(m);
-  chips+=`<button class="hc ${bk?'bk':on?'on':'off'}" data-h="${h}" ${bk||blocked?'disabled':''}>${pad(h)}:00<small>${bk?bk.name.split(' ')[0]:on?'פתוח':'סגור'}</small></button>`}
+  chips+=`<button class="hc ${bk?'bk':on?'on':'off'}" data-h="${h}" ${bk?'disabled':''}>${pad(h)}:00<small>${bk?bk.name.split(' ')[0]:on?'פתוח':'סגור'}</small></button>`}
  const status=sat?'שבת: סגור תמיד':blocked?'היום חסום':set.size?'יש שעות פתוחות':'סגור (ללא שעות פתוחות)';
  $('#popC').innerHTML=`<h3>התורים הקרובים</h3>${list.length?'<div class="bk">'+list.map(b=>`<div class="it"><span><b>${fmtDate(new Date(b.date+'T00:00'))} · ${b.time}</b><br>${b.name} · ${b.svc}<br><a href="tel:${b.phone}">${b.phone}</a></span><button data-del="${b.id}">ביטול</button></div>`).join('')+'</div>':'<p>אין תורים קרובים.</p>'}
  <h3 style="margin-top:20px">פתיחה וחסימה של שעות</h3>
@@ -386,21 +390,24 @@ function admin(){
  <p style="margin:10px 0 8px"><b>${fmtDate(d)}</b> · <span style="color:var(--mute)">${status}</span></p>
  ${sat?'<div class="empty">לא נקבעים תורים בשבת.</div>':`<div class="hg">${chips}</div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-  <button class="btn sm ghost" id="dayb">${blocked?'ביטול חסימת היום':'חסימת כל היום'}</button>
-  ${!r&&!blocked?'<button class="btn sm ghost" id="dayo">פתיחת '+CFG.defaultWindow[0]+'–'+CFG.defaultWindow[1]+'</button>':''}
+  <button class="btn sm" id="dayo">פתיחת כל היום</button>
+  <button class="btn sm ghost" id="dayb">חסימת כל היום</button>
+  ${Store.days()[A.date]?'<button class="btn sm ghost" id="dayr">חזרה לשעות הרגילות</button>':''}
  </div>`}
  <p style="font-size:13px;color:var(--mute);margin-top:14px">שלב בסיס: הנתונים שמורים במכשיר הזה בלבד.</p>
  <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm ghost" id="demo">טעינת תורים לדוגמה</button><button class="btn sm ghost" id="undemo">מחיקת הדוגמאות</button><button class="btn sm" id="pc">סגירה</button></p>`;
  $('#pc').onclick=()=>pop.close();
  $$('[data-del]').forEach(x=>x.onclick=()=>{Store.del(x.dataset.del);admin()});
  $('#bd').onchange=e=>{if(e.target.value){A.date=e.target.value;admin()}};
+ const hrs=()=>{const o=[];for(let h=CFG.editFrom;h<CFG.editTo;h++)o.push(h);return o};
+ const booked=()=>hrs().filter(h=>bookedAt(h*60));
+ const setDay=arr=>{const o=Store.days();o[A.date]=[...new Set([...arr,...booked()])].sort((x,y)=>x-y);Store.setDays(o);admin()};
  $$('.hc:not([disabled])').forEach(x=>x.onclick=()=>{
-  const h=+x.dataset.h,m=h*60,t=pad(h)+':00',isReg=r&&m>=r[0]&&m+60<=r[1];
-  if(isReg){const a=Store.bslots(),i=a.findIndex(e=>e.date===A.date&&e.time===t);i>=0?a.splice(i,1):a.push({date:A.date,time:t});Store.setBslots(a)}
-  else{const a=Store.extra(),i=a.findIndex(e=>e.date===A.date&&e.time===t);i>=0?a.splice(i,1):a.push({date:A.date,time:t});Store.setExtra(a)}
-  admin()});
- if($('#dayb'))$('#dayb').onclick=()=>{const a=Store.blocked();Store.setBlocked(blocked?a.filter(x=>x!==A.date):[...a,A.date]);admin()};
- if($('#dayo'))$('#dayo').onclick=()=>{const a=Store.extra().filter(e=>e.date!==A.date);for(let t=toMin(CFG.defaultWindow[0]);t+60<=toMin(CFG.defaultWindow[1]);t+=60)a.push({date:A.date,time:fromMin(t)});Store.setExtra(a);admin()};
+  const h=+x.dataset.h,cur=[...set].map(m=>m/60);
+  setDay(cur.includes(h)?cur.filter(v=>v!==h):[...cur,h])});
+ if($('#dayb'))$('#dayb').onclick=()=>setDay([]);
+ if($('#dayo'))$('#dayo').onclick=()=>setDay(hrs());
+ if($('#dayr'))$('#dayr').onclick=()=>{const o=Store.days();delete o[A.date];Store.setDays(o);admin()};
  $('#demo').onclick=()=>{const a=Store.all().filter(x=>!x.id.startsWith('demo'));const open=[];for(let i=1;open.length<3&&i<30;i++){const d=new Date();d.setDate(d.getDate()+i);if(CFG.hours[d.getDay()]&&d.getDay()!==6)open.push(ymd(d))}
   const mk=(i,t,svc,nm,ph)=>({id:'demo'+i+t,date:open[i],time:t,min:60,svc,name:nm,phone:ph});
   Store.save([...a,mk(0,'17:00',"לק ג'ל",'נועה כהן (דוגמה)','0501110001'),mk(0,'18:00','מילוי','מיכל לוי (דוגמה)','0501110002'),mk(1,'17:00',"בניית ציפורניים בג'ל",'דנה ביטון (דוגמה)','0501110003'),mk(2,'18:00','הסרה וטיפוח','רוני אברהם (דוגמה)','0501110004')]);admin()};
