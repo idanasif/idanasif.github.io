@@ -154,7 +154,7 @@ button{cursor:pointer}
 .svc h2{font-size:clamp(46px,7.4vw,112px);font-weight:900;letter-spacing:-.05em;line-height:.92;margin:0 0 clamp(36px,5vw,60px)}
 .svc h2 em{font-style:normal;background:linear-gradient(90deg,#d9480f,#ff5f6d 60%,#e8a90c);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
 .svc h2 em .w>span{background:linear-gradient(90deg,#d9480f,#ff5f6d 60%,#e8a90c);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.sg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;align-items:stretch}
 .sv{grid-column:span 2;position:relative;display:flex;flex-direction:column;border-radius:28px;background:#fff;border:1px solid rgba(13,12,16,.08);text-decoration:none;overflow:hidden;isolation:isolate;transition:transform .5s var(--ease),box-shadow .5s}
 
 .sv:hover{transform:translateY(-8px);box-shadow:0 40px 60px -30px rgba(13,12,16,.35)}
@@ -189,6 +189,30 @@ button{cursor:pointer}
 .sv.c1{--c:#e8a90c;--c2:#b07d00}.sv.c2{--c:#3b82f6;--c2:#1d5fd1}.sv.c3{--c:#ff6a3d;--c2:#d9480f}.sv.c4{--c:#22c3a6;--c2:#0f8a74}.sv.c5{--c:#ff4fa3;--c2:#d6247c}.sv.c6{--c:#ff2d2d;--c2:#d11a1a}.badd.yt{color:#fff}
 @media(max-width:1000px){.sg{grid-template-columns:1fr 1fr}.sv{grid-column:span 1}}
 @media(max-width:560px){.sg{grid-template-columns:1fr}}
+
+@media(max-width:640px){
+ .svc{padding-block:70px}
+ .svc h2{margin-bottom:26px}
+ .sg{gap:10px}
+ .sv{flex-direction:row;align-items:center;border-radius:22px;min-height:0}
+ .sv:hover{transform:none;box-shadow:none}
+ .sim{flex:none;width:92px;aspect-ratio:1!important;margin:10px;border-radius:16px}
+ .sim::after{display:none}
+ .ill{transform:scale(1.45)}
+ .sb{padding:12px 0 12px 14px}
+ .sv .n,.sv .ex{display:none}
+ .sv h3{font-size:20px;margin-top:0}
+ .sv p{font-size:14px;margin-top:4px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .how{padding-block:70px!important}
+ .how h2{margin-bottom:26px}
+ .stp5{gap:0!important;position:relative;padding-inline-start:46px!important}
+ .stp5::before{content:"";position:absolute;top:10px;bottom:10px;right:15px;width:2px;background:rgba(255,197,61,.3)}
+ .stp5 .sp{background:none!important;border:0!important;border-radius:0;padding:0 0 22px!important;min-height:0;overflow:visible}
+ .stp5 .sp:hover{transform:none}
+ .stp5 .sp b{position:absolute!important;right:-46px!important;left:auto!important;top:0!important;width:32px;height:32px;border-radius:50%;background:var(--y);color:#0a0a0a!important;-webkit-text-stroke:0!important;font:900 16px/32px Heebo,sans-serif!important;text-align:center;letter-spacing:0!important}
+ .stp5 .sp h3{font-size:20px;margin-bottom:2px}
+ .stp5 .sp p{font-size:15px}
+}
 /* section colors */
 .how{background:linear-gradient(180deg,#16120d,#231a10);padding-block:clamp(90px,12vw,170px)!important}
 .how .eye{color:var(--y2)}
@@ -273,7 +297,7 @@ button{cursor:pointer}
     <h2 class="split">נעים מאוד,<br><em>אני עידן</em></h2>
     <div class="tx">
       <p><b>בן 37 מירושלים.</b> לבניית אתרים נכנסתי כמעט במקרה, ונשביתי. הבסיס הגיע מלימודי שיווק במכללת אקריו, ומשם זה רק גדל.</p>
-      <p>על הדרך יצרתי את סדרת הילדים <b>POPO KIDS</b>. הילדים שלי נחשפו להרבה תוכן אלים ברשת, אז החלטתי לבנות להם בעצמי, בלי שום ידע מוקדם, סדרה רגועה ונקייה. אנחנו עדיין בהתחלה, ואני רץ עם זה.</p>
+      <p>על הדרך יצרתי את סדרת הילדים <b>POPO KIDS</b>. הילדים שלי נחשפו להרבה תוכן אלים ברשת, אז החלטתי לבנות להם בעצמי, בלי שום ידע מוקדם, סדרה רגועה שמלמדת אנגלית, בלי אלימות ובקצב איטי. אנחנו עדיין בהתחלה, ואני רץ עם זה.</p>
     </div>
     <div class="plinks"><a href="https://www.popo-kids.com" target="_blank" rel="noopener">לאתר של פופו ←</a><a class="yt" href="https://www.youtube.com/@popo-kids12" target="_blank" rel="noopener">▶ לערוץ ביוטיוב</a></div>
     <div class="facts"><span><i>✦</i>שיווק דיגיטלי</span><span><i>✦</i>עיצוב ובניית אתרים</span><span><i>✦</i>אנימציה</span><span><i>✦</i>ערוצי יוטיוב</span></div>
@@ -373,6 +397,31 @@ dialog[open]{animation:pop .5s var(--ease)}
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
 .gal img{width:100%;border-radius:14px;border:1px solid var(--line)}
 .dnote{font-size:13px;color:var(--mute)}
+/* dialog layout: whole image + roomy text */
+.dhd{aspect-ratio:auto!important;max-height:none!important;height:min(32vh,300px);background:#0b0b0e}
+.dhd::before{content:"";position:absolute;inset:-30px;background:var(--bg) center/cover;filter:blur(28px) brightness(.45)}
+.dhd img,.dhd video{position:relative;object-fit:contain!important;object-position:center!important}
+.dhd.tall img{object-fit:cover!important;object-position:top!important}
+.dhd::after{display:none}
+.dbd{margin-top:0!important;padding-top:26px!important}
+@media(min-width:900px){
+ dialog:has(.dhd){width:min(1180px,94vw);height:min(86vh,820px);overflow:hidden}
+ #dlgC:has(.dhd){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);height:100%}
+ #dlgC:has(.dhd) .dhd{height:100%}
+ #dlgC:has(.dhd) .dbd{overflow-y:auto;padding:76px clamp(24px,3vw,40px) 40px!important;align-content:start;overscroll-behavior:contain}
+ #dlgC .dbd .pts{grid-template-columns:1fr}
+ #dlgC:has(.dhd) .dbd{gap:14px;padding-top:64px!important}
+ #dlgC:has(.dhd) .dbd h3{font-size:clamp(28px,3vw,40px)}
+ #dlgC:has(.dhd) .dbd .lead{font-size:16.5px}
+ #dlgC:has(.dhd) .csr{padding:11px 18px;grid-template-columns:86px 1fr;gap:12px}
+ #dlgC:has(.dhd) .csr p{font-size:15px;line-height:1.55}
+ #dlgC:has(.dhd) .csh{padding:11px 18px}
+ #dlgC:has(.dhd) .dbd .btn{height:50px}
+ .more{position:sticky;bottom:-40px;margin:0 -40px -40px;padding:34px 0 14px;text-align:center;font-size:13.5px;font-weight:700;color:var(--y);background:linear-gradient(to top,#111115 55%,transparent);pointer-events:none;transition:opacity .3s}
+ .more.off{opacity:0}
+}
+@media(max-width:899px){.more{display:none}}
+
 .cs{display:grid;gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .csh{display:block;padding:14px 20px;background:#18181d;font-size:15px;color:var(--y);font-weight:800}
 .csr{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 20px;border-top:1px solid var(--line)}
@@ -397,7 +446,7 @@ const ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const CATS=[['web','אתרים'],['dash','דשבורדים'],['sys','מערכות'],['vid','אנימציה']];
 const P={
  web:[
-  {cs:[["הרעיון", "אתר לסדרה לפעוטות, שהורים מרגישים בו בטוחים: נקי, רגוע ובלי פרסומות קופצות."], ["הצבעים", "רקע לילה כהה, ועליו הצבעים העזים של הדמויות. לכל נושא צבע משלו, כדי שגם ילד שלא יודע לקרוא ימצא את הדרך."], ["הגופן", "גופן עגול וידידותי, שמתאים לעולם של ילדים ונשאר קריא גם להורים."], ["המבנה", "32 עמודים: עמוד לכל נושא ולכל דמות, כדי שכל אחד מהם יופיע בגוגל בפני עצמו."]],t:'POPO KIDS',d:'סדרת אנימציה לילדים, ואתר של 32 עמודים.',img:'img/w-popo.webp',tag:'באוויר',live:1,url:'https://www.popo-kids.com',url2:'https://www.youtube.com/@popo-kids12',l2:'לערוץ ביוטיוב',hd:'img/popo-long.webp',lg:'img/popo-long.webp',pts:['32 עמודים, כל אחד בנוי להופיע בגוגל','סצנות וידאו במסך מלא, נגיש לפי החוק','מחובר ל־Analytics, לפיקסלים ולחנות'],gal:['img/pk-animals.webp','img/pk-meet.webp']},
+  {cs:[["הרעיון", "סדרה לפעוטות שמלמדת אנגלית. בניגוד להרבה סרטוני ילדים, אין בה אלימות, והסצנות רצות לאט, כדי לא לפגוע בקשב של הילדים. גם האתר בנוי באותה רוח: נקי, רגוע ובלי פרסומות קופצות."], ["הצבעים", "רקע לילה כהה, ועליו הצבעים העזים של הדמויות. לכל נושא צבע משלו, כדי שגם ילד שלא יודע לקרוא ימצא את הדרך."], ["הגופן", "גופן עגול וידידותי, שמתאים לעולם של ילדים ונשאר קריא גם להורים."], ["המבנה", "32 עמודים: עמוד לכל נושא ולכל דמות, כדי שכל אחד מהם יופיע בגוגל בפני עצמו."]],t:'POPO KIDS',d:'סדרת אנימציה לילדים, ואתר של 32 עמודים.',img:'img/w-popo.webp',tag:'באוויר',live:1,url:'https://www.popo-kids.com',url2:'https://www.youtube.com/@popo-kids12',l2:'לערוץ ביוטיוב',hd:'img/popo-long.webp',lg:'img/popo-long.webp',pts:['32 עמודים, כל אחד בנוי להופיע בגוגל','סצנות וידאו במסך מלא, נגיש לפי החוק','מחובר ל־Analytics, לפיקסלים ולחנות'],gal:['img/pk-animals.webp','img/pk-meet.webp']},
   {cs:[["הרעיון", "מותג קוסמטיקה מים המלח. רצינו שהגלילה תרגיש כמו צלילה לנקודה הנמוכה בעולם, עם מד עומק בצד שיורד עד מינוס 430 מטר."], ["הצבעים", "גווני זריחה מעל ים המלח: לילך, אפרסק וקרם, עם כתום־אלמוג להדגשות. צבעים רכים שמזכירים קרם ועור נקי."], ["הגופן", "גופן מודרני ועגול: עבה בכותרות, ודק ואלגנטי במספרים, כמו על אריזה של מוצר טיפוח."], ["המבנה", "כותרת מגרגרי מלח שזזים עם העכבר, טבלה מחזורית שמסננת מוצרים לפי מינרל, אבחון עור קצר, ועגלה בצורת צנצנת שמתמלאת."]],t:'מלח',d:'אתר מכירות למותג קוסמטיקה.',img:'img/w-shop.webp',tag:'חנות לדוגמה',url:'demos/shop/',fr:'demos/shop/',pts:['הכותרת עשויה מגרגרי מלח שזזים עם העכבר','לוחצים על מינרל ורואים אילו מוצרים מכילים אותו','עגלה, קוד קופון וקופה עד אישור הזמנה'],gal:['img/shop-col.webp','img/shop-per.webp']},
   {cs:[["הרעיון", "מסעדה של אוכל ביתי בלב העיר. המטרה: שירגישו את הריח עוד לפני שמגיעים, ושיזמינו מקום."], ["הצבעים", "שחור חמים כמו טאבון, לבן־עצם כמו בצק, וכתום של גחלים להדגשות ולכפתור ההזמנה."], ["הגופן", "גופן עברי נקי ועבה, שנותן לתמונות האוכל להיות במרכז."], ["המבנה", "צילומי אוכל גדולים, תפריט שנגלל לרוחב, גלריה וטופס הזמנת מקום. בטלפון יש כפתור הזמנה שתמיד נראה."]],t:'זעתר',d:'אתר למסעדה עם הזמנת מקום.',img:'img/w-zaatar.webp',tag:'אתר לדוגמה',url:'demos/zaatar/',fr:'demos/zaatar/',pts:['צילומי אוכל ותפריט שנגלל לרוחב','הזמנת שולחן עם כרטיס חי','כפתור הזמנה קבוע בטלפון']},
   {cs:[["הרעיון", "חשמלאי שמגיע מהר. מי שנכנס לאתר כנראה בלחץ, אז הכול בנוי כדי שיתקשר תוך שנייה."], ["הצבעים", "כחול חשמלי וצהוב של ניצוץ, על רקע בהיר ונקי. צבעים שמשדרים אמינות ומהירות."], ["הגופן", "גופן ישר וטכני, שמרגיש מקצועי ורציני."], ["המבנה", "ברקים חיים בפתיחה, השירותים, איך זה עובד, מחשבון שנותן הערכת מחיר מיד, ואזורי שירות. כפתור התקשרות בכל מסך."]],t:'ברק',d:'אתר לחשמלאי עם מחשבון מחיר.',img:'img/w-barak.webp',tag:'אתר לדוגמה',url:'demos/barak/',fr:'demos/barak/',pts:['ברקים חיים שמגיבים לעכבר','מחשבון שמראה מחיר מיד','"התקשרו עכשיו" בכל מסך']},
@@ -413,7 +462,7 @@ const P={
   {cs:[["הרעיון", "מצלמים תקלה בבית ומקבלים הסבר איך לתקן אותה, עם אזהרה ברורה כשצריך איש מקצוע."], ["המבנה", "צילום, אבחון, ואז מדריך בשלבים עם רשימת כלים."]],t:'FixByYourself',d:'מצלמים תקלה בבית ומקבלים הסבר.',img:'img/fix-site.webp',tag:'בבדיקות',url:'https://claude.ai/artifact/FMfHdxi8vwdyJM2iDN7nTX',lg:'img/fix-long.webp',pts:['מצלמים ומקבלים מדריך','שלבים פשוטים עם רשימת כלים','אזהרה כשצריך איש מקצוע']}
  ],
  vid:[
-  {cs:[["הרעיון", "סדרה רגועה לפעוטות, בלי אלימות ובלי קצב מהיר."], ["הצבעים", "צבעים חמים ורכים, ותנועה איטית שנעימה לעין."], ["המבנה", "דמויות קבועות, קריינות ברורה ושיר בסוף כל פרק."]],t:'POPO · סדרת אנימציה',d:'דמויות, תסריט, קול ומוזיקה. מעל 100 אלף צפיות.',img:'img/reel-poster.webp',vid:'img/reel.mp4',tag:'ביוטיוב',live:1,url:'https://www.youtube.com/@popo-kids12',url2:'https://www.popo-kids.com',l2:'לאתר של פופו',pts:['דמויות קבועות וסגנון אחיד','תסריט, קריינות ומוזיקה לכל פרק','מעל 100 אלף צפיות בכל הפלטפורמות']},
+  {cs:[["הרעיון", "סדרה לפעוטות שמלמדת אנגלית. בניגוד להרבה סרטוני ילדים, אין בה אלימות, והסצנות רצות לאט, כדי לא לפגוע בקשב של הילדים."], ["הצבעים", "צבעים חמים ורכים, ותנועה איטית שנעימה לעין."], ["המבנה", "דמויות קבועות, קריינות ברורה ושיר בסוף כל פרק."]],t:'POPO · סדרת אנימציה',d:'דמויות, תסריט, קול ומוזיקה. מעל 100 אלף צפיות.',img:'img/reel-poster.webp',vid:'img/reel.mp4',tag:'ביוטיוב',live:1,url:'https://www.youtube.com/@popo-kids12',url2:'https://www.popo-kids.com',l2:'לאתר של פופו',pts:['דמויות קבועות וסגנון אחיד','תסריט, קריינות ומוזיקה לכל פרק','מעל 100 אלף צפיות בכל הפלטפורמות']},
   {t:'ספארי',d:'פרק מהסדרה.',img:'img/h4-safari.webp',vid:'img/h4-safari.mp4',tag:'פרק',url:'https://www.youtube.com/@popo-kids12',pts:['סצנה עם תנועה רכה','צבעים חמים ורגועים','מותאם לפעוטות']},
   {t:'יום חורף',d:'פרק מהסדרה.',img:'img/h1-winter.webp',vid:'img/h1-winter.mp4',tag:'פרק',url:'https://www.youtube.com/@popo-kids12',pts:['שלג, מזחלת ומשפחה','קצב איטי וברור','שיר בסוף כל פרק']}
  ]
@@ -467,13 +516,13 @@ draw();requestAnimationFrame(moveInd);addEventListener('resize',moveInd);documen
 
 const D=$('#dlg');
 panel.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const p=P[cur][+b.dataset.i];
-  $('#dlgC').innerHTML=`<div class="dhd">${p.vid?`<video src="${p.vid}" poster="${p.img}" autoplay muted loop playsinline controls></video>`:`<img src="${p.hd||p.img}" alt="">`}</div>
+  $('#dlgC').innerHTML=`<div class="dhd${p.hd?' tall':''}" style="--bg:url('${p.img}')">${p.vid?`<video src="${p.vid}" poster="${p.img}" autoplay muted loop playsinline controls></video>`:`<img src="${p.hd||p.img}" alt="">`}</div>
   <div class="dbd"><h3 id="dlgT">${p.t}</h3><p class="lead">${p.d}</p>
   ${p.url?`<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><a class="btn" href="${p.url}" ${p.url.startsWith('http')?'target="_blank" rel="noopener"':''}>${p.live?(p.vid?'לצפייה בערוץ':'כניסה לאתר'):'לפתוח ולנסות'}<i>${ARR}</i></a>${p.url2?`<a class="ghost" href="${p.url2}" target="_blank" rel="noopener">${p.l2} ←</a>`:''}
   ${p.cs?`<div class="cs"><b class="csh">מה עשינו בפרויקט</b>${p.cs.map(([h,x])=>`<div class="csr"><span>${h}</span><p>${x}</p></div>`).join('')}</div>`:`<ul class="pts">${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul>`}</div>`:''}
   ${p.gal?`<div class="gal">${p.gal.map(g=>`<img src="${g}" alt="צילום מסך: ${esc(p.t)}" loading="lazy">`).join('')}</div>`:''}
   ${p.note?`<p class="dnote">${p.note}</p>`:''}</div>`;
-  D.showModal();if(G&&!RM)G.from('.dbd>*',{y:24,opacity:0,stagger:.06,duration:.6,delay:.15,ease:'power3.out'})});
+  {const bd=$('#dlgC .dbd');if(bd&&$('#dlgC .dhd')){bd.insertAdjacentHTML('beforeend','<div class="more" aria-hidden="true">גללו להמשך ↓</div>');const m=bd.querySelector('.more');const chk=()=>m.classList.toggle('off',bd.scrollHeight-bd.clientHeight-bd.scrollTop<20);bd.addEventListener('scroll',chk,{passive:true});setTimeout(chk,60)}}D.showModal();if(G&&!RM)G.from('.dbd>*',{y:24,opacity:0,stagger:.06,duration:.6,delay:.15,ease:'power3.out'})});
 D.addEventListener('click',e=>{if(e.target===D||e.target.closest('[data-close]'))D.close()});
 D.addEventListener('close',()=>D.querySelectorAll('video').forEach(v=>v.pause()));
 
@@ -528,7 +577,7 @@ G.from('.tabs',{y:30,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trig
 G.from('.card',{y:90,opacity:0,rotateX:-10,duration:1.1,stagger:.1,ease:'power4.out',scrollTrigger:{trigger:'#panel',start:'top 82%'}});
 G.from('.ph',{y:60,opacity:0,rotate:-3,duration:1.2,ease:'power4.out',scrollTrigger:{trigger:'.about',start:'top 75%'}});
 G.from('.facts span',{y:20,opacity:0,stagger:.08,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'.facts',start:'top 90%'}});
-G.from('.sv',{y:80,opacity:0,duration:1.1,stagger:.1,ease:'power4.out',scrollTrigger:{trigger:'.sg',start:'top 85%'}});
+G.from('.sv',{opacity:0,scale:.96,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.sg',start:'top 85%'}});
 G.from('.sp',{y:80,opacity:0,duration:1,stagger:.12,ease:'power4.out',scrollTrigger:{trigger:'.stp5',start:'top 85%'}});
 G.from('.cta',{scale:.92,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'.cta',start:'top 90%',end:'top 40%',scrub:1}});
 G.from('.huge',{yPercent:40,opacity:0,ease:'none',scrollTrigger:{trigger:'.huge',start:'top bottom',end:'bottom bottom',scrub:true}});
