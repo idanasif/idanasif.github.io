@@ -9,9 +9,9 @@
 <title>סטודיו אופק · אדריכלות</title>
 <meta name="description" content="אתר הדגמה לסטודיו אדריכלות בדוי: צילומי בתים, כרטיסי פרויקטים שנערמים בגלילה, עקרונות עבודה וטופס פנייה.">
 <link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@200;300;400;600&family=Heebo:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700&family=Assistant:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ece5d8;--ink:#1d211b;--dk:#151913;--mute:#6b665b;--br:#a9824f;--line:rgba(28,29,26,.14);--ph:#cfc8bb;--serif:"Noto Serif Hebrew",Georgia,serif;--sans:Heebo,Arial,sans-serif;--e:cubic-bezier(.2,.7,.1,1);--e2:cubic-bezier(.7,0,.2,1)}
+:root{--bg:#ece5d8;--ink:#1d211b;--dk:#151913;--mute:#6b665b;--br:#a9824f;--line:rgba(28,29,26,.14);--ph:#cfc8bb;--serif:"Frank Ruhl Libre",Georgia,serif;--sans:Assistant,Arial,sans-serif;--e:cubic-bezier(.2,.7,.1,1);--e2:cubic-bezier(.7,0,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.75 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -26,9 +26,9 @@ img{display:block;width:100%;height:100%;object-fit:cover;background:var(--ph)}
 #ld i{position:absolute;bottom:12vh;left:50%;width:min(240px,50vw);height:1px;background:rgba(239,235,228,.2);transform:translateX(-50%);overflow:hidden}#ld i::after{content:"";position:absolute;inset:0;background:#efebe4;transform:scaleX(0);transform-origin:right;animation:ln 1.5s var(--e) forwards}
 @keyframes fi{to{opacity:1}}@keyframes ln{to{transform:scaleX(1)}}
 /* הדר */
-.hd{position:fixed;top:12px;inset-inline:clamp(12px,2.4vw,40px);z-index:60;display:flex;justify-content:space-between;align-items:center;padding:9px 12px 9px 26px;color:#f7f3ea;background:rgba(20,23,18,.62);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(247,243,234,.16);border-radius:99px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
-.logo{font:400 28px var(--serif);text-decoration:none;letter-spacing:.01em;padding-inline-end:10px}.hd nav{display:flex;gap:34px;font-size:16px;font-weight:400}.hd nav a{text-decoration:none;position:relative;padding:4px 0;color:rgba(247,243,234,.92)}.hd nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:#f7f3ea;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--e)}.hd nav a:hover::after{transform:scaleX(1)}
-.cta{background:#f7f3ea;color:#1d211b;border-radius:99px;padding:9px 24px;text-decoration:none;font-size:15px;font-weight:500;transition:background .3s,transform .3s}.cta:hover{background:#fff;transform:translateY(-1px)}
+.hd{position:fixed;top:12px;inset-inline:clamp(12px,2.4vw,40px);z-index:60;display:flex;justify-content:space-between;align-items:center;padding:9px 12px 9px 26px;color:#1f2a22;background:rgba(240,233,219,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(169,130,79,.35);border-radius:99px;box-shadow:0 8px 28px rgba(20,22,16,.16)}
+.logo{font:400 28px var(--serif);text-decoration:none;letter-spacing:.01em;padding-inline-end:10px}.hd nav{display:flex;gap:34px;font-size:16px;font-weight:400}.hd nav a{text-decoration:none;position:relative;padding:4px 0;color:#1f2a22}.hd nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:#a9824f;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--e)}.hd nav a:hover::after{transform:scaleX(1)}
+.cta{background:#24382d;color:#f3ecdc;border-radius:99px;padding:9px 24px;text-decoration:none;font-size:15px;font-weight:500;transition:background .3s,transform .3s}.cta:hover{background:#a9824f;transform:translateY(-1px)}
 /* סמן */
 #cur{position:fixed;top:0;left:0;z-index:90;pointer-events:none;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:#efebe4;color:var(--ink);display:grid;place-items:center;font:400 14px var(--sans);transform:scale(0);transition:transform .4s var(--e)}
 #cur.on{transform:scale(1)}@media(hover:none),(max-width:900px){#cur{display:none}}
@@ -57,14 +57,14 @@ img{display:block;width:100%;height:100%;object-fit:cover;background:var(--ph)}
 .ti{position:absolute;z-index:5;inset-inline:clamp(20px,5vw,80px);top:50%;transform:translateY(-62%);color:#f6f2ea;pointer-events:none}
 .ti h1{text-shadow:0 3px 36px rgba(0,0,0,.5);font:400 clamp(52px,9vw,150px)/1.02 var(--serif);margin:0;letter-spacing:-.02em}.ti h1 .l{display:block;overflow:hidden;padding-bottom:.12em}.ti h1 .l span{display:inline-block;transform:translateY(115%);transition:transform 1.4s var(--e)}.go .ti h1 .l span{transform:none}.go .ti h1 .l:nth-child(2) span{transition-delay:.14s}.ti em{font-style:normal;font-weight:400}
 .ti p{margin:22px 0 0;max-width:34ch;font-size:20px;text-shadow:0 2px 16px rgba(0,0,0,.5);color:#f7f3ea;opacity:0;transition:opacity 1.2s .7s}.go .ti p{opacity:1}
-.rt{position:absolute;z-index:5;inset-inline-start:clamp(20px,5vw,80px);bottom:8vh;color:#f7f3ea;max-width:min(500px,60vw);background:rgba(18,21,16,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:22px 28px 24px;border-radius:18px;border:1px solid rgba(247,243,234,.16)}
-.rn{font-size:13px;letter-spacing:.22em;color:rgba(246,242,234,.7);direction:ltr;text-align:right}
+.rt{position:absolute;z-index:5;inset-inline-start:clamp(20px,5vw,80px);bottom:8vh;color:#1f2a22;max-width:min(500px,60vw);background:rgba(243,236,222,.95);padding:22px 28px 24px;border-radius:6px;border-top:3px solid #a9824f;box-shadow:0 16px 44px rgba(16,18,12,.25)}
+.rn{font-size:13px;letter-spacing:.22em;color:#a9824f;font-weight:600;direction:ltr;text-align:right}
 .rt h2{font:400 clamp(40px,5.4vw,84px)/1.05 var(--serif);margin:8px 0 12px;letter-spacing:-.01em}
-.rt p{margin:0;font-size:18px;color:rgba(247,243,234,.94);max-width:36ch}
+.rt p{margin:0;font-size:18px;color:#4a4a3f;max-width:36ch}
 .rt .rn,.rt h2,.rt p{transition:opacity .6s,transform .8s var(--e)}.rt.sw .rn,.rt.sw h2,.rt.sw p{opacity:0;transform:translateY(24px)}
-.mp{position:absolute;z-index:5;inset-inline-end:clamp(20px,5vw,80px);bottom:8vh;width:min(250px,26vw);background:rgba(20,21,16,.45);backdrop-filter:blur(14px);border:1px solid rgba(246,242,234,.18);border-radius:14px;padding:12px}
-.mp svg{display:block;width:100%;height:auto;overflow:visible}.mp .r{fill:rgba(246,242,234,.12);transition:fill .6s}.mp .r.on{fill:rgba(205,178,125,.8)}.mp text{font:300 9px var(--sans);fill:rgba(246,242,234,.85);text-anchor:middle}
-.mp .pt{fill:#fff}.mp .ring{fill:none;stroke:#fff;stroke-width:1.5;opacity:.6;transform-box:fill-box;transform-origin:center;animation:pg 1.8s infinite}@keyframes pg{from{transform:scale(.6);opacity:.8}to{transform:scale(2.2);opacity:0}}
+.mp{position:absolute;z-index:5;inset-inline-end:clamp(20px,5vw,80px);bottom:8vh;width:min(250px,26vw);background:rgba(243,236,222,.95);border:1px solid rgba(169,130,79,.35);border-radius:6px;padding:12px;box-shadow:0 12px 32px rgba(16,18,12,.22)}
+.mp svg{display:block;width:100%;height:auto;overflow:visible}.mp .r{fill:rgba(36,56,45,.12);transition:fill .6s}.mp .r.on{fill:#a9824f}.mp text{font:300 9px var(--sans);fill:#24382d;text-anchor:middle}
+.mp .pt{fill:#24382d}.mp .ring{fill:none;stroke:#24382d;stroke-width:1.5;opacity:.6;transform-box:fill-box;transform-origin:center;animation:pg 1.8s infinite}@keyframes pg{from{transform:scale(.6);opacity:.8}to{transform:scale(2.2);opacity:0}}
 .sc2{position:absolute;z-index:5;top:50%;inset-inline-end:clamp(14px,2.4vw,34px);font-size:12px;letter-spacing:.2em;color:rgba(246,242,234,.7);writing-mode:vertical-rl;display:flex;align-items:center;gap:10px}.sc2 i{width:1px;height:42px;background:currentColor;transform-origin:top;animation:sd 2s var(--e) infinite}@keyframes sd{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{opacity:0}}
 @media(max-width:900px){.mp{width:140px;bottom:auto;top:78px;padding:8px}.mp text{font-size:11px}.rt{inset-inline-end:20px;max-width:none;bottom:7vh}.rt p{font-size:16px}.sc2{display:none}.ti p{font-size:17px}}
 /* משפט פתיחה */
