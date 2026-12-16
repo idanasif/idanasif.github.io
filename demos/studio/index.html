@@ -2,12 +2,12 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/jsm/"}}</script>
 <script>if(/[?&]preview/.test(location.search))document.documentElement.classList.add("pv")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>סטודיו אופק · אדריכלות</title>
-<meta name="description" content="אתר הדגמה לסטודיו אדריכלות בדוי: צילומי בתים, סיור בגלילה בתוך וילה, פרויקטים, עקרונות עבודה וטופס פנייה.">
+<meta name="description" content="אתר הדגמה לסטודיו אדריכלות בדוי: צילומי בתים, כרטיסי פרויקטים שנערמים בגלילה, עקרונות עבודה וטופס פנייה.">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700&family=Assistant:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -48,10 +48,7 @@ img{display:block;width:100%;height:100%;object-fit:cover;background:var(--ph)}
 .sc{font-size:13px;letter-spacing:.2em;display:flex;align-items:center;gap:12px;color:rgba(246,242,234,.8)}.sc i{width:46px;height:1px;background:currentColor;transform-origin:right;animation:sl 2.2s var(--e) infinite}@keyframes sl{0%{transform:scaleX(0)}60%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
 .cap{position:absolute;top:50%;inset-inline-start:clamp(20px,5vw,80px);z-index:3;color:rgba(246,242,234,.8);font-size:13px;letter-spacing:.16em;writing-mode:vertical-rl;transform:rotate(180deg) translateY(50%);opacity:.9}
 
-#tour{height:800vh;position:relative}#gl{position:absolute;inset:0}#gl canvas{width:100%;height:100%;display:block}.nogl .ts{background:#2a2c27 url("https://images.unsplash.com/photo-1748063578185-3d68121b11ff?auto=format&fit=crop&w=1800&q=75") center/cover}
-#rooms .rc{position:absolute;inset:0;width:100%;height:100%;display:block}
-.mp{list-style:none;margin:0;display:flex;flex-direction:column;gap:7px;width:auto;min-width:150px;padding:14px 18px!important}
-.mp li{font-size:14px;color:#6b665b;display:flex;align-items:center;gap:10px;transition:color .4s}.mp li::before{content:"";width:7px;height:7px;border-radius:50%;background:rgba(36,56,45,.25);transition:background .4s,transform .4s}.mp li.on{color:#1f2a22;font-weight:600}.mp li.on::before{background:#a9824f;transform:scale(1.5)}
+#tour{height:700vh;position:relative}#gl{position:absolute;inset:0}#gl canvas{width:100%;height:100%;display:block}.nogl .ts{background:#2a2c27 url("https://images.unsplash.com/photo-1748063578185-3d68121b11ff?auto=format&fit=crop&w=1800&q=75") center/cover}
 .ts{position:sticky;top:0;height:100svh;overflow:hidden;background:#15160f}
 #rooms,.vg,.dr{position:absolute;inset:0}
 .rm{position:absolute;inset:0;will-change:transform,opacity;opacity:0}.rm img{filter:brightness(.78) saturate(.95)}
@@ -69,7 +66,7 @@ img{display:block;width:100%;height:100%;object-fit:cover;background:var(--ph)}
 .mp svg{display:block;width:100%;height:auto;overflow:visible}.mp .r{fill:rgba(36,56,45,.12);transition:fill .6s}.mp .r.on{fill:#a9824f}.mp text{font:300 9px var(--sans);fill:#24382d;text-anchor:middle}
 .mp .pt{fill:#24382d}.mp .ring{fill:none;stroke:#24382d;stroke-width:1.5;opacity:.6;transform-box:fill-box;transform-origin:center;animation:pg 1.8s infinite}@keyframes pg{from{transform:scale(.6);opacity:.8}to{transform:scale(2.2);opacity:0}}
 .sc2{position:absolute;z-index:5;top:50%;inset-inline-end:clamp(14px,2.4vw,34px);font-size:12px;letter-spacing:.2em;color:rgba(246,242,234,.7);writing-mode:vertical-rl;display:flex;align-items:center;gap:10px}.sc2 i{width:1px;height:42px;background:currentColor;transform-origin:top;animation:sd 2s var(--e) infinite}@keyframes sd{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{opacity:0}}
-@media(max-width:900px){.mp{display:none}.rt{inset-inline-end:20px;max-width:none;bottom:7vh}.rt p{font-size:16px}.sc2{display:none}.ti p{font-size:17px}}
+@media(max-width:900px){.mp{width:140px;bottom:auto;top:78px;padding:8px}.mp text{font-size:11px}.rt{inset-inline-end:20px;max-width:none;bottom:7vh}.rt p{font-size:16px}.sc2{display:none}.ti p{font-size:17px}}
 /* משפט פתיחה */
 .sec{padding:clamp(90px,12vw,190px) clamp(20px,5vw,80px)}
 .stm{font:300 clamp(34px,5.4vw,86px)/1.22 var(--serif);max-width:20ch;margin:0 auto 0 0;letter-spacing:-.01em}
@@ -133,10 +130,10 @@ footer{background:var(--dk);color:rgba(246,242,234,.6);padding:26px clamp(20px,5
 <div id="cur" aria-hidden="true">צפייה</div>
 <header class="hd"><a class="logo" href="#top">אופק</a><nav aria-label="ראשי"><a href="#tour">סיור</a><a href="#projects">פרויקטים</a><a href="#approach">הגישה</a><a href="#contact">צור קשר</a></nav><a class="cta" href="#contact">נתחיל לדבר</a></header>
 <main id="top">
-<section id="tour"><div class="ts"><div id="rooms"></div><div class="vg"></div>
+<section id="tour"><div class="ts"><div id="gl"></div><div class="vg"></div>
  <div class="ti" id="ti"><h1><span class="l"><span>בואו ניכנס</span></span><span class="l"><span><em>הביתה</em></span></span></h1><p>סיור בבית שתכננו. גללו, והמצלמה תעבור מחדר לחדר.</p></div>
  <div class="rt" id="rt"><div class="rn" id="rn"></div><h2 id="rh"></h2><p id="rp"></p></div>
- <ol class="mp" id="mps" aria-label="חדרי הבית"></ol>
+ <div class="mp" aria-hidden="true"><svg viewBox="0 0 220 150" id="mps"></svg></div>
  <div class="sc2">גללו<i></i></div></div></section>
 
 <section class="sec" id="about"><div class="eye rv">הסטודיו</div><p class="stm" id="stm">אנחנו מאמינים שבית טוב לא מתחיל בקירות, אלא באור, בנוף ובאנשים שיגורו בו. לכן כל פרויקט נבנה סביב אורח החיים שלכם, ולא סביב תבנית.</p></section>
@@ -176,80 +173,22 @@ $('#stack').innerHTML=PJ.map((p,i)=>`<article class="pc" data-i="${i}"><div clas
 $$('.pc').forEach((c,i)=>c.querySelector('.im').prepend(IMG(PJ[i][0],1400,PJ[i][1])));
 IM.forEach(([id,a],i)=>{const m=IMG(id,1400,a);if(!i)m.classList.add('on');$('#st').appendChild(m)});
 
-/* סיור בבית: צילומים */
-const TR=[['הוילה מבחוץ','שלוש קומות של בטון, עץ וזכוכית בין הדקלים. כאן מתחיל הסיור.','exterior'],
-['המבואה','כניסה בגובה כפול, מדרגות צפות מעץ אגוז ואור שנכנס מכל הכיוונים.','entrance'],
-['הסלון','חלל פתוח אל הבריכה, אח ארוכה וקיר אבן. הבית כולו פונה אל האור.','living'],
-['המטבח והאוכל','אי שיש ארוך, ארונות אגוז ושולחן גדול שמזמין את כולם.','kitchen'],
-['חדר השינה','פשטות חמה: בדים טבעיים, עץ ומרפסת שנפתחת אל הים.','bedroom'],
-['חדר הרחצה','אמבט עצמאי מול הדקלים, שיש ואור רך.','bath'],
-['הבריכה בערב','הבית נדלק, האש בוערת, והחצר הופכת לחלק מהבית.','pooldusk']];
+/* סיור בבית: תלת ממד */
+const TR=[['הכניסה','מתקרבים אל הבית ונכנסים דרך הדלת. כבר מהמבואה רואים את הסלון נפתח קדימה.'],
+['הסלון','חלל פתוח עם קיר זכוכית אל הבריכה. השמש נכנסת עמוק פנימה, והחדר נשאר רגוע.'],
+['המטבח','אי ארוך, שיש לבן וחלון אל הגינה. כאן מתחיל הבוקר של הבית.'],
+['חדר השינה','עץ חם, וילונות רכים ושקט. חדר שמאט את הקצב.'],
+['חדר הרחצה','אמבט עצמאי מתחת לחלון, אבן ואור יום.'],
+['וכך נראית התוכנית','הגג מתרומם ורואים את הבית כולו: כל חדר במקומו, וכל מעבר מתוכנן.']];
 const NR=TR.length;
-const roomsEl=$('#rooms'),nav=$('#mps');
-const nliBuild=()=>{TR.forEach(t=>{const li=document.createElement('li');li.textContent=t[0];nav.appendChild(li)})};nliBuild();
-const nli=[...nav.children];
-const rtE=$('#rt'),tour=$('#tour'),ti=$('#ti');let curR=-1;
-function setRoom(i){if(i===curR)return;const first=curR<0;curR=i;const w=()=>{$('#rn').textContent='0'+(i+1)+' / 0'+NR;$('#rh').textContent=TR[i][0];$('#rp').textContent=TR[i][1];rtE.classList.remove('sw')};nli.forEach((x,k)=>x.classList.toggle('on',k===i));if(first||RM)w();else{rtE.classList.add('sw');setTimeout(w,380)}}
-const hold=u=>{const t=clamp((u-.44)/.12);return t*t*(3-2*t)};
-let tp=0,sp=0;
-/* מצלמה שהולכת בתוך החדר: כל תמונה הופכת למרחב עם עומק */
-const cv=document.createElement('canvas');cv.className='rc';roomsEl.appendChild(cv);
-const gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
-let GP=null,rooms=[];
-if(gl){
- const VS=`#version 300 es
-precision highp float;
-in vec2 a;uniform sampler2D dp;uniform vec3 cam;uniform vec2 rot;uniform vec2 pr;uniform vec2 vw;uniform float fl;
-out vec2 vUv;out float vZ;
-void main(){vec2 uv=a*1.16-.08;vec2 cu=clamp(uv,0.,1.);vec2 tx=vec2(cu.x,1.-cu.y);
- float d=texture(dp,tx).r;d=mix(d,.04,fl);float dist=1./(.1+.55*d);
- vec2 s=(uv-.5)*2.;vec3 p=vec3(s.x*pr.x,s.y*pr.y,-1.)*dist-cam;
- float c1=cos(rot.x),s1=sin(rot.x),c2=cos(rot.y),s2=sin(rot.y);
- p=vec3(c1*p.x+s1*p.z,p.y,-s1*p.x+c1*p.z);p=vec3(p.x,c2*p.y-s2*p.z,s2*p.y+c2*p.z);
- vUv=tx;vZ=-p.z;gl_Position=vec4(p.x/vw.x,p.y/vw.y,0.,max(-p.z,.02));}`;
- /* pr = (x ext, y ext, view x scale): הטלה */
- const FS=`#version 300 es
-precision highp float;in vec2 vUv;in float vZ;uniform sampler2D im;uniform float al;uniform float cut;out vec4 o;
-void main(){if(cut>0.&&fwidth(vZ)>cut*vZ)discard;vec3 c=texture(im,vUv).rgb;o=vec4(c,al);}`;
- const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x};
- try{GP=gl.createProgram();gl.attachShader(GP,sh(gl.VERTEX_SHADER,VS));gl.attachShader(GP,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(GP);if(!gl.getProgramParameter(GP,gl.LINK_STATUS))throw gl.getProgramInfoLog(GP)}catch(e){console.warn(e);GP=null}
-}
-if(GP){
- gl.useProgram(GP);const U={};['dp','im','cam','rot','pr','vw','fl','al','cut'].forEach(n=>U[n]=gl.getUniformLocation(GP,n));
- const GX=160,GY=90,vs=[],ix=[];
- for(let y=0;y<=GY;y++)for(let x=0;x<=GX;x++)vs.push(x/GX,y/GY);
- for(let y=0;y<GY;y++)for(let x=0;x<GX;x++){const i=y*(GX+1)+x;ix.push(i,i+1,i+GX+1,i+1,i+GX+2,i+GX+1)}
- const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vs),gl.STATIC_DRAW);
- const eb=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,eb);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(ix),gl.STATIC_DRAW);
- const al=gl.getAttribLocation(GP,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
- const tex=(src,mip)=>{const t=gl.createTexture(),im=new Image();return new Promise(res=>{im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);if(mip)gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);res(t)};im.onerror=()=>res(null);im.src=src})};
- TR.forEach((t,i)=>{rooms[i]={ok:false};Promise.all([tex('img/villa-'+t[2]+'.jpg',true),tex('img/depth-'+t[2]+'.jpg',false)]).then(([a,b])=>{rooms[i]={ok:!!(a&&b),im:a,dp:b}})});
- gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
- let W=0,H=0,lx=0,ly=0,tlx=0,tly=0,fine=matchMedia('(pointer:fine)').matches;
- addEventListener('pointermove',e=>{if(!fine)return;tlx=e.clientX/innerWidth*2-1;tly=e.clientY/innerHeight*2-1});
- function drawRoom(i,z,alpha,t){const R=rooms[i];if(!R||!R.ok)return false;
-  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,R.im);gl.uniform1i(U.im,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,R.dp);gl.uniform1i(U.dp,1);
-  const A=W/H,pa=16/9,tf=.62;
-  /* pr: (חצי רוחב התמונה בעומק 1, חצי גובה, חלון ההטלה) */
-  const ex=tf*pa,ey=tf;
-  const lookx=lx+Math.sin(t*.00045+i)*.22,looky=ly*.5+Math.cos(t*.0006+i*2)*.1;
-  gl.uniform3f(U.cam,lookx*.26,-looky*.1,z);gl.uniform2f(U.rot,-lookx*.075,looky*.05);
-  gl.uniform2f(U.pr,ex,ey);gl.uniform2f(U.vw,A>=pa?ex:ey*A,A>=pa?ex/A:ey);gl.uniform1f(U.al,alpha);
-  gl.uniform1f(U.fl,1);gl.uniform1f(U.cut,0);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_INT,0);
-  gl.uniform1f(U.fl,0);gl.uniform1f(U.cut,.055);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_INT,0);return true}
- window.__drawTour=(x0,t)=>{
-  const dpr=Math.min(devicePixelRatio||1,1.5),w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);
-  if(w!==W||h!==H){W=cv.width=w;H=cv.height=h}
-  lx+=(tlx-lx)*.06;ly+=(tly-ly)*.06;gl.viewport(0,0,W,H);gl.clearColor(.07,.08,.07,1);gl.clear(gl.COLOR_BUFFER_BIT);
-  const fl=Math.max(0,Math.min(NR-2,Math.floor(x0))),u=x0-fl,b=hold(u);
-  const Z=.85;drawRoom(fl,-Z*u,1,t);if(b>0.001)drawRoom(fl+1,Math.min(1.1,Z*(1-u)),b,t)}
-}else{
- const fb=new Image();fb.src='img/villa-exterior.jpg';fb.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';roomsEl.appendChild(fb);cv.remove();
- const imgs=TR.map(t=>t[2]);window.__drawTour=x0=>{fb.src='img/villa-'+imgs[Math.round(x0)]+'.jpg'}}
-function tourFrame(){const r=tour.getBoundingClientRect(),tot=r.height-innerHeight;tp=clamp(-r.top/tot);sp+=(tp-sp)*(RM?1:.12);
- const x0=sp*(NR-1);
- if(r.bottom>-50&&r.top<innerHeight+50)window.__drawTour(x0,performance.now());
- setRoom(Math.round(x0));ti.style.opacity=1-clamp(tp/.04);rtE.style.opacity=clamp((tp-.03)/.04)}
+const PLN=[[80,90,60,40,'המבואה'],[10,10,130,80,'הסלון'],[140,10,70,80,'המטבח'],[140,90,45,40,'השינה'],[185,90,25,40,'רחצה']];
+$('#mps').setAttribute('viewBox','0 0 220 140');
+$('#mps').innerHTML='<rect class="r st" x="10" y="90" width="70" height="40" rx="3"/><text x="45" y="113">חדר עבודה</text>'+PLN.map(p=>`<rect class="r" x="${p[0]}" y="${p[1]}" width="${p[2]}" height="${p[3]}" rx="3"/><text x="${p[0]+p[2]/2}" y="${p[1]+p[3]/2+3}">${p[4]}</text>`).join('')+'<circle class="ring" id="rg" r="5"/><circle class="pt" id="pt" r="4.5"/>';
+const mr=$$('#mps .r:not(.st)'),ptE=$('#pt'),rgE=$('#rg'),rtE=$('#rt'),tour=$('#tour'),ti=$('#ti');let curR=-1;
+function setRoom(i){if(i===curR)return;const first=curR<0;curR=i;const w=()=>{$('#rn').textContent='0'+(i+1)+' / 0'+NR;$('#rh').textContent=TR[i][0];$('#rp').textContent=TR[i][1];rtE.classList.remove('sw')};mr.forEach((x,k)=>x.classList.toggle('on',i===5||(i===0?k===0:k===i)));if(first||RM)w();else{rtE.classList.add('sw');setTimeout(w,380)}}
+window.__tourHud=(st,x,z,p)=>{setRoom(st);const cx=clamp(x,0,20)*10+10,cz=clamp(z,0,12)*10+10;ptE.setAttribute('cx',cx);ptE.setAttribute('cy',cz);rgE.setAttribute('cx',cx);rgE.setAttribute('cy',cz);
+ ti.style.opacity=1-clamp(p/.05);rtE.style.opacity=clamp((p-.04)/.05)};
+function tourFrame(){}
 /* משפט שנדלק מילה אחרי מילה */
 const stm=$('#stm');stm.innerHTML=stm.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const ws=$$('#stm span');
 /* פתיחה */
@@ -285,6 +224,6 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();const f=e.target,nm=f.n
  if(nm.split(' ').length<2||nm.length<4)return er('נא למלא שם פרטי ושם משפחה');if(!/^05\d{8}$/.test(ph)&&!/^0[23489]\d{7}$/.test(ph))return er('נא למלא מספר טלפון ישראלי תקין');
  er('');f.querySelector('.btn').style.display='none';$('#ok').style.display='block'});
 </script>
-
+<script type="module" src="house.js"></script>
 </body>
 </html>
