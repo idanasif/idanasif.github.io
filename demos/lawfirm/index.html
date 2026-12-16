@@ -7,9 +7,9 @@
 <meta name="robots" content="noindex,nofollow">
 <title>לוי ושות׳ · משרד עורכי דין</title>
 <meta name="description" content="אתר הדגמה למשרד עורכי דין בדוי: עיצוב עריכתי, תחומי עיסוק, שאלון התאמה ויצירת קשר.">
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;500;700&family=Frank+Ruhl+Libre:wght@300;400&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0d0e10;--ink2:#17181b;--bone:#efe9dd;--bone2:#e4dccb;--wine:#7a2230;--wine2:#9a3042;--gold:#c2a36b;--mute:#8c877c;--line:rgba(239,233,221,.14);--lineD:rgba(13,14,16,.14);--serif:"Frank Ruhl Libre",Georgia,serif;--sans:Assistant,Arial,sans-serif;--e:cubic-bezier(.2,.7,.1,1)}
+:root{--ink:#0d0e10;--ink2:#17181b;--bone:#efe9dd;--bone2:#e4dccb;--wine:#1f3f43;--wine2:#3f7a7e;--gold:#c2a36b;--mute:#8c877c;--line:rgba(239,233,221,.14);--lineD:rgba(13,14,16,.14);--serif:Heebo,"Assistant",Arial,sans-serif;--sans:Assistant,Arial,sans-serif;--e:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--ink);color:var(--bone);font:400 18px/1.75 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -111,13 +111,42 @@ footer{background:var(--ink);padding:30px 0;border-top:1px solid var(--line);fon
 
 .pr .qt p{color:#fff}.pr .qt span{color:#f1d9a8}
 .st{overflow:visible}
-.st::after{content:attr(data-s);position:absolute;inset-inline-end:0;top:6px;font:300 clamp(110px,14vw,190px)/1 var(--serif);color:rgba(122,34,48,.07);pointer-events:none;transition:color .6s,transform .8s var(--e);transform:translateY(20px)}
-.st.on::after{color:rgba(122,34,48,.11);transform:none}
-.st::before{box-shadow:0 0 0 5px var(--bone),0 0 0 6px rgba(122,34,48,.55);transition:background .5s,color .5s}
+.st::after{content:attr(data-s);position:absolute;inset-inline-end:0;top:6px;font:300 clamp(110px,14vw,190px)/1 var(--serif);color:rgba(31,63,67,.07);pointer-events:none;transition:color .6s,transform .8s var(--e);transform:translateY(20px)}
+.st.on::after{color:rgba(31,63,67,.11);transform:none}
+.st::before{box-shadow:0 0 0 5px var(--bone),0 0 0 6px rgba(31,63,67,.55);transition:background .5s,color .5s}
 .st.on::before{background:var(--wine);color:var(--bone)}
 .st h3{position:relative;z-index:1;transition:color .5s}.st.on h3{color:var(--wine)}.st p{position:relative;z-index:1}
 .st[data-s="4"] h3::after{content:"נסגר";display:inline-block;margin-inline-start:18px;border:2px solid var(--wine);color:var(--wine);padding:0 12px;font:700 18px var(--serif);letter-spacing:.14em;vertical-align:middle;opacity:0;transform:rotate(-9deg) scale(1.9);transition:opacity .4s .5s,transform .5s .5s var(--e)}
 .st[data-s="4"].on h3::after{opacity:1;transform:rotate(-9deg)}
+
+/* ליטוש: זורם, נקי ועגול */
+h1,h2,h3,.cnt b,.rc b,.logo,.hd2 h2,.st h3,.qt p,.tm h3{font-weight:300!important;letter-spacing:-.02em}
+.logo{font-weight:500!important}.hero h1{font-weight:200!important;letter-spacing:-.035em}.hero h1 em{font-weight:300!important}
+.grain::after{display:none}
+.btn{border-radius:99px;background:var(--gold);color:#17140c;padding:17px 38px}.btn:hover{background:#d6bb85}
+.btn.o{background:none;color:var(--bone);border:1px solid rgba(239,233,221,.35)}.btn.o:hover{background:rgba(239,233,221,.08)}
+.ct .btn,.qb .btn{background:var(--wine);color:#fff}.ct .btn:hover,.qb .btn:hover{background:var(--wine2)}
+.tel{border-radius:99px;padding:10px 26px}
+.bar.s{background:rgba(13,14,16,.7)}
+.mq{border:0;background:transparent}
+.pr,.qz,.ct,.rs{border-radius:44px 44px 0 0;margin-top:-44px;position:relative;z-index:2}
+.rs{margin-top:0;border-radius:0}
+.pr{margin-top:0}.qz{border-radius:44px}.qz{margin-inline:clamp(10px,2vw,30px)}
+.ct{border-radius:44px 44px 0 0}
+.qb{border-radius:26px}.qt{border-radius:26px}
+.rg{gap:14px;background:none;border:0}.rc{border-radius:24px;border:1px solid var(--line)}
+.tm div{border:1px solid var(--line);border-radius:24px;padding:30px}
+.tm .mono{border-radius:50%}
+.ar a{border-radius:0}.ar{border-top:0}.ar a{border-bottom:1px solid var(--line)}
+.ct input,.ct select,.ct textarea{border-bottom-color:rgba(13,14,16,.18)}
+#pv{border-radius:20px;border-top:0;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.hero .bg{background:radial-gradient(70% 60% at 22% 38%,#1a2a2b 0,var(--ink) 72%)}
+.sec-sym{font-weight:200}
+.st h3{font-weight:300!important}
+.qb .op button{border-radius:14px}.ct input,.ct select,.ct textarea{border-radius:0}
+.cnt{border-top:0}.cnt div{border-inline-start:0;padding-inline-start:0}
+.hd2 h2,.pr h2,.qz h2,.ct h2{line-height:1.04}
+.hero h1{font-size:clamp(44px,6.4vw,108px)!important}@media(min-width:901px){#sc{height:min(46vh,480px)!important}}
 </style>
 </head>
 <body>
