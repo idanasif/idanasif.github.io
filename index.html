@@ -201,14 +201,15 @@ button{cursor:pointer}
 .sv.c1{--c:#e8a90c;--c2:#b07d00}.sv.c2{--c:#3b82f6;--c2:#1d5fd1}.sv.c3{--c:#ff6a3d;--c2:#d9480f}.sv.c4{--c:#22c3a6;--c2:#0f8a74}.sv.c5{--c:#ff4fa3;--c2:#d6247c}.sv.c6{--c:#ff2d2d;--c2:#d11a1a}.sv.c7{--c:#2d9cdb;--c2:#1b6fa3}.badd.yt{color:#fff}
 .sv.c7{grid-column:1/-1;flex-direction:row}.sv.c7 .sim{flex:0 0 38%;aspect-ratio:auto;min-height:230px}.sv.c7 .sb{justify-content:center}.sv.c7 p{max-width:62ch}
 @media(max-width:1000px){.sg{grid-template-columns:1fr 1fr}.sv{grid-column:span 1}.sv.c7{grid-column:1/-1}}
-@media(max-width:700px){.sv.c7{flex-direction:column}.sv.c7 .sim{flex:none;aspect-ratio:16/10;min-height:0}}
+@media(max-width:700px){.sv.c7 .sim{flex:0 0 34%;min-height:200px}}
 @media(max-width:560px){.sg{grid-template-columns:1fr}}
 
 @media(max-width:640px){
  .svc{padding-block:70px}
  .svc h2{margin-bottom:26px}
  .sg{gap:10px}
- .sv{flex-direction:row;align-items:center;border-radius:22px;min-height:0}
+ .sv,.sv.c7{flex-direction:row;align-items:center;border-radius:22px;min-height:0}
+ .sv.c7 .sim{flex:none;width:92px;min-height:0;aspect-ratio:1}
  .sv:hover{transform:none;box-shadow:none}
  .sim{flex:none;width:92px;aspect-ratio:1!important;margin:10px;border-radius:16px}
  .sim::after{display:none}
@@ -258,7 +259,7 @@ button{cursor:pointer}
 .tabs button{position:relative;z-index:1;height:48px;padding:0 20px;border:0;background:transparent;border-radius:999px;font-weight:700;font-size:15px;color:var(--mute);transition:color .35s;white-space:nowrap}
 .tabs button[aria-selected=true]{color:#0a0a0a}
 .tabs .ind{position:absolute;top:6px;bottom:6px;border-radius:999px;background:var(--y);transition:left .5s var(--ease),width .5s var(--ease)}
-@media(max-width:640px){.tabs{width:100%;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{padding:0 10px;flex:1 1 auto;font-size:14px;height:44px}}
+@media(max-width:640px){.tabs{width:100%;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{padding:0 16px;flex:none;font-size:14px;height:44px}}
 .panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .panel .card:first-child{grid-column:1/-1}
 .card{position:relative;border-radius:28px;overflow:hidden;background:var(--box);border:1px solid var(--line);text-decoration:none;display:block;transform-style:preserve-3d;transition:border-color .4s}
