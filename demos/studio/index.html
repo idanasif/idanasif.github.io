@@ -34,7 +34,7 @@ img{display:block;width:100%;height:100%;object-fit:cover;background:var(--ph)}
 /* גיבור */
 #hero{height:230vh;position:relative}
 .hs{position:sticky;top:0;height:100svh;overflow:hidden}
-.hw{position:absolute;inset:0;overflow:hidden;will-change:inset,border-radius}
+.hw{position:absolute;inset:0;overflow:hidden;background:#2a2c27;will-change:inset,border-radius}
 .hw img{transform:scale(1.18);will-change:transform;filter:saturate(.92) brightness(.82)}
 .hw::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,11,9,.7),rgba(10,11,9,.05) 55%,rgba(10,11,9,.25))}
 .hl{position:absolute;inset-inline:clamp(20px,5vw,80px);bottom:9vh;z-index:3;color:#f6f2ea}
@@ -57,7 +57,7 @@ img{display:block;width:100%;height:100%;object-fit:cover;background:var(--ph)}
 .pj-h h2{font:200 clamp(44px,7vw,112px)/1 var(--serif);margin:0;letter-spacing:-.02em}
 .stack{position:relative}
 .pc{position:sticky;top:0;height:100svh;overflow:hidden;will-change:transform}
-.pc .im{position:absolute;inset:0}.pc .im img{transform:scale(1.08);transition:transform 1.8s var(--e)}.pc:hover .im img{transform:scale(1.14)}
+.pc .im{position:absolute;inset:0;background:#2a2c27}.pc .im img{transform:scale(1.08);transition:transform 1.8s var(--e)}.pc:hover .im img{transform:scale(1.14)}
 .pc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,11,9,.78),rgba(10,11,9,0) 52%);pointer-events:none}
 .pc .sh{position:absolute;inset:0;background:#000;opacity:0;z-index:4;pointer-events:none}
 .pc .tx{position:absolute;inset-inline:clamp(20px,5vw,80px);bottom:7vh;z-index:3;color:#f6f2ea;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
@@ -133,15 +133,15 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a=0,b=1)
 const U=(id,w=1800)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
 const IMG=(id,w,alt='')=>{const i=new Image();i.alt=alt;i.decoding='async';i.src=U(id,w);i.onerror=()=>{i.style.opacity=0};return i};
 const PJ=[
- ['1748063578185','בית על הכרמל','בית פרטי','חיפה','2024','320 מ״ר','בית שנפתח אל הנוף. קירות זכוכית גדולים מכניסים את האור, ותאורה חמה הופכת אותו לפנס על הגבעה בערב.'],
- ['1766603636700','בית בגליל','בית פרטי','הגליל העליון','2023','410 מ״ר','בית שקוע במדשאה. חלונות מהרצפה עד התקרה מחברים את הסלון לגינה, וכל חדר פונה לצד אחר של הנוף.'],
- ['1633354747567','בית הפרגולה','בית פרטי','מושב בשרון','2022','280 מ״ר','פרגולה גדולה מחברת בין הבית לחצר ויוצרת צל נעים בקיץ. החומרים: בטון, עץ ופלדה שחורה.'],
- ['1523217582562','הבית הלבן','בית פרטי','זכרון יעקב','2021','350 מ״ר','בית בקווים נקיים שעומד בין העצים. טיח לבן, פתחים מדויקים ופשטות שמתיישנת טוב.'],
- ['1724582586529','דירת גג','שיפוץ דירה','תל אביב','2024','210 מ״ר','דירה שנפתחה כולה לאור. הורדנו קירות, החלפנו את הרצפה והוספנו חלון ענק לכיוון הים.']];
-const IM=[['1608303588026','שולחן עם תוכניות אדריכליות'],['1724582586458','סלון מודרני עם חלון גדול'],['1520529890308','מדרגות בטון לבנות']];
+ ['1748063578185-3d68121b11ff','בית על הכרמל','בית פרטי','חיפה','2024','320 מ״ר','בית שנפתח אל הנוף. קירות זכוכית גדולים מכניסים את האור, ותאורה חמה הופכת אותו לפנס על הגבעה בערב.'],
+ ['1766603636700-e9d80473f40f','בית בגליל','בית פרטי','הגליל העליון','2023','410 מ״ר','בית שקוע במדשאה. חלונות מהרצפה עד התקרה מחברים את הסלון לגינה, וכל חדר פונה לצד אחר של הנוף.'],
+ ['1633354747567-e0682586f082','בית הפרגולה','בית פרטי','מושב בשרון','2022','280 מ״ר','פרגולה גדולה מחברת בין הבית לחצר ויוצרת צל נעים בקיץ. החומרים: בטון, עץ ופלדה שחורה.'],
+ ['1523217582562-09d0def993a6','הבית הלבן','בית פרטי','זכרון יעקב','2021','350 מ״ר','בית בקווים נקיים שעומד בין העצים. טיח לבן, פתחים מדויקים ופשטות שמתיישנת טוב.'],
+ ['1724582586529-62622e50c0b3','דירת גג','שיפוץ דירה','תל אביב','2024','210 מ״ר','דירה שנפתחה כולה לאור. הורדנו קירות, החלפנו את הרצפה והוספנו חלון ענק לכיוון הים.']];
+const IM=[['1608303588026-884930af2559','שולחן עם תוכניות אדריכליות'],['1724582586458-a51791349977','סלון מודרני עם חלון גדול'],['1520529890308-f503006340b4','מדרגות בטון לבנות']];
 /* תמונות */
 $('#hi').src=U(PJ[0][0],2200);$('#hi').onerror=e=>e.target.style.opacity=0;
-$('#cb').src=U('1657346088167',2000);
+$('#cb').src=U('1657346088167-b982455bf29a',2000);
 $('#stack').innerHTML=PJ.map((p,i)=>`<article class="pc" data-i="${i}"><div class="im ph"></div><div class="tx"><div><div class="n">0${i+1} / 0${PJ.length}</div><h3>${p[1]}</h3><div class="mt"><span><b>סוג</b>${p[2]}</span><span><b>מיקום</b>${p[3]}</span><span><b>שנה</b>${p[4]}</span><span><b>שטח</b>${p[5]}</span></div></div><div class="go2" aria-hidden="true">←</div></div><div class="sh"></div><button class="all" aria-label="פרטי הפרויקט ${p[1]}"></button></article>`).join('');
 $$('.pc').forEach((c,i)=>c.querySelector('.im').appendChild(IMG(PJ[i][0],2000,PJ[i][1])));
 IM.forEach(([id,a],i)=>{const m=IMG(id,1400,a);if(!i)m.classList.add('on');$('#st').appendChild(m)});
