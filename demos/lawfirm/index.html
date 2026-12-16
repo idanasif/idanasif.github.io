@@ -108,6 +108,16 @@ footer{background:var(--ink);padding:30px 0;border-top:1px solid var(--line);fon
 .sig{margin-top:40px}.sig svg{width:min(360px,80%);overflow:visible}.sig path{fill:none;stroke:var(--wine);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}.sig.in path{animation:sg 2.6s cubic-bezier(.6,0,.2,1) forwards}.sig.in path+path{animation-delay:2.2s;animation-duration:.8s}.sig small{display:block;margin-top:8px;font-size:13px;letter-spacing:.16em;color:#6b665b}
 @media(min-width:901px){.hero .sub{flex-direction:column;align-items:flex-start}}
 @keyframes sg{to{stroke-dashoffset:0}}
+
+.pr .qt p{color:#fff}.pr .qt span{color:#f1d9a8}
+.st{overflow:visible}
+.st::after{content:attr(data-s);position:absolute;inset-inline-end:0;top:6px;font:300 clamp(110px,14vw,190px)/1 var(--serif);color:rgba(122,34,48,.07);pointer-events:none;transition:color .6s,transform .8s var(--e);transform:translateY(20px)}
+.st.on::after{color:rgba(122,34,48,.11);transform:none}
+.st::before{box-shadow:0 0 0 5px var(--bone),0 0 0 6px rgba(122,34,48,.55);transition:background .5s,color .5s}
+.st.on::before{background:var(--wine);color:var(--bone)}
+.st h3{position:relative;z-index:1;transition:color .5s}.st.on h3{color:var(--wine)}.st p{position:relative;z-index:1}
+.st[data-s="4"] h3::after{content:"נסגר";display:inline-block;margin-inline-start:18px;border:2px solid var(--wine);color:var(--wine);padding:0 12px;font:700 18px var(--serif);letter-spacing:.14em;vertical-align:middle;opacity:0;transform:rotate(-9deg) scale(1.9);transition:opacity .4s .5s,transform .5s .5s var(--e)}
+.st[data-s="4"].on h3::after{opacity:1;transform:rotate(-9deg)}
 </style>
 </head>
 <body>
