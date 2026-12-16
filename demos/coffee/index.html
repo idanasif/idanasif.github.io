@@ -6,118 +6,143 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>פול · קפה טרי במנוי</title>
-<meta name="description" content="חנות הדגמה בדויה למנוי קפה: בונים את השקית שלכם בשלבים, רואים אותה משתנה, והמחיר מתעדכן.">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<meta name="description" content="אתר הדגמה לחנות קפה במנוי: בונים שקית, בוחרים קלייה וטחינה, והקפה מגיע טרי עד הדלת.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--y:#f4c430;--br:#2a1810;--br2:#4a2c1d;--cr:#fbf4e4;--or:#e2562b;--mute:#7b6a5c;--line:rgba(42,24,16,.16);--e:cubic-bezier(.2,.7,.1,1)}
+:root{--esp:#1e130d;--esp2:#2b1b12;--cream:#f3e8d6;--cream2:#eadcc4;--car:#c98a3c;--car2:#e0a352;--mute:#8d7b69;--line:rgba(243,232,214,.16);--lineD:rgba(30,19,13,.16);--disp:"Suez One",Georgia,serif;--sans:Heebo,Arial,sans-serif;--e:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--cr);color:var(--br);font:400 18px/1.6 Heebo,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
+body{margin:0;background:var(--esp);color:var(--cream);font:400 18px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover;background:#3a2418}
 .pv .back{display:none}.pv,.pv body{scrollbar-width:none}.pv ::-webkit-scrollbar{display:none}
-button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,3.4vw,40px)}
-.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}.logo{font:900 34px Heebo;letter-spacing:-.05em;text-decoration:none}.logo b{color:var(--or)}
-.top nav{display:flex;gap:26px;font-weight:500}.top nav a{text-decoration:none}
-.top .cta{background:var(--br);color:var(--cr);text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px}
-/* הירו: כותרת ענקית וטקסט נע */
-.hero{padding:clamp(30px,5vw,70px) 0 40px;text-align:center;position:relative}
-.hero h1{font:900 clamp(60px,12.5vw,190px)/.86 Heebo;letter-spacing:-.06em;margin:0}.hero h1 span{display:block;color:var(--or)}
-.hero p{max-width:46ch;margin:24px auto 28px;color:var(--mute);font-size:20px}
-.btn{display:inline-block;background:var(--y);color:var(--br);border:0;border-radius:999px;padding:17px 38px;font-weight:900;font-size:19px;text-decoration:none;transition:transform .3s var(--e),box-shadow .3s;box-shadow:0 8px 0 var(--br)}.btn:hover{transform:translateY(-3px);box-shadow:0 11px 0 var(--br)}.btn:active{transform:translateY(6px);box-shadow:0 2px 0 var(--br)}
-.mq{background:var(--br);color:var(--y);overflow:hidden;white-space:nowrap;padding:14px 0;font:900 24px Heebo;letter-spacing:-.01em;transform:rotate(-1.2deg);margin:0 -3vw}
-.mq div{display:inline-block;animation:mq 26s linear infinite}.mq span{margin-inline:26px}
-@keyframes mq{to{transform:translateX(50%)}}
-/* בונה המנוי */
-.bld{padding:clamp(50px,7vw,100px) 0}
-.bld h2{font:900 clamp(38px,5.6vw,80px)/.95 Heebo;letter-spacing:-.05em;margin:0 0 10px}.bld>.wrap>p{color:var(--mute);margin:0 0 36px;max-width:50ch}
-.gr{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,60px);align-items:start}
-.st{border:2px solid var(--br);border-radius:26px;padding:22px 24px;margin-bottom:16px;background:#fff;transition:box-shadow .3s}
-.st h3{font:900 22px Heebo;margin:0 0 14px;display:flex;align-items:center;gap:12px}.st h3 i{width:34px;height:34px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-style:normal;font-size:16px;border:2px solid var(--br)}
-.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.o{border:2px solid var(--line);background:var(--cr);border-radius:18px;padding:14px;text-align:start;transition:all .25s var(--e);display:grid;gap:2px}
-.o:hover{border-color:var(--br);transform:translateY(-2px)}.o[aria-pressed=true]{background:var(--y);border-color:var(--br);box-shadow:0 5px 0 var(--br);transform:translateY(-3px)}
-.o b{font-size:18px}.o span{font-size:14px;color:var(--mute)}.o[aria-pressed=true] span{color:var(--br2)}
-.o .dots{display:flex;gap:4px;margin-top:6px}.o .dots i{width:10px;height:10px;border-radius:50%;background:var(--br);opacity:.18}.o .dots i.on{opacity:1}
-/* שקית: תצוגה חיה */
-.pv2{position:sticky;top:20px;background:var(--y);border:2px solid var(--br);border-radius:34px;padding:26px;text-align:center;box-shadow:0 10px 0 var(--br)}
-.bag{width:min(240px,62%);margin:6px auto 14px;transition:transform .6s var(--e)}.bag svg{width:100%;display:block;filter:drop-shadow(0 20px 20px rgba(42,24,16,.25))}
-.pv2.pop .bag{animation:pp .5s var(--e)}@keyframes pp{40%{transform:scale(1.07) rotate(-3deg)}}
-.pv2 h4{font:900 26px Heebo;margin:4px 0 2px}.pv2 .ds{margin:0 0 14px;color:var(--br2);font-size:16px}
-.sm{background:var(--cr);border-radius:20px;padding:14px 18px;text-align:start;display:grid;gap:6px;font-size:16px}.sm div{display:flex;justify-content:space-between}
-.sm .tt{border-top:2px dashed var(--line);padding-top:10px;font:900 26px Heebo}.sm .tt small{font:500 14px Heebo;color:var(--mute)}
-.pv2 .btn{width:100%;margin-top:16px;background:var(--br);color:var(--y);box-shadow:0 6px 0 var(--or)}.pv2 .btn:hover{box-shadow:0 9px 0 var(--or)}.pv2 .btn:active{box-shadow:0 2px 0 var(--or)}
-.pv2 small{display:block;margin-top:12px;color:var(--br2);font-size:14px}
-/* מוצא הפולים */
-.or{background:var(--br);color:var(--cr);padding:clamp(50px,7vw,100px) 0}
-.or h2{font:900 clamp(34px,4.6vw,64px)/1 Heebo;letter-spacing:-.04em;margin:0 0 30px}.or h2 em{font-style:normal;color:var(--y)}
-.or .tr{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
-.or .cd{flex:0 0 min(300px,78vw);scroll-snap-align:start;background:var(--br2);border-radius:26px;padding:24px;transition:transform .4s var(--e),background .3s}.or .cd:hover{transform:translateY(-6px) rotate(-1deg);background:#5a3524}
-.or .cd .fl{font-size:36px}.or .cd h3{font:900 26px Heebo;margin:10px 0 2px}.or .cd small{color:var(--y);font-weight:700}.or .cd p{color:#d9c9b6;margin:10px 0 0;font-size:16px}
-.fq{max-width:800px;margin:0 auto;padding:clamp(50px,7vw,90px) clamp(16px,3.4vw,40px)}.fq h2{font:900 clamp(32px,4vw,52px) Heebo;letter-spacing:-.04em;margin:0 0 20px}
-.fq details{border-bottom:2px solid var(--line);padding:16px 0}.fq summary{cursor:pointer;font:700 20px Heebo;list-style:none;display:flex;justify-content:space-between}.fq summary::-webkit-details-marker{display:none}.fq summary::after{content:"+";font-size:28px;line-height:1;transition:transform .3s}.fq details[open] summary::after{transform:rotate(45deg)}.fq p{margin:10px 0 0;color:var(--mute)}
-footer{background:var(--br);color:#d9c9b6;padding:26px 0;font-size:15px}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-.back{display:block;text-align:center;padding:16px;font-size:14px;color:var(--mute)}
-dialog{border:3px solid var(--br);border-radius:30px;background:var(--cr);color:var(--br);width:min(480px,92vw);padding:30px;text-align:center}dialog::backdrop{background:rgba(42,24,16,.6)}
-dialog h2{font:900 34px Heebo;margin:8px 0}dialog p{color:var(--mute)}dialog .btn{margin-top:14px;font-size:17px;padding:13px 30px}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--e),transform .7s var(--e)}.rv.in{opacity:1;transform:none}
-@media(max-width:900px){.gr{grid-template-columns:1fr}.pv2{position:relative;top:0;order:-1}.top nav{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+.wrap{max-width:1260px;margin:0 auto;padding-inline:clamp(20px,4.5vw,60px)}
+/* הדר */
+.bar{position:fixed;top:14px;inset-inline:clamp(12px,3vw,44px);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 26px;background:rgba(30,19,13,.7);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px}
+.logo{font:400 30px var(--disp);text-decoration:none;color:var(--car2);letter-spacing:.02em;display:flex;align-items:center;gap:8px}.logo svg{width:22px;height:22px}
+.bar nav{display:flex;gap:30px;font-size:16px;font-weight:500}.bar nav a{text-decoration:none;color:rgba(243,232,214,.85);transition:color .3s}.bar nav a:hover{color:var(--car2)}
+.cta{background:var(--car);color:var(--esp);text-decoration:none;font-weight:700;padding:10px 24px;border-radius:99px;font-size:16px;transition:background .3s,transform .3s var(--e)}.cta:hover{background:var(--car2);transform:translateY(-2px)}
+/* גיבור */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;padding:110px 0 60px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 25% 45%,rgba(201,138,60,.22),transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(20px,4vw,60px);align-items:center}
+.big{font:400 clamp(150px,30vw,470px)/.82 var(--disp);margin:0;letter-spacing:-.03em;background:#4a2c1b url("https://images.unsplash.com/photo-1540965555-ef9a836372ed?auto=format&fit=crop&w=1600&q=75") center/cover;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 6px 0 rgba(0,0,0,.25));animation:bgm 24s ease-in-out infinite alternate}
+@keyframes bgm{to{background-position:30% 70%}}
+.hero .tag{font-size:14px;letter-spacing:.3em;color:var(--car2);margin-bottom:16px;display:flex;align-items:center;gap:12px}.hero .tag::before{content:"";width:40px;height:1px;background:var(--car2)}
+.hero h1{font:400 clamp(30px,3.8vw,56px)/1.1 var(--disp);margin:14px 0 18px;max-width:14ch}.hero p{color:rgba(243,232,214,.78);max-width:42ch;margin:0 0 30px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--car);color:var(--esp);border:0;padding:16px 34px;border-radius:99px;font:700 18px var(--sans);text-decoration:none;transition:transform .35s var(--e),background .3s}.btn:hover{background:var(--car2);transform:translateY(-3px)}.btn.o{background:none;color:var(--cream);border:1px solid rgba(243,232,214,.4);margin-inline-start:10px}.btn.o:hover{background:rgba(243,232,214,.1)}
+.hero .bagw{position:relative;justify-self:center;width:min(360px,70vw);animation:fl 6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-14px) rotate(1.5deg)}}
+.stm{position:absolute;top:-70px;inset-inline:0;height:90px;pointer-events:none}.stm i{position:absolute;bottom:0;width:8px;height:60px;border-radius:50%;background:linear-gradient(to top,rgba(243,232,214,.5),transparent);filter:blur(5px);animation:st 3.2s ease-in infinite}
+.stm i:nth-child(1){inset-inline-start:34%}.stm i:nth-child(2){inset-inline-start:48%;animation-delay:1.1s}.stm i:nth-child(3){inset-inline-start:60%;animation-delay:2s}@keyframes st{0%{transform:translateY(20px) scaleY(.4);opacity:0}30%{opacity:.8}100%{transform:translateY(-60px) scaleY(1.4) translateX(14px);opacity:0}}
+/* מארקי */
+.mq{background:var(--car);color:var(--esp);overflow:hidden;padding:14px 0;transform:rotate(-1.2deg);margin-block:-10px;position:relative;z-index:3}.mq div{display:flex;gap:44px;width:max-content;animation:mq 30s linear infinite}.mq span{font:400 26px var(--disp);white-space:nowrap}@keyframes mq{to{transform:translateX(50%)}}
+/* בונה */
+.sec{padding-block:clamp(80px,11vw,160px)}
+.hd2{margin-bottom:clamp(30px,5vw,64px);max-width:20ch}.hd2 h2{font:400 clamp(44px,6.4vw,100px)/.98 var(--disp);margin:0;letter-spacing:-.01em}.hd2 h2 em{font-style:normal;color:var(--car2)}
+.bld{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,5vw,80px);align-items:start}
+.pv2{position:sticky;top:100px;background:var(--cream);color:var(--esp);border-radius:28px;padding:clamp(20px,3vw,40px);display:grid;place-items:center;overflow:hidden}
+.pv2 .bagw{width:min(320px,70%);transition:filter .4s}.pv2 .sum{width:100%;margin-top:20px;border-top:1px solid var(--lineD);padding-top:18px;display:grid;gap:6px;font-size:16px}
+.pv2 .sum div{display:flex;justify-content:space-between}.pv2 .sum b{font-weight:700}.pv2 .tot{font:400 clamp(34px,4vw,52px)/1 var(--disp);display:flex;justify-content:space-between;align-items:baseline;margin-top:10px}.pv2 .tot small{font:400 15px var(--sans);color:var(--mute)}
+.pv2 .btn{width:100%;justify-content:center;margin-top:16px;background:var(--esp);color:var(--cream)}.pv2 .btn:hover{background:var(--esp2)}
+.stp{border-top:1px solid var(--line);padding-block:clamp(22px,3vw,40px)}.stp:last-child{border-bottom:1px solid var(--line)}
+.stp h3{font:400 clamp(26px,3vw,40px)/1.1 var(--disp);margin:0 0 4px;display:flex;align-items:baseline;gap:14px}.stp h3 i{font:500 14px var(--sans);font-style:normal;letter-spacing:.2em;color:var(--car2)}.stp>p{margin:0 0 18px;color:var(--mute);font-size:16px}
+.org{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.oc{text-align:start;background:var(--esp2);border:1.5px solid var(--line);border-radius:18px;padding:0;overflow:hidden;transition:border-color .3s,transform .4s var(--e)}.oc:hover{transform:translateY(-4px)}.oc[aria-pressed=true]{border-color:var(--car2);box-shadow:0 0 0 3px rgba(224,163,82,.18)}
+.oc .im{aspect-ratio:4/3;overflow:hidden}.oc .im img{transition:transform .8s var(--e)}.oc:hover .im img{transform:scale(1.08)}.oc .tx{padding:12px 14px 14px}.oc b{display:block;font:400 22px var(--disp)}.oc span{font-size:14px;color:var(--mute)}
+.rs{display:grid;gap:16px}.rs input[type=range]{width:100%;accent-color:var(--car2);height:34px}.rl{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.beans{display:flex;gap:10px;align-items:center}.beans svg{width:36px;height:36px;transition:fill .4s}
+.fl{display:grid;gap:8px}.fl div{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:12px;font-size:15px;color:rgba(243,232,214,.8)}.fl i{display:block;height:8px;border-radius:99px;background:rgba(243,232,214,.12);position:relative;overflow:hidden}.fl i::after{content:"";position:absolute;inset:0;background:var(--car2);transform-origin:right;transform:scaleX(var(--v,.5));transition:transform .7s var(--e)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chip{background:none;border:1.5px solid var(--line);border-radius:99px;padding:10px 22px;font-size:17px;transition:background .3s,border-color .3s,color .3s}.chip:hover{border-color:var(--car2)}.chip[aria-pressed=true]{background:var(--car2);border-color:var(--car2);color:var(--esp);font-weight:700}
+/* מקורות */
+.ori{background:var(--cream);color:var(--esp)}.ori .hd2 h2 em{color:var(--car)}
+.og{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:auto;gap:16px}.ocard{position:relative;border-radius:26px;overflow:hidden;min-height:480px;color:var(--cream);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,2.6vw,34px)}
+.ocard img{position:absolute;inset:0;transition:transform 1.2s var(--e)}.ocard:hover img{transform:scale(1.07)}.ocard::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(20,12,8,.9),transparent 62%)}.ocard>*{position:relative;z-index:2}
+.ocard h3{font:400 clamp(34px,3.6vw,54px)/1 var(--disp);margin:0 0 6px}.ocard p{margin:0 0 14px;color:rgba(243,232,214,.85);font-size:16px}.ocard .m{display:flex;gap:22px;font-size:14px;color:var(--car2)}.ocard .m b{display:block;font:400 28px var(--disp);color:var(--cream)}
+/* זמן */
+.tm{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:20px}.tm::before{content:"";position:absolute;top:28px;inset-inline:6%;height:2px;background:var(--line)}.tm div{position:relative;padding-top:70px;padding-inline-end:20px}.tm i{position:absolute;top:10px;inset-inline-start:0;width:38px;height:38px;border-radius:50%;background:var(--esp);border:2px solid var(--car2);display:grid;place-items:center;font:400 16px var(--disp);font-style:normal;color:var(--car2)}
+.tm h3{font:400 26px var(--disp);margin:0 0 6px}.tm p{margin:0;color:var(--mute);font-size:16px}
+.fr{margin-top:46px;background:var(--car);color:var(--esp);border-radius:22px;padding:22px 30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}.fr b{font:400 clamp(28px,3vw,42px)/1 var(--disp)}
+/* שאלות */
+.fq details{border-top:1px solid var(--line);padding:22px 0}.fq details:last-child{border-bottom:1px solid var(--line)}.fq summary{font:400 clamp(22px,2.4vw,32px)/1.2 var(--disp);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}.fq summary::after{content:"+";font-size:34px;color:var(--car2);transition:transform .4s var(--e)}.fq details[open] summary::after{transform:rotate(45deg)}.fq p{margin:14px 0 0;color:var(--mute);max-width:60ch}
+footer{background:#140c08;padding:30px 0;font-size:14px;color:var(--mute)}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.back{display:block;text-align:center;padding:16px;font-size:14px;color:var(--mute);background:#140c08}
+dialog{border:0;border-radius:28px;background:var(--cream);color:var(--esp);width:min(480px,92vw);padding:clamp(24px,4vw,40px)}dialog::backdrop{background:rgba(20,12,8,.7);backdrop-filter:blur(4px)}
+dialog h2{font:400 34px/1.1 var(--disp);margin:0 0 6px}dialog p{color:#6f5c4a;margin:0 0 18px}dialog label{display:grid;gap:4px;font-size:14px;color:#6f5c4a;margin-bottom:14px}dialog input{background:#fff;border:1.5px solid rgba(30,19,13,.2);border-radius:14px;padding:13px 16px;font-size:18px;color:var(--esp)}dialog input:focus{outline:0;border-color:var(--car)}dialog .er{color:#a3341f;font-size:14px;min-height:1.2em}dialog .btn{background:var(--esp);color:var(--cream)}.okm{display:none;text-align:center}.okm .big2{font-size:54px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--e),transform 1s var(--e)}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.bar nav{display:none}.hero .wrap,.bld,.og{grid-template-columns:1fr}.hero .bagw{order:-1;width:min(240px,56vw)}.big{font-size:clamp(130px,40vw,260px)}.pv2{position:relative;top:0}.org{grid-template-columns:1fr}.oc{display:grid;grid-template-columns:110px 1fr}.oc .im{aspect-ratio:auto;height:100%}.tm{grid-template-columns:1fr;gap:26px}.tm::before{display:none}.tm div{padding-top:0;padding-inline-start:56px}.tm i{top:0}.ocard{min-height:360px}.btn.o{margin:10px 0 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="wrap"><header class="top"><a class="logo" href="#">פול<b>.</b></a><nav aria-label="ראשי"><a href="#build">בונים מנוי</a><a href="#origin">מאיפה הפולים</a><a href="#faq">שאלות</a></nav><a class="cta" href="#build">להתחלה</a></header>
-<section class="hero"><h1>קפה טרי<span>עד הדלת</span></h1><p>קולים בשבוע שבו אתם מזמינים, טוחנים לפי מה שיש לכם בבית, ושולחים בדיוק כשהשקית עומדת להיגמר.</p><a class="btn" href="#build">בונים את השקית שלי</a></section></div>
-<div style="overflow:hidden;padding:10px 0"><div class="mq" aria-hidden="true"><div><span>נקלה השבוע</span>★<span>משלוח חינם</span>★<span>דלגו או בטלו מתי שרוצים</span>★<span>נקלה השבוע</span>★<span>משלוח חינם</span>★<span>דלגו או בטלו מתי שרוצים</span>★<span>נקלה השבוע</span>★<span>משלוח חינם</span>★<span>דלגו או בטלו מתי שרוצים</span>★</div></div></div>
+<header class="bar"><a class="logo" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="6.2" ry="9" transform="rotate(30 12 12)"/><path d="M7.5 16.5c4-1 6-5 9-9"/></svg>פול</a><nav aria-label="ראשי"><a href="#build">בונים שקית</a><a href="#origin">המקורות</a><a href="#how">איך זה עובד</a><a href="#faq">שאלות</a></nav><a class="cta" href="#build">להתחיל מנוי</a></header>
+<main id="top">
+<section class="hero"><div class="wrap"><div><div class="tag">קפה טרי במנוי · נקלה בתל אביב</div><h2 class="big" aria-hidden="true">פול</h2><h1>קפה שנקלה השבוע, ומגיע עד הדלת</h1><p>בוחרים מקור, קלייה וטחינה. אנחנו קולים רק אחרי ההזמנה, ושולחים בדיוק כשהשקית עומדת להיגמר.</p><a class="btn" href="#build">בונים את השקית שלי ←</a><a class="btn o" href="#origin">מאיפה הפולים</a></div>
+ <div class="bagw"><div class="stm"><i></i><i></i><i></i></div><svg viewBox="0 0 300 420" id="hb" aria-hidden="true"></svg></div></div></section>
+<div class="mq" aria-hidden="true"><div><span>נקלה השבוע ★</span><span>משלוח חינם ★</span><span>דלגו או בטלו בכל עת ★</span><span>פולים מ־3 יבשות ★</span><span>נקלה השבוע ★</span><span>משלוח חינם ★</span><span>דלגו או בטלו בכל עת ★</span><span>פולים מ־3 יבשות ★</span></div></div>
 
-<section class="bld" id="build"><div class="wrap"><h2 class="rv">ארבע בחירות, <span style="color:var(--or)">שקית אחת</span></h2><p class="rv">לא בטוחים? הברירות המחדל הן הפופולריות ביותר, ואפשר לשנות בכל רגע.</p>
- <div class="gr"><div id="steps">
-  <div class="st"><h3><i>1</i>איזה קלייה?</h3><div class="op" data-k="r">
-   <button class="o" data-v="l" aria-pressed="false"><b>בהירה</b><span>פירותית וחמצמצה</span><div class="dots"><i class="on"></i><i></i><i></i></div></button>
-   <button class="o" data-v="m" aria-pressed="true"><b>בינונית</b><span>מאוזנת ומתוקה</span><div class="dots"><i class="on"></i><i class="on"></i><i></i></div></button>
-   <button class="o" data-v="d" aria-pressed="false"><b>כהה</b><span>חזקה ועשירה</span><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></div></button></div></div>
-  <div class="st"><h3><i>2</i>איך מכינים בבית?</h3><div class="op" data-k="g">
-   <button class="o" data-v="e" aria-pressed="true"><b>אספרסו</b><span>טחינה דקה</span></button>
-   <button class="o" data-v="f" aria-pressed="false"><b>פילטר</b><span>טחינה בינונית</span></button>
-   <button class="o" data-v="p" aria-pressed="false"><b>פרנץ׳ פרס</b><span>טחינה גסה</span></button>
-   <button class="o" data-v="w" aria-pressed="false"><b>פולים שלמים</b><span>אני טוחן לבד</span></button></div></div>
-  <div class="st"><h3><i>3</i>איזו כמות?</h3><div class="op" data-k="s">
-   <button class="o" data-v="250" aria-pressed="false"><b>250 גרם</b><span>כ־2 שבועות לאחד</span></button>
-   <button class="o" data-v="500" aria-pressed="true"><b>500 גרם</b><span>זוג שותה קפה</span></button>
-   <button class="o" data-v="1000" aria-pressed="false"><b>קילו</b><span>משפחה או משרד</span></button></div></div>
-  <div class="st"><h3><i>4</i>כל כמה זמן?</h3><div class="op" data-k="q">
-   <button class="o" data-v="1" aria-pressed="false"><b>כל שבוע</b><span>הכי טרי</span></button>
-   <button class="o" data-v="2" aria-pressed="true"><b>כל שבועיים</b><span>הכי פופולרי</span></button>
-   <button class="o" data-v="4" aria-pressed="false"><b>כל חודש</b><span>רגוע</span></button>
-   <button class="o" data-v="0" aria-pressed="false"><b>פעם אחת</b><span>בלי מנוי</span></button></div></div>
- </div>
- <aside class="pv2" id="pv" aria-live="polite"><div class="bag" id="bag"></div><h4 id="bt"></h4><p class="ds" id="bd"></p>
-  <div class="sm"><div><span>קפה</span><b id="s1"></b></div><div><span>משלוח</span><b>חינם</b></div><div id="sd" style="display:none;color:var(--or)"><span>הנחת מנוי</span><b id="s2"></b></div><div class="tt"><div><span>סה״כ <small id="sq"></small></span><span id="s3"></span></div></div></div>
-  <button class="btn" id="go" type="button">הוסיפו לי את זה</button><small>אפשר לדלג או לבטל בלחיצה אחת.</small></aside></div></div></section>
+<section class="sec" id="build"><div class="wrap"><div class="hd2 rv"><h2>ארבע בחירות,<br><em>שקית אחת</em></h2></div>
+ <div class="bld"><div class="pv2 rv"><svg class="bagw" viewBox="0 0 300 420" id="bb" aria-label="תצוגת השקית"></svg><div class="sum"><div><span>מקור</span><b id="s1"></b></div><div><span>קלייה</span><b id="s2"></b></div><div><span>טחינה</span><b id="s3"></b></div><div><span>משלוח</span><b id="s4"></b></div><div class="tot"><span id="pr">0</span><small id="pm"></small></div></div><button class="btn" id="join">להצטרפות ←</button></div>
+ <div>
+  <div class="stp rv"><h3><i>01</i>מקור</h3><p>שלושה אזורים, שלושה אופי.</p><div class="org" id="org"></div></div>
+  <div class="stp rv"><h3><i>02</i>קלייה</h3><p>גוררים כדי לראות איך הטעם משתנה.</p><div class="rs"><div class="beans" id="beans"></div><input type="range" id="roast" min="1" max="5" value="3" aria-label="דרגת קלייה"><div class="rl"><span>בהירה ופירותית</span><span>כהה וחזקה</span></div><div class="fl" id="fl"></div></div></div>
+  <div class="stp rv"><h3><i>03</i>טחינה</h3><p>לפי הדרך שבה אתם מכינים בבית.</p><div class="chips" id="grind"></div></div>
+  <div class="stp rv"><h3><i>04</i>גודל ותדירות</h3><p>הכול ניתן לשינוי או דילוג בלחיצה.</p><div class="chips" id="size" style="margin-bottom:12px"></div><div class="chips" id="freq"></div></div>
+ </div></div></div></section>
 
-<section class="or" id="origin"><div class="wrap"><h2 class="rv">מאיפה <em>הפולים</em></h2>
- <div class="tr" tabindex="0" aria-label="מקורות הפולים"><div class="cd"><div class="fl">🇪🇹</div><h3>אתיופיה</h3><small>קלייה בהירה</small><p>תווי פרחים ופירות יער. קפה שמרגיש כמו תה משובח.</p></div><div class="cd"><div class="fl">🇨🇴</div><h3>קולומביה</h3><small>קלייה בינונית</small><p>קרמל, אגוזים ושוקולד. הבחירה הכי בטוחה לכל בוקר.</p></div><div class="cd"><div class="fl">🇧🇷</div><h3>ברזיל</h3><small>קלייה כהה</small><p>גוף מלא ומרירות נעימה, מצוין לאספרסו עם חלב.</p></div><div class="cd"><div class="fl">🇰🇪</div><h3>קניה</h3><small>קלייה בהירה</small><p>חמיצות חיה של דומדמניות. לחובבי הפילטר.</p></div></div></div></section>
+<section class="ori sec" id="origin"><div class="wrap"><div class="hd2 rv"><h2>שלוש <em>אדמות</em>, שלושה טעמים</h2></div>
+ <div class="og"><article class="ocard rv"><img id="o1" alt="פולי קפה בשק"><h3>אתיופיה</h3><p>יירגשפה. פירות יער, יסמין ותה שחור. חמצמץ ופרחוני.</p><div class="m"><span><b>2,000</b>מ׳ גובה</span><span><b>12</b>חקלאים</span></div></article>
+ <article class="ocard rv"><img id="o2" alt="קפה בהכנה בשיטת פור אובר"><h3>קולומביה</h3><p>הואילה. קרמל, תפוח אדום ושוקולד חלב. מאוזן ונעים.</p><div class="m"><span><b>1,700</b>מ׳ גובה</span><span><b>8</b>חקלאים</span></div></article>
+ <article class="ocard rv"><img id="o3" alt="שקית קפה על שולחן עץ"><h3>ברזיל</h3><p>סרדו. שוקולד מריר, אגוזים ודבש. עגול ומלא.</p><div class="m"><span><b>1,100</b>מ׳ גובה</span><span><b>5</b>חוות</span></div></article></div></div></section>
 
-<div class="fq" id="faq"><h2>שאלות נפוצות</h2><details><summary>מתי הקפה נקלה?</summary><p>בשבוע שבו אתם מזמינים, ולא יותר מימים ספורים לפני שהוא יוצא אליכם. כל שקית נושאת תאריך קלייה.</p></details><details><summary>אפשר לשנות או לדלג על משלוח?</summary><p>כן, עד יומיים לפני המשלוח הבא, בלי עלות ובלי לדבר עם אף אחד.</p></details><details><summary>כמה עולה המשלוח?</summary><p>משלוח עד הדלת הוא חינם בכל הזמנה.</p></details></div>
-<footer><div class="wrap"><span>© 2026 פול · חנות הדגמה, המוצרים והמחירים בדויים</span><span>עיצוב ופיתוח: עידן אסיף</span></div></footer>
+<section class="sec" id="how"><div class="wrap"><div class="hd2 rv"><h2>מהקלייה <em>אל הכוס</em></h2></div>
+ <div class="tm"><div class="rv"><i>1</i><h3>מזמינים</h3><p>בוחרים ומאשרים. אפשר לשנות עד יום לפני.</p></div><div class="rv"><i>2</i><h3>קולים</h3><p>קולים רק אחרי ההזמנה, בקבוצות קטנות.</p></div><div class="rv"><i>3</i><h3>טוחנים ואורזים</h3><p>טוחנים לפי מה שבחרתם ואורזים עם שסתום ארומה.</p></div><div class="rv"><i>4</i><h3>מגיע אליכם</h3><p>משלוח עד הדלת, בדרך כלל תוך יומיים.</p></div></div>
+ <div class="fr rv"><span>הפולים שלכם נקלו לפני</span><b id="fresh">3 ימים</b></div></div></section>
+
+<section class="sec" id="faq" style="padding-top:0"><div class="wrap"><div class="hd2 rv"><h2>שאלות <em>נפוצות</em></h2></div><div class="fq rv">
+ <details open><summary>אפשר לדלג על משלוח?</summary><p>כן. בלחיצה אחת דוחים משלוח או מבטלים את המנוי, בלי קנסות ובלי שיחה עם נציג.</p></details>
+ <details><summary>איך יודעים איזו קלייה מתאימה לי?</summary><p>קלייה בהירה היא פירותית וחמצמצה, מתאימה לפילטר. קלייה כהה חזקה ומרירה יותר, מתאימה לאספרסו וליין. ברירת המחדל, בינונית, מתאימה לרוב האנשים.</p></details>
+ <details><summary>מה עם משלוח בשבת?</summary><p>לא משלחים בשבת. המשלוחים מגיעים בימים ראשון עד חמישי.</p></details>
+ <details><summary>כמה זמן הפולים נשארים טריים?</summary><p>בשקית סגורה עם שסתום, עד חודש מהקלייה. מומלץ לשתות בתוך שלושה שבועות לטעם מיטבי.</p></details></div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 פול · אתר הדגמה, המוצרים והמחירים בדויים</span><span>עיצוב ופיתוח: עידן אסיף</span></div></footer>
 <a class="back" href="../../index.html#work">← חזרה לתיק העבודות</a>
-<dialog id="dg"><div style="font-size:54px">☕</div><h2 id="dt"></h2><p id="dp"></p><button class="btn" onclick="document.getElementById('dg').close()">מעולה</button><p style="font-size:13px;margin-bottom:0">חנות הדגמה, אין תשלום אמיתי.</p></dialog>
+<dialog id="dlg"><div id="dl1"><h2>כמעט שם</h2><p id="dsum"></p><form id="f" novalidate><label>שם מלא<input name="n" autocomplete="name"></label><label>טלפון<input name="p" type="tel" inputmode="tel" autocomplete="tel"></label><div class="er" id="er"></div><button class="btn" type="submit" style="width:100%;justify-content:center">אישור המנוי</button></form></div><div class="okm" id="okm"><div class="big2">☕</div><h2>ברוכים הבאים לפול</h2><p>המשלוח הראשון בדרך אליכם. זו הדגמה, ולא בוצע חיוב.</p><button class="btn" onclick="document.getElementById('dlg').close()">סגירה</button></div></dialog>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});$$('.rv').forEach(e=>io.observe(e));
-const R={l:['בהירה','אתיופיה','פירות יער ופרחים','#f4c430','#e2562b'],m:['בינונית','קולומביה','קרמל ושוקולד','#e9a23b','#2a1810'],d:['כהה','ברזיל','גוף מלא ומרירות עדינה','#8a4a2d','#f4c430']};
-const G={e:'אספרסו',f:'פילטר',p:'פרנץ׳ פרס',w:'פולים שלמים'},PR={250:49,500:89,1000:159},Q={1:'כל שבוע',2:'כל שבועיים',4:'כל חודש',0:'פעם אחת'};
-const S={r:'m',g:'e',s:'500',q:'2'};
-const mn=n=>'₪'+n.toLocaleString('he-IL',{maximumFractionDigits:1});
-function bag(c1,c2,g,s){return `<svg viewBox="0 0 200 260"><path d="M30 40Q100 20 170 40L184 232Q100 252 16 232Z" fill="${c1}" stroke="#2a1810" stroke-width="4" stroke-linejoin="round"/><path d="M30 40Q100 60 170 40" fill="none" stroke="#2a1810" stroke-width="4"/><rect x="34" y="14" width="132" height="22" rx="4" fill="#2a1810" transform="skewY(-2)"/><circle cx="100" cy="128" r="46" fill="${c2}" opacity=".95"/><ellipse cx="100" cy="128" rx="20" ry="30" fill="${c1}" transform="rotate(25 100 128)"/><path d="M92 102Q104 128 92 154" stroke="${c2}" stroke-width="5" fill="none" transform="rotate(25 100 128)"/><text x="100" y="204" text-anchor="middle" font-family="Heebo" font-weight="900" font-size="22" fill="${c2}">פול.</text><text x="100" y="224" text-anchor="middle" font-family="Heebo" font-weight="700" font-size="12" fill="${c2}">${s}</text></svg>`}
-function upd(pop){const r=R[S.r],base=PR[S.s],sub=S.q!=='0',disc=sub?Math.round(base*.1*10)/10:0;
- $('#bag').innerHTML=bag(r[3],r[4],G[S.g],S.s>=1000?'1 ק״ג':S.s+' ג׳');
- $('#bt').textContent=r[1]+' · קלייה '+r[0];$('#bd').textContent=r[2]+' · '+G[S.g];
- $('#s1').textContent=mn(base);$('#sd').style.display=sub?'flex':'none';$('#s2').textContent='−'+mn(disc);$('#s3').textContent=mn(base-disc);
- $('#sq').textContent='('+Q[S.q]+')';
- if(pop){const p=$('#pv');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}}
-$$('.op').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.o');if(!b)return;S[g.dataset.k]=b.dataset.v;[...g.children].forEach(x=>x.setAttribute('aria-pressed',x===b));upd(true)}));
-$('#go').onclick=()=>{const r=R[S.r],base=PR[S.s],sub=S.q!=='0',tot=base-(sub?Math.round(base*.1*10)/10:0);$('#dt').textContent=sub?'המנוי נוצר!':'ההזמנה התקבלה!';$('#dp').textContent=r[1]+', קלייה '+r[0]+', '+G[S.g]+(S.s>=1000?', קילו':', '+S.s+' גרם')+'. '+(sub?'משלוח '+Q[S.q]+' · ':'')+mn(tot);$('#dg').showModal()};
-upd(false);
+const U=(id,w=1200)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+const ORG=[{k:'אתיופיה',c:'#b5533a',sub:'פירות יער, יסמין',img:'1524350876685-274059332603',f:[8,5,2,3]},{k:'קולומביה',c:'#2f6a4d',sub:'קרמל, תפוח אדום',img:'1759259639356-7c6e74eed1ec',f:[5,7,4,5]},{k:'ברזיל',c:'#c98a3c',sub:'שוקולד, אגוזים',img:'1685798830559-c116586a0d33',f:[3,6,6,8]}];
+const ROAST=['בהירה','בינונית־בהירה','בינונית','בינונית־כהה','כהה'],BEAN=['#a9743f','#8a5a2f','#6b4223','#4b2d18','#2c190d'];
+const GR=['פולים שלמים','אספרסו','מוקה','פילטר','פרנץ׳ פרס'];
+const SZ=[['250 גרם',54],['500 גרם',98],['1 ק״ג',180]],FQ=[['כל שבוע',1.0],['כל שבועיים',.94],['כל חודש',.9]];
+const S={o:1,r:3,g:1,s:0,f:1};
+document.getElementById('o1').src=U('1524350876685-274059332603',1100);document.getElementById('o2').src=U('1759259639356-7c6e74eed1ec',1100);document.getElementById('o3').src=U('1685798830559-c116586a0d33',1100);
+$$('.ocard img').forEach(i=>i.onerror=()=>i.style.opacity=0);
+function bag(color,o,r,sz){const bean=BEAN[r-1],dots=[1,2,3,4,5].map(i=>`<circle cx="${112+i*19}" cy="322" r="5.5" fill="${i<=r?'#1e130d':'none'}" stroke="#1e130d" stroke-width="1.4"/>`).join('');
+ return `<defs><linearGradient id="sh${sz}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>
+ <path d="M44 58 L256 58 L272 396 Q150 412 28 396 Z" fill="${color}" style="transition:fill .5s"/><path d="M44 58 L256 58 L272 396 Q150 412 28 396 Z" fill="url(#sh${sz})"/>
+ <rect x="44" y="40" width="212" height="26" rx="3" fill="${color}" style="transition:fill .5s"/><rect x="44" y="40" width="212" height="26" fill="#000" opacity=".16"/><path d="M52 52h196" stroke="#fff" stroke-opacity=".25" stroke-dasharray="3 5"/>
+ <rect x="62" y="104" width="176" height="248" rx="10" fill="#f3e8d6"/><text x="150" y="150" text-anchor="middle" font-family="Suez One" font-size="52" fill="#1e130d">פול</text>
+ <line x1="84" y1="168" x2="216" y2="168" stroke="#1e130d" stroke-opacity=".3"/><text x="150" y="200" text-anchor="middle" font-family="Heebo" font-weight="700" font-size="20" fill="#1e130d">${o.k}</text><text x="150" y="224" text-anchor="middle" font-family="Heebo" font-size="14" fill="#6f5c4a">${o.sub}</text>
+ <g transform="translate(150 266)"><ellipse rx="22" ry="30" transform="rotate(25)" fill="${bean}" style="transition:fill .5s"/><path d="M-9 17C5 8 11 -8 14 -20" stroke="#f3e8d6" stroke-width="3" fill="none" transform="rotate(0)"/></g>
+ <text x="150" y="312" text-anchor="middle" font-family="Heebo" font-size="12" fill="#6f5c4a">קלייה ${ROAST[r-1]}</text>${dots}
+ <text x="150" y="342" text-anchor="middle" font-family="Heebo" font-weight="700" font-size="12" fill="#1e130d">${SZ[S.s][0]}</text><circle cx="222" cy="92" r="11" fill="#1e130d" opacity=".25"/>`}
+function draw(){const o=ORG[S.o];$('#bb').innerHTML=bag(o.c,o,S.r,'b');$('#hb').innerHTML=bag(o.c,o,S.r,'h');
+ $('#s1').textContent=o.k;$('#s2').textContent=ROAST[S.r-1];$('#s3').textContent=GR[S.g];$('#s4').textContent=SZ[S.s][0]+' · '+FQ[S.f][0];
+ const per=Math.round(SZ[S.s][1]*FQ[S.f][1]),mult=[4.3,2.15,1][S.f];$('#pr').textContent='₪'+per;$('#pm').textContent='למשלוח · כ־₪'+Math.round(per*mult)+' בחודש';
+ $$('#org .oc').forEach((b,i)=>b.setAttribute('aria-pressed',i==S.o));$$('#grind .chip').forEach((b,i)=>b.setAttribute('aria-pressed',i==S.g));$$('#size .chip').forEach((b,i)=>b.setAttribute('aria-pressed',i==S.s));$$('#freq .chip').forEach((b,i)=>b.setAttribute('aria-pressed',i==S.f));
+ $('#beans').innerHTML=[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" fill="${i<=S.r?BEAN[S.r-1]:'rgba(243,232,214,.14)'}"><ellipse cx="12" cy="12" rx="6.4" ry="9.4" transform="rotate(30 12 12)"/><path d="M8 17c4-1 6-5 8-9" stroke="#1e130d" stroke-width="1.5" fill="none"/></svg>`).join('');
+ const base=ORG[S.o].f,rr=S.r-3;const v=[Math.max(1,base[0]-rr*1.6),base[1],Math.min(10,Math.max(1,base[2]+rr*1.8)),base[3]+rr*.5].map(x=>Math.min(10,Math.max(1,x)));
+ $('#fl').innerHTML=['חמיצות','מתיקות','מרירות','גוף'].map((n,i)=>`<div><span>${n}</span><i style="--v:${v[i]/10}"></i></div>`).join('')}
+$('#org').innerHTML=ORG.map((o,i)=>`<button class="oc" data-i="${i}"><div class="im"><img alt="" src="${U(o.img,500)}" onerror="this.style.opacity=0"></div><div class="tx"><b>${o.k}</b><span>${o.sub}</span></div></button>`).join('');
+$('#grind').innerHTML=GR.map((g,i)=>`<button class="chip" data-i="${i}">${g}</button>`).join('');$('#size').innerHTML=SZ.map((g,i)=>`<button class="chip" data-i="${i}">${g[0]}</button>`).join('');$('#freq').innerHTML=FQ.map((g,i)=>`<button class="chip" data-i="${i}">${g[0]}</button>`).join('');
+$('#org').onclick=e=>{const b=e.target.closest('.oc');if(b){S.o=+b.dataset.i;draw()}};$('#grind').onclick=e=>{const b=e.target.closest('.chip');if(b){S.g=+b.dataset.i;draw()}};$('#size').onclick=e=>{const b=e.target.closest('.chip');if(b){S.s=+b.dataset.i;draw()}};$('#freq').onclick=e=>{const b=e.target.closest('.chip');if(b){S.f=+b.dataset.i;draw()}};$('#roast').oninput=e=>{S.r=+e.target.value;draw()};
+draw();
+/* טריות */
+(()=>{const d=new Date().getDay();$('#fresh').textContent=(d%3+2)+' ימים'})();
+/* דיאלוג */
+const dlg=$('#dlg');$('#join').onclick=()=>{$('#dsum').textContent=`שקית ${SZ[S.s][0]} מ${ORG[S.o].k}, קלייה ${ROAST[S.r-1]}, ${GR[S.g]}, ${FQ[S.f][0]}.`;$('#dl1').style.display='';$('#okm').style.display='none';dlg.showModal()};dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('#f').addEventListener('submit',e=>{e.preventDefault();const f=e.target,nm=f.n.value.trim().replace(/\s+/g,' '),ph=f.p.value.replace(/[\s-]/g,'').replace(/^\+?972/,'0'),er=m=>$('#er').textContent=m;if(nm.split(' ').length<2||nm.length<4)return er('נא למלא שם פרטי ושם משפחה');if(!/^05\d{8}$/.test(ph)&&!/^0[23489]\d{7}$/.test(ph))return er('נא למלא מספר טלפון ישראלי תקין');er('');$('#dl1').style.display='none';$('#okm').style.display='block'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
 </script>
 </body>
 </html>
