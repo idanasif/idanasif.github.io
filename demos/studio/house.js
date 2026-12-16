@@ -331,7 +331,7 @@ function progress(){if(window.__fixP!=null)return window.__fixP;if(PV)return(per
 const v3=new THREE.Vector3(),v4=new THREE.Vector3();
 let sh0=0,ft=16,aq=0;function shadows(){renderer.shadowMap.needsUpdate=true}[300,1500,4000,8000].forEach(t=>setTimeout(shadows,t));
 function frame(now){requestAnimationFrame(frame);if(!vis)return;const dt=cl((now-last)/1000,0,.05);last=now;
- ft=ft*.94+dt*1000*.06;if(++aq>90&&!window.__fixP){aq=0;if(ft>24&&PR>.8){PR=Math.max(.75,PR-.25);renderer.setPixelRatio(PR);size()}else if(ft<12&&PR<Math.min(devicePixelRatio||1,mobile?1.25:1.5)){PR+=.25;renderer.setPixelRatio(PR);size()}}
+ ft=ft*.94+dt*1000*.06;if(++aq>90&&!window.__fixP&&document.hasFocus()){aq=0;if(ft>24&&PR>.8){PR=Math.max(.75,PR-.25);renderer.setPixelRatio(PR);size()}else if(ft<12&&PR<Math.min(devicePixelRatio||1,mobile?1.25:1.5)){PR+=.25;renderer.setPixelRatio(PR);size()}}
  tgt=progress();const k=RM?1:1-Math.pow(.00003,dt);const d=tgt-ps;ps=cl(ps+d*k,0,1);
  const x=ps*(N-1),i=Math.min(N-2,Math.floor(x)),f=x-i,u=Math.min(.99999,(i+sm(f))/(N-1));
  cP.getPoint(u,v3);cT.getPoint(u,v4);
