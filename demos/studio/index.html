@@ -48,7 +48,7 @@ img{display:block;width:100%;height:100%;object-fit:cover;background:var(--ph)}
 .sc{font-size:13px;letter-spacing:.2em;display:flex;align-items:center;gap:12px;color:rgba(246,242,234,.8)}.sc i{width:46px;height:1px;background:currentColor;transform-origin:right;animation:sl 2.2s var(--e) infinite}@keyframes sl{0%{transform:scaleX(0)}60%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
 .cap{position:absolute;top:50%;inset-inline-start:clamp(20px,5vw,80px);z-index:3;color:rgba(246,242,234,.8);font-size:13px;letter-spacing:.16em;writing-mode:vertical-rl;transform:rotate(180deg) translateY(50%);opacity:.9}
 
-#tour{height:1250vh;position:relative}#gl{position:absolute;inset:0}#gl canvas{width:100%;height:100%;display:block}.nogl .ts{background:#2a2c27 url("https://images.unsplash.com/photo-1748063578185-3d68121b11ff?auto=format&fit=crop&w=1800&q=75") center/cover}
+#tour{height:700vh;position:relative}#gl{position:absolute;inset:0}#gl canvas{width:100%;height:100%;display:block}.nogl .ts{background:#2a2c27 url("https://images.unsplash.com/photo-1748063578185-3d68121b11ff?auto=format&fit=crop&w=1800&q=75") center/cover}
 .ts{position:sticky;top:0;height:100svh;overflow:hidden;background:#15160f}
 #rooms,.vg,.dr{position:absolute;inset:0}
 .rm{position:absolute;inset:0;will-change:transform,opacity;opacity:0}.rm img{filter:brightness(.78) saturate(.95)}
@@ -77,16 +77,22 @@ img{display:block;width:100%;height:100%;object-fit:cover;background:var(--ph)}
 .pj-h{padding:0 clamp(20px,5vw,80px) clamp(30px,4vw,60px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .pj-h h2{font:300 clamp(44px,7vw,112px)/1 var(--serif);margin:0;letter-spacing:-.02em}
 .stack{position:relative}
-.pc{position:sticky;top:0;height:100svh;overflow:hidden;will-change:transform}
-.pc .im{position:absolute;inset:0;background:#2a2c27}.pc .im img{transform:scale(1.08);transition:transform 1.8s var(--e)}.pc:hover .im img{transform:scale(1.14)}
-.pc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,11,9,.78),rgba(10,11,9,0) 52%);pointer-events:none}
-.pc .sh{position:absolute;inset:0;background:#000;opacity:0;z-index:4;pointer-events:none}
-.pc .tx{position:absolute;inset-inline:clamp(20px,5vw,80px);bottom:7vh;z-index:3;color:#f6f2ea;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-.pc .n{font-size:13px;letter-spacing:.2em;color:rgba(246,242,234,.75);direction:ltr;text-align:right}
-.pc h3{font:200 clamp(40px,6.6vw,108px)/1 var(--serif);margin:8px 0 14px;letter-spacing:-.02em}
-.pc .mt{display:flex;gap:26px;flex-wrap:wrap;font-size:15px;color:rgba(246,242,234,.82)}.pc .mt b{display:block;font-weight:300;font-size:12px;letter-spacing:.16em;color:rgba(246,242,234,.55)}
-.go2{width:84px;height:84px;border-radius:50%;border:1px solid rgba(246,242,234,.7);display:grid;place-items:center;font-size:28px;transition:background .4s,color .4s,transform .5s var(--e)}.pc:hover .go2{background:#f6f2ea;color:#111;transform:rotate(-45deg)}
-.pc button.all{position:absolute;inset:0;z-index:5;border:0;background:none}
+/* פרויקטים: רשת עריכה */
+.stack{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(28px,3.2vw,52px) clamp(14px,2vw,32px);padding:0 clamp(20px,5vw,80px)}
+.pc{position:relative;cursor:pointer;grid-column:span 4;display:flex;flex-direction:column;gap:16px}
+.pc:nth-child(1){grid-column:span 7}.pc:nth-child(2){grid-column:span 5}
+.pc .im{position:relative;aspect-ratio:4/3;overflow:hidden;background:#2a2c27;border-radius:3px}
+.pc:nth-child(1) .im{aspect-ratio:16/11}.pc:nth-child(2) .im{aspect-ratio:auto;height:100%;min-height:320px}
+.pc:nth-child(2){display:grid;grid-template-rows:1fr auto}
+.pc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.2s var(--e)}.pc:hover .im img{transform:scale(1.07)}
+.pc .vw{position:absolute;inset-inline-start:16px;bottom:16px;background:rgba(246,242,234,.92);color:#16170f;font-size:13px;letter-spacing:.06em;padding:9px 16px;border-radius:30px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .5s var(--e)}.pc:hover .vw,.pc:focus-within .vw{opacity:1;transform:none}
+.pc .tx{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.pc .n{font-size:12px;letter-spacing:.2em;color:var(--mute);direction:ltr}
+.pc h3{font:300 clamp(24px,2.4vw,36px)/1.1 var(--serif);margin:4px 0 0;letter-spacing:-.01em}
+.pc .mt{font-size:14px;color:var(--mute);text-align:end;line-height:1.5}
+.pc button.all{position:absolute;inset:0;z-index:5;border:0;background:none;cursor:pointer}
+.dl .gl2{display:flex;flex-direction:column;background:#1b1c18}.dl .gl2 .im{flex:1}.ths{display:flex;gap:8px;padding:8px}.ths button{flex:1;border:0;padding:0;height:78px;border-radius:3px;overflow:hidden;cursor:pointer;opacity:.55;transition:opacity .3s;background:#2a2c27}.ths button.on,.ths button:hover{opacity:1}.ths img{width:100%;height:100%;object-fit:cover;display:block}
+.dl .im img.mn{transition:opacity .35s}
 /* חלון פרויקט */
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(1100px,94vw);max-height:92vh;overflow:auto;border-radius:6px}dialog::backdrop{background:rgba(10,11,9,.7);backdrop-filter:blur(6px)}
 .dl{display:grid;grid-template-columns:1.2fr 1fr}.dl .im{min-height:520px;position:relative}.dl .im img{position:absolute;inset:0}
@@ -115,7 +121,7 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(1100px
 .ok{display:none;font:200 28px var(--serif)}.er{color:#e9c08a;font-size:14px;min-height:1.2em}
 footer{background:var(--dk);color:rgba(246,242,234,.6);padding:26px clamp(20px,5vw,80px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;border-top:1px solid rgba(239,235,228,.1)}
 .back{display:block;text-align:center;padding:16px;font-size:14px;color:var(--mute)}
-@media(max-width:900px){.hd nav{display:none}.ap,.ct .in2,.dl,.nm{grid-template-columns:1fr}.ap .st{position:relative;top:0;height:46vh;order:-1;margin-bottom:10px}.pri{min-height:0;opacity:1;padding:24px 0}.cap{display:none}.nm{grid-template-columns:1fr}.dl .im{min-height:300px}.go2{width:60px;height:60px}.pc .mt{gap:16px}.stm{font-size:clamp(30px,8vw,48px)}}
+@media(max-width:900px){.hd nav{display:none}.ap,.ct .in2,.dl,.nm{grid-template-columns:1fr}.ap .st{position:relative;top:0;height:46vh;order:-1;margin-bottom:10px}.pri{min-height:0;opacity:1;padding:24px 0}.cap{display:none}.nm{grid-template-columns:1fr}.dl .im{min-height:300px}.stack{grid-template-columns:1fr}.pc,.pc:nth-child(n){grid-column:auto}.pc:nth-child(n) .im{aspect-ratio:4/3;height:auto;min-height:0}.pc:nth-child(2){display:flex}.pc .vw{opacity:1;transform:none}.stm{font-size:clamp(30px,8vw,48px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.stm span{opacity:1}#ld{display:none}.hl h1 .l span{transform:none}.hl .row{opacity:1}}
 </style>
 </head>
@@ -132,7 +138,7 @@ footer{background:var(--dk);color:rgba(246,242,234,.6);padding:26px clamp(20px,5
 
 <section class="sec" id="about"><div class="eye rv">הסטודיו</div><p class="stm" id="stm">אנחנו מאמינים שבית טוב לא מתחיל בקירות, אלא באור, בנוף ובאנשים שיגורו בו. לכן כל פרויקט נבנה סביב אורח החיים שלכם, ולא סביב תבנית.</p></section>
 
-<section id="projects"><div class="pj-h"><div><div class="eye rv">פרויקטים נבחרים</div><h2 class="rv">בתים <span style="font-weight:400">שבנינו</span></h2></div><span class="rv" style="color:var(--mute)">לחצו על פרויקט כדי לראות פרטים</span></div>
+<section id="projects"><div class="pj-h"><div><div class="eye rv">פרויקטים נבחרים</div><h2 class="rv">בתים <span style="font-weight:400">שבנינו</span></h2></div><span class="rv" style="color:var(--mute)">לחצו על פרויקט לפרטים ולגלריה</span></div>
  <div class="stack" id="stack"></div></section>
 
 <section id="approach"><div class="ap"><div><div class="eye rv">הגישה שלנו</div><h2 class="rv">שלושה דברים<br>שלא מוותרים עליהם</h2>
@@ -163,8 +169,8 @@ const PJ=[
 const IM=[['1608303588026-884930af2559','שולחן עם תוכניות אדריכליות'],['1724582586458-a51791349977','סלון מודרני עם חלון גדול'],['1520529890308-f503006340b4','מדרגות בטון לבנות']];
 /* תמונות */
 $('#cb').src=U('1657346088167-b982455bf29a',2000);
-$('#stack').innerHTML=PJ.map((p,i)=>`<article class="pc" data-i="${i}"><div class="im ph"></div><div class="tx"><div><div class="n">0${i+1} / 0${PJ.length}</div><h3>${p[1]}</h3><div class="mt"><span><b>סוג</b>${p[2]}</span><span><b>מיקום</b>${p[3]}</span><span><b>שנה</b>${p[4]}</span><span><b>שטח</b>${p[5]}</span></div></div><div class="go2" aria-hidden="true">←</div></div><div class="sh"></div><button class="all" aria-label="פרטי הפרויקט ${p[1]}"></button></article>`).join('');
-$$('.pc').forEach((c,i)=>c.querySelector('.im').appendChild(IMG(PJ[i][0],2000,PJ[i][1])));
+$('#stack').innerHTML=PJ.map((p,i)=>`<article class="pc" data-i="${i}"><div class="im ph"><span class="vw">לפרטים וגלריה</span></div><div class="tx"><div><div class="n">0${i+1} / 0${PJ.length}</div><h3>${p[1]}</h3></div><div class="mt">${p[2]} · ${p[3]}<br>${p[4]} · ${p[5]}</div></div><button class="all" aria-label="פרטי הפרויקט ${p[1]}"></button></article>`).join('');
+$$('.pc').forEach((c,i)=>c.querySelector('.im').prepend(IMG(PJ[i][0],1400,PJ[i][1])));
 IM.forEach(([id,a],i)=>{const m=IMG(id,1400,a);if(!i)m.classList.add('on');$('#st').appendChild(m)});
 
 /* סיור בבית: תלת ממד */
@@ -194,8 +200,11 @@ const cur=$('#cur');let mx=0,my=0,cx=0,cy=0;addEventListener('pointermove',e=>{m
 document.addEventListener('pointerover',e=>cur.classList.toggle('on',!!e.target.closest('.pc')));
 /* חלון פרויקט */
 const dlg=$('#dlg');$('#stack').addEventListener('click',e=>{const c=e.target.closest('.pc');if(!c)return;const p=PJ[+c.dataset.i];
- dlg.innerHTML=`<button class="x" aria-label="סגירה" onclick="document.getElementById('dlg').close()">✕</button><div class="dl"><div class="im ph"></div><div class="t"><div class="eye">${p[2]} · ${p[3]}</div><h3>${p[1]}</h3><p style="margin:0;color:var(--mute)">${p[6]}</p><div class="sp"><span><b>שנה</b>${p[4]}</span><span><b>שטח</b>${p[5]}</span><span><b>סוג</b>${p[2]}</span><span><b>מיקום</b>${p[3]}</span></div><a class="btn" href="#contact" style="margin-top:10px;background:var(--ink);color:#f6f2ea" onclick="document.getElementById('dlg').close()">רוצה בית כזה</a></div></div>`;
- dlg.querySelector('.im').appendChild(IMG(p[0],1400,p[1]));dlg.showModal()});
+ dlg.innerHTML=`<button class="x" aria-label="סגירה" onclick="document.getElementById('dlg').close()">✕</button><div class="dl"><div class="gl2"><div class="im ph"></div><div class="ths"></div></div><div class="t"><div class="eye">${p[2]} · ${p[3]}</div><h3>${p[1]}</h3><p style="margin:0;color:var(--mute)">${p[6]}</p><div class="sp"><span><b>שנה</b>${p[4]}</span><span><b>שטח</b>${p[5]}</span><span><b>סוג</b>${p[2]}</span><span><b>מיקום</b>${p[3]}</span></div><a class="btn" href="#contact" style="margin-top:10px;background:var(--ink);color:#f6f2ea" onclick="document.getElementById('dlg').close()">רוצה בית כזה</a></div></div>`;
+ const pool=PJ.map(q=>[q[0],q[1]]).concat(IM),i0=+c.dataset.i,ids=[[p[0],p[1]]];for(let k=1;ids.length<4;k++){const q=pool[(i0+k*2)%pool.length];if(!ids.some(z=>z[0]===q[0]))ids.push(q)}
+ const box=dlg.querySelector('.im'),th=dlg.querySelector('.ths');let main=IMG(ids[0][0],1400,ids[0][1]);main.className='mn';box.appendChild(main);
+ ids.forEach((z,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','תמונה '+(k+1));if(!k)b.className='on';b.appendChild(IMG(z[0],300,z[1]));b.onclick=()=>{th.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const n=IMG(z[0],1400,z[1]);n.className='mn';n.style.opacity=0;box.appendChild(n);n.onload=()=>{n.style.opacity=1;setTimeout(()=>{if(main.parentNode)main.remove();main=n},380)}};th.appendChild(b)});
+ dlg.showModal()});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 /* גלילה */
 const cp=$$('.pc'),pri=$$('.pri'),sti=$$('#st img');let lastI=-1;
@@ -203,8 +212,6 @@ function frame(){
  const vh=innerHeight;tourFrame();
  // משפט
  const r=stm.getBoundingClientRect(),t=clamp((vh*.85-r.top)/(vh*.6+r.height));ws.forEach((w,i)=>w.classList.toggle('on',i/ws.length<t*1.15));
- // כרטיסים נערמים
- cp.forEach((c,i)=>{const nx=cp[i+1];if(!nx||RM)return;const q=clamp(1-nx.getBoundingClientRect().top/vh);c.style.transform=`scale(${1-q*.07})`;c.querySelector('.sh').style.opacity=q*.55});
  // גישה
  let best=0,bd=1e9;pri.forEach((x,i)=>{const b=x.getBoundingClientRect(),d=Math.abs(b.top+b.height/2-vh/2);if(d<bd){bd=d;best=i}});
  if(best!==lastI){lastI=best;pri.forEach((x,i)=>x.classList.toggle('on',i===best));sti.forEach((x,i)=>x.classList.toggle('on',i===best))}

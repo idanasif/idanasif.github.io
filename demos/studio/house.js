@@ -3,6 +3,7 @@ import {RoundedBoxGeometry} from './lib/RoundedBoxGeometry.js';
 import {RoomEnvironment} from './lib/RoomEnvironment.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
@@ -14,10 +15,10 @@ const PV=/[?&]preview/.test(location.search),mobile=matchMedia('(max-width:900px
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:!mobile,powerPreference:'high-performance'})}catch(e){document.documentElement.classList.add('nogl');throw e}
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.5:2));
+let PR=Math.min(devicePixelRatio||1,mobile?1.25:1.5);renderer.setPixelRatio(PR);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.86;
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
 host.appendChild(renderer.domElement);
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(66,1,.05,220);
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=t=>t*t*(3-2*t),rnd=(a,b)=>a+Math.random()*(b-a);
@@ -179,7 +180,7 @@ const sofaG=new THREE.Group();grp.add(sofaG);
  PL(1.1,1.0,M(0xffffff,.1,0,{emissive:0xfff2dc,emissiveIntensity:1.4,color:0xfff2dc}),18.7,1.6,8.11,{});
  B(.03,2.1,1.0,mat.glass,18.6,1.05,11.45,{cs:false});B(1.05,2.1,.03,mat.glass,18.05,1.05,10.95,{cs:false});CY(.12,.12,.02,mat.brass,18.1,2.2,11.5,{cs:false});
  B(.5,.03,.3,mat.oak,19.1,.95,8.6,{cs:false});plant(18.1,11.55,.9);
- light(18.8,2.4,10,2.2,0xffe4c8,4.5)}
+}
 
 /* ---------- עיצוב נוסף ---------- */
 frameArt('1669313468313-dc30a17dfc8c',1.0,1.5,.15,1.5,7.2,Math.PI/2);frameArt('1531489956451-20957fab52f2',.9,1.2,19.88,1.55,6.9,-Math.PI/2);frameArt('1651650545907-4c3c595ce774',1.2,.8,7.14,1.5,10.9,Math.PI/2);
@@ -205,8 +206,8 @@ function chandelier(x,z,R=.7,drop=.8,tiers=2,n=12){
   add(new THREE.TorusGeometry(r,.013,8,56),gold,x,y,z,{rx:Math.PI/2,cs:false});
   B(r*2,.009,.009,gold,x,y,z,{cs:false});B(.009,.009,r*2,gold,x,y,z,{cs:false});
   for(let k=0;k<n;k++){const a=k/n*6.2832,cx=x+Math.cos(a)*r,cz=z+Math.sin(a)*r;CY(.011,.011,.1,mat.white,cx,y+.07,cz,{cs:false},8);SP(.017,mat.lamp,cx,y+.14,cz,{cs:false})}
-  for(let k=0;k<n*4;k++){const a=k/(n*4)*6.2832+rnd(0,.1),rr=r*rnd(.9,1.02),len=rnd(.08,.26);cr.push([x+Math.cos(a)*rr,y-len/2-.01,z+Math.sin(a)*rr,len])}
-  for(let k=0;k<n*2;k++){const a=k/(n*2)*6.2832,rr=r*.55,len=rnd(.1,.2);cr.push([x+Math.cos(a)*rr,y-len/2-.01,z+Math.sin(a)*rr,len])}}
+  for(let k=0;k<n*2;k++){const a=k/(n*2)*6.2832+rnd(0,.1),rr=r*rnd(.9,1.02),len=rnd(.08,.26);cr.push([x+Math.cos(a)*rr,y-len/2-.01,z+Math.sin(a)*rr,len])}
+  for(let k=0;k<n;k++){const a=k/n*6.2832,rr=r*.55,len=rnd(.1,.2);cr.push([x+Math.cos(a)*rr,y-len/2-.01,z+Math.sin(a)*rr,len])}}
  const yb=H-drop;SP(.045,gold,x,yb-.02,z,{cs:false});cr.push([x,yb-.17,z,.26]);
  const im=new THREE.InstancedMesh(crysG,crysM,cr.length),d=new THREE.Object3D();cr.forEach((c,i)=>{d.position.set(c[0],c[1],c[2]);d.scale.set(1,c[3]/.06,1);d.updateMatrix();im.setMatrixAt(i,d.matrix)});grp.add(im)}
 function lampT(x,y,z,s=1){CY(.045*s,.06*s,.3*s,gold,x,y+.15*s,z,{cs:false});CY(.11*s,.16*s,.22*s,mat.lamp,x,y+.4*s,z,{cs:false})}
@@ -229,7 +230,7 @@ mold('z',7,8.1,11.9,1.3,2.75,1,.14);mold('z',13,8.1,11.9,1.3,2.75,-1,.14);
  B(.08,.52,1.7,mat.black,12.86,.78,6.8);PL(1.5,.07,new THREE.MeshBasicMaterial({color:0xffa04a}),12.8,.62,6.8,{ry:-Math.PI/2});
  for(let i=0;i<7;i++)B(.04,.02,.5,M(0x2a2523,.9),12.72,.55,6.3+i*.15,{rx:0,cs:false});
  B(.35,.05,2.1,mat.black,12.72,1.1,6.8);vase(12.72,1.13,6.2,.35,0xe9e2d4,false);vase(12.72,1.13,7.3,.5,0x3a4a40,true);
- light(12.2,.9,6.8,1.8,0xff9a50,4.5)}
+}
 // כורסאות עיצוב וספות צד, שולחנות, מנורות
 [[3.0,2.55],[7.0,2.55]].forEach(([x,z])=>{CY(.24,.22,.5,mat.marble,x,.25,z);lampT(x,.5,z,1.1)});
 [[3.6,4.3],[6.4,4.3]].forEach(([x,z])=>{CY(.28,.3,.36,mat.fabric2,x,.2,z);CY(.27,.27,.03,gold,x,.385,z,{cs:false})});
@@ -241,9 +242,11 @@ vase(10.5,.78,2.7,.35,0xf2efe8,true);[-.35,.35].forEach(d=>CY(.03,.03,.22,gold,1
 B(1.8,.8,.42,mat.wood,10.5,.4,.3);frameArt('1618331833071-ce81bd50d300',1.5,.95,10.5,1.65,.1,0);[-.7,.7].forEach(d=>lampT(10.5+d,.8,.3,1));
 // חדר שינה: פמוטים, ספסל, פינות
 sconce(13.15,1.55,9.35,Math.PI/2);sconce(13.15,1.55,11.05,Math.PI/2);vase(13.4,.5,9,.28,0xe9e2d4,false);
-dado('z',13.1,8.1,11.9,1.0,1,mNavy);
+dado('z',13.1,8.1,11.9,1.0,1,mGreen);
 // שנדלירים
-chandelier(5,3.7,.85,.9,3,14);chandelier(10.5,2.7,.7,.8,2,12);chandelier(10,10,.45,.6,2,8);chandelier(14.8,10.2,.55,.7,2,10);
+chandelier(5,3.7,.8,.95,2,10);
+// פינת אוכל: מוט פליז עם שלושה גלובים, פשוט ונקי
+{const y=1.95;B(1.7,.02,.02,gold,10.5,H-.55,2.7,{cs:false});[-.6,0,.6].forEach(d=>{CY(.004,.004,.5,gold,10.5+d,H-.28,2.7,{cs:false},6);SP(.13,mat.lamp,10.5+d,H-.62,2.7,{cs:false})});CY(.004,.004,.1,gold,10.5-.8,H-.05,2.7,{cs:false},6);CY(.004,.004,.1,gold,10.5+.8,H-.05,2.7,{cs:false},6)}
 // תקרה מעוצבת בסלון + גבס בפרופיל ותאורה נסתרת
 B(11.6,.12,.4,mat.ceil,6.5,H-.06,1.0,{cs:false});B(11.6,.12,.4,mat.ceil,6.5,H-.06,7.0,{cs:false});
 B(11.4,.02,.03,mat.lamp,6.5,H-.13,1.22,{cs:false});B(11.4,.02,.03,mat.lamp,6.5,H-.13,6.78,{cs:false});
@@ -252,7 +255,7 @@ B(13,.1,.1,mat.white,6.5,H-.05,.14,{cs:false});B(13,.1,.1,mat.white,6.5,H-.05,7.
 B(4.4,.1,.1,mat.white,15.3,H-.05,8.14,{cs:false});B(4.4,.1,.1,mat.white,15.3,H-.05,11.86,{cs:false});B(.1,.1,3.8,mat.white,17.4,H-.05,10,{cs:false});
 
 /* ---------- חדר עבודה (נראה מבחוץ) ---------- */
-B(1.7,.05,.75,mat.wood,3.2,.75,11.2);B(.05,.72,.7,mat.black,2.4,.36,11.2);B(.05,.72,.7,mat.black,4.0,.36,11.2);chair(3.2,10.5,0,mat.black);B(.5,.3,.03,mat.black,3.2,1.05,11.5);light(3.2,2.4,10.4,4,0xffe0b0,6);
+B(1.7,.05,.75,mat.wood,3.2,.75,11.2);B(.05,.72,.7,mat.black,2.4,.36,11.2);B(.05,.72,.7,mat.black,4.0,.36,11.2);chair(3.2,10.5,0,mat.black);B(.5,.3,.03,mat.black,3.2,1.05,11.5);
 
 /* ---------- חוץ: קרקע, שביל, בריכה, צמחים ---------- */
 add(new THREE.PlaneGeometry(400,230),M(0xe6e6d8,1,0,{map:ld('assets/grass.jpg',110,64),bumpMap:ld('assets/grass.jpg',110,64,false),bumpScale:2}),10,-.02,75,{rx:-Math.PI/2,cs:false});
@@ -288,10 +291,10 @@ function leaves(){const n=TREES.length*1500,g=new THREE.PlaneGeometry(.34,.34),m
 new RGBELoader().load('assets/quarry_01_1k.hdr',t=>{t.mapping=THREE.EquirectangularReflectionMapping;scene.background=t;scene.backgroundBlurriness=.25;scene.backgroundIntensity=1.0;mat.sea.envMap=pm.fromEquirectangular(t).texture;const e=pm.fromEquirectangular(t).texture;mat.water.envMap=e;mat.glass.envMap=e;mat.glass.envMapIntensity=1.2});
 const gl=new GLTFLoader();
 function fit(o,h,w){const b=new THREE.Box3().setFromObject(o),sz=b.getSize(new THREE.Vector3()),sc=w?w/sz.x:h/sz.y;o.scale.setScalar(sc);const b2=new THREE.Box3().setFromObject(o);o.position.y-=b2.min.y;o.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true}});return o}
-gl.load('assets/DiffuseTransmissionPlant.glb',g=>{for(const sl of slots){const o=g.scene.clone(true),w=new THREE.Group();w.add(o);fit(o,1.25*Math.min(sl.s,1.6));w.position.set(sl.x,sl.y,sl.z);w.rotation.y=rnd(0,6);sl.pg.parent.remove(sl.pg);grp.add(w)}},undefined,()=>{});
-gl.load('assets/GlamVelvetSofa.glb',g=>{const o=g.scene,w=new THREE.Group();w.add(o);fit(o,0,2.7);w.position.set(5,0,2.5);w.rotation.y=0;sofaG.parent.remove(sofaG);grp.add(w);window.__sofa=w},undefined,()=>{});
+gl.load('assets/DiffuseTransmissionPlant.glb',g=>{for(const sl of slots){const o=g.scene.clone(true),w=new THREE.Group();w.add(o);fit(o,1.25*Math.min(sl.s,1.6));w.position.set(sl.x,sl.y,sl.z);w.rotation.y=rnd(0,6);sl.pg.parent.remove(sl.pg);grp.add(w)}shadows()},undefined,()=>{});
+gl.load('assets/GlamVelvetSofa.glb',g=>{const o=g.scene,w=new THREE.Group();w.add(o);fit(o,0,2.7);w.position.set(5,0,2.5);w.rotation.y=0;sofaG.parent.remove(sofaG);grp.add(w);window.__sofa=w;shadows()},undefined,()=>{});
 let comp=null,gtao=null,usePost=false;
-if(!mobile&&(!PV||/post/.test(location.search))){try{usePost=true;const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;
+if(false){try{usePost=true;const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;
  const rt=new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType,samples:4});comp=new EffectComposer(renderer,rt);comp.addPass(new RenderPass(scene,cam));
  gtao=new GTAOPass(scene,cam,w,h);gtao.output=GTAOPass.OUTPUT.Default;gtao.updateGtaoMaterial({radius:.6,distanceExponent:1.2,thickness:1.2,scale:1.1,samples:16,distanceFallOff:1,screenSpaceRadius:false});gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:5,radiusExponent:1,rings:2,samples:16});gtao.blendIntensity=1;comp.addPass(gtao);
  comp.addPass(new UnrealBloomPass(new THREE.Vector2(w,h),.22,.5,2.2));comp.addPass(new OutputPass())}catch(e){usePost=false;comp=null}}
@@ -307,6 +310,18 @@ const K=[
 const N=K.length,mk=i=>new THREE.CatmullRomCurve3(K.map(k=>new THREE.Vector3(...k[i])),false,'centripetal');
 const cP=mk(0),cT=mk(1);
 
+
+/* ---------- איחוד גופים סטטיים: פחות קריאות ציור ---------- */
+slots.forEach(sl=>sl.pg&&sl.pg.traverse(n=>n.userData.keep=1));sofaG.traverse(n=>n.userData.keep=1);[ceil,roof,water,sea].forEach(o=>o&&(o.userData.keep=1));
+{grp.updateMatrixWorld(true);const buckets=new Map(),rm=[];
+ grp.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.userData.keep)return;let p=o,k=false;while(p){if(p.userData&&p.userData.keep){k=true;break}p=p.parent}if(k)return;
+  const m=o.material;if(Array.isArray(m)||m.transparent||m.map&&m.map.isCanvasTexture&&false)return;if(!o.geometry.attributes.uv)return;
+  const c=new THREE.Vector3();o.getWorldPosition(c);const key=m.uuid+'|'+(+o.castShadow)+(+o.receiveShadow)+'|'+Math.floor(c.x/6)+'_'+Math.floor(c.z/6)+'_'+(c.y>2.6?1:0);
+  let b=buckets.get(key);if(!b){b={m,cs:o.castShadow,rs:o.receiveShadow,g:[]};buckets.set(key,b)}
+  let g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();for(const a of Object.keys(g.attributes))if(!['position','normal','uv'].includes(a))g.deleteAttribute(a);g.clearGroups();g.applyMatrix4(o.matrixWorld);b.g.push(g);rm.push(o)});
+ rm.forEach(o=>o.parent&&o.parent.remove(o));
+ buckets.forEach(b=>{if(!b.g.length)return;const mg=mergeGeometries(b.g,false);if(!mg)return;const me=new THREE.Mesh(mg,b.m);me.castShadow=b.cs;me.receiveShadow=b.rs;me.matrixAutoUpdate=false;scene.add(me);b.g.forEach(g=>g.dispose())})}
+
 /* ---------- לולאת ציור ---------- */
 let slow=0,fc=0,ps=0,tgt=0,last=performance.now(),vis=true,stage=-1;
 function size(){const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;renderer.setSize(w,h,false);if(comp)comp.setSize(w,h);cam.aspect=w/h;cam.fov=w/h<.8?74:60;cam.updateProjectionMatrix()}
@@ -314,8 +329,10 @@ addEventListener('resize',size);size();
 new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(tour);
 function progress(){if(window.__fixP!=null)return window.__fixP;if(PV)return(performance.now()/1000*.022)%1;const r=tour.getBoundingClientRect(),tot=tour.offsetHeight-innerHeight;return cl(-r.top/tot)}
 const v3=new THREE.Vector3(),v4=new THREE.Vector3();
+let sh0=0,ft=16,aq=0;function shadows(){renderer.shadowMap.needsUpdate=true}[300,1500,4000,8000].forEach(t=>setTimeout(shadows,t));
 function frame(now){requestAnimationFrame(frame);if(!vis)return;const dt=cl((now-last)/1000,0,.05);last=now;
- tgt=progress();const k=RM?1:1-Math.pow(.0009,dt);const d=tgt-ps;ps=cl(ps+d*k,0,1);
+ ft=ft*.94+dt*1000*.06;if(++aq>90&&!window.__fixP){aq=0;if(ft>24&&PR>.8){PR=Math.max(.75,PR-.25);renderer.setPixelRatio(PR);size()}else if(ft<12&&PR<Math.min(devicePixelRatio||1,mobile?1.25:1.5)){PR+=.25;renderer.setPixelRatio(PR);size()}}
+ tgt=progress();const k=RM?1:1-Math.pow(.00003,dt);const d=tgt-ps;ps=cl(ps+d*k,0,1);
  const x=ps*(N-1),i=Math.min(N-2,Math.floor(x)),f=x-i,u=Math.min(.99999,(i+sm(f))/(N-1));
  cP.getPoint(u,v3);cT.getPoint(u,v4);
  const mv=cl(Math.abs(d)*60),t=now/1000;v3.y+=Math.sin(t*7.5)*.012*mv;v4.y+=Math.sin(t*3.2)*.01*mv;
@@ -326,5 +343,5 @@ function frame(now){requestAnimationFrame(frame);if(!vis)return;const dt=cl((now
  if(window.__tourHud)window.__tourHud(st,v3.x,v3.z,ps);
  if(comp&&usePost){const t0=performance.now();comp.render();slow=slow*.9+(performance.now()-t0)*.1+0;if(++fc>40&&slow>70){usePost=false}}else renderer.render(scene,cam)}
 requestAnimationFrame(frame);
-window.__house={renderer,scene,cam,setP:p=>{ps=tgt=p}};
+window.__house={renderer,scene,cam,setP:p=>{ps=tgt=p;shadows()}};
 document.documentElement.classList.add('glok');
