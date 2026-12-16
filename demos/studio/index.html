@@ -5,124 +5,266 @@
 <script>if(/[?&]preview/.test(location.search))document.documentElement.classList.add("pv")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>סטודיו אופק · אדריכלות ועיצוב פנים</title>
-<meta name="description" content="אתר הדגמה לסטודיו אדריכלות בדוי: מדד פרויקטים אינטראקטיבי, עקרונות עבודה וצוות.">
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<title>סטודיו אופק · אדריכלות</title>
+<meta name="description" content="אתר הדגמה לסטודיו אדריכלות בדוי: בניין איזומטרי שנבנה בגלילה, תוכנית דירה שמצטיירת בזמן אמת, פרויקטים בגלילה אופקית ומחשבון שטח.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;500;900&family=Heebo:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ece7de;--ink:#121212;--mute:#6f6a60;--line:rgba(18,18,18,.16);--cl:#b5532a;--serif:"Frank Ruhl Libre",Georgia,serif;--sans:Heebo,Arial,sans-serif;--e:cubic-bezier(.2,.7,.1,1)}
+:root{--bg:#06111d;--bg2:#0a1c2e;--ln:#cfe3ff;--ln2:rgba(207,227,255,.18);--or:#ff6a2b;--mute:#8ea6bf;--serif:"Frank Ruhl Libre",Georgia,serif;--sans:Heebo,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--e:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
-.pv .back{display:none}.pv,.pv body{scrollbar-width:none}.pv ::-webkit-scrollbar{display:none}
-a{color:inherit}
-.side{position:fixed;inset-block:0;inset-inline-start:0;width:230px;padding:34px 30px;display:flex;flex-direction:column;justify-content:space-between;border-inline-end:1px solid var(--line);background:var(--bg);z-index:20}
-.logo{font:900 26px/1 var(--serif);text-decoration:none;letter-spacing:-.02em}.logo small{display:block;font:400 12px var(--sans);letter-spacing:.2em;color:var(--mute);margin-top:8px}
-.side nav{display:grid;gap:6px}
-.side nav a{text-decoration:none;font-size:17px;padding:6px 0;color:var(--mute);transition:color .3s,transform .3s var(--e);display:flex;gap:10px;align-items:center}
-.side nav a::before{content:"";width:0;height:1px;background:var(--cl);transition:width .4s var(--e)}
-.side nav a:hover,.side nav a.on{color:var(--ink)}.side nav a:hover::before,.side nav a.on::before{width:22px}
-.side .ct{font-size:14px;color:var(--mute);line-height:1.7}
-main{margin-inline-start:230px}
-section{padding:clamp(60px,9vw,130px) clamp(22px,5vw,80px);border-bottom:1px solid var(--line)}
-.eye{font:500 13px var(--sans);letter-spacing:.2em;color:var(--cl);text-transform:uppercase}
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:90px}
-.hero h1{font:300 clamp(48px,8.6vw,140px)/.98 var(--serif);letter-spacing:-.03em;margin:22px 0 40px;max-width:13ch}
-.hero h1 em{font-style:normal;font-weight:900;color:var(--cl)}
-.hero .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;align-items:end;border-top:1px solid var(--line);padding-top:24px}
-.hero p{max-width:46ch;margin:0;color:var(--mute)}
-.stats{display:flex;gap:clamp(20px,4vw,60px)}.stats b{display:block;font:300 clamp(34px,4vw,56px)/1 var(--serif)}.stats span{font-size:14px;color:var(--mute)}
-.sk{position:absolute;inset-inline-end:clamp(10px,4vw,60px);top:12vh;width:min(36vw,440px);opacity:.9}
-.sk path,.sk line,.sk rect{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:1200;stroke-dashoffset:1200;animation:dr 4s var(--e) forwards}
-.sk .a{stroke:var(--cl);stroke-width:2}
-@keyframes dr{to{stroke-dashoffset:0}}
-.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:46px}
-h2{font:300 clamp(36px,5vw,76px)/1.02 var(--serif);letter-spacing:-.03em;margin:12px 0 0}
-h2 em{font-style:normal;font-weight:900}
-/* פרויקטים: רשימה + תצוגה מקדימה */
-.pj{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,70px);align-items:start}
-.list{border-top:1px solid var(--line)}
-.it{display:grid;grid-template-columns:50px 1fr auto;gap:14px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-inline:0;border-top:0;width:100%;text-align:start;transition:padding .4s var(--e)}
-.it .n{font:400 14px var(--sans);color:var(--mute);font-variant-numeric:tabular-nums}
-.it h3{margin:0;font:400 clamp(26px,3vw,44px)/1.1 var(--serif);transition:color .3s}
-.it span.y{color:var(--mute);font-size:14px}
-.it:hover,.it.on{padding-inline-start:16px}.it.on h3,.it:hover h3{color:var(--cl)}
-.prev{position:sticky;top:30px;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:#d9d2c6}
-.prev svg{width:100%;height:100%;display:block;transition:opacity .5s}
-.cap{margin-top:16px;display:flex;justify-content:space-between;gap:14px;color:var(--mute);font-size:15px}
-.cap b{color:var(--ink);font-weight:500}
-/* עקרונות */
-.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
-.pr div{padding:34px clamp(16px,2vw,30px) 40px;border-inline-start:1px solid var(--line)}.pr div:first-child{border-inline-start:0;padding-inline-start:0}
-.pr i{font:300 56px/1 var(--serif);font-style:normal;color:var(--cl)}.pr h3{font:700 24px var(--serif);margin:16px 0 8px}.pr p{margin:0;color:var(--mute);font-size:16px}
-/* צוות */
-.tm{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.tm figure{margin:0}.tm .ph{aspect-ratio:3/4;background:#d9d2c6;border-radius:4px;position:relative;overflow:hidden;display:grid;place-items:end center}
-.tm .ph::before{content:"";position:absolute;width:40%;aspect-ratio:1;border-radius:50%;background:var(--bg);top:22%;opacity:.8}
-.tm .ph::after{content:"";width:78%;height:48%;border-radius:50% 50% 0 0;background:var(--bg);opacity:.8}
-.tm figcaption b{display:block;font:700 20px var(--serif);margin-top:12px}.tm figcaption span{color:var(--mute);font-size:15px}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ln);font:300 18px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--ln2) 1px,transparent 1px),linear-gradient(90deg,var(--ln2) 1px,transparent 1px),linear-gradient(rgba(207,227,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(207,227,255,.06) 1px,transparent 1px);background-size:200px 200px,200px 200px,40px 40px,40px 40px;opacity:.55;transform:translate(var(--gx,0),var(--gy,0))}
+.pv .back,.pv .cur,.pv #ld{display:none!important}.pv,.pv body{scrollbar-width:none}.pv ::-webkit-scrollbar{display:none}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.mono{font-family:var(--mono);letter-spacing:.04em;font-size:12px;color:var(--mute)}
+main,header,footer{position:relative;z-index:1}
+/* פתיחה */
+#ld{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:clip-path 1.1s var(--e);clip-path:inset(0 0 0 0)}
+#ld.out{clip-path:inset(0 0 100% 0)}
+#ld svg{width:min(420px,70vw)}#ld .w{fill:none;stroke:var(--ln);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1}
+#ld .n{position:absolute;bottom:8vh;inset-inline:0;text-align:center;font:300 clamp(60px,12vw,150px)/1 var(--serif);direction:ltr}
+#ld .t{position:absolute;top:8vh;inset-inline:0;text-align:center}
+/* הדר */
+.hd{position:fixed;top:0;inset-inline:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,3.4vw,50px);mix-blend-mode:difference;color:#fff}
+.logo{font:900 26px var(--serif);text-decoration:none;letter-spacing:-.02em}.logo small{font:400 11px var(--mono);margin-inline-start:10px;letter-spacing:.2em;opacity:.7}
+.hd nav{display:flex;gap:30px;font-size:15px}.hd nav a{text-decoration:none;position:relative}.hd nav a::after{content:"";position:absolute;inset-inline:0;bottom:-4px;height:1px;background:#fff;transform:scaleX(0);transition:transform .4s var(--e);transform-origin:right}.hd nav a:hover::after{transform:scaleX(1)}
+.hd .pg{font:400 12px var(--mono);direction:ltr}
+/* סמן */
+.cur{position:fixed;top:0;left:0;z-index:90;pointer-events:none;mix-blend-mode:difference;color:#fff}
+.cur i{position:absolute;background:#fff}.cur .h{width:44px;height:1px;left:-22px;top:0}.cur .v{width:1px;height:44px;left:0;top:-22px}
+.cur b{position:absolute;left:14px;top:12px;font:400 11px var(--mono);white-space:nowrap;direction:ltr;opacity:.85}
+.cur.big .h{width:90px;left:-45px}.cur.big .v{height:90px;top:-45px}
+@media(hover:none),(max-width:900px){.cur{display:none}}
+/* כללי */
+.sec{position:relative;padding:clamp(80px,11vw,160px) clamp(18px,5vw,80px)}
+.eye{font:400 12px var(--mono);letter-spacing:.22em;color:var(--or);display:flex;align-items:center;gap:12px}.eye::before{content:"";width:34px;height:1px;background:var(--or)}
+h2{font:300 clamp(40px,6.4vw,104px)/.98 var(--serif);letter-spacing:-.03em;margin:18px 0 0}h2 em{font-style:normal;font-weight:900;color:var(--or)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--e),transform 1s var(--e)}.rv.in{opacity:1;transform:none}
+/* גיבור: בניין איזומטרי שנבנה בגלילה */
+.pin{position:relative}.stk{position:sticky;top:0;height:100svh;overflow:hidden}
+#hero{height:420vh}
+.hl{position:absolute;inset-inline:clamp(18px,5vw,80px);bottom:9vh;z-index:3;pointer-events:none}
+.hl h1{font:300 clamp(44px,7.4vw,128px)/.92 var(--serif);letter-spacing:-.04em;margin:0}
+.hl h1 .l{display:block;overflow:hidden;padding-bottom:.08em}.hl h1 .l span{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--e)}
+.go .hl h1 .l span{transform:none}.go .hl h1 .l:nth-child(2) span{transition-delay:.15s}
+.hl h1 em{font-style:normal;font-weight:900;color:var(--or)}
+.hl .row{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-top:24px;flex-wrap:wrap}.hl p{max-width:42ch;margin:0;color:var(--mute);font-size:17px}
+.scrl{display:flex;align-items:center;gap:12px}.scrl i{width:1px;height:54px;background:var(--ln);transform-origin:top;animation:sc 2s var(--e) infinite}@keyframes sc{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+#bld{position:absolute;left:32%;top:40%;width:min(740px,52vw);transform:translate(-50%,-50%);z-index:2}
+#bld .fl{transition:none}
+#sun{position:absolute;z-index:1;width:clamp(60px,8vw,120px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff6e6,#ffb36b 55%,rgba(255,106,43,0) 72%);filter:blur(1px)}
+.hud{position:absolute;z-index:3;inset-inline-start:clamp(18px,5vw,80px);top:17vh;display:grid;gap:6px;direction:ltr;text-align:left}
+.hud b{font:300 clamp(40px,6vw,86px)/1 var(--serif);color:var(--ln)}.hud b small{font-size:.32em;color:var(--mute)}
+.bar{position:absolute;z-index:3;inset-inline-end:clamp(18px,5vw,80px);top:17vh;bottom:30vh;width:1px;background:var(--ln2)}.bar i{position:absolute;inset-inline:-3px;top:0;height:7px;background:var(--or);border-radius:2px}
+/* תוכנית דירה */
+#plan{height:360vh}
+.pl{position:absolute;inset:0;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:clamp(18px,3vw,50px);padding:12vh clamp(18px,5vw,80px) 6vh}
+#fp{width:100%;height:auto;max-height:76vh;overflow:visible}
+#fp .w{fill:none;stroke:var(--ln);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;stroke-linejoin:round}
+#fp .rm{fill:var(--or);fill-opacity:0;transition:fill-opacity .35s;cursor:pointer}
+#fp .rm.hv,#fp .rm:hover{fill-opacity:.28}
+#fp .fn,#fp .lb{opacity:0;transition:opacity .6s}
+#fp text{fill:var(--ln);font-family:var(--sans);text-anchor:middle;pointer-events:none}
+#fp .dm{stroke:var(--or);stroke-width:1.4;fill:none;stroke-dasharray:1;stroke-dashoffset:1}
+#fp .dmt{fill:var(--or);font-family:var(--mono);font-size:13px;opacity:0;transition:opacity .5s}
+#fp .fn *{fill:none;stroke:var(--ln);stroke-width:1.6;opacity:.7}
+.ptx h3{font:300 clamp(30px,3.4vw,52px)/1.05 var(--serif);margin:10px 0 14px;min-height:2.1em}
+.ptx p{color:var(--mute);margin:0 0 20px;max-width:38ch;min-height:5.2em}
+.stp{display:flex;gap:8px}.stp i{height:3px;flex:1;background:var(--ln2);position:relative;overflow:hidden}.stp i::after{content:"";position:absolute;inset:0;background:var(--or);transform:scaleX(var(--f,0));transform-origin:right}
+.ro{margin-top:22px;border-top:1px solid var(--ln2);padding-top:14px;display:flex;justify-content:space-between;font:400 14px var(--mono);direction:ltr;min-height:42px}
+/* פרויקטים: גלילה אופקית */
+#proj{height:520vh}
+.pj{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:4vh}
+.pj .hd2{padding-inline:clamp(18px,5vw,80px);display:flex;justify-content:space-between;align-items:end;gap:20px}
+.tk{display:flex;gap:clamp(18px,2.4vw,40px);padding-inline:clamp(18px,5vw,80px);will-change:transform}
+.pc{flex:none;width:clamp(280px,32vw,520px);display:grid;gap:14px}
+.pc .im{position:relative;aspect-ratio:4/5;background:linear-gradient(180deg,#0c2338,#08182a);border:1px solid var(--ln2);overflow:hidden;transition:border-color .4s,transform .6s var(--e)}
+.pc:hover .im{border-color:var(--or);transform:translateY(-8px)}
+.pc svg{width:100%;height:100%;display:block}
+.pc svg .s{fill:none;stroke:var(--ln);stroke-width:1.5;stroke-dasharray:2000;stroke-dashoffset:0;transition:stroke-dashoffset 1.6s var(--e)}
+.pc svg .f{fill:var(--ln);opacity:.07;transition:opacity .5s,fill .5s}.pc:hover svg .f{opacity:.18}.pc svg .o{fill:var(--or);opacity:.9}
+.pc .n{position:absolute;top:14px;inset-inline-start:16px;font:400 12px var(--mono)}
+.pc h3{font:300 clamp(26px,2.6vw,40px)/1.05 var(--serif);margin:0}.pc .m{display:flex;justify-content:space-between;color:var(--mute);font-size:15px}
+/* תהליך */
+#proc{height:300vh}
+.pr{position:absolute;inset:0;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(18px,4vw,70px);align-items:center;padding:10vh clamp(18px,5vw,80px)}
+.pr ol{list-style:none;margin:0;padding:0;display:grid;gap:clamp(18px,4vh,40px);position:relative;padding-inline-start:70px}
+.pr ol::before{content:"";position:absolute;inset-inline-start:21px;top:10px;bottom:10px;width:1px;background:var(--ln2)}
+.pr ol::after{content:"";position:absolute;inset-inline-start:21px;top:10px;width:1px;height:calc((100% - 20px) * var(--pp,0));background:var(--or)}
+.pr li{position:relative;opacity:.28;transition:opacity .5s}.pr li.on{opacity:1}
+.pr li i{position:absolute;inset-inline-start:-70px;top:-2px;width:44px;height:44px;border:1px solid var(--ln2);border-radius:50%;display:grid;place-items:center;font:400 14px var(--mono);font-style:normal;background:var(--bg);transition:all .5s}
+.pr li.on i{border-color:var(--or);color:var(--or);box-shadow:0 0 0 6px rgba(255,106,43,.12)}
+.pr li h3{font:300 clamp(28px,3vw,44px)/1.05 var(--serif);margin:0 0 6px}.pr li p{margin:0;color:var(--mute);max-width:44ch;font-size:17px}
+#psk{width:100%;max-height:70vh}
+#psk *{fill:none;stroke:var(--ln);stroke-width:1.6;stroke-linejoin:round}#psk .a{stroke:var(--or)}#psk g{opacity:0;transition:opacity .7s}#psk g.on{opacity:1}
+/* מחשבון */
+.cl{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,90px);align-items:center;margin-top:50px}
+.cl .ctl{display:grid;gap:30px}
+.cl label{display:flex;justify-content:space-between;font-size:16px;margin-bottom:8px}.cl label b{font:400 18px var(--mono);color:var(--or);direction:ltr}
+input[type=range]{width:100%;accent-color:var(--or);height:24px}
+.cl .out{border:1px solid var(--ln2);padding:26px;display:grid;gap:6px;background:rgba(10,28,46,.6)}
+.cl .out b{font:300 clamp(54px,7vw,100px)/1 var(--serif);direction:ltr;text-align:right}.cl .out small{color:var(--mute)}
+.stack{display:flex;gap:6px;align-items:end;height:120px;margin-top:14px;direction:ltr}.stack i{flex:1;max-width:60px;background:rgba(207,227,255,.14);border:1px solid var(--ln);transition:height .6s var(--e);height:0}.stack i:last-child{background:var(--or);border-color:var(--or)}
+/* מספרים + ריצה */
+.mq{overflow:hidden;white-space:nowrap;border-block:1px solid var(--ln2);padding:22px 0;font:300 clamp(46px,8vw,120px)/1 var(--serif);letter-spacing:-.03em}
+.mq div{display:inline-block;animation:mq 34s linear infinite}.mq span{margin-inline:40px}.mq em{font-style:normal;color:var(--or)}
+@keyframes mq{to{transform:translateX(50%)}}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:70px}.nums div{border-top:1px solid var(--ln2);padding-top:18px}.nums b{display:block;font:300 clamp(54px,7vw,110px)/1 var(--serif);direction:ltr;text-align:right}.nums span{color:var(--mute)}
 /* צור קשר */
-.ctc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px)}
-.ctc form{display:grid;gap:18px}
-.ctc label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
-.ctc input,.ctc textarea,.ctc select{background:none;border:0;border-bottom:1px solid var(--ink);padding:10px 0;font:400 18px var(--sans);color:var(--ink);border-radius:0}
-.ctc input:focus,.ctc textarea:focus,.ctc select:focus{outline:0;border-color:var(--cl)}
-.btn{justify-self:start;background:var(--ink);color:var(--bg);border:0;padding:16px 34px;font:500 16px var(--sans);cursor:pointer;transition:background .3s,transform .3s var(--e)}.btn:hover{background:var(--cl);transform:translateY(-2px)}
-.ok{display:none;color:var(--cl);font:700 22px var(--serif)}
-footer{padding:26px clamp(22px,5vw,80px);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-.back{display:inline-block;margin:0 clamp(22px,5vw,80px) 30px;font-size:14px;color:var(--mute)}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--e),transform .9s var(--e)}.rv.in{opacity:1;transform:none}
-@media(max-width:980px){.side{position:sticky;top:0;width:auto;flex-direction:row;align-items:center;padding:14px 18px;border:0;border-bottom:1px solid var(--line)}.side nav{display:none}.side .ct{display:none}main{margin:0}.pj,.ctc{grid-template-columns:1fr}.prev{position:relative;top:0;aspect-ratio:4/3}.pr{grid-template-columns:1fr}.pr div{border-inline-start:0;border-top:1px solid var(--line);padding-inline-start:0}.tm{grid-template-columns:1fr 1fr}.sk{display:none}.logo small{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.sk *{stroke-dashoffset:0}}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,100px)}
+.ct form{display:grid;gap:22px;align-content:start}.ct label{display:grid;gap:4px;font:400 12px var(--mono);letter-spacing:.14em;color:var(--mute)}
+.ct input,.ct textarea,.ct select{background:none;border:0;border-bottom:1px solid var(--ln2);padding:12px 0;font:300 20px var(--sans);color:var(--ln);border-radius:0}.ct select option{color:#000}
+.ct input:focus,.ct textarea:focus,.ct select:focus{outline:0;border-color:var(--or)}
+.btn{justify-self:start;background:var(--or);color:#06111d;border:0;padding:18px 44px;font:700 17px var(--sans);transition:transform .4s var(--e),box-shadow .4s}.btn:hover{transform:translateY(-3px);box-shadow:0 14px 0 -6px rgba(255,106,43,.35)}
+.ok{display:none;font:300 30px var(--serif);color:var(--or)}
+footer{padding:30px clamp(18px,5vw,80px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid var(--ln2);color:var(--mute);font-size:14px}
+.back{display:block;text-align:center;padding:16px;font-size:14px;color:var(--mute);position:relative;z-index:1}
+@media(max-width:900px){.hd nav{display:none}.pl,.pr,.cl,.ct{grid-template-columns:1fr}.pl{padding-top:9vh;align-content:start}#fp{max-height:44vh}.ptx p{min-height:0}.hud{display:none}.bar{display:none}.nums{grid-template-columns:1fr}.hl h1{font-size:clamp(46px,14vw,90px)}#bld{left:50%;top:33%;width:128vw}.pr{align-content:start;padding-top:12vh}#psk{max-height:26vh}.pr ol{gap:18px}.pr li p{font-size:15px}.pc{width:74vw}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.mq div,.scrl i{animation:none}#ld{display:none}}
 </style>
 </head>
 <body>
-<aside class="side"><a class="logo" href="#top">אופק<small>סטודיו לאדריכלות</small></a>
- <nav aria-label="ראשי"><a href="#projects" class="on">פרויקטים</a><a href="#approach">הגישה</a><a href="#team">הצוות</a><a href="#contact">צור קשר</a></nav>
- <div class="ct">רחוב הנמל 12, חיפה<br>04-0000000</div></aside>
+<div id="ld" aria-hidden="true"><div class="t mono">מכינים תוכניות</div><svg viewBox="0 0 400 260"><path class="w" pathLength="1" d="M40 40H360V220H40Z"/><path class="w" pathLength="1" d="M40 130H200V220M200 40V130H360M270 130V220"/></svg><div class="n"><span id="ldn">0</span>%</div></div>
+<div class="cur" id="cur" aria-hidden="true"><i class="h"></i><i class="v"></i><b id="cxy">X 0000 · Y 0000</b></div>
+<header class="hd"><a class="logo" href="#top">אופק<small>ARCH.STUDIO</small></a><nav aria-label="ראשי"><a href="#plan">תוכנית</a><a href="#proj">פרויקטים</a><a href="#proc">תהליך</a><a href="#calc">מחשבון</a><a href="#contact">צור קשר</a></nav><span class="pg" id="pg">000%</span></header>
+
 <main id="top">
-<section class="hero">
- <svg class="sk" viewBox="0 0 440 520" aria-hidden="true"><rect x="40" y="120" width="360" height="360"/><path d="M40 120 220 20 400 120"/><line x1="130" y1="480" x2="130" y2="300"/><line x1="130" y1="300" x2="310" y2="300"/><rect x="310" y="300" width="50" height="180"/><path class="a" d="M70 200h120v70H70z"/><path class="a" d="M250 170h110v100H250z"/><line x1="0" y1="480" x2="440" y2="480"/></svg>
- <span class="eye">סטודיו לאדריכלות ועיצוב פנים · חיפה</span>
- <h1>בתים שמסתכלים <em>אל האור</em></h1>
- <div class="row"><p>אנחנו מתכננים בתים פרטיים, משרדים וחללים ציבוריים. כל פרויקט מתחיל בשאלה פשוטה: איך האנשים שיגורו כאן רוצים לחיות?</p>
- <div class="stats"><div><b>18</b><span>שנות ניסיון</span></div><div><b>140+</b><span>פרויקטים</span></div><div><b>9</b><span>אנשי צוות</span></div></div></div>
-</section>
+<section class="pin" id="hero"><div class="stk" id="hs">
+ <div id="sun"></div>
+ <svg id="bld" viewBox="-260 -330 520 600" aria-label="בניין שנבנה בגלילה" role="img"></svg>
+ <div class="hud"><span class="mono">קומה</span><b id="flv">00<small>/06</small></b><span class="mono" id="hhh">גובה 0.0 מ׳</span></div>
+ <div class="bar" aria-hidden="true"><i id="bi"></i></div>
+ <div class="hl"><h1><span class="l"><span>בתים שמסתכלים</span></span><span class="l"><span><em>אל האור</em></span></span></h1>
+ <div class="row"><p>סטודיו לאדריכלות בחיפה. אנחנו מתכננים בתים פרטיים, משרדים וחללים ציבוריים, ומתחילים תמיד מהשאלה איך האנשים רוצים לחיות.</p><div class="scrl mono"><i></i>גללו, והבניין נבנה</div></div></div>
+</div></section>
 
-<section id="projects"><div class="hd rv"><div><span class="eye">פרויקטים נבחרים</span><h2>מה <em>בנינו</em></h2></div><span style="color:var(--mute)">רחפו או לחצו על פרויקט כדי לראות אותו</span></div>
- <div class="pj rv"><div class="list" id="list"></div><div><div class="prev" id="prev"></div><div class="cap" id="cap"></div></div></div></section>
+<section class="pin" id="plan"><div class="stk"><div class="pl">
+ <svg id="fp" viewBox="20 20 760 480" aria-label="תוכנית דירה"></svg>
+ <div class="ptx"><span class="eye">תוכנית · 01</span><h3 id="pt">קירות</h3><p id="pp"></p><div class="stp" id="stp"><i></i><i></i><i></i><i></i></div><div class="ro" id="ro"><span>רחפו על חדר</span><span>—</span></div></div>
+</div></div></section>
 
-<section id="approach"><div class="hd rv"><div><span class="eye">הגישה שלנו</span><h2>שלושה עקרונות, <em>בלי פשרות</em></h2></div></div>
- <div class="pr rv"><div><i>01</i><h3>קודם מקשיבים</h3><p>פגישת היכרות בבית או במשרד שלכם, לפני שמתחילים לצייר קו. אנחנו שואלים הרבה, ורושמים עוד יותר.</p></div><div><i>02</i><h3>אור וכיוונים</h3><p>כל תוכנית נבנית סביב השמש: איפה היא זורחת, איפה היא שוקעת, ואיפה צריך צל. זה מה שהופך בית לנעים.</p></div><div><i>03</i><h3>ליווי עד המפתח</h3><p>אנחנו לא נעלמים אחרי התוכניות. פיקוח צמוד באתר, ורשימת בדק עד שהכול מושלם.</p></div></div></section>
+<section class="pin" id="proj"><div class="stk"><div class="pj"><div class="hd2"><div><span class="eye">פרויקטים נבחרים</span><h2 style="margin-top:10px;font-size:clamp(36px,5vw,76px)">מה <em>בנינו</em></h2></div><span class="mono" id="pjn" style="direction:ltr">01 / 05</span></div><div class="tk" id="tk"></div></div></div></section>
 
-<section id="team"><div class="hd rv"><div><span class="eye">הצוות</span><h2>האנשים <em>מאחורי הקווים</em></h2></div></div>
- <div class="tm rv"><figure><div class="ph"></div><figcaption><b>דנה אופק</b><span>מייסדת ואדריכלית ראשית</span></figcaption></figure><figure><div class="ph"></div><figcaption><b>יואב שרון</b><span>אדריכל, מנהל פרויקטים</span></figcaption></figure><figure><div class="ph"></div><figcaption><b>מאיה ברק</b><span>מעצבת פנים</span></figcaption></figure><figure><div class="ph"></div><figcaption><b>איתי נבון</b><span>מפקח ומנהל ביצוע</span></figcaption></figure></div></section>
+<section class="pin" id="proc"><div class="stk"><div class="pr"><div><span class="eye">איך עובדים</span><h2 style="font-size:clamp(36px,5vw,76px)">מרעיון <em>למפתח</em></h2><svg id="psk" viewBox="0 0 320 220" aria-hidden="true"></svg></div>
+ <ol id="ol"><li class="on"><i>01</i><h3>מקשיבים ומודדים</h3><p>פגישה במגרש או בדירה. מודדים, מצלמים, ושואלים הרבה שאלות על היום־יום שלכם.</p></li><li><i>02</i><h3>מציירים כיוונים</h3><p>שלוש חלופות לתוכנית, עם הדמיה לכל אחת, ובוחרים יחד את הכיוון.</p></li><li><i>03</i><h3>מתכננים לפרטים</h3><p>תוכניות עבודה, היתרים ובחירת חומרים, עד לפרט הקטן ביותר.</p></li><li><i>04</i><h3>מלווים עד המפתח</h3><p>פיקוח צמוד באתר ורשימת בדק, עד שהכול בדיוק כמו בתוכנית.</p></li></ol></div></div></section>
 
-<section id="contact"><div class="ctc"><div class="rv"><span class="eye">בואו נדבר</span><h2>יש לכם <em>מגרש,</em> דירה או רעיון?</h2><p style="color:var(--mute);max-width:40ch;margin-top:20px">ספרו לנו בקצרה מה אתם מתכננים, ונחזור אליכם תוך יום עבודה כדי לקבוע פגישת היכרות בלי התחייבות.</p></div>
- <form class="rv" id="f" novalidate><label>שם מלא<input name="n" required autocomplete="name"></label><label>טלפון<input name="p" type="tel" inputmode="tel" required autocomplete="tel"></label><label>סוג הפרויקט<select name="t"><option>בית פרטי</option><option>שיפוץ דירה</option><option>משרדים ומסחר</option><option>עוד לא יודעים</option></select></label><label>ספרו לנו עוד<textarea name="m" rows="3"></textarea></label><button class="btn" type="submit">שליחה</button><div class="ok" id="ok">תודה, קיבלנו. נחזור אליכם בקרוב.</div></form></div></section>
-<footer><span>© 2026 סטודיו אופק · אתר הדגמה</span><span>עיצוב ופיתוח: עידן אסיף</span></footer>
+<section class="sec" id="calc"><span class="eye rv">מחשבון שטח</span><h2 class="rv">כמה <em>אפשר לבנות</em> על המגרש?</h2>
+ <div class="cl rv"><div class="ctl"><div><label for="r1">שטח המגרש <b id="o1"></b></label><input type="range" id="r1" min="150" max="1200" step="10" value="500"></div><div><label for="r2">מספר קומות <b id="o2"></b></label><input type="range" id="r2" min="1" max="5" step="1" value="2"></div><div><label for="r3">אחוזי בנייה בקומה <b id="o3"></b></label><input type="range" id="r3" min="25" max="60" step="5" value="40"></div></div>
+ <div class="out"><small>שטח בנוי משוער, לפני חישוב מדויק</small><b id="o4"></b><div class="stack" id="stk"></div></div></div></section>
+
+<div class="mq" aria-hidden="true"><div><span>תכנון</span><em>✦</em><span>אור</span><em>✦</em><span>חומר</span><em>✦</em><span>בנייה</span><em>✦</em><span>תכנון</span><em>✦</em><span>אור</span><em>✦</em><span>חומר</span><em>✦</em><span>בנייה</span><em>✦</em></div></div>
+
+<section class="sec" id="contact"><div class="ct"><div class="rv"><span class="eye">בואו נדבר</span><h2>יש לכם <em>מגרש,</em> דירה או רעיון?</h2><p style="color:var(--mute);max-width:40ch;margin-top:22px">ספרו לנו בקצרה מה אתם מתכננים, ונחזור אליכם תוך יום עבודה לפגישת היכרות ללא התחייבות.</p>
+ <div class="nums" style="grid-template-columns:1fr 1fr;margin-top:40px"><div><b data-n="18">0</b><span>שנות ניסיון</span></div><div><b data-n="140" data-p="+">0</b><span>פרויקטים</span></div></div></div>
+ <form class="rv" id="f" novalidate><label>שם מלא<input name="n" autocomplete="name"></label><label>טלפון<input name="p" type="tel" inputmode="tel" autocomplete="tel"></label><label>סוג הפרויקט<select name="t"><option>בית פרטי</option><option>שיפוץ דירה</option><option>משרדים ומסחר</option><option>עוד לא יודעים</option></select></label><label>ספרו לנו עוד<textarea name="m" rows="3"></textarea></label><button class="btn" type="submit">שליחה</button><div class="ok" id="ok">תודה, קיבלנו. נחזור אליכם בקרוב.</div><div id="er" style="color:var(--or);font-size:14px;min-height:1.2em"></div></form></div></section>
+<footer><span>© 2026 סטודיו אופק · אתר הדגמה, השם והפרטים בדויים</span><span>עיצוב ופיתוח: עידן אסיף</span></footer>
 <a class="back" href="../../index.html#work">← חזרה לתיק העבודות</a>
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-// ציורי אדריכלות מופשטים לכל פרויקט
-const P=[
- ['בית על הכרמל','בית פרטי · 2024','320 מ״ר','#d9d2c6',(c)=>`<rect x="0" y="0" width="400" height="500" fill="${c}"/><rect x="40" y="260" width="320" height="170" fill="#121212"/><rect x="40" y="200" width="200" height="60" fill="#ece7de"/><rect x="250" y="230" width="110" height="30" fill="#b5532a"/><rect x="70" y="300" width="120" height="90" fill="#ece7de" opacity=".85"/><rect x="220" y="300" width="110" height="90" fill="#ece7de" opacity=".5"/><rect x="0" y="430" width="400" height="70" fill="#a89f8f"/>`],
- ['משרדי הנמל','משרדים · 2023','1,800 מ״ר','#cfd3d2',(c)=>`<rect width="400" height="500" fill="${c}"/>${[0,1,2,3,4].map(i=>`<rect x="60" y="${70+i*70}" width="280" height="54" fill="#121212"/><rect x="${70+i*42}" y="${78+i*70}" width="30" height="38" fill="#ece7de"/>`).join('')}<rect x="40" y="440" width="320" height="14" fill="#b5532a"/>`],
- ['ספרייה שכונתית','מבנה ציבור · 2022','950 מ״ר','#d6cfc0',(c)=>`<rect width="400" height="500" fill="${c}"/><path d="M40 430V220Q200 60 360 220V430Z" fill="#121212"/>${[0,1,2,3,4,5].map(i=>`<rect x="${78+i*42}" y="${270-Math.abs(i-2.5)*22}" width="22" height="${160+Math.abs(i-2.5)*22}" fill="#ece7de" opacity="${.5+i*.08}"/>`).join('')}<rect x="0" y="430" width="400" height="70" fill="#a89f8f"/>`],
- ['דירת גג בתל אביב','שיפוץ דירה · 2024','210 מ״ר','#d8cdbd',(c)=>`<rect width="400" height="500" fill="${c}"/><rect x="30" y="140" width="340" height="290" fill="#ece7de"/><rect x="30" y="140" width="340" height="20" fill="#121212"/><rect x="60" y="190" width="150" height="170" fill="#121212"/><circle cx="290" cy="270" r="60" fill="#b5532a"/><rect x="230" y="330" width="120" height="100" fill="#121212" opacity=".12"/><rect x="0" y="430" width="400" height="70" fill="#a89f8f"/>`],
- ['מלון בוטיק בצפת','אירוח · 2021','2,400 מ״ר','#cdc6b6',(c)=>`<rect width="400" height="500" fill="${c}"/>${[0,1,2].map(i=>`<rect x="${30+i*118}" y="${120+i*40}" width="106" height="${310-i*40}" fill="#121212"/><rect x="${44+i*118}" y="${140+i*40}" width="78" height="40" fill="#ece7de" opacity=".8"/><rect x="${44+i*118}" y="${200+i*40}" width="78" height="40" fill="#ece7de" opacity=".5"/>`).join('')}<rect x="30" y="430" width="340" height="10" fill="#b5532a"/>`]
-];
-const list=$('#list'),prev=$('#prev'),cap=$('#cap');
-list.innerHTML=P.map((p,i)=>`<button class="it" data-i="${i}"><span class="n">0${i+1}</span><h3>${p[0]}</h3><span class="y">${p[1].split(' · ')[1]}</span></button>`).join('');
-function show(i){const p=P[i];prev.style.opacity=.2;setTimeout(()=>{prev.innerHTML=`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="הדמיה: ${p[0]}">${p[4](p[3])}</svg>`;prev.style.opacity=1},160);
- cap.innerHTML=`<span><b>${p[0]}</b><br>${p[1].split(' · ')[0]}</span><span style="text-align:end">שטח<br><b>${p[2]}</b></span>`;$$('.it').forEach((b,k)=>b.classList.toggle('on',k===i))}
-$$('.it').forEach(b=>{b.addEventListener('mouseenter',()=>matchMedia('(hover:hover)').matches&&show(+b.dataset.i));b.addEventListener('click',()=>show(+b.dataset.i))});
-prev.innerHTML=`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">${P[0][4](P[0][3])}</svg>`;show(0);
-// הופעה בגלילה
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>1-Math.pow(1-t,3);
+const NS='http://www.w3.org/2000/svg',mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+/* פתיחה */
+const ld=$('#ld');let lp=0;
+function startLoad(){const ws=$$('#ld .w'),t0=performance.now(),D=RM?1:1900;(function f(t){lp=clamp((t-t0)/D);ws.forEach(w=>w.style.strokeDashoffset=1-ease(lp));$('#ldn').textContent=Math.round(lp*100);if(lp<1)requestAnimationFrame(f);else{ld.classList.add('out');document.body.classList.add('go');setTimeout(()=>{ld.style.display='none'},1200)}})(t0)}
+if(/[?&]preview/.test(location.search)){document.body.classList.add('go')}else startLoad();
+/* ===== בניין איזומטרי ===== */
+const svg=$('#bld'),K=.866;
+const P=(x,y,z)=>[((x-y)*K).toFixed(1),(((x+y)*.5)-z).toFixed(1)].join(',');
+const FL=[[0,0,230,170,42,'g'],[16,8,230,150,40],[-30,0,260,170,40],[10,20,210,140,40],[-14,6,240,150,40,'o'],[6,14,196,130,12,'r']];
+const floors=[];let z=0;
+FL.forEach((f,i)=>{const[x,y,w,d,h,t]=f,g=mk('g',{class:'fl'},svg);
+  const top=mk('polygon',{points:[P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)].join(' '),fill:'#e8f1ff',stroke:'#06111d','stroke-width':1.2},g);
+  const L=mk('polygon',{points:[P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x,y+d,z+h)].join(' '),fill:t==='o'?'#ff6a2b':'#7fa3d6',stroke:'#06111d','stroke-width':1.2},g);
+  const R=mk('polygon',{points:[P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x+w,y,z+h)].join(' '),fill:t==='o'?'#c9501a':'#355b8e',stroke:'#06111d','stroke-width':1.2},g);
+  const wins=[];
+  if(t!=='r'){ // חלונות רצועה
+   const n=5;for(let k=0;k<n;k++){const a=(k+.12)/n,b=(k+.88)/n,y0=z+h*.26,y1=z+h*.78;
+    wins.push(mk('polygon',{points:[P(x+w*a,y+d,y0),P(x+w*b,y+d,y0),P(x+w*b,y+d,y1),P(x+w*a,y+d,y1)].join(' '),fill:'#0c2338',stroke:'none'},g));}
+   const m=4;for(let k=0;k<m;k++){const a=(k+.14)/m,b=(k+.86)/m,y0=z+h*.26,y1=z+h*.78;
+    wins.push(mk('polygon',{points:[P(x+w,y+d*a,y0),P(x+w,y+d*b,y0),P(x+w,y+d*b,y1),P(x+w,y+d*a,y1)].join(' '),fill:'#0a1c2e',stroke:'none'},g));}}
+  else{mk('ellipse',{cx:P(x+w*.5,y+d*.5,z+h).split(',')[0],cy:P(x+w*.5,y+d*.5,z+h).split(',')[1],rx:60,ry:20,fill:'#3f8460',opacity:.9},g)}
+  floors.push({g,wins,R,L,i,h,z});z+=h});
+const gnd=mk('polygon',{points:[P(-80,-60,0),P(320,-60,0),P(320,260,0),P(-80,260,0)].join(' '),fill:'none',stroke:'rgba(207,227,255,.25)','stroke-width':1,'stroke-dasharray':'4 6'},svg);svg.insertBefore(gnd,svg.firstChild);
+/* קווי מידה */
+const dim=mk('g',{opacity:0},svg),dl=mk('path',{d:`M${P(-70,175,0)} L${P(-70,175,z)} M${P(-76,175,0)} L${P(-64,175,0)} M${P(-76,175,z)} L${P(-64,175,z)}`,stroke:'#ff6a2b','stroke-width':1.5,fill:'none'},dim);
+const dt=mk('text',{x:+P(-80,175,z/2).split(',')[0]-70,y:P(-80,175,z/2).split(',')[1],fill:'#ff6a2b','font-family':'JetBrains Mono,monospace','font-size':14},dim);dt.textContent='H = 21.4 m';
+/* ===== תוכנית דירה ===== */
+const fp=$('#fp'),RMS=[['סלון',40,40,360,260,'#f'],['מטבח',400,40,200,150],['חדר הורים',600,40,160,210],['פינת אוכל',400,190,200,110],['אמבטיה',600,250,160,90],['חדר עבודה',600,340,160,140],['חדר ילדים',40,300,200,180],['חדר ילדים 2',240,300,200,180],['מרפסת',440,300,160,180]];
+const walls=[],rooms=[];
+RMS.forEach(([n,x,y,w,h],i)=>{rooms.push(mk('rect',{class:'rm',x,y,width:w,height:h,'data-i':i},fp))});
+RMS.forEach(([n,x,y,w,h])=>{const r=mk('rect',{class:'w',x,y,width:w,height:h,pathLength:1},fp);walls.push(r)});
+const furn=mk('g',{class:'fn'},fp);
+[['rect',{x:70,y:70,width:150,height:50,rx:8}],['rect',{x:70,y:130,width:50,height:90,rx:8}],['circle',{cx:300,cy:190,r:40}],['rect',{x:420,y:60,width:160,height:28}],['rect',{x:430,y:100,width:60,height:60,rx:6}],['circle',{cx:500,cy:245,r:34}],['rect',{x:620,y:60,width:120,height:100,rx:8}],['rect',{x:620,y:180,width:40,height:50}],['rect',{x:660,y:265,width:80,height:60,rx:30}],['rect',{x:620,y:370,width:120,height:50}],['rect',{x:60,y:330,width:90,height:130,rx:6}],['rect',{x:260,y:330,width:90,height:130,rx:6}],['rect',{x:460,y:380,width:120,height:80,rx:4}]].forEach(([t,a])=>mk(t,a,furn));
+const lbls=mk('g',{class:'lb'},fp);
+RMS.forEach(([n,x,y,w,h])=>{const t=mk('text',{x:x+w/2,y:y+h-18,'font-size':w<170?15:19,'font-weight':500},lbls);t.textContent=n;const a=mk('text',{x:x+w/2,y:y+h-38,'font-size':12,'font-family':'JetBrains Mono,monospace',fill:'#8ea6bf'},lbls);a.textContent=(w*h/1600).toFixed(1)+' m²';a.style.fill='#8ea6bf'});
+const rays=mk('g',{opacity:0},fp);[110,170,230,290,350,410].forEach((y,i)=>{mk('path',{d:`M762 ${y-40} L${300+i*8} ${y+30}`,stroke:'#ff6a2b','stroke-width':1.2,'stroke-dasharray':'6 8',fill:'none',opacity:.8},rays)});mk('circle',{cx:790,cy:90,r:18,fill:'#ff6a2b'},rays);
+const dm=mk('g',{},fp);
+const dm1=mk('path',{class:'dm',pathLength:1,d:'M40 506H760M40 498V514M760 498V514'},dm),dm2=mk('path',{class:'dm',pathLength:1,d:'M20 40V480M12 40H28M12 480H28'},dm);
+const t1=mk('text',{class:'dmt',x:400,y:500,'text-anchor':'middle'},dm);t1.textContent='18.00 m';const t2=mk('text',{class:'dmt',x:6,y:270,'text-anchor':'middle',transform:'rotate(-90 6 270)'},dm);t2.textContent='12.00 m';
+const PS=[['קירות','רואים איך הקווים הראשונים נוצרים: שלד הדירה, החלוקה לחללים והמידות הראשיות.'],['חללים','כל חדר מקבל שם ושטח. אנחנו בודקים שהחדרים הגדולים פונים לאור ושהחללים הרטובים מקובצים יחד.'],['ריהוט','מניחים רהיטים בקנה מידה אמיתי, כדי לבדוק שהחיים בבית באמת נוחים.'],['אור','בסוף בודקים את הכיוונים והשמש. רחפו על חדר כדי לראות את שטחו.']];
+const rod=$('#ro');
+rooms.forEach((r,i)=>{const on=()=>{rooms.forEach(x=>x.classList.remove('hv'));r.classList.add('hv');const[n,x,y,w,h]=RMS[i];rod.innerHTML=`<span>${(w*h/1600).toFixed(1)} m²</span><span>${n}</span>`};r.addEventListener('pointerenter',on);r.addEventListener('click',on)});
+/* ===== פרויקטים ===== */
+const PJ=[['בית על הכרמל','בית פרטי · 2024','320 מ״ר','h'],['משרדי הנמל','משרדים · 2023','1,800 מ״ר','o'],['ספרייה שכונתית','מבנה ציבור · 2022','950 מ״ר','l'],['דירת גג','שיפוץ · 2024','210 מ״ר','p'],['מלון בוטיק','אירוח · 2021','2,400 מ״ר','m']];
+const ART={h:'<path class="s" d="M40 300H360M60 300V210H220V170H340V300M60 210L140 160L220 210"/><rect class="f" x="60" y="210" width="160" height="90"/><rect class="o" x="240" y="226" width="80" height="12"/><path class="s" d="M90 240h40v60M170 240h30v30h-30z"/>',
+ o:'<path class="s" d="M50 300H350M70 300V70H330V300M70 120H330M70 170H330M70 220H330M70 260H330"/><rect class="f" x="70" y="70" width="260" height="230"/><rect class="o" x="70" y="288" width="260" height="8"/>',
+ l:'<path class="s" d="M40 300H360M60 300V200Q200 60 340 200V300M110 300V210M160 300V180M210 300V170M260 300V180M300 300V210"/><path class="f" d="M60 300V200Q200 60 340 200V300Z"/><circle class="o" cx="200" cy="140" r="10"/>',
+ p:'<path class="s" d="M40 300H360M60 300V130H340V300M60 130L90 100H310L340 130M100 170H300V270H100zM150 170V270M250 170V270"/><rect class="f" x="60" y="130" width="280" height="170"/><circle class="o" cx="290" cy="112" r="9"/>',
+ m:'<path class="s" d="M40 300H360M70 300V150H150V300M150 300V110H230V300M230 300V190H320V300"/><rect class="f" x="70" y="150" width="250" height="150"/><rect class="o" x="150" y="110" width="80" height="10"/>'};
+$('#tk').innerHTML=PJ.map((p,i)=>`<article class="pc"><div class="im"><span class="n">0${i+1}</span><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="שרטוט: ${p[0]}">${ART[p[3]]}</svg></div><div><h3>${p[0]}</h3><div class="m"><span>${p[1]}</span><span class="mono">${p[2]}</span></div></div></article>`).join('');
+/* ===== תהליך ===== */
+const ps=$('#psk'),G=[
+ '<g class="on"><circle cx="160" cy="110" r="60"/><path d="M160 50V170M100 110H220" class="a"/><path d="M40 190H280"/></g>',
+ '<g><path d="M40 170H280V70H40zM40 120H280M120 70V170" /><path class="a" d="M200 70L240 30H280"/></g>',
+ '<g><path d="M60 180V60L160 20L260 60V180zM110 180V120H210V180M60 60H260"/><path class="a" d="M60 200H260M60 194V206M260 194V206"/></g>',
+ '<g><path d="M60 180V90H160V180M160 180V60H260V180M30 180H290"/><path class="a" d="M205 40V60M185 50H225"/><circle cx="235" cy="35" r="10" class="a"/></g>'];
+ps.innerHTML=G.join('');const pg=$$('#psk g'),ols=$$('#ol li');
+/* ===== מחשבון ===== */
+const f=n=>Math.round(n).toLocaleString('he-IL');
+function calc(){const a=+$('#r1').value,fl=+$('#r2').value,c=+$('#r3').value;$('#o1').textContent=f(a)+' m²';$('#o2').textContent=fl;$('#o3').textContent=c+'%';$('#o4').textContent=f(a*c/100*fl)+' m²';
+ $('#stk').innerHTML=Array.from({length:fl},()=>'<i></i>').join('');requestAnimationFrame(()=>$$('#stk i').forEach(i=>i.style.height='22%'));$$('#stk i').forEach((i,k)=>i.style.height=(40+k*10)+'px')}
+$$('#r1,#r2,#r3').forEach(r=>r.addEventListener('input',calc));calc();
+/* ===== לולאת גלילה ===== */
+const prog=(el)=>clamp((scrollY-el.offsetTop)/(el.offsetHeight-innerHeight));
+const H=$('#hero'),PL=$('#plan'),PJs=$('#proj'),PR=$('#proc'),sun=$('#sun'),tk=$('#tk');
+let lastP=-1;
+function frame(){
+ const hp=prog(H);
+ // בניין
+ const n=FL.length;floors.forEach((fl,i)=>{const s=i/n*.68,e=s+.14,t=RM?1:ease(clamp((hp-s)/(e-s)));fl.g.style.opacity=t;fl.g.setAttribute('transform',`translate(0 ${(-160*(1-t)).toFixed(1)})`);
+  const lit=clamp((hp-.74)/.2);fl.wins.forEach((w,k)=>{w.setAttribute('fill',(k+i)%3===0&&lit>.3?`rgba(255,${190+i*8},120,${.55+lit*.4})`:(w.getAttribute('data-b')||w.getAttribute('fill')))})});
+ const lv=Math.min(n,Math.ceil(hp/.68*n+(hp>0?.0001:0)));$('#flv').innerHTML=String(clamp(Math.round(hp/.68*n),0,n)).padStart(2,'0')+'<small>/06</small>';$('#hhh').textContent='גובה '+(clamp(hp/.68)*21.4).toFixed(1)+' מ׳';$('#bi').style.top=(clamp(hp)*(100))*.97+'%';
+ dim.setAttribute('opacity',clamp((hp-.72)/.12));
+ const sx=100-hp*100;sun.style.left=`calc(${(80-hp*60)}% - 40px)`;sun.style.top=`${(24-Math.sin(hp*Math.PI)*16+(hp<0?0:0))}%`;
+ // תוכנית
+ const pp=prog(PL),st=Math.min(3,Math.floor(pp*4.0001));
+ walls.forEach((w,i)=>{const s=i*.035,t=RM?1:ease(clamp((pp*4-s*4)/.9));w.style.strokeDashoffset=1-clamp(pp/.27*1.1-i*.03)});
+ const k2=clamp((pp-.25)/.12);$$('#fp .lb')[0].style.opacity=k2;dm1.style.strokeDashoffset=1-clamp(pp/.3);dm2.style.strokeDashoffset=1-clamp(pp/.3);t1.style.opacity=t2.style.opacity=clamp((pp-.2)/.1);
+ furn.style.opacity=clamp((pp-.5)/.15);furn.style.transition='none';furn.classList.add('x');furn.querySelectorAll('*').forEach(e=>e.style.opacity=clamp((pp-.5)/.15)*.7);
+ const ly=$$('#fp .lb')[0];ly.style.opacity=clamp((pp-.27)/.1);
+ if(st!==lastP){lastP=st;$('#pt').textContent=PS[st][0];$('#pp').textContent=PS[st][1];$$('#stp i').forEach((x,k)=>x.style.setProperty('--f',k<st?1:0));$('.eye',$('.ptx')||document)}
+ $$('#stp i').forEach((x,k)=>x.style.setProperty('--f',k<st?1:k===st?clamp(pp*4-st):0));
+ rays.setAttribute('opacity',clamp((pp-.76)/.14));
+ // פרויקטים
+ const jp=prog(PJs),max=tk.scrollWidth-innerWidth+(innerWidth>900?60:20);tk.style.transform=`translateX(${(jp*max).toFixed(1)}px)`;$('#pjn').textContent=String(Math.min(PJ.length,Math.floor(jp*PJ.length)+1)).padStart(2,'0')+' / 0'+PJ.length;
+ // תהליך
+ const rp=prog(PR),ri=Math.min(3,Math.floor(rp*4));ols.forEach((l,i)=>l.classList.toggle('on',i<=ri));pg.forEach((g,i)=>g.classList.toggle('on',i===ri));$('#ol').style.setProperty('--pp',clamp(rp*1.15));
+ const full=document.documentElement.scrollHeight-innerHeight;$('#pg').textContent=String(Math.round(scrollY/full*100)).padStart(3,'0')+'%';
+ document.body.style.setProperty('--gy',(-scrollY*.06)%200+'px');
+ requestAnimationFrame(frame)}
+frame();
+/* סמן */
+const cur=$('#cur'),cxy=$('#cxy');let mx=0,my=0,cx=0,cy=0;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;cxy.textContent='X '+String(Math.round(mx*2.4)).padStart(4,'0')+' · Y '+String(Math.round((my+scrollY)*2.4)).padStart(4,'0');document.body.style.setProperty('--gx',(mx-innerWidth/2)*-.012+'px')});
+(function m(){cx+=(mx-cx)*.25;cy+=(my-cy)*.25;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(m)})();
+document.addEventListener('pointerover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,.rm,.pc,input,select,textarea')));
+/* הופעה, מספרים, טופס */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
-const links=$$('.side nav a'),mark=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
-['projects','approach','team','contact'].forEach(id=>mark.observe($('#'+id)));
-$('#f').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.n.value.trim().length<2||!/^[0-9+\-\s]{8,}$/.test(f.p.value)){f.n.focus();return}f.querySelector('.btn').style.display='none';$('#ok').style.display='block'});
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const b=e.target,N=+b.dataset.n,p=b.dataset.p||'',t0=performance.now();(function f(t){const k=clamp((t-t0)/1500);b.textContent=Math.round(N*ease(k))+(k===1?p:'');if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});$$('[data-n]').forEach(b=>co.observe(b));
+$('#f').addEventListener('submit',e=>{e.preventDefault();const f=e.target,nm=f.n.value.trim().replace(/\s+/g,' '),ph=f.p.value.replace(/[\s-]/g,'').replace(/^\+?972/,'0'),er=m=>$('#er').textContent=m;
+ if(nm.split(' ').length<2||nm.length<4)return er('נא למלא שם פרטי ושם משפחה');if(!/^05\d{8}$/.test(ph)&&!/^0[23489]\d{7}$/.test(ph))return er('נא למלא מספר טלפון ישראלי תקין');
+ er('');f.querySelector('.btn').style.display='none';$('#ok').style.display='block'});
 </script>
 </body>
 </html>
