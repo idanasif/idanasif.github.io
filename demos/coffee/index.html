@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>if(/[?&]preview/.test(location.search))document.documentElement.classList.add("pv")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>פול · קפה טרי במנוי</title>
+<meta name="description" content="חנות הדגמה בדויה למנוי קפה: בונים את השקית שלכם בשלבים, רואים אותה משתנה, והמחיר מתעדכן.">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#f4c430;--br:#2a1810;--br2:#4a2c1d;--cr:#fbf4e4;--or:#e2562b;--mute:#7b6a5c;--line:rgba(42,24,16,.16);--e:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--cr);color:var(--br);font:400 18px/1.6 Heebo,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.pv .back{display:none}.pv,.pv body{scrollbar-width:none}.pv ::-webkit-scrollbar{display:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,3.4vw,40px)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}.logo{font:900 34px Heebo;letter-spacing:-.05em;text-decoration:none}.logo b{color:var(--or)}
+.top nav{display:flex;gap:26px;font-weight:500}.top nav a{text-decoration:none}
+.top .cta{background:var(--br);color:var(--cr);text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px}
+/* הירו: כותרת ענקית וטקסט נע */
+.hero{padding:clamp(30px,5vw,70px) 0 40px;text-align:center;position:relative}
+.hero h1{font:900 clamp(60px,12.5vw,190px)/.86 Heebo;letter-spacing:-.06em;margin:0}.hero h1 span{display:block;color:var(--or)}
+.hero p{max-width:46ch;margin:24px auto 28px;color:var(--mute);font-size:20px}
+.btn{display:inline-block;background:var(--y);color:var(--br);border:0;border-radius:999px;padding:17px 38px;font-weight:900;font-size:19px;text-decoration:none;transition:transform .3s var(--e),box-shadow .3s;box-shadow:0 8px 0 var(--br)}.btn:hover{transform:translateY(-3px);box-shadow:0 11px 0 var(--br)}.btn:active{transform:translateY(6px);box-shadow:0 2px 0 var(--br)}
+.mq{background:var(--br);color:var(--y);overflow:hidden;white-space:nowrap;padding:14px 0;font:900 24px Heebo;letter-spacing:-.01em;transform:rotate(-1.2deg);margin:0 -3vw}
+.mq div{display:inline-block;animation:mq 26s linear infinite}.mq span{margin-inline:26px}
+@keyframes mq{to{transform:translateX(50%)}}
+/* בונה המנוי */
+.bld{padding:clamp(50px,7vw,100px) 0}
+.bld h2{font:900 clamp(38px,5.6vw,80px)/.95 Heebo;letter-spacing:-.05em;margin:0 0 10px}.bld>.wrap>p{color:var(--mute);margin:0 0 36px;max-width:50ch}
+.gr{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,60px);align-items:start}
+.st{border:2px solid var(--br);border-radius:26px;padding:22px 24px;margin-bottom:16px;background:#fff;transition:box-shadow .3s}
+.st h3{font:900 22px Heebo;margin:0 0 14px;display:flex;align-items:center;gap:12px}.st h3 i{width:34px;height:34px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-style:normal;font-size:16px;border:2px solid var(--br)}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.o{border:2px solid var(--line);background:var(--cr);border-radius:18px;padding:14px;text-align:start;transition:all .25s var(--e);display:grid;gap:2px}
+.o:hover{border-color:var(--br);transform:translateY(-2px)}.o[aria-pressed=true]{background:var(--y);border-color:var(--br);box-shadow:0 5px 0 var(--br);transform:translateY(-3px)}
+.o b{font-size:18px}.o span{font-size:14px;color:var(--mute)}.o[aria-pressed=true] span{color:var(--br2)}
+.o .dots{display:flex;gap:4px;margin-top:6px}.o .dots i{width:10px;height:10px;border-radius:50%;background:var(--br);opacity:.18}.o .dots i.on{opacity:1}
+/* שקית: תצוגה חיה */
+.pv2{position:sticky;top:20px;background:var(--y);border:2px solid var(--br);border-radius:34px;padding:26px;text-align:center;box-shadow:0 10px 0 var(--br)}
+.bag{width:min(240px,62%);margin:6px auto 14px;transition:transform .6s var(--e)}.bag svg{width:100%;display:block;filter:drop-shadow(0 20px 20px rgba(42,24,16,.25))}
+.pv2.pop .bag{animation:pp .5s var(--e)}@keyframes pp{40%{transform:scale(1.07) rotate(-3deg)}}
+.pv2 h4{font:900 26px Heebo;margin:4px 0 2px}.pv2 .ds{margin:0 0 14px;color:var(--br2);font-size:16px}
+.sm{background:var(--cr);border-radius:20px;padding:14px 18px;text-align:start;display:grid;gap:6px;font-size:16px}.sm div{display:flex;justify-content:space-between}
+.sm .tt{border-top:2px dashed var(--line);padding-top:10px;font:900 26px Heebo}.sm .tt small{font:500 14px Heebo;color:var(--mute)}
+.pv2 .btn{width:100%;margin-top:16px;background:var(--br);color:var(--y);box-shadow:0 6px 0 var(--or)}.pv2 .btn:hover{box-shadow:0 9px 0 var(--or)}.pv2 .btn:active{box-shadow:0 2px 0 var(--or)}
+.pv2 small{display:block;margin-top:12px;color:var(--br2);font-size:14px}
+/* מוצא הפולים */
+.or{background:var(--br);color:var(--cr);padding:clamp(50px,7vw,100px) 0}
+.or h2{font:900 clamp(34px,4.6vw,64px)/1 Heebo;letter-spacing:-.04em;margin:0 0 30px}.or h2 em{font-style:normal;color:var(--y)}
+.or .tr{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
+.or .cd{flex:0 0 min(300px,78vw);scroll-snap-align:start;background:var(--br2);border-radius:26px;padding:24px;transition:transform .4s var(--e),background .3s}.or .cd:hover{transform:translateY(-6px) rotate(-1deg);background:#5a3524}
+.or .cd .fl{font-size:36px}.or .cd h3{font:900 26px Heebo;margin:10px 0 2px}.or .cd small{color:var(--y);font-weight:700}.or .cd p{color:#d9c9b6;margin:10px 0 0;font-size:16px}
+.fq{max-width:800px;margin:0 auto;padding:clamp(50px,7vw,90px) clamp(16px,3.4vw,40px)}.fq h2{font:900 clamp(32px,4vw,52px) Heebo;letter-spacing:-.04em;margin:0 0 20px}
+.fq details{border-bottom:2px solid var(--line);padding:16px 0}.fq summary{cursor:pointer;font:700 20px Heebo;list-style:none;display:flex;justify-content:space-between}.fq summary::-webkit-details-marker{display:none}.fq summary::after{content:"+";font-size:28px;line-height:1;transition:transform .3s}.fq details[open] summary::after{transform:rotate(45deg)}.fq p{margin:10px 0 0;color:var(--mute)}
+footer{background:var(--br);color:#d9c9b6;padding:26px 0;font-size:15px}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.back{display:block;text-align:center;padding:16px;font-size:14px;color:var(--mute)}
+dialog{border:3px solid var(--br);border-radius:30px;background:var(--cr);color:var(--br);width:min(480px,92vw);padding:30px;text-align:center}dialog::backdrop{background:rgba(42,24,16,.6)}
+dialog h2{font:900 34px Heebo;margin:8px 0}dialog p{color:var(--mute)}dialog .btn{margin-top:14px;font-size:17px;padding:13px 30px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--e),transform .7s var(--e)}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.gr{grid-template-columns:1fr}.pv2{position:relative;top:0;order:-1}.top nav{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap"><header class="top"><a class="logo" href="#">פול<b>.</b></a><nav aria-label="ראשי"><a href="#build">בונים מנוי</a><a href="#origin">מאיפה הפולים</a><a href="#faq">שאלות</a></nav><a class="cta" href="#build">להתחלה</a></header>
+<section class="hero"><h1>קפה טרי<span>עד הדלת</span></h1><p>קולים בשבוע שבו אתם מזמינים, טוחנים לפי מה שיש לכם בבית, ושולחים בדיוק כשהשקית עומדת להיגמר.</p><a class="btn" href="#build">בונים את השקית שלי</a></section></div>
+<div style="overflow:hidden;padding:10px 0"><div class="mq" aria-hidden="true"><div><span>נקלה השבוע</span>★<span>משלוח חינם</span>★<span>דלגו או בטלו מתי שרוצים</span>★<span>נקלה השבוע</span>★<span>משלוח חינם</span>★<span>דלגו או בטלו מתי שרוצים</span>★<span>נקלה השבוע</span>★<span>משלוח חינם</span>★<span>דלגו או בטלו מתי שרוצים</span>★</div></div></div>
+
+<section class="bld" id="build"><div class="wrap"><h2 class="rv">ארבע בחירות, <span style="color:var(--or)">שקית אחת</span></h2><p class="rv">לא בטוחים? הברירות המחדל הן הפופולריות ביותר, ואפשר לשנות בכל רגע.</p>
+ <div class="gr"><div id="steps">
+  <div class="st"><h3><i>1</i>איזה קלייה?</h3><div class="op" data-k="r">
+   <button class="o" data-v="l" aria-pressed="false"><b>בהירה</b><span>פירותית וחמצמצה</span><div class="dots"><i class="on"></i><i></i><i></i></div></button>
+   <button class="o" data-v="m" aria-pressed="true"><b>בינונית</b><span>מאוזנת ומתוקה</span><div class="dots"><i class="on"></i><i class="on"></i><i></i></div></button>
+   <button class="o" data-v="d" aria-pressed="false"><b>כהה</b><span>חזקה ועשירה</span><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></div></button></div></div>
+  <div class="st"><h3><i>2</i>איך מכינים בבית?</h3><div class="op" data-k="g">
+   <button class="o" data-v="e" aria-pressed="true"><b>אספרסו</b><span>טחינה דקה</span></button>
+   <button class="o" data-v="f" aria-pressed="false"><b>פילטר</b><span>טחינה בינונית</span></button>
+   <button class="o" data-v="p" aria-pressed="false"><b>פרנץ׳ פרס</b><span>טחינה גסה</span></button>
+   <button class="o" data-v="w" aria-pressed="false"><b>פולים שלמים</b><span>אני טוחן לבד</span></button></div></div>
+  <div class="st"><h3><i>3</i>איזו כמות?</h3><div class="op" data-k="s">
+   <button class="o" data-v="250" aria-pressed="false"><b>250 גרם</b><span>כ־2 שבועות לאחד</span></button>
+   <button class="o" data-v="500" aria-pressed="true"><b>500 גרם</b><span>זוג שותה קפה</span></button>
+   <button class="o" data-v="1000" aria-pressed="false"><b>קילו</b><span>משפחה או משרד</span></button></div></div>
+  <div class="st"><h3><i>4</i>כל כמה זמן?</h3><div class="op" data-k="q">
+   <button class="o" data-v="1" aria-pressed="false"><b>כל שבוע</b><span>הכי טרי</span></button>
+   <button class="o" data-v="2" aria-pressed="true"><b>כל שבועיים</b><span>הכי פופולרי</span></button>
+   <button class="o" data-v="4" aria-pressed="false"><b>כל חודש</b><span>רגוע</span></button>
+   <button class="o" data-v="0" aria-pressed="false"><b>פעם אחת</b><span>בלי מנוי</span></button></div></div>
+ </div>
+ <aside class="pv2" id="pv" aria-live="polite"><div class="bag" id="bag"></div><h4 id="bt"></h4><p class="ds" id="bd"></p>
+  <div class="sm"><div><span>קפה</span><b id="s1"></b></div><div><span>משלוח</span><b>חינם</b></div><div id="sd" style="display:none;color:var(--or)"><span>הנחת מנוי</span><b id="s2"></b></div><div class="tt"><div><span>סה״כ <small id="sq"></small></span><span id="s3"></span></div></div></div>
+  <button class="btn" id="go" type="button">הוסיפו לי את זה</button><small>אפשר לדלג או לבטל בלחיצה אחת.</small></aside></div></div></section>
+
+<section class="or" id="origin"><div class="wrap"><h2 class="rv">מאיפה <em>הפולים</em></h2>
+ <div class="tr" tabindex="0" aria-label="מקורות הפולים"><div class="cd"><div class="fl">🇪🇹</div><h3>אתיופיה</h3><small>קלייה בהירה</small><p>תווי פרחים ופירות יער. קפה שמרגיש כמו תה משובח.</p></div><div class="cd"><div class="fl">🇨🇴</div><h3>קולומביה</h3><small>קלייה בינונית</small><p>קרמל, אגוזים ושוקולד. הבחירה הכי בטוחה לכל בוקר.</p></div><div class="cd"><div class="fl">🇧🇷</div><h3>ברזיל</h3><small>קלייה כהה</small><p>גוף מלא ומרירות נעימה, מצוין לאספרסו עם חלב.</p></div><div class="cd"><div class="fl">🇰🇪</div><h3>קניה</h3><small>קלייה בהירה</small><p>חמיצות חיה של דומדמניות. לחובבי הפילטר.</p></div></div></div></section>
+
+<div class="fq" id="faq"><h2>שאלות נפוצות</h2><details><summary>מתי הקפה נקלה?</summary><p>בשבוע שבו אתם מזמינים, ולא יותר מימים ספורים לפני שהוא יוצא אליכם. כל שקית נושאת תאריך קלייה.</p></details><details><summary>אפשר לשנות או לדלג על משלוח?</summary><p>כן, עד יומיים לפני המשלוח הבא, בלי עלות ובלי לדבר עם אף אחד.</p></details><details><summary>כמה עולה המשלוח?</summary><p>משלוח עד הדלת הוא חינם בכל הזמנה.</p></details></div>
+<footer><div class="wrap"><span>© 2026 פול · חנות הדגמה, המוצרים והמחירים בדויים</span><span>עיצוב ופיתוח: עידן אסיף</span></div></footer>
+<a class="back" href="../../index.html#work">← חזרה לתיק העבודות</a>
+<dialog id="dg"><div style="font-size:54px">☕</div><h2 id="dt"></h2><p id="dp"></p><button class="btn" onclick="document.getElementById('dg').close()">מעולה</button><p style="font-size:13px;margin-bottom:0">חנות הדגמה, אין תשלום אמיתי.</p></dialog>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});$$('.rv').forEach(e=>io.observe(e));
+const R={l:['בהירה','אתיופיה','פירות יער ופרחים','#f4c430','#e2562b'],m:['בינונית','קולומביה','קרמל ושוקולד','#e9a23b','#2a1810'],d:['כהה','ברזיל','גוף מלא ומרירות עדינה','#8a4a2d','#f4c430']};
+const G={e:'אספרסו',f:'פילטר',p:'פרנץ׳ פרס',w:'פולים שלמים'},PR={250:49,500:89,1000:159},Q={1:'כל שבוע',2:'כל שבועיים',4:'כל חודש',0:'פעם אחת'};
+const S={r:'m',g:'e',s:'500',q:'2'};
+const mn=n=>'₪'+n.toLocaleString('he-IL',{maximumFractionDigits:1});
+function bag(c1,c2,g,s){return `<svg viewBox="0 0 200 260"><path d="M30 40Q100 20 170 40L184 232Q100 252 16 232Z" fill="${c1}" stroke="#2a1810" stroke-width="4" stroke-linejoin="round"/><path d="M30 40Q100 60 170 40" fill="none" stroke="#2a1810" stroke-width="4"/><rect x="34" y="14" width="132" height="22" rx="4" fill="#2a1810" transform="skewY(-2)"/><circle cx="100" cy="128" r="46" fill="${c2}" opacity=".95"/><ellipse cx="100" cy="128" rx="20" ry="30" fill="${c1}" transform="rotate(25 100 128)"/><path d="M92 102Q104 128 92 154" stroke="${c2}" stroke-width="5" fill="none" transform="rotate(25 100 128)"/><text x="100" y="204" text-anchor="middle" font-family="Heebo" font-weight="900" font-size="22" fill="${c2}">פול.</text><text x="100" y="224" text-anchor="middle" font-family="Heebo" font-weight="700" font-size="12" fill="${c2}">${s}</text></svg>`}
+function upd(pop){const r=R[S.r],base=PR[S.s],sub=S.q!=='0',disc=sub?Math.round(base*.1*10)/10:0;
+ $('#bag').innerHTML=bag(r[3],r[4],G[S.g],S.s>=1000?'1 ק״ג':S.s+' ג׳');
+ $('#bt').textContent=r[1]+' · קלייה '+r[0];$('#bd').textContent=r[2]+' · '+G[S.g];
+ $('#s1').textContent=mn(base);$('#sd').style.display=sub?'flex':'none';$('#s2').textContent='−'+mn(disc);$('#s3').textContent=mn(base-disc);
+ $('#sq').textContent='('+Q[S.q]+')';
+ if(pop){const p=$('#pv');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}}
+$$('.op').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.o');if(!b)return;S[g.dataset.k]=b.dataset.v;[...g.children].forEach(x=>x.setAttribute('aria-pressed',x===b));upd(true)}));
+$('#go').onclick=()=>{const r=R[S.r],base=PR[S.s],sub=S.q!=='0',tot=base-(sub?Math.round(base*.1*10)/10:0);$('#dt').textContent=sub?'המנוי נוצר!':'ההזמנה התקבלה!';$('#dp').textContent=r[1]+', קלייה '+r[0]+', '+G[S.g]+(S.s>=1000?', קילו':', '+S.s+' גרם')+'. '+(sub?'משלוח '+Q[S.q]+' · ':'')+mn(tot);$('#dg').showModal()};
+upd(false);
+</script>
+</body>
+</html>
