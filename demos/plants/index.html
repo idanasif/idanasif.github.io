@@ -6,160 +6,131 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>עלה · חנות צמחים לבית</title>
-<meta name="description" content="חנות הדגמה בדויה לצמחי בית: סינון לפי אור וקלות טיפול, צפייה מהירה, עגלה צדדית ומד משלוח חינם.">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
+<meta name="description" content="אתר הדגמה לחנות צמחים: בוחרים כמה אור יש בבית, והחנות מראה אילו צמחים יחיו אצלכם.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f5ef;--ink:#17261d;--g:#2f6b48;--g2:#1f4a32;--soft:#e4eddc;--clay:#c9774b;--mute:#66756b;--line:rgba(23,38,29,.13);--serif:"Frank Ruhl Libre",Georgia,serif;--e:cubic-bezier(.2,.7,.1,1)}
+:root{--cream:#f3efe4;--cream2:#e8e2d0;--forest:#16301f;--forest2:#1f4129;--sage:#a9bfa0;--sun:#f2c14e;--ink:#16301f;--mute:#6b7d6b;--line:rgba(22,48,31,.16);--disp:Bellefair,Georgia,serif;--sans:Assistant,Arial,sans-serif;--e:cubic-bezier(.2,.7,.1,1);--lv:2}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Heebo,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.pv .back{display:none}.pv,.pv body{scrollbar-width:none}.pv ::-webkit-scrollbar{display:none}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
-.wrap{max-width:1280px;margin:0 auto;padding-inline:clamp(16px,3vw,36px)}
-.ann{background:var(--g2);color:#fff;text-align:center;font-size:14px;padding:8px 10px}
-.hd{position:sticky;top:0;z-index:30;background:rgba(247,245,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.hd .wrap{display:flex;align-items:center;gap:20px;height:70px}
-.logo{font:900 32px var(--serif);text-decoration:none;color:var(--g2);display:flex;align-items:center;gap:8px}.logo svg{width:28px}
-.sr{flex:1;max-width:460px;margin-inline:auto;position:relative}.sr input{width:100%;height:44px;border:1px solid var(--line);border-radius:999px;padding:0 44px 0 18px;background:#fff;font-size:16px}.sr input:focus{outline:2px solid var(--g);outline-offset:1px}.sr svg{position:absolute;inset-inline-start:auto;right:16px;top:12px;width:20px;color:var(--mute);pointer-events:none}
-.cb{position:relative;border:1px solid var(--line);background:#fff;border-radius:999px;height:44px;padding:0 18px;font-weight:700;display:flex;align-items:center;gap:8px;transition:background .3s}.cb:hover{background:var(--soft)}
-.cb b{background:var(--clay);color:#fff;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px;padding:0 6px}
-.hero{background:var(--soft);overflow:hidden;position:relative}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding-block:clamp(36px,5vw,70px)}
-.hero h1{font:900 clamp(40px,5.6vw,80px)/1.02 var(--serif);margin:0 0 14px;letter-spacing:-.02em}.hero h1 em{font-style:normal;color:var(--g)}
-.hero p{color:var(--mute);max-width:42ch;margin:0 0 22px;font-size:19px}
-.btn{display:inline-block;background:var(--g2);color:#fff;border:0;border-radius:999px;padding:14px 30px;font-weight:700;text-decoration:none;transition:transform .3s var(--e),background .3s}.btn:hover{background:var(--g);transform:translateY(-2px)}
-.hero svg{width:100%;max-width:440px;margin-inline:auto;display:block}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 8px}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font-weight:500;transition:all .3s}.chip:hover{border-color:var(--g)}.chip[aria-pressed=true]{background:var(--g2);color:#fff;border-color:var(--g2)}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 22px}.bar .cnt{color:var(--mute)}
-.bar select{height:42px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#fff}
-.lay{display:grid;grid-template-columns:230px 1fr;gap:34px;align-items:start;padding-bottom:70px}
-.fl{position:sticky;top:90px;display:grid;gap:22px}.fl h3{font:700 15px Heebo;margin:0 0 10px}.fl label{display:flex;align-items:center;gap:10px;padding:5px 0;cursor:pointer}.fl input{accent-color:var(--g);width:18px;height:18px}
-.fl .rst{background:none;border:0;color:var(--g);text-decoration:underline;text-align:start;padding:0}
-.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.pd{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s var(--e),box-shadow .4s}.pd:hover{transform:translateY(-6px);box-shadow:0 30px 40px -28px rgba(23,38,29,.4)}
-.pd .im{aspect-ratio:1;display:grid;place-items:end center;position:relative;cursor:pointer;border:0;padding:0;width:100%}
-.pd .im svg{width:78%;transition:transform .6s var(--e)}.pd:hover .im svg{transform:scale(1.06) translateY(-4px)}
-.pd .tg{position:absolute;top:12px;inset-inline-start:12px;background:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:4px 12px}
-.pd .qv{position:absolute;bottom:12px;background:rgba(255,255,255,.95);border-radius:999px;padding:7px 16px;font-size:14px;font-weight:700;opacity:0;transform:translateY(8px);transition:all .3s}.pd:hover .qv{opacity:1;transform:none}
-.pd .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:2px;flex:1}.pd h3{margin:0;font:700 20px var(--serif)}.pd .la{color:var(--mute);font-size:14px}
-.pd .f{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:12px}.pd .pr{font:900 22px Heebo}
-.add{background:var(--soft);border:0;border-radius:999px;padding:9px 18px;font-weight:700;transition:background .3s,color .3s}.add:hover{background:var(--g2);color:#fff}
-.emp{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--mute)}
-/* צפייה מהירה */
-dialog{border:0;border-radius:28px;padding:0;background:var(--bg);color:var(--ink);width:min(860px,94vw);max-height:92vh;overflow:auto}dialog::backdrop{background:rgba(10,20,14,.55);backdrop-filter:blur(3px)}
-.qv2{display:grid;grid-template-columns:1fr 1fr}.qv2 .im{display:grid;place-items:end center;min-height:340px}.qv2 .im svg{width:80%}.qv2 .tx{padding:34px;display:grid;gap:12px;align-content:start}
-.qv2 h2{font:900 34px var(--serif);margin:0}.qv2 .sci{color:var(--mute);font-style:italic;margin:-8px 0 0}
-.ic{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ic div{background:var(--soft);border-radius:14px;padding:10px 14px;font-size:14px}.ic b{display:block;font-size:12px;color:var(--mute);font-weight:500}
-.cl{position:absolute;top:14px;inset-inline-start:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:20px;z-index:2}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 19px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover;background:var(--cream2)}
+.pv .back{display:none}.pv ::-webkit-scrollbar{display:none}
+.wrap{max-width:1260px;margin:0 auto;padding-inline:clamp(20px,4.5vw,60px)}
+.top{background:var(--forest);color:var(--cream);text-align:center;font-size:14px;padding:8px;letter-spacing:.03em}
+.bar{position:sticky;top:0;z-index:50;background:rgba(243,239,228,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font:400 44px var(--disp);text-decoration:none;letter-spacing:.02em;line-height:1}.bar nav{display:flex;gap:34px;font-size:17px;font-weight:600}.bar nav a{text-decoration:none}.bar nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.cart{background:var(--forest);color:var(--cream);border:0;border-radius:99px;padding:9px 22px;font-weight:700;font-size:16px;display:flex;gap:10px;align-items:center}.cart b{background:var(--sun);color:var(--forest);border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center;font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--forest);color:var(--cream);border:0;border-radius:99px;padding:15px 32px;font:700 18px var(--sans);text-decoration:none;transition:transform .3s var(--e),background .3s}.btn:hover{transform:translateY(-3px);background:var(--forest2)}.btn.o{background:none;border:1.5px solid var(--forest);color:var(--forest)}.btn.o:hover{background:rgba(22,48,31,.07)}
+/* גיבור */
+.hero{padding:clamp(40px,6vw,90px) 0 clamp(50px,7vw,100px)}.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,80px);align-items:center}
+.eb{font-size:15px;font-weight:700;color:var(--mute);margin-bottom:18px;display:flex;gap:12px;align-items:center}.eb::before{content:"";width:40px;height:1.5px;background:var(--mute)}
+h1{font:400 clamp(60px,9.5vw,150px)/.9 var(--disp);margin:0 0 26px;letter-spacing:-.01em}h1 em{font-style:normal;color:var(--forest2);position:relative;white-space:nowrap}h1 em::after{content:"";position:absolute;inset-inline:0;bottom:.04em;height:.12em;background:var(--sun);opacity:.8;z-index:-1}
+.hero p{max-width:38ch;color:var(--mute);font-size:21px;margin:0 0 32px}.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hp{position:relative;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(22,48,31,.5)}.hp img{animation:kb 20s ease-out forwards;transform:scale(1.1)}@keyframes kb{to{transform:scale(1)}}
+.hp .tag{position:absolute;inset-inline:18px;bottom:18px;background:rgba(243,239,228,.92);backdrop-filter:blur(8px);border-radius:18px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-size:16px}.hp .tag b{font:400 26px var(--disp)}
+/* סרגל */
+.fact{background:var(--forest);color:var(--cream);overflow:hidden;padding:16px 0}.fact div{display:flex;gap:56px;width:max-content;animation:mq 40s linear infinite}.fact span{font:400 24px var(--disp);white-space:nowrap;display:flex;gap:56px;align-items:center}.fact span::after{content:"❦";color:var(--sun);font-size:20px}@keyframes mq{to{transform:translateX(50%)}}
+/* מציאת צמח */
+.sec{padding-block:clamp(70px,10vw,140px)}
+.hd{margin-bottom:clamp(26px,4vw,50px);max-width:44ch}.hd h2{font:400 clamp(44px,6.5vw,100px)/.95 var(--disp);margin:0}.hd h2 em{font-style:normal;color:var(--forest2);background:linear-gradient(transparent 62%,rgba(242,193,78,.7) 62%)}.hd p{color:var(--mute);max-width:40ch;margin:14px 0 0}
+.find{position:relative;border-radius:36px;overflow:hidden;background:linear-gradient(160deg,hsl(calc(30 + var(--lv)*8) 55% calc(70 + var(--lv)*4%)),hsl(calc(40 + var(--lv)*5) 50% calc(86 - var(--lv)*2%)));transition:background .8s;padding:clamp(22px,4vw,56px);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,4vw,60px);align-items:center}
+.win{position:relative;aspect-ratio:4/5;background:#dfe8e6;border-radius:200px 200px 14px 14px;border:10px solid #f6f2e8;overflow:hidden;box-shadow:0 24px 50px -20px rgba(22,48,31,.45),inset 0 0 40px rgba(22,48,31,.12)}
+.win .sky{position:absolute;inset:0;background:linear-gradient(to bottom,hsl(205 60% calc(60% + var(--lv)*8%)),hsl(40 80% calc(92% - (3 - var(--lv))*10%)));transition:background .8s}
+.win .sunb{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff6d0,rgba(255,225,130,.0) 70%);top:calc(30% - var(--lv)*8%);inset-inline-start:calc(60% - var(--lv)*18%);opacity:calc((var(--lv) - .6)*.5);transition:all .8s var(--e)}
+.win .sunc{position:absolute;width:20%;aspect-ratio:1;border-radius:50%;background:#fff4c4;top:calc(26% - var(--lv)*6%);inset-inline-start:calc(70% - var(--lv)*20%);opacity:calc(var(--lv) - .4);box-shadow:0 0 50px 20px rgba(255,236,160,.6);transition:all .8s var(--e)}
+.win .cl{position:absolute;top:18%;width:60%;height:12%;border-radius:99px;background:#fff;opacity:calc((3.2 - var(--lv))*.28);filter:blur(5px);inset-inline-end:-10%;animation:cl 16s linear infinite alternate}@keyframes cl{to{transform:translateX(-30%)}}
+.win .fr{position:absolute;inset:0;background:linear-gradient(#f6f2e8,#f6f2e8) center/10px 100% no-repeat,linear-gradient(#f6f2e8,#f6f2e8) center 55%/100% 10px no-repeat}
+.win .ray{position:absolute;inset-inline:0;bottom:-30%;height:80%;background:linear-gradient(to top,rgba(255,236,170,calc(var(--lv)*.18)),transparent);transform:skewX(-14deg);transition:opacity .8s}
+.q h3{font:400 30px/1.1 var(--disp);margin:0 0 6px}.q>p{margin:0 0 20px;color:rgba(22,48,31,.75);font-size:17px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:26px}.seg button{background:rgba(243,239,228,.6);border:1.5px solid rgba(22,48,31,.2);border-radius:18px;padding:14px 10px;text-align:center;transition:background .3s,transform .4s var(--e)}.seg button:hover{transform:translateY(-3px)}.seg button[aria-pressed=true]{background:var(--forest);color:var(--cream);border-color:var(--forest)}.seg b{display:block;font-size:18px}.seg small{font-size:13px;opacity:.75;line-height:1.2;display:block}
+.pet{display:flex;gap:14px;align-items:center;background:rgba(243,239,228,.6);border:1.5px solid rgba(22,48,31,.2);border-radius:18px;padding:12px 18px;width:100%;text-align:start}.pet i{width:46px;height:26px;border-radius:99px;background:rgba(22,48,31,.25);position:relative;flex:none;transition:background .3s}.pet i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .35s var(--e)}.pet[aria-pressed=true] i{background:var(--forest)}.pet[aria-pressed=true] i::after{transform:translateX(-20px)}
+/* מוצרים */
+.pg{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.pd{grid-column:span 2;display:flex;flex-direction:column;transition:opacity .5s,transform .6s var(--e),filter .5s}.pd.f{opacity:.28;filter:grayscale(.8);transform:scale(.97)}
+.pd .im{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:var(--cream2)}.pd .im img{position:absolute;inset:0;transition:transform 1.2s var(--e),opacity .6s}.pd .im img+img{opacity:0}.pd:hover .im img+img{opacity:1}.pd:hover .im img{transform:scale(1.06)}
+.pd .m{position:absolute;top:14px;inset-inline-start:14px;background:var(--forest);color:var(--cream);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:700;z-index:2}.pd .m.g{background:var(--sun);color:var(--forest)}
+.pd .add{position:absolute;inset-inline:14px;bottom:14px;z-index:2;background:rgba(243,239,228,.94);color:var(--forest);border:0;border-radius:99px;padding:12px;font-weight:700;transform:translateY(130%);transition:transform .5s var(--e)}.pd:hover .add,.pd:focus-within .add{transform:none}
+.pd h3{font:400 30px/1.1 var(--disp);margin:14px 0 4px}.pd .l{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.pd .pr{font-weight:800;font-size:20px}.pd p{margin:4px 0 8px;color:var(--mute);font-size:16px}
+.pd .ic{display:flex;gap:8px;font-size:13px;font-weight:600}.pd .ic span{border:1px solid var(--line);border-radius:99px;padding:3px 12px}
+.pd:nth-child(1),.pd:nth-child(2){grid-column:span 3}.pd:nth-child(1) .im,.pd:nth-child(2) .im{aspect-ratio:5/4}
+/* חממה */
+.gh{background:var(--forest);color:var(--cream)}.gh .hd h2 em{color:var(--cream);background:linear-gradient(transparent 62%,rgba(242,193,78,.55) 62%)}.gh .hd p{color:#b8cbb4}
+.ghg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);align-items:center}.ghg .ph{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ghg .ph div{border-radius:22px;overflow:hidden;aspect-ratio:3/4}.ghg .ph div:nth-child(2){margin-top:40px}
+.care{display:grid;gap:0}.care div{border-top:1px solid rgba(243,239,228,.2);padding:22px 0;display:grid;grid-template-columns:60px 1fr;gap:16px}.care div:last-child{border-bottom:1px solid rgba(243,239,228,.2)}.care i{font:400 40px var(--disp);font-style:normal;color:var(--sun)}.care h3{font:400 28px var(--disp);margin:0 0 4px}.care p{margin:0;color:#b8cbb4;font-size:17px}
+/* אחריות */
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1.5px solid var(--forest)}.gr div{padding:30px 24px;border-inline-end:1px solid var(--line)}.gr div:last-child{border:0}.gr b{font:400 60px/1 var(--disp);color:var(--forest2);display:block}.gr h3{font:700 20px var(--sans);margin:8px 0 4px}.gr p{margin:0;color:var(--mute);font-size:16px}
+footer{background:var(--forest);color:#b8cbb4;padding:26px 0;font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.back{display:block;text-align:center;padding:16px;font-size:14px;color:#b8cbb4;background:#0f2216}
 /* עגלה */
-.dr{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(420px,100vw);background:var(--bg);z-index:60;transform:translateX(102%);transition:transform .5s var(--e);display:flex;flex-direction:column;box-shadow:30px 0 60px -30px rgba(0,0,0,.4)}
-.dr.on{transform:none}.ov{position:fixed;inset:0;background:rgba(10,20,14,.5);opacity:0;pointer-events:none;transition:opacity .4s;z-index:55}.ov.on{opacity:1;pointer-events:auto}
-.dr header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}.dr h2{font:900 26px var(--serif);margin:0}
-.ship{padding:16px 24px;background:var(--soft);font-size:15px}.ship .pb{height:8px;border-radius:9px;background:#fff;margin-top:8px;overflow:hidden}.ship .pb i{display:block;height:100%;background:var(--g);border-radius:9px;transition:width .5s var(--e)}
-.ls{flex:1;overflow:auto;padding:8px 24px}.li{display:grid;grid-template-columns:70px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.li .t{width:70px;height:70px;border-radius:14px;display:grid;place-items:end center;overflow:hidden}.li .t svg{width:80%}.li b{display:block}.li small{color:var(--mute)}
-.qt{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:4px}.qt button{width:30px;height:30px;border:0;background:none;font-size:18px}.qt span{min-width:22px;text-align:center}
-.rm{background:none;border:0;color:var(--mute);font-size:13px;text-decoration:underline}
-.dr footer{padding:20px 24px;border-top:1px solid var(--line);display:grid;gap:12px}.dr .tt{display:flex;justify-content:space-between;font:900 22px Heebo}
-.dr .btn{text-align:center;width:100%}.cpn{display:flex;gap:8px}.cpn input{flex:1;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#fff}.cpn button{border:1px solid var(--g2);background:none;border-radius:12px;padding:0 16px;font-weight:700}
-.em{text-align:center;color:var(--mute);padding:50px 0}
-.ft{background:var(--g2);color:#cfe0d4;padding:28px 0;font-size:15px}.ft .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-.back{display:block;text-align:center;padding:16px;font-size:14px;color:var(--mute)}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);background:var(--ink);color:#fff;border-radius:999px;padding:12px 22px;opacity:0;transition:all .4s var(--e);z-index:80;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
-.fbtn{display:none}
-@media(max-width:1000px){.gr{grid-template-columns:1fr 1fr}.lay{grid-template-columns:1fr}.fl{position:static;grid-template-columns:repeat(3,1fr)}.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:300px}.qv2{grid-template-columns:1fr}.qv2 .im{min-height:240px}.sr{display:none}.hd .wrap{justify-content:space-between}}
-@media(max-width:560px){.gr{gap:12px}.fl{grid-template-columns:1fr 1fr}.pd .b{padding:12px}.pd h3{font-size:17px}.pd .f{flex-wrap:wrap;gap:6px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.dr{position:fixed;inset:0;z-index:100;pointer-events:none}.dr .bg{position:absolute;inset:0;background:rgba(16,32,20,.5);opacity:0;transition:opacity .4s}.dr .pn{position:absolute;top:0;bottom:0;left:0;width:min(440px,100%);background:var(--cream);padding:26px;display:flex;flex-direction:column;transform:translateX(-102%);transition:transform .55s var(--e)}.dr.o{pointer-events:auto}.dr.o .bg{opacity:1}.dr.o .pn{transform:none}
+.dr h3{font:400 38px var(--disp);margin:0 0 4px;display:flex;justify-content:space-between;align-items:center}.dr h3 button{background:none;border:0;font-size:26px}
+.sh{height:8px;background:var(--cream2);border-radius:99px;overflow:hidden;margin:8px 0 4px}.sh i{display:block;height:100%;background:var(--sun);width:0;transition:width .6s var(--e)}.shn{font-size:14px;color:var(--mute);margin-bottom:12px}
+.ci{flex:1;overflow:auto;display:grid;gap:12px;align-content:start}.ci div{display:grid;grid-template-columns:70px 1fr auto;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}.ci img{border-radius:12px;aspect-ratio:1}.ci b{display:block}.ci small{color:var(--mute)}.ci button{background:none;border:0;font-size:22px;color:var(--mute)}.ci .em{display:block;text-align:center;color:var(--mute);padding:40px 0;border:0}
+.tt{display:flex;justify-content:space-between;font:400 34px var(--disp);padding:16px 0}.dr .btn{width:100%;justify-content:center}
+.toast{position:fixed;inset-inline:0;bottom:24px;margin-inline:auto;width:max-content;max-width:90vw;background:var(--forest);color:var(--cream);padding:12px 26px;border-radius:99px;z-index:120;transform:translateY(200%);transition:transform .5s var(--e)}.toast.on{transform:none}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--e),transform .9s var(--e)}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.bar nav{display:none}.hero .wrap,.find,.ghg{grid-template-columns:1fr}.hp{max-width:420px}.win{max-width:260px;margin:auto;aspect-ratio:4/4.4}.pg{grid-template-columns:1fr 1fr}.pd,.pd:nth-child(1),.pd:nth-child(2){grid-column:span 1}.pd:nth-child(1) .im,.pd:nth-child(2) .im{aspect-ratio:4/5}.gr{grid-template-columns:1fr}.gr div{border-inline-end:0;border-bottom:1px solid var(--line)}.pd .add{transform:none}}
+@media(max-width:520px){.pg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="ann">משלוח חינם בהזמנה מעל ₪250 · כל צמח מגיע עם הוראות טיפול</div>
-<header class="hd"><div class="wrap"><a class="logo" href="#"><svg viewBox="0 0 40 40"><path d="M20 36V18M20 22c-8 0-12-6-12-14 8 0 12 5 12 14zM20 26c7 0 11-5 11-12-7 0-11 4-11 12z" fill="#2f6b48"/></svg>עלה</a>
- <div class="sr"><input id="q" type="search" placeholder="חיפוש צמח, למשל מונסטרה" aria-label="חיפוש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div>
- <button class="cb" id="cb" aria-label="פתיחת עגלה">עגלה <b id="cn">0</b></button></div></header>
-<section class="hero"><div class="wrap"><div><h1>צמחים שיחיו אצלכם <em>גם אחרי החודש הראשון</em></h1><p>בחרו לפי כמות האור בבית וכמה זמן יש לכם לטפל. מוצאים את הצמח המתאים בשתי לחיצות.</p><a class="btn" href="#shop">לצמחים</a></div>
- <svg viewBox="0 0 400 360" aria-hidden="true"><ellipse cx="200" cy="330" rx="150" ry="14" fill="#c9d9bd"/><path d="M130 220h140l-14 100H144z" fill="#c9774b"/><rect x="122" y="208" width="156" height="20" rx="8" fill="#b6643b"/><path d="M200 210C196 150 150 110 120 60c52 0 82 50 80 150z" fill="#2f6b48"/><path d="M200 210c6-60 40-90 84-120-6 52-40 84-84 120z" fill="#3f8460"/><path d="M200 210c-2-70 6-120 24-170 22 50 14 120-24 170z" fill="#1f4a32"/></svg></div></section>
-<main class="wrap" id="shop"><div class="chips" id="cat" role="group" aria-label="קטגוריות"></div>
- <div class="bar"><span class="cnt" id="cnt"></span><label>מיון <select id="so"><option value="p">מומלצים</option><option value="a">מחיר: מהנמוך לגבוה</option><option value="d">מחיר: מהגבוה לנמוך</option></select></label></div>
- <div class="lay"><aside class="fl" aria-label="סינון"><div><h3>כמות אור</h3><div id="f-l"></div></div><div><h3>קלות טיפול</h3><div id="f-e"></div></div><div><h3>התאמה</h3><label><input type="checkbox" id="f-pet"> בטוח לחיות מחמד</label><button class="rst" id="rst" type="button">ניקוי סינון</button></div></aside><div class="gr" id="gr"></div></div></main>
-<footer class="ft"><div class="wrap"><span>© 2026 עלה · חנות הדגמה, המוצרים והמחירים בדויים</span><span>עיצוב ופיתוח: עידן אסיף</span></div></footer>
+<div class="top">משלוח חינם בהזמנה מעל ₪250 · כל צמח מגיע עם כרטיס טיפול</div>
+<header class="bar"><div class="wrap"><a class="logo" href="#top">עלה</a><nav aria-label="ראשי"><a href="#find">מוצאים צמח</a><a href="#shop">החנות</a><a href="#care">הטיפול</a></nav><button class="cart" id="cb" aria-label="פתיחת עגלה">העגלה <b id="cn">0</b></button></div></header>
+<main id="top">
+<section class="hero"><div class="wrap"><div><div class="eb">צמחי בית מתל אביב</div><h1>צמחים שיחיו <em>אצלכם</em></h1><p>לא כל צמח מתאים לכל בית. תגידו לנו כמה אור יש לכם, ונראה לכם רק את מה שישרוד וישגשג.</p><div class="row"><a class="btn" href="#find">מוצאים את הצמח שלי ←</a><a class="btn o" href="#shop">לכל הצמחים</a></div></div>
+ <div class="hp"><img id="h0" alt="מונסטרה בעציץ לבן"><div class="tag"><span>צמח השבוע</span><b>מונסטרה</b></div></div></div></section>
+<div class="fact" aria-hidden="true"><div><span>אחריות על כל צמח</span><span>כרטיס טיפול אישי</span><span>גדלו בחממה בעמק</span><span>משלוח ארוז בקירור</span><span>אחריות על כל צמח</span><span>כרטיס טיפול אישי</span><span>גדלו בחממה בעמק</span><span>משלוח ארוז בקירור</span></div></div>
+
+<section class="sec" id="find"><div class="wrap"><div class="hd rv"><h2>איזה <em>אור</em> יש בבית?</h2><p>החלון משתנה יחד איתכם. המלצות הצמחים מתחתיו מתעדכנות מיד.</p></div>
+ <div class="find rv" id="fd"><div class="win" aria-hidden="true"><div class="sky"></div><div class="cl"></div><div class="sunb"></div><div class="sunc"></div><div class="ray"></div><div class="fr"></div></div>
+ <div class="q"><h3>לאן פונה החלון הראשי?</h3><p>זה קובע כמה שמש נכנסת לחדר במשך היום.</p><div class="seg" id="sg"><button data-l="1"><b>צפון</b><small>אור חלש, בלי שמש ישירה</small></button><button data-l="2" aria-pressed="true"><b>מזרח או מערב</b><small>שמש כמה שעות ביום</small></button><button data-l="3"><b>דרום</b><small>שמש חזקה כמעט כל היום</small></button></div>
+ <button class="pet" id="pt" aria-pressed="false"><i></i><span><b>יש לי חיות מחמד בבית</b><br><small style="color:rgba(22,48,31,.7)">נראה רק צמחים בטוחים לחתולים וכלבים</small></span></button></div></div></div></section>
+
+<section class="sec" id="shop" style="padding-top:0"><div class="wrap"><div class="hd rv"><h2 id="st">הצמחים <em>שלנו</em></h2><p id="sd">מסודרים לפי התאמה לבית שלכם.</p></div><div class="pg" id="pg"></div></div></section>
+
+<section class="sec gh" id="care"><div class="wrap"><div class="ghg"><div><div class="hd rv"><h2>מהחממה <em>אל הבית</em></h2><p>גדלים בחממה משפחתית ומגיעים עם כל מה שצריך כדי להצליח.</p></div><div class="care rv"><div><i>1</i><span><h3>גדלים לאט</h3><p>בלי דשנים מהירים, כך שהצמח חזק כשהוא מגיע.</p></span></div><div><i>2</i><span><h3>ארוזים בזהירות</h3><p>קופסה מחוזקת שמגנה על העלים בדרך.</p></span></div><div><i>3</i><span><h3>מלווים אחרי</h3><p>כרטיס טיפול וקו וואטסאפ לשאלות במשך שלושה חודשים.</p></span></div></div></div>
+ <div class="ph rv"><div><img id="g1" alt="חממה"></div><div><img id="g2" alt="צמחי חממה"></div></div></div></div></section>
+
+<section class="sec"><div class="wrap"><div class="gr rv"><div><b>30</b><h3>ימי אחריות</h3><p>אם הצמח לא החזיק מעמד, מחליפים אותו.</p></div><div><b>3</b><h3>חודשי ליווי</h3><p>שאלות טיפול בהודעה, עונים תוך יום.</p></div><div><b>250₪</b><h3>למשלוח חינם</h3><p>מעל הסכום הזה אין דמי משלוח.</p></div></div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 עלה · חנות הדגמה, המוצרים והמחירים בדויים</span><span>עיצוב ופיתוח: עידן אסיף</span></div></footer>
 <a class="back" href="../../index.html#work">← חזרה לתיק העבודות</a>
-<dialog id="qv" aria-label="פרטי צמח"></dialog><div class="ov" id="ov"></div>
-<aside class="dr" id="dr" aria-label="עגלת קניות"><header><h2>העגלה שלי</h2><button class="rm" id="x" style="font-size:22px;text-decoration:none">✕</button></header><div class="ship" id="ship"></div><div class="ls" id="ls"></div><footer id="cf"></footer></aside><div class="toast" id="ts" role="status"></div>
+<div class="dr" id="dr"><div class="bg" id="dbg"></div><aside class="pn" aria-label="עגלה"><h3>העגלה שלי <button id="dx" aria-label="סגירה">✕</button></h3><div class="sh"><i id="shi"></i></div><div class="shn" id="shn"></div><div class="ci" id="ci"></div><div class="tt"><span>סה״כ</span><span id="tt">₪0</span></div><button class="btn" id="ck">לתשלום ←</button></aside></div>
+<div class="toast" id="ts"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const LIGHT={lo:'אור חלש',mid:'אור בינוני',hi:'אור חזק'},EASY={e:'קל מאוד',m:'בינוני',h:'דורש תשומת לב'};
-const BG=['#e4eddc','#f2e3d2','#dde7ea','#efe6c9','#e9dcd7','#dcebdd'];
+const U=(id,w=1000)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
 const P=[
- ['מונסטרה דליסיוסה','Monstera deliciosa',129,'mid','e',0,'leaf','פופולרי','העלים הענקיים עם החורים הם הסימן המזהה שלה. אוהבת אור עקיף ומים פעם בשבוע.'],
- ['פוטוס זהוב','Epipremnum aureum',59,'lo','e',0,'vine','',' הצמח הסלחני ביותר: שורד כמעט הכול, ומטפס יפה ממדף.'],
- ['סנסיווריה','Sansevieria',79,'lo','e',0,'spike','מומלץ למתחילים','כמעט בלתי אפשרי להרוג. משקים אחת לשבועיים והיא מסתדרת.'],
- ['פיקוס אלסטיקה','Ficus elastica',149,'hi','m',0,'tree','','עלים כהים ומבריקים. אוהב אור חזק ולא אוהב שמזיזים אותו.'],
- ['פלמה','Chamaedorea elegans',89,'mid','m',1,'palm','בטוח לחיות','צמח עלווה עדין שבטוח לחתולים וכלבים.'],
- ['ספתיפיליום','Spathiphyllum',69,'lo','e',0,'lily','','פורח גם באור חלש, ומראה בעצמו מתי צמא: העלים נשמטים.'],
- ['אלוורה','Aloe vera',45,'hi','e',1,'aloe','חדש','מצמחי המדבר. שמש ישירה ומעט מאוד מים.'],
- ['קלתיאה','Calathea',99,'mid','h',1,'cal','בטוח לחיות','עלים מצוירים שנפתחים ונסגרים עם היום והלילה. אוהבת לחות.'],
- ['צמח זד״ז','Zamioculcas',95,'lo','e',0,'zz','','שורשים שמאגרים מים, ולכן אפשר לשכוח ממנו שבועות.'],
- ['בוסטון (שרך)','Nephrolepis',55,'mid','m',1,'fern','בטוח לחיות','שרך עבות לתלייה. אוהב לחות ואדמה לחה תמיד.'],
- ['עץ הכינור','Ficus lyrata',189,'hi','h',0,'tree','','הכוכב של מגזיני העיצוב. יפה מאוד, אבל רגיש לשינויים.'],
- ['סוקולנטים (סט 3)','Succulent set',65,'hi','e',1,'succ','סט','שלושה סוקולנטים בעציצים קטנים, מושלמים לאדן חלון שטוף שמש.']
-];
-const CATS=[['all','הכול'],['easy','לא מצליחים להרוג'],['pet','בטוחים לחיות'],['low','לאור חלש'],['big','צמחים גדולים']];
-function art(k,c){const p='#c9774b',pd='#b6643b',g1='#2f6b48',g2='#3f8460',g3='#1f4a32';
- const pot=`<path d="M70 170h60l-7 40H77z" fill="${p}"/><rect x="66" y="164" width="68" height="10" rx="4" fill="${pd}"/>`;
- const S={leaf:`<path d="M100 166C96 120 60 100 36 62c40 0 66 38 64 104z" fill="${g1}"/><path d="M100 166c4-50 30-70 64-94-4 40-30 66-64 94z" fill="${g2}"/><path d="M100 166c-2-56 4-96 18-134 16 38 10 96-18 134z" fill="${g3}"/>`,
- vine:`<path d="M100 166C70 150 54 120 62 90M100 166c30-14 46-44 38-74M100 166V80" stroke="${g3}" stroke-width="3" fill="none"/>${[[62,90],[138,92],[100,80],[70,128],[132,130]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="14" ry="10" fill="${g2}" transform="rotate(${x-100} ${x} ${y})"/>`).join('')}`,
- spike:[0,1,2,3,4].map(i=>`<path d="M${80+i*10} 166l${(i-2)*6} -${100-Math.abs(i-2)*14}l8 ${100-Math.abs(i-2)*14}z" fill="${i%2?g1:g3}"/>`).join(''),
- tree:`<rect x="97" y="80" width="6" height="88" fill="#6b4a33"/>${[[100,50,30],[74,84,24],[128,84,24],[100,100,26]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.75}" fill="${g1}"/>`).join('')}`,
- palm:[-50,-25,0,25,50].map(a=>`<path d="M100 168Q${100+a} 110 ${100+a*1.6} 70" stroke="${g3}" stroke-width="3" fill="none"/><ellipse cx="${100+a*1.6}" cy="70" rx="9" ry="22" fill="${g2}" transform="rotate(${a*.7} ${100+a*1.6} 70)"/>`).join(''),
- lily:`<path d="M100 168C80 140 70 110 76 80c20 20 28 50 24 88zM100 168c10-30 30-50 54-62-6 30-24 50-54 62z" fill="${g1}"/><path d="M100 120c-6-30 6-52 10-64 10 18 6 46-10 64z" fill="#f4f1e6"/>`,
- aloe:[-40,-20,0,20,40].map(a=>`<path d="M100 170L${100+a*1.5} 92l12 6z" fill="${Math.abs(a)>30?g2:g1}" transform="rotate(${a} 100 170)"/>`).join(''),
- cal:[[70,110],[100,90],[130,112],[85,136],[118,138]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="18" ry="26" fill="${i%2?g1:g2}" transform="rotate(${(x-100)*.6} ${x} ${y})"/><path d="M${x} ${y-18}v36" stroke="#cfe3c8" stroke-width="2"/>`).join(''),
- zz:[-36,-18,0,18,36].map(a=>`<path d="M100 168V96" stroke="${g3}" stroke-width="3" transform="rotate(${a} 100 168)"/>${[0,1,2,3].map(j=>`<ellipse cx="${100+(j%2?5:-5)}" cy="${96+j*14}" rx="7" ry="5" fill="${g1}" transform="rotate(${a} 100 168)"/>`).join('')}`).join(''),
- fern:[-60,-40,-20,0,20,40,60].map(a=>`<path d="M100 168Q${100+a*1.2} 110 ${100+a*2} 92" stroke="${g2}" stroke-width="7" stroke-linecap="round" fill="none"/>`).join(''),
- succ:[[70,150,18],[100,138,24],[132,152,16]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${g2}"/><circle cx="${x}" cy="${y}" r="${r*.55}" fill="${g1}"/>`).join('')};
- return `<svg viewBox="0 0 200 220" aria-hidden="true">${S[k]}${pot}</svg>`}
-const st={cat:'all',l:new Set(),e:new Set(),pet:false,q:'',so:'p'};
-const cart=JSON.parse(sessionStorage.getItem('leaf_cart')||'{}');
-const sav=()=>{try{sessionStorage.setItem('leaf_cart',JSON.stringify(cart))}catch(e){}};
-const mn=n=>'₪'+n.toLocaleString('he-IL');
-$('#cat').innerHTML=CATS.map(([k,t])=>`<button class="chip" data-k="${k}" aria-pressed="${k==='all'}">${t}</button>`).join('');
-$('#f-l').innerHTML=Object.entries(LIGHT).map(([k,t])=>`<label><input type="checkbox" data-g="l" value="${k}">${t}</label>`).join('');
-$('#f-e').innerHTML=Object.entries(EASY).map(([k,t])=>`<label><input type="checkbox" data-g="e" value="${k}">${t}</label>`).join('');
-function list(){let a=P.map((p,i)=>({p,i})).filter(({p})=>{
-  if(st.q&&!(p[0]+p[1]).toLowerCase().includes(st.q))return false;
-  if(st.l.size&&!st.l.has(p[3]))return false;if(st.e.size&&!st.e.has(p[4]))return false;if(st.pet&&!p[5])return false;
-  if(st.cat==='easy'&&p[4]!=='e')return false;if(st.cat==='pet'&&!p[5])return false;if(st.cat==='low'&&p[3]!=='lo')return false;if(st.cat==='big'&&p[2]<120)return false;return true});
- if(st.so==='a')a.sort((x,y)=>x.p[2]-y.p[2]);if(st.so==='d')a.sort((x,y)=>y.p[2]-x.p[2]);return a}
-function render(){const a=list();$('#cnt').textContent=a.length+' צמחים';
- $('#gr').innerHTML=a.length?a.map(({p,i})=>`<article class="pd"><button class="im" data-q="${i}" style="background:${BG[i%6]}" aria-label="צפייה מהירה: ${p[0]}">${p[7]?`<span class="tg">${p[7]}</span>`:''}${art(p[6])}<span class="qv">צפייה מהירה</span></button><div class="b"><h3>${p[0]}</h3><span class="la">${LIGHT[p[3]]} · טיפול ${EASY[p[4]]}</span><div class="f"><span class="pr">${mn(p[2])}</span><button class="add" data-a="${i}">הוספה</button></div></div></article>`).join(''):'<div class="emp">לא נמצאו צמחים. נסו לנקות את הסינון.</div>'}
-function drawer(){const ids=Object.keys(cart);const n=ids.reduce((s,k)=>s+cart[k],0);$('#cn').textContent=n;
- let sub=ids.reduce((s,k)=>s+P[k][2]*cart[k],0);const ship=sub>=250||!sub?0:29,left=Math.max(0,250-sub);
- $('#ship').innerHTML=sub>=250?'🎉 קיבלתם משלוח חינם':`עוד <b>${mn(left)}</b> למשלוח חינם<div class="pb"><i style="width:${Math.min(100,sub/2.5)}%"></i></div>`;
- $('#ls').innerHTML=ids.length?ids.map(k=>`<div class="li"><div class="t" style="background:${BG[k%6]}">${art(P[k][6])}</div><div><b>${P[k][0]}</b><small>${mn(P[k][2])}</small><div class="qt"><button data-m="${k}" aria-label="פחות">−</button><span>${cart[k]}</span><button data-p="${k}" aria-label="עוד">+</button></div></div><button class="rm" data-r="${k}">הסרה</button></div>`).join(''):'<div class="em">העגלה ריקה.<br>בואו נמצא לה צמח.</div>';
- const disc=cpn&&sub?Math.round(sub*.1):0;
- $('#cf').innerHTML=ids.length?`<div class="cpn"><input id="cin" placeholder="קוד קופון" aria-label="קוד קופון" value="${cpn?'LEAF10':''}"><button id="cap">הפעלה</button></div><div class="tt"><span>סה״כ</span><span>${mn(sub-disc+ship)}</span></div><small style="color:var(--mute)">${ship?'כולל משלוח ₪29':'משלוח חינם'}${disc?' · הנחה '+mn(disc):''}</small><button class="btn" id="co">לתשלום</button>`:''}
-let cpn=false;
-function add(i){cart[i]=(cart[i]||0)+1;sav();drawer();toast(P[i][0]+' נוסף לעגלה')}
-function toast(t){const e=$('#ts');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
-const op=o=>{$('#dr').classList.toggle('on',o);$('#ov').classList.toggle('on',o)};
-document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
- if(t.dataset.a!==undefined)add(+t.dataset.a);
- else if(t.dataset.q!==undefined){const i=+t.dataset.q,p=P[i];$('#qv').innerHTML=`<div style="position:relative"><button class="cl" aria-label="סגירה" onclick="this.closest('dialog').close()">✕</button><div class="qv2"><div class="im" style="background:${BG[i%6]}">${art(p[6])}</div><div class="tx"><h2>${p[0]}</h2><p class="sci">${p[1]}</p><p style="margin:0">${p[8]}</p><div class="ic"><div><b>אור</b>${LIGHT[p[3]]}</div><div><b>טיפול</b>${EASY[p[4]]}</div><div><b>חיות מחמד</b>${p[5]?'בטוח':'לא מומלץ'}</div><div><b>משלוח</b>עד 3 ימי עסקים</div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span style="font:900 30px Heebo">${mn(p[2])}</span><button class="btn" data-a="${i}" onclick="document.getElementById('qv').close()">הוספה לעגלה</button></div></div></div></div>`;$('#qv').showModal()}
- else if(t.dataset.p)cart[t.dataset.p]++,sav(),drawer();
- else if(t.dataset.m){if(--cart[t.dataset.m]<=0)delete cart[t.dataset.m];sav();drawer()}
- else if(t.dataset.r){delete cart[t.dataset.r];sav();drawer()}
- else if(t.id==='cap'){cpn=$('#cin').value.trim().toUpperCase()==='LEAF10';drawer();toast(cpn?'הקופון הופעל':'קוד לא תקין')}
- else if(t.id==='co'){toast('זו חנות הדגמה, אין תשלום אמיתי')}
- else if(t.dataset.k){st.cat=t.dataset.k;$$('.chip').forEach(c=>c.setAttribute('aria-pressed',c===t));render()}});
-$('#qv').addEventListener('click',e=>{if(e.target===$('#qv'))$('#qv').close()});
-$('#cb').onclick=()=>op(true);$('#x').onclick=$('#ov').onclick=()=>op(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')op(false)});
-$$('.fl input[data-g]').forEach(c=>c.addEventListener('change',()=>{const s=st[c.dataset.g];c.checked?s.add(c.value):s.delete(c.value);render()}));
-$('#f-pet').onchange=e=>{st.pet=e.target.checked;render()};$('#so').onchange=e=>{st.so=e.target.value;render()};
-$('#q').oninput=e=>{st.q=e.target.value.trim().toLowerCase();render()};
-$('#rst').onclick=()=>{st.l.clear();st.e.clear();st.pet=false;st.cat='all';$$('.fl input').forEach(c=>c.checked=false);$$('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k==='all'));render()};
-render();drawer();
+{n:'מונסטרה גדולה',s:'Monstera deliciosa',pr:189,l:2,pet:0,i:'1614594975525-e45190c55d0b',i2:'1545241047-6083a3684587',b:'צמח השבוע',d:'העלים הענקיים עם החורים הם הסימן שלה. אוהבת אור עקיף ומים פעם בשבוע.',care:'השקיה שבועית'},
+{n:'מונסטרה בינונית',s:'Monstera deliciosa',pr:119,l:2,pet:0,i:'1583753075968-1236ccb83c66'.replace('1583753075968-1236ccb83c66','1700213040197-d13ed110bfb9'),i2:'1663534010983-9e7044bf283f',b:'',d:'בגודל שמתאים למדף או לפינת הסלון. גדלה מהר כשיש לה אור.',care:'השקיה שבועית'},
+{n:'פיקוס אלסטיקה',s:'Ficus elastica',pr:149,l:3,pet:0,i:'1521334884684-d80222895322',i2:'1521334884684-d80222895322',b:'',d:'עלים כהים ומבריקים. אוהב אור חזק ולא אוהב שמזיזים אותו.',care:'כל עשרה ימים'},
+{n:'סט קקטוסים',s:'Cactus set',pr:79,l:3,pet:1,i:'1773090861661-edf3069861eb',i2:'1773090861661-edf3069861eb',b:'בטוח לחיות',d:'ארבעה קקטוסים קטנים בעציצים. מתאימים לאדן חלון שטוף שמש.',care:'פעם בשבועיים'},
+{n:'ערכת חממה',s:'Tropical set',pr:229,l:1,pet:1,i:'1641816482139-c04a5fe29b90',i2:'1641816482139-c04a5fe29b90',b:'בטוח לחיות',d:'שלושה צמחי עלווה ירוקי עד שמסתדרים גם באור חלש. כולל עציצים.',care:'פעמיים בשבוע'}];
+const LN={1:'אור חלש',2:'אור בינוני',3:'אור חזק'};let L=2,PET=false,cart=JSON.parse(JSON.stringify({}));cart={};
+$('#h0').src=U('1614594975525-e45190c55d0b',1400);$('#g1').src=U('1793698958593-ca4979c0c79b',900);$('#g2').src=U('1773090861661-edf3069861eb',900);$$('img').forEach(i=>i.onerror=()=>i.style.opacity=0);
+const mt=p=>{const d=Math.abs(p.l-L);return d==0?100:d==1?62:20};
+function render(){document.documentElement.style.setProperty('--lv',L==1?.5:L==2?1.7:2.9);
+ const list=P.map((p,i)=>({p,i,m:mt(p),ex:PET&&!p.pet})).sort((a,b)=>(a.ex-b.ex)||(b.m-a.m));
+ $('#pg').innerHTML=list.map(({p,i,m,ex})=>`<article class="pd ${ex||m<50?'f':''}"><div class="im">${p.b?`<span class="m ${p.pet?'g':''}">${p.b}</span>`:''}<img alt="${p.n}" src="${U(p.i,900)}" loading="lazy"><img alt="" src="${U(p.i2,900)}" loading="lazy"><button class="add" data-i="${i}">הוספה לעגלה</button></div><h3>${p.n}</h3><div class="l"><span style="color:var(--mute);font-size:15px;font-style:italic">${p.s}</span><span class="pr">₪${p.pr}</span></div><p>${p.d}</p><div class="ic"><span>${LN[p.l]}</span><span>${p.care}</span><span>${ex?'לא בטוח לחיות':m==100?'התאמה מלאה':m>50?'התאמה חלקית':'לא מומלץ באור הזה'}</span></div></article>`).join('');
+ $$('#pg img').forEach(i=>i.onerror=()=>i.style.opacity=0);
+ $$('#sg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l==L));$('#pt').setAttribute('aria-pressed',PET);
+ const full=list.filter(x=>x.m==100&&!x.ex).length;$('#sd').textContent=`${full} מתוך ${P.length} צמחים מתאימים במלואם ל${LN[L]}${PET?' ולבית עם חיות':''}. השאר מעומעמים.`}
+$('#sg').onclick=e=>{const b=e.target.closest('button');if(b){L=+b.dataset.l;render()}};$('#pt').onclick=()=>{PET=!PET;render()};
+/* עגלה */
+const fm=n=>'₪'+n.toLocaleString('en-US');
+function rc(){const ids=Object.keys(cart);const q=ids.reduce((s,k)=>s+cart[k],0),t=ids.reduce((s,k)=>s+cart[k]*P[k].pr,0);$('#cn').textContent=q;$('#tt').textContent=fm(t);
+ $('#ci').innerHTML=ids.length?ids.map(k=>`<div><img alt="" src="${U(P[k].i,200)}"><span><b>${P[k].n}</b><small>${cart[k]} × ${fm(P[k].pr)}</small></span><button data-r="${k}" aria-label="הסרה">✕</button></div>`).join(''):'<div class="em">העגלה ריקה. הוסיפו צמח מהחנות.</div>';
+ const left=Math.max(0,250-t);$('#shi').style.width=Math.min(100,t/250*100)+'%';$('#shn').textContent=left?`עוד ${fm(left)} למשלוח חינם`:'המשלוח שלכם חינם';$('#ck').disabled=!ids.length}
+$('#pg').onclick=e=>{const b=e.target.closest('.add');if(!b)return;const k=b.dataset.i;cart[k]=(cart[k]||0)+1;rc();toast(P[k].n+' נוסף לעגלה')};
+$('#ci').onclick=e=>{const b=e.target.closest('[data-r]');if(b){delete cart[b.dataset.r];rc()}};
+const dr=$('#dr');$('#cb').onclick=()=>dr.classList.add('o');$('#dbg').onclick=$('#dx').onclick=()=>dr.classList.remove('o');addEventListener('keydown',e=>e.key=='Escape'&&dr.classList.remove('o'));
+$('#ck').onclick=()=>{cart={};rc();dr.classList.remove('o');toast('זו הדגמה, ולא בוצעה הזמנה אמיתית')};
+let tm;function toast(m){const t=$('#ts');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),2200)}
+render();rc();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
 </script>
 </body>
 </html>
