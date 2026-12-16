@@ -7,7 +7,6 @@
 <meta name="robots" content="noindex,nofollow">
 <title>לוי ושות׳ · משרד עורכי דין</title>
 <meta name="description" content="אתר הדגמה למשרד עורכי דין בדוי: עיצוב עריכתי, תחומי עיסוק, שאלון התאמה ויצירת קשר.">
-<link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0d0e10;--ink2:#17181b;--bone:#efe9dd;--bone2:#e4dccb;--wine:#7a2230;--wine2:#9a3042;--gold:#c2a36b;--mute:#8c877c;--line:rgba(239,233,221,.14);--lineD:rgba(13,14,16,.14);--serif:"Frank Ruhl Libre",Georgia,serif;--sans:Assistant,Arial,sans-serif;--e:cubic-bezier(.2,.7,.1,1)}
@@ -96,12 +95,36 @@ footer{background:var(--ink);padding:30px 0;border-top:1px solid var(--line);fon
 .rv{opacity:0;transform:translateY(36px);transition:opacity 1s var(--e),transform 1s var(--e)}.rv.in{opacity:1;transform:none}
 @media(max-width:900px){.bar nav{display:none}.pr .wrap,.qz .wrap,.ct .wrap{grid-template-columns:1fr}.pr .stk{position:relative;top:0}.rg,.tm{grid-template-columns:1fr}.cnt b{font-size:38px}.hero p{font-size:17px}.btn.o{margin:10px 0 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .l span{transform:none}.hero .sub{opacity:1;transform:none}}
+
+.hero .bg{background:radial-gradient(70% 60% at 22% 38%,#221d12 0,var(--ink) 70%)}
+#sc{position:absolute;left:0;top:90px;height:min(52vh,540px);width:auto;opacity:.95;filter:drop-shadow(0 0 40px rgba(194,163,107,.16))}
+.cols{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(239,233,221,.035) 118px 120px);-webkit-mask:linear-gradient(to bottom,#000,transparent 85%);mask:linear-gradient(to bottom,#000,transparent 85%)}
+.sec-sym{position:absolute;inset-inline-end:-2vw;top:4vh;font:300 clamp(300px,48vw,820px)/1 var(--serif);color:rgba(194,163,107,.055);user-select:none}
+.hero::before{background:linear-gradient(to top,var(--ink) 4%,rgba(13,14,16,0) 55%)!important}
+@media(max-width:900px){#sc{left:50%;transform:translateX(-50%);height:46vh;opacity:.5;top:80px}}
+#pv{aspect-ratio:auto!important;width:340px!important;background:var(--bone);color:var(--ink);padding:26px 28px 24px;border-top:3px solid var(--wine)}
+#pv .cd{display:none}#pv .cd.on{display:block}#pv .cd small{display:block;font-size:12px;letter-spacing:.2em;color:var(--wine)}#pv .cd b{display:block;font:500 28px/1.15 var(--serif);margin:8px 0 10px}#pv .cd p{margin:0;font:400 17px/1.6 var(--serif);color:#3c3930}#pv .cd i{display:block;margin-top:14px;font:italic 14px var(--serif);color:#7b766b}
+.qt{margin-top:30px;background:var(--wine);color:#fff;padding:clamp(26px,3vw,44px);border-radius:2px;position:relative;overflow:hidden}.qt::before{content:"§";position:absolute;inset-inline-start:14px;top:-34px;font:300 170px var(--serif);color:rgba(255,255,255,.1)}.qt p{position:relative;font:500 clamp(22px,2.3vw,32px)/1.35 var(--serif);color:#fff;margin:0;max-width:22ch}.qt span{position:relative;display:block;margin-top:16px;font-size:14px;letter-spacing:.14em;color:#f1d9a8}
+.sig{margin-top:40px}.sig svg{width:min(360px,80%);overflow:visible}.sig path{fill:none;stroke:var(--wine);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}.sig.in path{animation:sg 2.6s cubic-bezier(.6,0,.2,1) forwards}.sig.in path+path{animation-delay:2.2s;animation-duration:.8s}.sig small{display:block;margin-top:8px;font-size:13px;letter-spacing:.16em;color:#6b665b}
+@media(min-width:901px){.hero .sub{flex-direction:column;align-items:flex-start}}
+@keyframes sg{to{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
 <header class="bar" id="bar"><div class="wrap"><a class="logo" href="#top">לוי<i>&amp;</i>שות׳</a><nav aria-label="ראשי"><a href="#areas">תחומי עיסוק</a><a href="#process">איך זה עובד</a><a href="#results">תוצאות</a><a href="#quiz">בדיקת זכויות</a><a href="#contact">צור קשר</a></nav><a class="tel" href="#contact">פגישת ייעוץ</a></div></header>
 <main id="top">
-<section class="hero grain"><div class="bg"><img id="h1i" alt="פטיש שופט על שולחן כהה"></div><div class="wrap">
+<section class="hero grain"><div class="bg"><div class="cols" aria-hidden="true"></div><div class="sec-sym" aria-hidden="true">§</div>
+<svg id="sc" viewBox="0 0 600 720" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#e6cf9c"/><stop offset="1" stop-color="#a98a52"/></linearGradient></defs>
+<g fill="none" stroke="url(#gg)" stroke-width="2.2" stroke-linecap="round">
+<path d="M300 150V640"/><path d="M286 150V640M314 150V640" stroke-width=".8" opacity=".6"/>
+<path d="M230 640H370L390 664H210Z" fill="rgba(194,163,107,.12)"/><path d="M196 664H404V686H196Z" fill="rgba(194,163,107,.18)"/>
+<circle cx="300" cy="126" r="16" fill="rgba(194,163,107,.25)"/>
+<g id="bm"><path d="M70 150H530"/><path d="M70 150Q300 108 530 150" stroke-width="1" opacity=".7"/><circle cx="70" cy="150" r="7"/><circle cx="530" cy="150" r="7"/></g>
+<g id="pl"><path d="M0 0L-92 250M0 0L92 250"/><path d="M-110 250Q0 330 110 250Z" fill="rgba(194,163,107,.22)"/><text y="300" text-anchor="middle" fill="#c2a36b" stroke="none" style="font:500 22px 'Frank Ruhl Libre',serif;letter-spacing:.08em">העובדות</text></g>
+<g id="pr2"><path d="M0 0L-92 250M0 0L92 250"/><path d="M-110 250Q0 330 110 250Z" fill="rgba(194,163,107,.22)"/>
+<g fill="url(#gg)" stroke="none"><ellipse cx="-30" cy="240" rx="26" ry="7"/><ellipse cx="-30" cy="228" rx="26" ry="7"/><ellipse cx="-30" cy="216" rx="26" ry="7"/><ellipse cx="14" cy="240" rx="26" ry="7"/><ellipse cx="14" cy="228" rx="26" ry="7"/><ellipse cx="48" cy="240" rx="22" ry="6"/></g>
+<text y="300" text-anchor="middle" fill="#c2a36b" stroke="none" style="font:500 22px 'Frank Ruhl Libre',serif;letter-spacing:.08em">הצד שלכם</text></g>
+</g></svg></div><div class="wrap">
  <div class="kick">משרד עורכי דין · תל אביב · מאז 1996</div>
  <h1><span class="l"><span>כשהשורה</span></span><span class="l"><span>התחתונה היא</span></span><span class="l"><span><em>החיים שלכם</em></span></span></h1>
  <div class="sub"><p>ייצוג משפטי אישי ותקיף בתחומי הנזיקין, העבודה והמקרקעין. פגישה ראשונה עם שותף בכיר, בלי התחייבות ובלי שפה משפטית מסובכת.</p><div><a class="btn" href="#contact">לקביעת פגישה ←</a><a class="btn o" href="#quiz">בדיקת זכויות</a></div></div>
@@ -114,7 +137,7 @@ footer{background:var(--ink);padding:30px 0;border-top:1px solid var(--line);fon
  <div class="ar" id="ar"></div></div></section>
 <div id="pv" aria-hidden="true"></div>
 
-<section class="pr sec" id="process"><div class="wrap"><div class="stk"><div class="kick" style="color:var(--wine)">מסלול התיק</div><h2>מהפגישה הראשונה עד פסק הדין</h2><p>אתם יודעים בכל שלב איפה התיק עומד ומה הצעד הבא. בלי הפתעות ובלי שעות סתומות בחשבון.</p><div class="ph"><img id="pi" alt="שותפים בפגישה סביב שולחן"></div></div>
+<section class="pr sec" id="process"><div class="wrap"><div class="stk"><div class="kick" style="color:var(--wine)">מסלול התיק</div><h2>מהפגישה הראשונה עד פסק הדין</h2><p>אתם יודעים בכל שלב איפה התיק עומד ומה הצעד הבא. בלי הפתעות ובלי שעות סתומות בחשבון.</p><div class="qt"><p>אנחנו לא מבטיחים ניצחון. אנחנו מבטיחים תיק שמוכן עד הפרט האחרון.</p><span>עו״ד יואב לוי, שותף מנהל</span></div></div>
  <div class="tl" id="tl"><div class="fill" id="fill"></div>
  <div class="st" data-s="1"><h3>פגישת היכרות</h3><p>שעה עם שותף בכיר. מספרים לנו מה קרה, ואנחנו אומרים בכנות מה הסיכויים ומה העלויות.</p></div>
  <div class="st" data-s="2"><h3>בניית התיק</h3><p>אוספים מסמכים, עדויות וחוות דעת מומחים. כל החומר מסודר בתיק דיגיטלי שאפשר לצפות בו בכל רגע.</p></div>
@@ -130,21 +153,23 @@ footer{background:var(--ink);padding:30px 0;border-top:1px solid var(--line);fon
  <div class="tm"><div class="rv"><div class="mono">י</div><h3>עו״ד יואב לוי</h3><span>שותף מנהל · נזיקין</span><p>28 שנים בבתי המשפט, מומחה לתביעות נזיקין מורכבות ולפיצויים בגין נזקי גוף.</p></div><div class="rv"><div class="mono">נ</div><h3>עו״ד נועה שטרן</h3><span>שותפה · דיני עבודה</span><p>מייצגת עובדים ומעסיקים בפיטורים, זכויות סוציאליות ותביעות בבית הדין לעבודה.</p></div><div class="rv"><div class="mono">ד</div><h3>עו״ד דן אביטל</h3><span>שותף · מקרקעין</span><p>ליווי עסקאות נדל״ן, הסכמי שותפות ותביעות מול קבלנים, מהחוזה ועד הרישום.</p></div></div></div></section>
 
 <section class="ct sec" id="contact"><div class="wrap"><div class="rv"><div class="kick" style="color:var(--wine)">צור קשר</div><h2>בואו נדבר <em>לפני</em> שמאוחר</h2><p>השאירו פרטים, ושותף במשרד יחזור אליכם עוד באותו יום עבודה.</p>
- <div class="info"><div><b>כתובת</b>רחוב ההדגמה 12, תל אביב (בדוי)</div><div><b>שעות פעילות</b>ראשון עד חמישי, 08:30 עד 18:30</div></div></div>
+ <div class="sig rv" id="sig"><svg viewBox="0 0 360 120"><path pathLength="1" d="M8 78C30 20 54 18 58 52C60 78 34 96 30 80C26 62 70 30 92 54C106 70 96 90 112 76C126 62 124 44 138 54C152 66 146 86 166 70C184 54 190 40 204 56C216 70 212 84 236 62C262 40 272 30 288 46C300 58 296 76 330 52"/><path pathLength="1" d="M20 104C120 94 240 98 346 88"/></svg><small>החתימה שלכם על ההתחלה</small></div><div class="info"><div><b>כתובת</b>רחוב ההדגמה 12, תל אביב (בדוי)</div><div><b>שעות פעילות</b>ראשון עד חמישי, 08:30 עד 18:30</div></div></div>
  <form class="rv" id="f" novalidate><label>שם מלא<input name="n" autocomplete="name"></label><label>טלפון<input name="p" type="tel" inputmode="tel" autocomplete="tel"></label><label>תחום<select name="t"><option>נזיקין</option><option>דיני עבודה</option><option>מקרקעין</option><option>ירושות וצוואות</option><option>חוזים</option><option>דיני משפחה</option></select></label><label>ספרו לנו בקצרה<textarea name="m" rows="3"></textarea></label><button class="btn" type="submit" style="justify-self:start">שליחה ←</button><div class="er" id="er"></div><div class="ok" id="ok">תודה, קיבלנו. נחזור אליכם בקרוב.</div></form></div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 לוי ושות׳ · אתר הדגמה, השם והפרטים בדויים</span><span>עיצוב ופיתוח: עידן אסיף</span></div></footer>
 <a class="back" href="../../index.html#work">← חזרה לתיק העבודות</a>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-const U=(id,w=1600)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
-const A=[['1769029265788-d7921a103403','נזיקין','פגיעה בתאונה, ברשלנות רפואית או במקום העבודה? אנחנו נלחמים על פיצוי מלא.'],['1568092806323-8ec13dfa9b92','דיני עבודה','פיטורים, זכויות סוציאליות ושימוע. מייצגים עובדים ומעסיקים.'],['1714150458873-715e134901a2','מקרקעין','רכישה, מכירה, שותפויות ותביעות מול קבלנים. מהחוזה ועד הרישום.'],['1589994965851-a8f479c573a9','ירושות וצוואות','הכנת צוואה, צו ירושה וייצוג בסכסוכי ירושה, ברגישות ובתקיפות.'],['1497366412874-3415097a27e7','חוזים ומסחרי','ניסוח וביקורת חוזים, הסכמי שותפות ופתרון מחלוקות עסקיות.'],['1758518729685-f88df7890776','דיני משפחה','גירושין, מזונות ומשמורת, בגישה שמעדיפה הסכמה על מלחמה.']];
-const set=(sel,id,w,alt)=>{const i=$(sel);i.alt=alt;i.src=U(id,w);i.onerror=()=>i.style.opacity=0};
-set('#h1i','1769029265788-d7921a103403',2200,'פטיש שופט');set('#pi','1758518730151-cf64fddb4f0a',1200,'פגישת שותפים');
-$('#ar').innerHTML=A.map((a,i)=>`<a href="#contact" data-i="${i}"><i>0${i+1}</i><div><h3>${a[1]}</h3><p>${a[2]}</p></div><em>←</em></a>`).join('');
-const pv=$('#pv');A.forEach((a,i)=>{const m=new Image();m.src=U(a[0],700);m.alt='';m.onerror=()=>m.style.opacity=0;pv.appendChild(m)});
+const A=[["נזיקין", "פגיעה בתאונה, ברשלנות רפואית או במקום העבודה? אנחנו נלחמים על פיצוי מלא.", "פקודת הנזיקין [נוסח חדש]", "סעיף 35", "כל מי שגרם לנזק ברשלנות חייב לפצות. התפקיד שלנו להוכיח את זה."], ["דיני עבודה", "פיטורים, זכויות סוציאליות ושימוע. מייצגים עובדים ומעסיקים.", "חוק הגנת השכר, התשי״ח-1958", "סעיף 26", "פיצויי פיטורים, שעות נוספות וזכויות סוציאליות שייכים לעובד."], ["מקרקעין", "רכישה, מכירה, שותפויות ותביעות מול קבלנים. מהחוזה ועד הרישום.", "חוק המקרקעין, התשכ״ט-1969", "סעיף 7", "עסקה במקרקעין חייבת בכתב. ההסכם הנכון מונע מחלוקת עתידית."], ["ירושות וצוואות", "הכנת צוואה, צו ירושה וייצוג בסכסוכי ירושה, ברגישות ובתקיפות.", "חוק הירושה, התשכ״ה-1965", "סעיף 19", "צוואה היא הדרך להבטיח שהרצון שלכם יתקיים אחרי שלכם."], ["חוזים ומסחרי", "ניסוח וביקורת חוזים, הסכמי שותפות ופתרון מחלוקות עסקיות.", "חוק החוזים, התשל״ג-1973", "סעיף 12", "משא ומתן חייב להתנהל בתום לב, ולכן כל פרט בחוזה חשוב."], ["דיני משפחה", "גירושין, מזונות ומשמורת, בגישה שמעדיפה הסכמה על מלחמה.", "חוק יחסי ממון בין בני זוג, התשל״ג-1973", "סעיף 5", "חלוקת רכוש הוגנת מתחילה בהסכמה ולא במלחמה."]];
+$('#ar').innerHTML=A.map((a,i)=>`<a href="#contact" data-i="${i}"><i>0${i+1}</i><div><h3>${a[0]}</h3><p>${a[1]}</p></div><em>←</em></a>`).join('');
+const pv=$('#pv');pv.innerHTML=A.map(a=>`<div class="cd"><small>${a[3]}</small><b>${a[2]}</b><p>${a[4]}</p><i>אתר הדגמה, הציטוט להמחשה בלבד</i></div>`).join('');
 $$('#ar a').forEach(a=>{a.addEventListener('mouseenter',()=>{pv.classList.add('on');[...pv.children].forEach((m,i)=>m.classList.toggle('on',i==a.dataset.i))});a.addEventListener('mouseleave',()=>pv.classList.remove('on'))});
 let px=0,py=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX-260;ty=e.clientY});(function m(){px+=(tx-px)*.14;py+=(ty-py)*.14;pv.style.left=px+'px';pv.style.top=py+'px';requestAnimationFrame(m)})();
+(function(){const bm=$('#bm'),pl=$('#pl'),pr=$('#pr2'),hero=$('.hero');if(!bm)return;let mx=0,t0=performance.now();addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5);
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function f(now){const t=(now-t0)/1000,sp=clamp(scrollY/(hero.offsetHeight*.8)),base=.05+sp*.2,osc=rm?0:.34*Math.exp(-t/1.5)*Math.cos(t*3.4),a=base+osc+mx*.03+Math.sin(t*.7)*.008;
+ const c=Math.cos(a),s=Math.sin(a),L=230;bm.setAttribute('transform','rotate('+(a*57.3)+' 300 150)');
+ pl.setAttribute('transform','translate('+(300-L*c)+' '+(150-L*s)+')');pr.setAttribute('transform','translate('+(300+L*c)+' '+(150+L*s)+')');requestAnimationFrame(f)})(t0)})();
 /* תוצאות */
 const R=[['נזיקין','פיצוי בתיק תאונת דרכים',1.8,'מ׳ ₪','נסגר בפשרה אחרי 14 חודשים'],['דיני עבודה','פיצויי פיטורים וזכויות שנשללו',420,'א׳ ₪','נפסק בבית הדין האזורי'],['מקרקעין','השבת מקדמה מקבלן',650,'א׳ ₪','נסגר בהסכם בלי דיון']];
 $('#rg').innerHTML=R.map(r=>`<div class="rc rv"><span class="tag">${r[0]}</span><span class="stamp">נסגר</span><p>${r[1]}</p><b data-d="${r[2]}">0<small>${r[3]}</small></b><p>${r[4]}</p></div>`).join('');
