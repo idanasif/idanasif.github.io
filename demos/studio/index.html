@@ -46,6 +46,26 @@ img{display:block;width:100%;height:100%;object-fit:cover;background:var(--ph)}
 .hl p{max-width:42ch;margin:0;font-size:17px;color:rgba(246,242,234,.82)}
 .sc{font-size:13px;letter-spacing:.2em;display:flex;align-items:center;gap:12px;color:rgba(246,242,234,.8)}.sc i{width:46px;height:1px;background:currentColor;transform-origin:right;animation:sl 2.2s var(--e) infinite}@keyframes sl{0%{transform:scaleX(0)}60%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
 .cap{position:absolute;top:50%;inset-inline-start:clamp(20px,5vw,80px);z-index:3;color:rgba(246,242,234,.8);font-size:13px;letter-spacing:.16em;writing-mode:vertical-rl;transform:rotate(180deg) translateY(50%);opacity:.9}
+
+#tour{height:760vh;position:relative}
+.ts{position:sticky;top:0;height:100svh;overflow:hidden;background:#15160f}
+#rooms,.vg,.dr{position:absolute;inset:0}
+.rm{position:absolute;inset:0;will-change:transform,opacity;opacity:0}.rm img{filter:brightness(.78) saturate(.95)}
+.vg{background:radial-gradient(ellipse at 50% 55%,transparent 40%,rgba(8,9,6,.55)),linear-gradient(to top,rgba(8,9,6,.78),transparent 48%),linear-gradient(to bottom,rgba(8,9,6,.4),transparent 22%);pointer-events:none;z-index:2}
+.dr{background:#0b0b08;opacity:0;pointer-events:none;z-index:3}
+.ti{position:absolute;z-index:5;inset-inline:clamp(20px,5vw,80px);top:50%;transform:translateY(-62%);color:#f6f2ea;pointer-events:none}
+.ti h1{font:200 clamp(56px,10vw,170px)/1 var(--serif);margin:0;letter-spacing:-.02em}.ti h1 .l{display:block;overflow:hidden;padding-bottom:.12em}.ti h1 .l span{display:inline-block;transform:translateY(115%);transition:transform 1.4s var(--e)}.go .ti h1 .l span{transform:none}.go .ti h1 .l:nth-child(2) span{transition-delay:.14s}.ti em{font-style:normal;font-weight:400}
+.ti p{margin:22px 0 0;max-width:34ch;font-size:19px;color:rgba(246,242,234,.85);opacity:0;transition:opacity 1.2s .7s}.go .ti p{opacity:1}
+.rt{position:absolute;z-index:5;inset-inline-start:clamp(20px,5vw,80px);bottom:9vh;color:#f6f2ea;max-width:min(520px,60vw)}
+.rn{font-size:13px;letter-spacing:.22em;color:rgba(246,242,234,.7);direction:ltr;text-align:right}
+.rt h2{font:200 clamp(48px,7vw,116px)/1 var(--serif);margin:10px 0 14px;letter-spacing:-.02em}
+.rt p{margin:0;font-size:18px;color:rgba(246,242,234,.84);max-width:36ch}
+.rt .rn,.rt h2,.rt p{transition:opacity .6s,transform .8s var(--e)}.rt.sw .rn,.rt.sw h2,.rt.sw p{opacity:0;transform:translateY(24px)}
+.mp{position:absolute;z-index:5;inset-inline-end:clamp(20px,5vw,80px);bottom:9vh;width:min(250px,26vw);background:rgba(20,21,16,.45);backdrop-filter:blur(14px);border:1px solid rgba(246,242,234,.18);border-radius:14px;padding:12px}
+.mp svg{display:block;width:100%;height:auto;overflow:visible}.mp .r{fill:rgba(246,242,234,.12);transition:fill .6s}.mp .r.on{fill:rgba(205,178,125,.8)}.mp text{font:300 9px var(--sans);fill:rgba(246,242,234,.85);text-anchor:middle}
+.mp .pt{fill:#fff}.mp .ring{fill:none;stroke:#fff;stroke-width:1.5;opacity:.6;transform-box:fill-box;transform-origin:center;animation:pg 1.8s infinite}@keyframes pg{from{transform:scale(.6);opacity:.8}to{transform:scale(2.2);opacity:0}}
+.sc2{position:absolute;z-index:5;top:50%;inset-inline-end:clamp(14px,2.4vw,34px);font-size:12px;letter-spacing:.2em;color:rgba(246,242,234,.7);writing-mode:vertical-rl;display:flex;align-items:center;gap:10px}.sc2 i{width:1px;height:42px;background:currentColor;transform-origin:top;animation:sd 2s var(--e) infinite}@keyframes sd{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{opacity:0}}
+@media(max-width:900px){.mp{width:140px;bottom:auto;top:78px;padding:8px}.mp text{font-size:11px}.rt{inset-inline-end:20px;max-width:none;bottom:7vh}.rt p{font-size:16px}.sc2{display:none}.ti p{font-size:17px}}
 /* משפט פתיחה */
 .sec{padding:clamp(90px,12vw,190px) clamp(20px,5vw,80px)}
 .stm{font:200 clamp(34px,5.4vw,86px)/1.22 var(--serif);max-width:20ch;margin:0 auto 0 0;letter-spacing:-.01em}
@@ -101,12 +121,13 @@ footer{background:var(--dk);color:rgba(246,242,234,.6);padding:26px clamp(20px,5
 <body>
 <div id="ld" aria-hidden="true"><b>אופק</b><i></i></div>
 <div id="cur" aria-hidden="true">צפייה</div>
-<header class="hd"><a class="logo" href="#top">אופק</a><nav aria-label="ראשי"><a href="#projects">פרויקטים</a><a href="#approach">הגישה</a><a href="#contact">צור קשר</a></nav><a class="cta" href="#contact">נתחיל לדבר</a></header>
+<header class="hd"><a class="logo" href="#top">אופק</a><nav aria-label="ראשי"><a href="#tour">סיור</a><a href="#projects">פרויקטים</a><a href="#approach">הגישה</a><a href="#contact">צור קשר</a></nav><a class="cta" href="#contact">נתחיל לדבר</a></header>
 <main id="top">
-<section id="hero"><div class="hs"><div class="hw" id="hw"><img id="hi" alt="בית מודרני בשעת בין ערביים עם תאורה חמה" fetchpriority="high"></div>
- <div class="cap">בית על הכרמל · 2024</div>
- <div class="hl"><h1><span class="l"><span>בתים שמסתכלים</span></span><span class="l"><span><em>אל האור</em></span></span></h1>
- <div class="row"><p>סטודיו לאדריכלות ועיצוב פנים בחיפה. אנחנו מתכננים בתים פרטיים, משרדים וחללים ציבוריים, וכל פרויקט מתחיל מהשאלה איך אתם רוצים לחיות.</p><div class="sc">גללו<i></i></div></div></div></div></section>
+<section id="tour"><div class="ts"><div id="rooms"></div><div class="vg"></div><div class="dr" id="dr"></div>
+ <div class="ti" id="ti"><h1><span class="l"><span>בואו ניכנס</span></span><span class="l"><span><em>הביתה</em></span></span></h1><p>סיור בבית שתכננו. גללו, והמצלמה תעבור מחדר לחדר.</p></div>
+ <div class="rt" id="rt"><div class="rn" id="rn"></div><h2 id="rh"></h2><p id="rp"></p></div>
+ <div class="mp" aria-hidden="true"><svg viewBox="0 0 220 150" id="mps"></svg></div>
+ <div class="sc2">גללו<i></i></div></div></section>
 
 <section class="sec" id="about"><div class="eye rv">הסטודיו</div><p class="stm" id="stm">אנחנו מאמינים שבית טוב לא מתחיל בקירות, אלא באור, בנוף ובאנשים שיגורו בו. לכן כל פרויקט נבנה סביב אורח החיים שלכם, ולא סביב תבנית.</p></section>
 
@@ -140,11 +161,35 @@ const PJ=[
  ['1724582586529-62622e50c0b3','דירת גג','שיפוץ דירה','תל אביב','2024','210 מ״ר','דירה שנפתחה כולה לאור. הורדנו קירות, החלפנו את הרצפה והוספנו חלון ענק לכיוון הים.']];
 const IM=[['1608303588026-884930af2559','שולחן עם תוכניות אדריכליות'],['1724582586458-a51791349977','סלון מודרני עם חלון גדול'],['1520529890308-f503006340b4','מדרגות בטון לבנות']];
 /* תמונות */
-$('#hi').src=U(PJ[0][0],2200);$('#hi').onerror=e=>e.target.style.opacity=0;
 $('#cb').src=U('1657346088167-b982455bf29a',2000);
 $('#stack').innerHTML=PJ.map((p,i)=>`<article class="pc" data-i="${i}"><div class="im ph"></div><div class="tx"><div><div class="n">0${i+1} / 0${PJ.length}</div><h3>${p[1]}</h3><div class="mt"><span><b>סוג</b>${p[2]}</span><span><b>מיקום</b>${p[3]}</span><span><b>שנה</b>${p[4]}</span><span><b>שטח</b>${p[5]}</span></div></div><div class="go2" aria-hidden="true">←</div></div><div class="sh"></div><button class="all" aria-label="פרטי הפרויקט ${p[1]}"></button></article>`).join('');
 $$('.pc').forEach((c,i)=>c.querySelector('.im').appendChild(IMG(PJ[i][0],2000,PJ[i][1])));
 IM.forEach(([id,a],i)=>{const m=IMG(id,1400,a);if(!i)m.classList.add('on');$('#st').appendChild(m)});
+
+/* סיור בבית */
+const TR=[['1748063578185-3d68121b11ff','הכניסה','הדלת נפתחת אל אור. כבר מהמפתן מרגישים שהבית נבנה סביב האנשים שגרים בו.',[35,120]],
+['1673563932832-a0c9e0ed26f8','הסלון','חלל פתוח אחד, גבוה ושקט, שמתחבר אל הגינה. כאן מתכנסים בערב.',[100,105]],
+['1502005097973-6a7082348e28','המטבח','אי ארוך, חומרים טבעיים וחלון אל הירוק. המטבח הוא הלב של הבית.',[175,105]],
+['1750420556288-d0e32a6f517b','חדר השינה','עץ חם, תאורה רכה וקיר מקושת. חדר שמאט את הקצב.',[175,40]],
+['1733426107854-ee00a25d72a7','חדר הרחצה','אור יום, אבן ואמבט עצמאי. פינה פרטית שמרגישה כמו ספא.',[110,40]],
+['1721222204264-ebc41b698276','החצר והבריכה','הסיור נגמר בחוץ, בין צמחים ומים. הבית נפתח אל הטבע מכל כיוון.',[45,40]]];
+const PL=[[10,100,50,40],[62,70,76,70],[140,70,70,70],[140,8,70,60],[78,8,60,60],[8,8,68,60]];
+const NR=TR.length,rms=TR.map((r,i)=>{const d=document.createElement('div');d.className='rm';d.appendChild(IMG(r[0],2000,r[1]));$('#rooms').appendChild(d);return d});
+$('#mps').innerHTML=PL.map((p,i)=>`<rect class="r" x="${p[0]}" y="${p[1]}" width="${p[2]}" height="${p[3]}" rx="4"/><text x="${p[0]+p[2]/2}" y="${p[1]+p[3]/2+3}">${TR[i][1].replace('החצר והבריכה','החצר')}</text>`).join('')+'<circle class="ring" id="rg" r="5"/><circle class="pt" id="pt" r="4.5"/>';
+const mr=$$('#mps .r'),ptE=$('#pt'),rgE=$('#rg'),rtE=$('#rt'),dr=$('#dr'),tour=$('#tour'),ti=$('#ti');let curR=-1;
+function setRoom(i){if(i===curR)return;const first=curR<0;curR=i;const w=()=>{$('#rn').textContent='0'+(i+1)+' / 0'+NR;$('#rh').textContent=TR[i][1];$('#rp').textContent=TR[i][2];rtE.classList.remove('sw')};mr.forEach((x,k)=>x.classList.toggle('on',k===i));if(first||RM)w();else{rtE.classList.add('sw');setTimeout(w,380)}}
+function tourFrame(){const vh=innerHeight,p=clamp((scrollY-tour.offsetTop)/(tour.offsetHeight-vh)),t=p*(NR-1)*.999,i=Math.floor(t),f=t-i;
+ const g=ease(clamp((f-.32)/.4));
+ rms.forEach((m,k)=>{let sc=1,op=0;
+  if(k===i){sc=1+f*.05+g*.75;op=1-clamp((g-.25)/.75)}
+  else if(k===i+1){sc=.7+g*.3;op=clamp(g/.7)}
+  m.style.opacity=op;m.style.transform=`scale(${sc})`;m.style.zIndex=k===i+1?2:1});
+ dr.style.opacity=Math.sin(Math.PI*g)*.38;
+ ti.style.opacity=1-clamp(t/.4);ti.style.transform=`translateY(${-62-clamp(t/.4)*8}%)`;
+ const a=TR[Math.min(i,NR-1)][3],b=TR[Math.min(i+1,NR-1)][3],q=ease(clamp((f-.2)/.6)),x=a[0]+(b[0]-a[0])*q,y=a[1]+(b[1]-a[1])*q;
+ ptE.setAttribute('cx',x);ptE.setAttribute('cy',y);rgE.setAttribute('cx',x);rgE.setAttribute('cy',y);
+ setRoom(Math.min(NR-1,Math.round(t+(g>.5&&i<NR-1?0:0))));
+ rtE.style.opacity=clamp((t-.12)/.3)}
 /* משפט שנדלק מילה אחרי מילה */
 const stm=$('#stm');stm.innerHTML=stm.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const ws=$$('#stm span');
 /* פתיחה */
@@ -160,10 +205,9 @@ const dlg=$('#dlg');$('#stack').addEventListener('click',e=>{const c=e.target.cl
  dlg.querySelector('.im').appendChild(IMG(p[0],1400,p[1]));dlg.showModal()});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 /* גלילה */
-const hero=$('#hero'),hw=$('#hw'),hi=$('#hi'),hl=$('.hl'),cp=$$('.pc'),pri=$$('.pri'),sti=$$('#st img');let lastI=-1;
+const cp=$$('.pc'),pri=$$('.pri'),sti=$$('#st img');let lastI=-1;
 function frame(){
- const vh=innerHeight,p=clamp(scrollY/(vh*1.1));
- if(!RM){hw.style.inset=`${p*7}vh ${p*6}vw`;hw.style.borderRadius=(p*40)+'px';hi.style.transform=`scale(${1.18-p*.16})`;hl.style.transform=`translateY(${-p*70}px)`;hl.style.opacity=1-clamp(p*1.5)}
+ const vh=innerHeight;tourFrame();
  // משפט
  const r=stm.getBoundingClientRect(),t=clamp((vh*.85-r.top)/(vh*.6+r.height));ws.forEach((w,i)=>w.classList.toggle('on',i/ws.length<t*1.15));
  // כרטיסים נערמים
