@@ -190,7 +190,7 @@ const nliBuild=()=>{TR.forEach(t=>{const li=document.createElement('li');li.text
 const nli=[...nav.children];
 const rtE=$('#rt'),tour=$('#tour'),ti=$('#ti');let curR=-1;
 function setRoom(i){if(i===curR)return;const first=curR<0;curR=i;const w=()=>{$('#rn').textContent='0'+(i+1)+' / 0'+NR;$('#rh').textContent=TR[i][0];$('#rp').textContent=TR[i][1];rtE.classList.remove('sw')};nli.forEach((x,k)=>x.classList.toggle('on',k===i));if(first||RM)w();else{rtE.classList.add('sw');setTimeout(w,380)}}
-const hold=u=>{const t=clamp((u-.4)/.2);return t*t*(3-2*t)};
+const hold=u=>{const t=clamp((u-.44)/.12);return t*t*(3-2*t)};
 let tp=0,sp=0;
 /* מצלמה שהולכת בתוך החדר: כל תמונה הופכת למרחב עם עומק */
 const cv=document.createElement('canvas');cv.className='rc';roomsEl.appendChild(cv);
