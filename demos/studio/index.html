@@ -122,7 +122,7 @@ function frame(){const r=tour.getBoundingClientRect(),max=r.height-innerHeight,p
  if(idx!=cur&&p>.04){cur=idx;const a=R[idx];card.classList.add('sw');setTimeout(()=>{$('#cn').textContent=String(idx+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');$('#ct').textContent=a.t;$('#cd').textContent=a.d;card.classList.remove('sw')},180);$$('.mini .r').forEach(e=>e.classList.toggle('a',+e.dataset.r==a.r))}
  const a=pos[idx],b=pos[nx],ff=Math.max(0,(f-.5)*2);$('#dot').setAttribute('cx',a[0]+(b[0]-a[0])*ff);$('#dot').setAttribute('cy',a[1]+(b[1]-a[1])*ff)}
 function i0(i){return true}
-phs[0].style.opacity=1;addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});frame();window.__f=frame;window.__R=R;
+phs[0].style.opacity=1;addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});frame();window.__f=frame;window.__R=R;window.__g={renderer,scene,cam};
 });
 /* מספרים */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');el.querySelectorAll('[data-c]').forEach(b=>{const T=+b.dataset.c,t0=performance.now();(function s(n){const k=Math.min(1,(n-t0)/1600);b.textContent=Math.round(T*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(s)})(t0)});io.unobserve(el)}),{threshold:.2});$$('.rv').forEach(e=>io.observe(e));
