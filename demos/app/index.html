@@ -5,119 +5,126 @@
 <script>if(/[?&]preview/.test(location.search))document.documentElement.classList.add("pv")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>קופי · התקציב המשפחתי, בלי כאב ראש</title>
-<meta name="description" content="דף נחיתה הדגמה לאפליקציית תקציב משפחתי בדויה: מסך טלפון שמתחלף בגלילה, מחשבון חיסכון ותמחור.">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<title>קופי · אפליקציית תקציב</title>
+<meta name="description" content="אתר הדגמה לאפליקציית תקציב: רואים לאן הולך הכסף, מציבים יעדים וחוסכים בלי לחשוב.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--g:#0c3b2c;--g2:#115040;--lime:#c9f26b;--bg:#f4f6ef;--ink:#10201a;--mute:#5d6e66;--line:rgba(16,32,26,.12);--e:cubic-bezier(.2,.7,.1,1)}
+:root{--g:#06231a;--g2:#0b3326;--g3:#114733;--lime:#c6f432;--lime2:#a8d91f;--ink:#f1f7ec;--mute:#8fae9f;--line:rgba(241,247,236,.14);--paper:#f4f7ef;--pink:#ff7a59;--e:cubic-bezier(.2,.7,.1,1);--f:Rubik,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 Rubik,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.pv .back,.pv .sticky{display:none!important}.pv,.pv body{scrollbar-width:none}.pv ::-webkit-scrollbar{display:none}
-a{color:inherit}.wrap{max-width:1160px;margin:0 auto;padding-inline:clamp(18px,4vw,40px)}
-.nav{position:absolute;inset-inline:0;top:0;z-index:5}.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:76px}
-.logo{font:900 28px Rubik;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}.logo i{width:30px;height:30px;border-radius:9px;background:var(--lime);display:grid;place-items:center;color:var(--g);font-style:normal;font-size:18px}
-.nav a.dl{background:var(--lime);color:var(--g);text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px;font-size:16px}
-.hero{background:var(--g);color:#fff;padding:130px 0 0;overflow:hidden;position:relative}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
-.hero h1{font:900 clamp(44px,6.4vw,92px)/1 Rubik;letter-spacing:-.04em;margin:0 0 22px}.hero h1 em{font-style:normal;color:var(--lime)}
-.hero p{color:#b8d1c6;max-width:42ch;margin:0 0 30px;font-size:20px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
-.st{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:14px;padding:10px 20px;text-decoration:none;font-weight:700;line-height:1.15;transition:transform .3s var(--e)}.st:hover{transform:translateY(-3px)}.st small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
-.proof{display:flex;gap:24px;color:#b8d1c6;font-size:15px;flex-wrap:wrap;padding-bottom:50px}.proof b{color:#fff;font-size:22px;display:block}
-.ph{position:relative;width:min(300px,78vw);aspect-ratio:9/18.5;background:#0a1511;border-radius:42px;border:8px solid #1b2b24;box-shadow:0 40px 70px -20px rgba(0,0,0,.55);overflow:hidden;margin-inline:auto}
-.ph::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:34%;height:20px;border-radius:99px;background:#050b08;z-index:3}
-.scr{position:absolute;inset:0;padding:46px 16px 16px;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.4;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .6s var(--e);display:flex;flex-direction:column;gap:10px}
-.scr.on{opacity:1;transform:none}
-.hero .ph{margin-bottom:-60px}
-.scr h4{margin:0;font:700 15px Rubik}.big{font:900 34px/1 Rubik;letter-spacing:-.03em}
-.bx{background:#fff;border-radius:16px;padding:12px}.bx.g{background:var(--g);color:#fff}
-.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.pb{height:8px;border-radius:9px;background:#e3e8e0;overflow:hidden;margin-top:6px}.pb i{display:block;height:100%;background:var(--g);border-radius:9px}
-.tg{display:inline-block;background:rgba(201,242,107,.5);color:var(--g);border-radius:99px;padding:2px 9px;font-weight:700;font-size:11px}
-/* תכונות: טלפון דביק */
-.ft{padding:clamp(100px,12vw,160px) 0 clamp(60px,8vw,100px)}
-.ft .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:start}
-.sticky{position:sticky;top:90px}
-.step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .5s}
-.step.on{opacity:1}
-.step .no{font:700 14px Rubik;color:var(--g2);background:var(--lime);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px}
-.step h2{font:900 clamp(32px,4vw,52px)/1.05 Rubik;letter-spacing:-.03em;margin:0 0 14px}.step p{color:var(--mute);margin:0;max-width:40ch;font-size:19px}
-/* מחשבון */
-.calc{background:var(--g);color:#fff;padding:clamp(60px,8vw,110px) 0}
-.calc .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
-.calc h2{font:900 clamp(34px,4.6vw,62px)/1.04 Rubik;letter-spacing:-.03em;margin:0 0 14px}.calc h2 em{font-style:normal;color:var(--lime)}
-.calc p{color:#b8d1c6;margin:0}
-.box{background:#fff;color:var(--ink);border-radius:26px;padding:28px}
-.box label{display:flex;justify-content:space-between;font-weight:500;margin-bottom:8px}.box label b{color:var(--g2)}
-input[type=range]{width:100%;accent-color:var(--g2);height:30px;margin:0 0 18px}
-.res{background:var(--g);color:#fff;border-radius:18px;padding:22px;text-align:center;margin-top:6px}.res small{color:#b8d1c6;display:block}.res b{display:block;font:900 clamp(40px,6vw,60px)/1.1 Rubik;color:var(--lime);font-variant-numeric:tabular-nums}
-/* תמחור */
-.pr{padding:clamp(60px,8vw,110px) 0;text-align:center}
-.pr h2{font:900 clamp(34px,4.6vw,60px)/1.05 Rubik;letter-spacing:-.03em;margin:0 0 10px}
-.tg2{display:inline-flex;background:#e4e9dd;border-radius:999px;padding:5px;margin:20px 0 36px}.tg2 button{border:0;background:none;font:500 16px Rubik;padding:10px 24px;border-radius:999px;cursor:pointer;color:var(--mute)}.tg2 button[aria-pressed=true]{background:var(--g);color:#fff}
-.pc{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:20px;justify-content:center;text-align:start}
-.pl{background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px}.pl.hot{background:var(--g);color:#fff;border:0}
-.pl h3{margin:0;font:700 24px Rubik}.pl .p{font:900 54px/1.1 Rubik;margin:12px 0 4px;font-variant-numeric:tabular-nums}.pl .p small{font:400 16px Rubik;opacity:.7}
-.pl ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px}.pl li::before{content:"✓";color:var(--g2);font-weight:900;margin-inline-end:10px}.hot li::before{color:var(--lime)}
-.pl .b{display:block;text-align:center;border-radius:14px;padding:14px;text-decoration:none;font-weight:700;border:2px solid var(--g);color:var(--g)}.hot .b{background:var(--lime);border-color:var(--lime);color:var(--g)}
-.faq{max-width:760px;margin:0 auto;padding:0 clamp(18px,4vw,40px) 90px}
-.faq h2{font:900 clamp(30px,4vw,48px) Rubik;text-align:center;margin:0 0 26px}
-.faq details{border-bottom:1px solid var(--line);padding:18px 0}.faq summary{cursor:pointer;font:700 19px Rubik;list-style:none;display:flex;justify-content:space-between;gap:12px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--g2);transition:transform .3s}.faq details[open] summary::after{transform:rotate(45deg)}.faq p{margin:10px 0 0;color:var(--mute)}
-footer{background:var(--g);color:#b8d1c6;padding:30px 0;font-size:15px}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-.back{display:block;text-align:center;padding:16px;font-size:14px;color:var(--mute)}
-.fixb{position:fixed;inset-inline:12px;bottom:12px;z-index:20;background:var(--g);color:#fff;border-radius:18px;padding:12px 16px;display:none;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 20px 40px -10px rgba(0,0,0,.4)}.fixb a{background:var(--lime);color:var(--g);text-decoration:none;font-weight:700;padding:10px 18px;border-radius:12px}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--e),transform .8s var(--e)}.rv.in{opacity:1;transform:none}
-@media(max-width:900px){.hero .wrap,.ft .wrap,.calc .wrap{grid-template-columns:1fr}.hero{padding-top:110px}.sticky{position:relative;top:0;order:-1}.ft .wrap>.sticky{margin-bottom:10px}.step{min-height:0;opacity:1;padding:26px 0}.pc{grid-template-columns:1fr}.fixb{display:flex}.hero .ph{margin-bottom:-40px}.ph{width:min(260px,70vw)}.ft{padding-top:70px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
+body{margin:0;background:var(--g);color:var(--ink);font:400 18px/1.65 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover;background:var(--g3)}
+.pv .back{display:none}.pv ::-webkit-scrollbar{display:none}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(20px,4.5vw,60px)}
+.bar{position:fixed;top:0;inset-inline:0;z-index:50;transition:background .4s,backdrop-filter .4s}.bar.s{background:rgba(6,35,26,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font:900 30px var(--f);letter-spacing:-.04em;text-decoration:none;display:flex;align-items:center;gap:8px}.logo b{width:30px;height:30px;border-radius:9px;background:var(--lime);display:grid;place-items:center;color:var(--g)}.logo b svg{width:18px;height:18px}
+.bar nav{display:flex;gap:32px;font-size:16px;font-weight:500}.bar nav a{text-decoration:none;color:rgba(241,247,236,.8)}.bar nav a:hover{color:var(--lime)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:var(--g);border:0;padding:15px 30px;border-radius:14px;font:700 17px var(--f);text-decoration:none;transition:transform .3s var(--e),box-shadow .3s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px -8px rgba(198,244,50,.5)}.btn.sm{padding:10px 22px;font-size:15px}.btn.o{background:none;color:var(--ink);border:1px solid rgba(241,247,236,.3)}.btn.o:hover{box-shadow:none;background:rgba(241,247,236,.08)}
+/* גיבור */
+.hero{position:relative;padding:130px 0 80px;overflow:hidden}.hero::before{content:"";position:absolute;inset-inline-end:-10%;top:-20%;width:70vw;height:70vw;max-width:900px;max-height:900px;border-radius:50%;background:radial-gradient(circle,rgba(198,244,50,.18),transparent 65%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,70px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:99px;padding:6px 16px 6px 8px;font-size:14px;color:var(--mute);margin-bottom:24px}.pill i{background:var(--lime);color:var(--g);font-style:normal;font-weight:700;border-radius:99px;padding:2px 10px;font-size:12px}
+h1{font:900 clamp(52px,8vw,124px)/.92 var(--f);letter-spacing:-.045em;margin:0 0 24px}h1 em{font-style:normal;color:var(--lime);display:inline-block;position:relative}h1 em::after{content:"";position:absolute;inset-inline:0;bottom:.04em;height:.1em;background:var(--lime);opacity:.35;border-radius:99px}
+.hero p{color:rgba(241,247,236,.78);max-width:44ch;margin:0 0 32px;font-size:20px}.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.stores{display:flex;gap:30px;margin-top:40px;color:var(--mute);font-size:14px}.stores b{display:block;font:800 30px var(--f);color:var(--ink);letter-spacing:-.03em}
+/* טלפון */
+.ph{position:relative;width:min(330px,76vw);aspect-ratio:9/18.6;margin-inline:auto;background:#020d09;border-radius:46px;padding:10px;box-shadow:0 0 0 2px #1d3a2e,0 50px 100px -30px rgba(0,0,0,.8),0 0 120px -20px rgba(198,244,50,.25);transform:rotate(-3deg);transition:transform .8s var(--e)}.ph:hover{transform:rotate(0)}
+.ph::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:90px;height:24px;background:#020d09;border-radius:99px;z-index:5}
+.scr{height:100%;border-radius:36px;background:var(--paper);color:#0b2a20;overflow:hidden;padding:46px 18px 16px;display:flex;flex-direction:column;gap:12px;position:relative}
+.scr .t{font-size:12px;color:#5f7a6d;display:flex;justify-content:space-between}.scr .bal{font:800 38px/1 var(--f);letter-spacing:-.04em}.scr .bal small{font-size:15px;font-weight:500;color:#5f7a6d;letter-spacing:0}
+.ring{position:relative;width:150px;height:150px;margin:2px auto}.ring svg{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:15}.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 26px/1 var(--f);letter-spacing:-.03em}.ring .c small{display:block;font:500 11px var(--f);color:#5f7a6d;letter-spacing:0;margin-top:3px}
+.cats{display:grid;gap:7px}.cat{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;font-size:13px;background:#fff;border-radius:12px;padding:9px 11px}.cat i{width:10px;height:10px;border-radius:50%}.cat b{font-weight:700}
+.tx{position:absolute;inset-inline:14px;bottom:14px;background:#06231a;color:var(--ink);border-radius:16px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-size:13px;transform:translateY(130%);transition:transform .6s var(--e)}.tx.on{transform:none}.tx span{color:var(--lime);font-weight:700}
+/* מארקי נתונים */
+.strip{border-block:1px solid var(--line);overflow:hidden;padding:18px 0}.strip div{display:flex;gap:56px;width:max-content;animation:mq 40s linear infinite}.strip span{font:300 22px var(--f);color:var(--mute);white-space:nowrap}.strip span b{color:var(--lime);font-weight:700}@keyframes mq{to{transform:translateX(50%)}}
+/* סימולטור */
+.sec{padding-block:clamp(80px,11vw,150px)}
+.hd{max-width:24ch;margin-bottom:clamp(30px,5vw,60px)}.hd h2{font:900 clamp(40px,6vw,92px)/.96 var(--f);letter-spacing:-.04em;margin:0}.hd h2 em{font-style:normal;color:var(--lime)}.hd p{color:var(--mute);max-width:36ch;margin-top:16px;font-size:19px}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);background:var(--g2);border:1px solid var(--line);border-radius:34px;padding:clamp(22px,4vw,56px)}
+.sim label{display:block;margin-bottom:26px}.sim .lh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-weight:500}.sim .lh b{font:800 30px var(--f);color:var(--lime);letter-spacing:-.03em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;background:rgba(241,247,236,.14);outline:0}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--lime);border:5px solid var(--g2);box-shadow:0 0 0 2px var(--lime);cursor:grab}input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--lime);border:4px solid var(--g2);cursor:grab}
+.res{background:var(--g);border-radius:24px;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}.res .k{color:var(--mute);font-size:15px}.res .v{font:900 clamp(44px,6vw,84px)/1 var(--f);letter-spacing:-.05em;color:var(--lime)}.res .v small{font:500 18px var(--f);color:var(--mute);letter-spacing:0}
+.chart{display:flex;align-items:flex-end;gap:5px;height:130px}.chart i{flex:1;background:var(--lime);border-radius:6px 6px 2px 2px;opacity:.9;transition:height .6s var(--e);min-height:4px}
+.res .ln{display:flex;justify-content:space-between;font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}.res .ln b{color:var(--ink)}
+/* פיצ׳רים */
+.fg{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}.ft{border-radius:30px;padding:clamp(22px,2.6vw,36px);position:relative;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s var(--e)}.ft:hover{transform:translateY(-6px)}
+.ft.a{grid-column:span 3;background:var(--lime);color:var(--g)}.ft.b{grid-column:span 3;background:var(--g2);border:1px solid var(--line)}.ft.c{grid-column:span 2;background:var(--pink);color:#2a0d05}.ft.d{grid-column:span 2;background:var(--paper);color:var(--g)}.ft.e{grid-column:span 2;background:var(--g3)}
+.ft h3{font:800 clamp(26px,2.6vw,38px)/1.05 var(--f);letter-spacing:-.03em;margin:0 0 10px}.ft p{margin:0;font-size:16px;opacity:.8;max-width:34ch}.ft .big{font:900 clamp(70px,9vw,130px)/.85 var(--f);letter-spacing:-.06em}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px}.bars i{flex:1;border-radius:8px;background:var(--g);opacity:.9;transform-origin:bottom;transform:scaleY(0);transition:transform 1s var(--e)}.in .bars i{transform:scaleY(1)}
+.goal{height:14px;border-radius:99px;background:rgba(241,247,236,.14);overflow:hidden}.goal i{display:block;height:100%;width:0;background:var(--lime);border-radius:99px;transition:width 1.6s var(--e)}.in .goal i{width:68%}
+/* בטיחות */
+.sec2{background:var(--paper);color:var(--g)}.sec2 .hd h2 em{color:var(--g3);background:var(--lime);padding:0 .12em;border-radius:12px}.sec2 .hd p{color:#4b6a5c}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);align-items:center}.sg img{border-radius:30px;aspect-ratio:4/3.4}.lst{display:grid;gap:0}.lst div{border-top:1px solid rgba(6,35,26,.15);padding:22px 0;display:grid;grid-template-columns:50px 1fr;gap:14px}.lst div:last-child{border-bottom:1px solid rgba(6,35,26,.15)}.lst i{font:800 22px var(--f);font-style:normal;color:var(--g3);background:var(--lime);width:42px;height:42px;border-radius:12px;display:grid;place-items:center}.lst h3{font:700 22px var(--f);margin:0 0 4px}.lst p{margin:0;color:#4b6a5c;font-size:16px}
+/* מחירים */
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px}.pc{border:1px solid var(--line);border-radius:30px;padding:clamp(24px,3vw,40px);background:var(--g2)}.pc.h{background:var(--lime);color:var(--g);border:0}.pc h3{font:700 22px var(--f);margin:0 0 10px}.pc .p{font:900 64px/1 var(--f);letter-spacing:-.05em}.pc .p small{font:500 17px var(--f);letter-spacing:0;opacity:.7}.pc ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px}.pc li{display:flex;gap:10px;font-size:16px}.pc li::before{content:"✓";font-weight:900}.pc .btn{width:100%;justify-content:center}.pc.h .btn{background:var(--g);color:var(--lime)}
+.cta2{padding-block:clamp(80px,10vw,140px);text-align:center;background:radial-gradient(60% 80% at 50% 100%,rgba(198,244,50,.18),transparent)}.cta2 h2{font:900 clamp(44px,8vw,120px)/.92 var(--f);letter-spacing:-.05em;margin:0 0 30px}.cta2 h2 em{font-style:normal;color:var(--lime)}
+.wl{display:flex;gap:10px;max-width:520px;margin:0 auto;flex-wrap:wrap;justify-content:center}.wl input{flex:1 1 240px;background:var(--g2);border:1px solid var(--line);border-radius:14px;padding:15px 20px;font-size:17px}.wl input:focus{outline:0;border-color:var(--lime)}.er{color:var(--pink);font-size:14px;min-height:1.3em;margin-top:10px}.okk{display:none;font:700 24px var(--f);color:var(--lime)}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(--mute)}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.back{display:block;text-align:center;padding:16px;font-size:14px;color:var(--mute);background:#031610}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--e),transform .9s var(--e)}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.bar nav{display:none}.hero .wrap,.sim,.sg,.pr{grid-template-columns:1fr}.ft.a,.ft.b,.ft.c,.ft.d,.ft.e{grid-column:span 6}.ft{min-height:260px}.ph{transform:none;margin-top:20px}.hero{padding-top:100px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.goal i{width:68%}.bars i{transform:none}}
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap"><a class="logo" href="#"><i>₪</i>קופי</a><a class="dl" href="#price">הורדה</a></div></header>
+<header class="bar" id="bar"><div class="wrap"><a class="logo" href="#top"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 4 7-9"/></svg></b>קופי</a><nav aria-label="ראשי"><a href="#sim">כמה אפשר לחסוך</a><a href="#feat">מה בפנים</a><a href="#safe">אבטחה</a><a href="#price">מחירים</a></nav><a class="btn sm" href="#join">להצטרף</a></div></header>
+<main id="top">
 <section class="hero"><div class="wrap"><div>
- <h1>סוף החודש <em>כבר לא מפתיע</em></h1>
- <p>קופי מחברת את כל ההוצאות של המשפחה לאפליקציה אחת, מראה לאן הכסף הולך, ומזכירה לפני שחורגים. בלי טבלאות ובלי כאב ראש.</p>
- <div class="cta"><a class="st" href="#price">📱<span><small>הורדה ב־</small>App Store</span></a><a class="st" href="#price">▶<span><small>זמין ב־</small>Google Play</span></a></div>
- <div class="proof"><div><b>4.8★</b>דירוג ממוצע</div><div><b>60,000+</b>משפחות</div><div><b>₪1,100</b>חיסכון חודשי ממוצע</div></div></div>
- <div class="ph" aria-label="מסך הבית של האפליקציה"><div class="scr on"><div class="row"><h4>שלום, משפחת כהן</h4><span class="tg">מרץ</span></div><div class="bx g"><div style="opacity:.75">נשאר לכם החודש</div><div class="big">₪4,280</div><div class="pb" style="background:rgba(255,255,255,.2)"><i style="width:62%;background:var(--lime)"></i></div></div><div class="bx"><div class="row"><span>🛒 מכולת</span><b>₪1,840</b></div><div class="pb"><i style="width:78%"></i></div></div><div class="bx"><div class="row"><span>🚗 דלק</span><b>₪620</b></div><div class="pb"><i style="width:40%"></i></div></div><div class="bx"><div class="row"><span>🎒 חוגים</span><b>₪390</b></div><div class="pb"><i style="width:30%"></i></div></div></div></div></div></section>
+ <div class="pill"><i>חדש</i>יעדי חיסכון חכמים</div>
+ <h1>הכסף שלכם,<br><em>בסדר</em></h1>
+ <p>קופי מחברת את החשבונות, מסדרת את ההוצאות לבד ומראה כמה נשאר לכם עד סוף החודש. בלי טבלאות ובלי כאב ראש.</p>
+ <div class="row"><a class="btn" href="#join">להתחיל בחינם ←</a><a class="btn o" href="#sim">כמה אפשר לחסוך</a></div>
+ <div class="stores"><div><b>4.8★</b>דירוג משתמשים</div><div><b>120K</b>משתמשים פעילים</div><div><b>₪1,340</b>חיסכון חודשי ממוצע</div></div></div>
+ <div class="ph" aria-label="תצוגת האפליקציה"><div class="scr"><div class="t"><span>9:41</span><span>דצמבר</span></div><div><div style="font-size:13px;color:#5f7a6d">נשאר להוציא החודש</div><div class="bal" id="hb">₪0<small> מתוך ₪9,000</small></div></div>
+  <div class="ring"><svg viewBox="0 0 150 150" width="150" height="150"><circle cx="75" cy="75" r="62" stroke="#dfe8d8"/><circle id="r1" cx="75" cy="75" r="62" stroke="#0b3326" stroke-dasharray="390" stroke-dashoffset="390" stroke-linecap="round" style="transition:stroke-dashoffset 1.6s var(--e)"/><circle id="r2" cx="75" cy="75" r="62" stroke="#c6f432" stroke-dasharray="390" stroke-dashoffset="390" stroke-linecap="round" style="transition:stroke-dashoffset 1.6s var(--e) .2s;transform-origin:center;transform:rotate(200deg)"/></svg><div class="c"><div id="pc">0%<small>נוצל</small></div></div></div>
+  <div class="cats"><div class="cat"><i style="background:#0b3326"></i><span>דיור וחשבונות</span><b>₪3,400</b></div><div class="cat"><i style="background:#c6f432"></i><span>אוכל וסופר</span><b>₪1,850</b></div><div class="cat"><i style="background:#ff7a59"></i><span>בילויים</span><b>₪620</b></div></div>
+  <div class="tx" id="tx">קפה ומאפה <span>-₪28</span></div></div></div>
+</div></section>
+<div class="strip" aria-hidden="true"><div><span>עוקבים אחרי <b>2.4 מיליון</b> עסקאות בחודש</span><span>מוצאים <b>מנויים ששכחתם</b></span><span>התראה לפני <b>חריגה</b></span><span>עובד עם <b>כל הבנקים והכרטיסים</b></span><span>עוקבים אחרי <b>2.4 מיליון</b> עסקאות בחודש</span><span>מוצאים <b>מנויים ששכחתם</b></span><span>התראה לפני <b>חריגה</b></span><span>עובד עם <b>כל הבנקים והכרטיסים</b></span></div></div>
 
-<section class="ft" id="how"><div class="wrap"><div>
- <div class="step on" data-s="0"><span class="no">1</span><h2>הכול מתחבר לבד</h2><p>מחברים את הכרטיסים והחשבונות פעם אחת, וכל עסקה נכנסת וממוינת לקטגוריות בלי שתצטרכו להקליד.</p></div>
- <div class="step" data-s="1"><span class="no">2</span><h2>רואים לאן הכסף הולך</h2><p>גרף אחד פשוט שמראה כמה הלך על אוכל, דלק, חוגים וכל השאר, ומה השתנה מהחודש שעבר.</p></div>
- <div class="step" data-s="2"><span class="no">3</span><h2>מקבלים התראה לפני שחורגים</h2><p>קובעים תקרה לכל קטגוריה, וקופי מתריעה כשמתקרבים אליה, כדי שתוכלו להאט בזמן.</p></div>
- <div class="step" data-s="3"><span class="no">4</span><h2>חוסכים למשהו אמיתי</h2><p>מגדירים יעד, כמו חופשה או רכב, ורואים כמה צריך להפריש כל חודש כדי להגיע אליו.</p></div></div>
- <div class="sticky"><div class="ph" id="ph">
-  <div class="scr on"><div class="row"><h4>החשבונות שלי</h4><span class="tg">מחובר</span></div><div class="bx"><div class="row"><span>💳 כרטיס אשראי</span><span class="tg">פעיל</span></div><div style="color:var(--mute)">עודכן לפני 3 דקות</div></div><div class="bx"><div class="row"><span>🏦 עובר ושב</span><span class="tg">פעיל</span></div><div style="color:var(--mute)">עודכן לפני 3 דקות</div></div><div class="bx"><div class="row"><span>🏠 משכנתא</span><span class="tg">פעיל</span></div><div style="color:var(--mute)">עודכן לפני שעה</div></div><div class="bx g" style="margin-top:auto;text-align:center">+ חיבור חשבון נוסף</div></div>
-  <div class="scr"><h4>הוצאות החודש</h4><div class="bx"><svg viewBox="0 0 120 120" style="width:62%;display:block;margin:6px auto"><circle cx="60" cy="60" r="44" fill="none" stroke="#e3e8e0" stroke-width="18"/><circle cx="60" cy="60" r="44" fill="none" stroke="#0c3b2c" stroke-width="18" stroke-dasharray="120 276" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="44" fill="none" stroke="#c9f26b" stroke-width="18" stroke-dasharray="62 276" stroke-dashoffset="-120" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="44" fill="none" stroke="#6b8f7e" stroke-width="18" stroke-dasharray="50 276" stroke-dashoffset="-182" transform="rotate(-90 60 60)"/></svg></div><div class="bx"><div class="row"><span>🛒 אוכל</span><b>43%</b></div></div><div class="bx"><div class="row"><span>🚗 תחבורה</span><b>22%</b></div></div><div class="bx"><div class="row"><span>🎒 ילדים</span><b>18%</b></div></div></div>
-  <div class="scr"><h4>התראות</h4><div class="bx" style="border:2px solid var(--lime)"><b>🔔 מתקרבים לתקרה</b><div style="color:var(--mute)">נוצלו 85% מתקציב המכולת, ונשארו 9 ימים בחודש.</div></div><div class="bx"><div class="row"><span>תקציב מכולת</span><b>₪2,100</b></div><div class="pb"><i style="width:85%;background:#e0953a"></i></div></div><div class="bx"><div class="row"><span>תקציב דלק</span><b>₪900</b></div><div class="pb"><i style="width:44%"></i></div></div></div>
-  <div class="scr"><h4>יעד: חופשה בקיץ</h4><div class="bx g"><div style="opacity:.75">נחסך עד כה</div><div class="big">₪7,350</div><div class="pb" style="background:rgba(255,255,255,.2)"><i style="width:61%;background:var(--lime)"></i></div><div style="opacity:.75;margin-top:6px">מתוך ₪12,000 · עוד 5 חודשים</div></div><div class="bx"><div class="row"><span>להפריש בחודש</span><b>₪930</b></div></div><div class="bx"><div class="row"><span>🎉 הגעתם ל־60%</span><span class="tg">כל הכבוד</span></div></div></div>
- </div></div></div></section>
+<section class="sec" id="sim"><div class="wrap"><div class="hd rv"><h2>כמה <em>תחסכו</em> עם קופי?</h2><p>מזיזים את המחוונים ורואים את ההפרש. החישוב הוא הערכה בלבד.</p></div>
+ <div class="sim rv"><div><label><div class="lh"><span>הכנסה חודשית</span><b id="v1"></b></div><input type="range" id="in" min="6000" max="30000" step="500" value="12000"></label><label><div class="lh"><span>הוצאות חודשיות</span><b id="v2"></b></div><input type="range" id="ex" min="3000" max="28000" step="500" value="10200"></label><label><div class="lh"><span>יעד חיסכון בחודש</span><b id="v3"></b></div><input type="range" id="gl" min="0" max="5000" step="100" value="1200"></label></div>
+ <div class="res"><div><div class="k">אחרי שנה תהיו עם</div><div class="v" id="yr">₪0</div></div><div class="chart" id="ch"></div><div><div class="ln"><span>נשאר בכל חודש אחרי היעד</span><b id="lf"></b></div><div class="ln"><span>כמה חודשים עד קרן חירום של ששה חודשים</span><b id="em"></b></div></div></div></div></div></section>
 
-<section class="calc"><div class="wrap"><div class="rv"><h2>כמה <em>אפשר לחסוך</em> בשנה?</h2><p>הזיזו את הסליידרים ותראו הערכה. משפחות שמשתמשות בקופי חוסכות בממוצע בין 8% ל־12% מההוצאות החודשיות.</p></div>
- <div class="box rv"><label for="r1">ההוצאה החודשית של המשפחה <b id="o1"></b></label><input type="range" id="r1" min="6000" max="30000" step="500" value="14000"><label for="r2">כמה אפשר לצמצם <b id="o2"></b></label><input type="range" id="r2" min="4" max="14" step="1" value="9"><div class="res"><small>החיסכון המשוער בשנה</small><b id="o3"></b></div></div></div></section>
+<section class="sec" id="feat" style="padding-top:0"><div class="wrap"><div class="hd rv"><h2>הכול ב<em>מקום אחד</em></h2></div>
+ <div class="fg">
+ <div class="ft a rv"><div class="big">₪0</div><div><h3>התראה לפני חריגה</h3><p>קופי מזהה שאתם בדרך לעבור את התקציב, ומתריעה שבוע לפני.</p></div></div>
+ <div class="ft b rv"><div class="goal"><i></i></div><div><h3>יעדים שמתמלאים לבד</h3><p>קובעים יעד, ואנחנו מעבירים אליו את מה שנשאר בסוף כל שבוע.</p></div></div>
+ <div class="ft c rv"><div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:90%"></i><i style="height:70%"></i><i style="height:35%"></i></div><div><h3>מנויים ששכחתם</h3><p>רשימה של כל החיובים הקבועים, וכפתור ביטול אחד.</p></div></div>
+ <div class="ft d rv"><div style="font:900 70px/1 var(--f);letter-spacing:-.05em">3 ש׳</div><div><h3>הגדרה בשלוש דקות</h3><p>מחברים בנק, בוחרים קטגוריות והולכים.</p></div></div>
+ <div class="ft e rv"><div style="font:900 70px/1 var(--f);letter-spacing:-.05em;color:var(--lime)">2</div><div><h3>חשבון משותף לזוג</h3><p>שני אנשים, תקציב אחד, בלי ויכוחים על מי שילם.</p></div></div>
+ </div></div></section>
 
-<section class="pr" id="price"><div class="wrap"><h2 class="rv">מחיר אחד, פשוט</h2><p class="rv" style="color:var(--mute);margin:0">חודש ניסיון חינם. אפשר לבטל בכל רגע.</p>
- <div class="tg2" role="group" aria-label="תקופת חיוב"><button aria-pressed="false" data-m="1">חודשי</button><button aria-pressed="true" data-m="0">שנתי · חודשיים מתנה</button></div>
- <div class="pc"><div class="pl"><h3>חינמי</h3><div class="p">₪0</div><small style="color:var(--mute)">לתמיד</small><ul><li>חשבון בנק אחד</li><li>מעקב הוצאות בסיסי</li><li>דוח חודשי</li></ul><a class="b" href="#">מתחילים בחינם</a></div>
- <div class="pl hot"><h3>משפחה</h3><div class="p" id="pp">₪25<small> / חודש</small></div><small id="ps" style="opacity:.7">מחויב ₪299 בשנה</small><ul><li>חשבונות וכרטיסים ללא הגבלה</li><li>תקציב לכל קטגוריה והתראות</li><li>יעדי חיסכון ושיתוף עם בן או בת הזוג</li><li>תמיכה בוואטסאפ</li></ul><a class="b" href="#">התחילו חודש חינם</a></div></div></div></section>
+<section class="sec sec2" id="safe"><div class="wrap"><div class="sg"><div><div class="hd rv"><h2>הכסף שלכם <em>נשאר שלכם</em></h2></div><div class="lst rv"><div><i>1</i><span><h3>קריאה בלבד</h3><p>קופי רואה את התנועות, ולא יכולה להעביר או למשוך כסף.</p></span></div><div><i>2</i><span><h3>הצפנה מלאה</h3><p>הנתונים מוצפנים בדרך ובמנוחה, ולא נמכרים לאף אחד.</p></span></div><div><i>3</i><span><h3>מוחקים בלחיצה</h3><p>אפשר לנתק בנק או למחוק את כל החשבון בכל רגע.</p></span></div></div></div>
+ <img class="rv" id="si" alt="אדם בודק את התקציב בטלפון" loading="lazy"></div></div></section>
 
-<div class="faq"><h2>שאלות נפוצות</h2><details><summary>האם זה בטוח לחבר את הבנק?</summary><p>החיבור הוא לקריאה בלבד: קופי לא יכולה להעביר כסף או לשנות משהו בחשבון. המידע מוצפן.</p></details><details><summary>אפשר לנהל תקציב ביחד עם בן או בת הזוג?</summary><p>כן. מזמינים את בן או בת הזוג, ושניכם רואים את אותם נתונים בזמן אמת.</p></details><details><summary>איך מבטלים את המנוי?</summary><p>בלחיצה אחת בהגדרות, בלי לדבר עם אף אחד.</p></details></div>
-<footer><div class="wrap"><span>© 2026 קופי · אתר הדגמה, האפליקציה והנתונים בדויים</span><span>עיצוב ופיתוח: עידן אסיף</span></div></footer>
+<section class="sec" id="price"><div class="wrap"><div class="hd rv"><h2>מחיר <em>הוגן</em></h2></div><div class="pr"><div class="pc rv"><h3>בסיסי</h3><div class="p">₪0<small> לתמיד</small></div><ul><li>חיבור לחשבון בנק אחד</li><li>קטגוריות אוטומטיות</li><li>יעד חיסכון אחד</li></ul><a class="btn o" href="#join">להתחיל</a></div><div class="pc h rv"><h3>פלוס</h3><div class="p">₪19<small> לחודש</small></div><ul><li>כל הבנקים והכרטיסים</li><li>חשבון משותף לזוג</li><li>התראות חריגה וזיהוי מנויים</li><li>יעדים ללא הגבלה</li></ul><a class="btn" href="#join">חודש ראשון חינם</a></div></div></div></section>
+
+<section class="cta2" id="join"><div class="wrap"><h2 class="rv">בואו נסדר <em>את החודש</em></h2><form class="wl rv" id="f" novalidate><input name="n" placeholder="שם מלא" autocomplete="name" aria-label="שם מלא"><input name="p" type="tel" placeholder="טלפון" inputmode="tel" autocomplete="tel" aria-label="טלפון"><button class="btn" type="submit">להצטרפות ←</button></form><div class="er" id="er"></div><div class="okk" id="ok">נרשמתם לרשימת ההמתנה. זו הדגמה, והפרטים לא נשמרו.</div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 קופי · אתר הדגמה, השם והנתונים בדויים</span><span>עיצוב ופיתוח: עידן אסיף</span></div></footer>
 <a class="back" href="../../index.html#work">← חזרה לתיק העבודות</a>
-<div class="fixb sticky-b"><span>חודש ניסיון חינם</span><a href="#price">להורדה</a></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
-// מסך הטלפון מתחלף לפי השלב שבמרכז המסך
-const scr=$$('#ph .scr'),steps=$$('.step');
-const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=+e.target.dataset.s;steps.forEach((s,k)=>s.classList.toggle('on',k===i));scr.forEach((s,k)=>s.classList.toggle('on',k===i))}),{rootMargin:'-45% 0px -45% 0px'});steps.forEach(s=>so.observe(s));
-scr.forEach((s,k)=>{s.setAttribute('aria-hidden',k?'true':'false')});
-// מחשבון
-const f=n=>Math.round(n).toLocaleString('he-IL');
-function calc(){const a=+$('#r1').value,p=+$('#r2').value;$('#o1').textContent='₪'+f(a);$('#o2').textContent=p+'%';$('#o3').textContent='₪'+f(a*p/100*12)}
-$$('#r1,#r2').forEach(r=>r.addEventListener('input',calc));calc();
-// תמחור
-$$('.tg2 button').forEach(b=>b.onclick=()=>{$$('.tg2 button').forEach(x=>x.setAttribute('aria-pressed',x===b));const y=b.dataset.m==='0';$('#pp').innerHTML=(y?'₪25':'₪29')+'<small> / חודש</small>';$('#ps').textContent=y?'מחויב ₪299 בשנה':'מחויב מדי חודש'});
+const fmt=n=>'₪'+Math.round(n).toLocaleString('en-US');
+$('#si').src='https://images.unsplash.com/photo-1560305527-51dc8ad5a8f8?auto=format&fit=crop&w=1200&q=75';$('#si').onerror=e=>e.target.style.opacity=0;
+addEventListener('scroll',()=>$('#bar').classList.toggle('s',scrollY>30),{passive:true});
+/* טלפון */
+setTimeout(()=>{$('#r1').style.strokeDashoffset=390*(1-.58);$('#r2').style.strokeDashoffset=390*(1-.18);let n=0,t=setInterval(()=>{n+=2;$('#pc').firstChild.nodeValue=Math.min(76,n)+'%';if(n>=76)clearInterval(t)},22);let b=0,u=setInterval(()=>{b+=130;$('#hb').firstChild.nodeValue=fmt(Math.min(2130,b));if(b>=2130)clearInterval(u)},24)},300);
+const items=[['קפה ומאפה','-₪28'],['סופר שכונתי','-₪214'],['מנוי סטרימינג','-₪39'],['מונית','-₪46']];let ti=0;
+setInterval(()=>{const tx=$('#tx'),it=items[ti++%items.length];tx.innerHTML=it[0]+' <span>'+it[1]+'</span>';tx.classList.add('on');setTimeout(()=>tx.classList.remove('on'),2200)},3600);
+/* סימולטור */
+function sim(){const i=+$('#in').value,e=+$('#ex').value,g=+$('#gl').value;$('#v1').textContent=fmt(i);$('#v2').textContent=fmt(e);$('#v3').textContent=fmt(g);
+ const free=i-e,act=Math.max(0,Math.min(g,free)),extra=act*1.0,left=free-act;$('#yr').textContent=fmt(act*12);$('#lf').textContent=fmt(left);
+ const target=e*6;$('#em').textContent=act>0?Math.ceil(target/act)+' חודשים':'אין חיסכון';
+ $('#ch').innerHTML=Array.from({length:12},(_,k)=>`<i style="height:${act>0?Math.max(4,(k+1)/12*100):4}%"></i>`).join('');}
+['in','ex','gl'].forEach(id=>$('#'+id).addEventListener('input',sim));sim();
+/* טופס */
+$('#f').addEventListener('submit',e=>{e.preventDefault();const f=e.target,nm=f.n.value.trim().replace(/\s+/g,' '),ph=f.p.value.replace(/[\s-]/g,'').replace(/^\+?972/,'0'),er=m=>$('#er').textContent=m;if(nm.split(' ').length<2||nm.length<4)return er('נא למלא שם פרטי ושם משפחה');if(!/^05\d{8}$/.test(ph)&&!/^0[23489]\d{7}$/.test(ph))return er('נא למלא מספר טלפון ישראלי תקין');er('');f.style.display='none';$('#ok').style.display='block'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});$$('.rv').forEach(e=>io.observe(e));
 </script>
 </body>
 </html>
