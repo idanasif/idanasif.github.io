@@ -238,13 +238,21 @@ footer{background:var(--ink);color:#cbbba3;padding:26px 0;font-size:15px}footer 
  <div class="grp" data-s="2" data-for="drw,desk"><h3>כמות מגירות</h3><div class="stp"><button data-st="drawers" data-d="-1" aria-label="פחות">−</button><b id="vDrawers">4</b><button data-st="drawers" data-d="1" aria-label="יותר">+</button></div></div>
  <div class="grp" data-s="3"><h3>עץ או צבע לגוף</h3><div class="sw" id="swBody"></div><div class="sn" id="snBody"></div></div>
  <div class="grp" data-s="3" data-for="doors,drw,bed"><h3 id="tFront">עץ או צבע לחזיתות</h3><div class="sw" id="swFront"></div><div class="sn" id="snFront"></div></div>
- <div class="grp" data-s="4" data-for="doors,drw"><h3>סגנון החזית</h3><div class="chips" data-k="door"><button class="chip" data-v="flat">שטוחה</button><button class="chip" data-v="shaker">שייקר</button><button class="chip" data-v="glass" data-for="doors">זכוכית</button><button class="chip" data-v="ribbed">חריצים</button></div></div>
+ <div class="grp" data-s="4" data-for="doors,drw"><h3>סגנון החזית: עץ, זכוכית וחומרים מיוחדים</h3><div class="chips" data-k="door"><button class="chip" data-v="flat">שטוחה</button><button class="chip" data-v="shaker">שייקר</button><button class="chip" data-v="raised">פאנל מורם</button><button class="chip" data-v="ribbed">חריצים</button><button class="chip" data-v="slat">שלבי עץ</button><button class="chip" data-v="cane">ראטן</button><button class="chip" data-v="louver" data-for="doors">תריס</button><button class="chip" data-v="glass" data-for="doors">זכוכית שקופה</button><button class="chip" data-v="frosted" data-for="doors">זכוכית חלבית</button><button class="chip" data-v="reeded" data-for="doors">זכוכית פסים</button><button class="chip" data-v="smoked" data-for="doors">זכוכית מעושנת</button><button class="chip" data-v="grid" data-for="doors">זכוכית עם חלוקה</button></div></div>
  <div class="grp" data-s="3" data-for="doors,drw,table,desk"><h3>משטח עליון: עץ, שיש או זכוכית</h3><div class="sw" id="swTop"></div><div class="sn" id="snTop"></div></div>
  <div class="grp" data-s="4" data-for="table"><h3>צורה</h3><div class="chips" data-k="shape"><button class="chip" data-v="rect">מלבני</button><button class="chip" data-v="round">עגול</button></div></div>
  <div class="grp" data-s="4" data-for="table"><h3>רגליים</h3><div class="chips" data-k="leg"><button class="chip" data-v="tapered">מחודדות</button><button class="chip" data-v="trestle">לוחות צד</button><button class="chip" data-v="pedestal">עמוד מרכזי</button></div></div>
  <div class="grp" data-s="4" data-for="bed"><h3>ראש המיטה</h3><div class="chips" data-k="headb"><button class="chip" data-v="wood">עץ</button><button class="chip" data-v="padded">מרופד</button></div></div>
+ <div class="grp" data-s="4" data-for="doors,drw,desk"><h3>פירזול ופתיחה</h3>
+  <div class="sn" style="margin:0 0 6px">אופן פתיחה</div><div class="chips" data-k="opener"><button class="chip" data-v="handle">עם ידיות</button><button class="chip" data-v="push">בלחיצה, בלי ידיות</button></div>
+  <div class="sn" style="margin:12px 0 6px" data-for="drw,desk">מסילות למגירות</div><div class="chips" data-k="slides" data-for="drw,desk"><button class="chip" data-v="std">רגילות</button><button class="chip" data-v="full">פתיחה מלאה</button></div>
+  <div class="sn" style="margin:12px 0 6px" data-for="doors">צירים</div><div class="chips" data-k="hinge" data-for="doors"><button class="chip" data-v="hidden">נסתרים</button><button class="chip" data-v="brass">פליז חיצוניים</button></div>
+  <label class="tg" style="margin-top:14px"><input type="checkbox" id="cSoft">טריקה שקטה בכל הדלתות והמגירות</label>
+  <label class="tg" data-for="doors" style="margin-top:10px"><input type="checkbox" id="cRod">מוט תלייה לבגדים</label>
+ </div>
+ <div class="grp" data-s="4" data-for="book,doors,drw"><h3>קרניז בראש הארון</h3><div class="chips" data-k="cornice"><button class="chip" data-v="none">ללא</button><button class="chip" data-v="simple">ישר</button><button class="chip" data-v="crown">מדורג</button><button class="chip" data-v="cove">עם תאורה נסתרת</button></div></div>
  <div class="grp" data-s="4" data-for="book,doors,drw"><h3>בסיס</h3><div class="chips" data-k="base"><button class="chip" data-v="none">על הרצפה</button><button class="chip" data-v="plinth">שוקל</button><button class="chip" data-v="legs">רגליים</button></div></div>
- <div class="grp" data-s="4" data-for="doors,drw,desk"><h3>ידיות</h3><div class="chips" data-k="handle"><button class="chip" data-v="brass-bar">מוט פליז</button><button class="chip" data-v="black-bar">מוט שחור</button><button class="chip" data-v="brass-knob">כפתור פליז</button><button class="chip" data-v="black-knob">כפתור שחור</button><button class="chip" data-v="nickel-bar">מוט ניקל</button><button class="chip" data-v="nickel-knob">כפתור ניקל</button><button class="chip" data-v="none">ללא</button></div></div>
+ <div class="grp" data-s="4" data-for="doors,drw,desk"><h3>ידיות</h3><div class="chips" data-k="handle"><button class="chip" data-v="brass-bar">מוט פליז</button><button class="chip" data-v="black-bar">מוט שחור</button><button class="chip" data-v="brass-knob">כפתור פליז</button><button class="chip" data-v="black-knob">כפתור שחור</button><button class="chip" data-v="nickel-bar">מוט ניקל</button><button class="chip" data-v="nickel-knob">כפתור ניקל</button><button class="chip" data-v="brass-cup">כוס פליז</button><button class="chip" data-v="black-cup">כוס שחורה</button><button class="chip" data-v="brass-ring">טבעת פליז</button><button class="chip" data-v="leather-strap">רצועת עור</button><button class="chip" data-v="none">ללא ידית</button></div></div>
  <div class="grp" data-s="5"><h3>החדר</h3><div class="sn" style="margin:0 0 6px">קיר</div><div class="chips" data-k="wall"><button class="chip" data-v="cream">קרם</button><button class="chip" data-v="white">לבן</button><button class="chip" data-v="grey">אפור</button><button class="chip" data-v="navy">כחול כהה</button></div><div class="sn" style="margin:12px 0 6px">רצפה</div><div class="chips" data-k="floor"><button class="chip" data-v="light">אלון בהיר</button><button class="chip" data-v="dark">פרקט כהה</button><button class="chip" data-v="concrete">בטון</button></div></div>
  <div class="grp" data-s="5"><h3>תצוגה</h3>
   <label class="tg"><input type="checkbox" id="cDims" checked>הצגת קווי מידה</label>
@@ -420,7 +428,7 @@ const contact=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMat
 const G=new THREE.Group();scene.add(G);const GD=new THREE.Group();scene.add(GD);
 
 /* ---------- מצב ---------- */
-const DEF={decor:true,shelves:1,drawers:4,front:'same',base:'legs',handle:'brass-bar',door:'flat',top:'body',leg:'tapered',shape:'rect',headb:'wood',led:false,books:true};
+const DEF={soft:true,opener:'handle',slides:'std',hinge:'hidden',cornice:'none',rod:false,decor:true,shelves:1,drawers:4,front:'same',base:'legs',handle:'brass-bar',door:'flat',top:'body',leg:'tapered',shape:'rect',headb:'wood',led:false,books:true};
 const cfg={type:'doors',W:180,H:78,D:44,body:'walnut',dims:true,wall:'cream',floor:'light',...DEF};
 const TYPEDEF={book:[120,200,32],doors:[180,78,44],drw:[90,88,46],table:[200,75,95],desk:[140,75,65],bed:[160,100,205]};
 const RANGE={book:[[40,320],[40,280],[20,70]],doors:[[40,320],[40,280],[20,70]],drw:[[40,240],[40,140],[20,70]],table:[[80,300],[40,110],[50,130]],desk:[[80,220],[65,90],[45,90]],bed:[[80,220],[70,160],[170,230]]};
@@ -430,6 +438,9 @@ let openT=0,openG=0,dirty=true;
 const PRESETS=[
  {n:'שידת סלון',type:'doors',W:180,H:78,D:44,shelves:1,body:'walnut',base:'legs',handle:'brass-bar'},
  {n:'ויטרינה עם זכוכית',type:'doors',W:110,H:190,D:38,shelves:3,body:'oak',door:'glass',led:true,base:'plinth',handle:'black-bar'},
+ {n:'ויטרינה זכוכית פסים',type:'doors',W:120,H:185,D:40,shelves:3,body:'walnut',door:'reeded',led:true,base:'plinth',handle:'brass-cup'},
+ {n:'מזנון ראטן',type:'doors',W:170,H:78,D:42,shelves:1,body:'oak',door:'cane',base:'legs',handle:'leather-strap'},
+ {n:'ארון שלבי עץ',type:'doors',W:160,H:200,D:45,shelves:4,body:'smoked',door:'slat',base:'plinth',handle:'none'},
  {n:'מזנון כחול עם שיש',type:'doors',W:170,H:82,D:42,shelves:1,body:'navy',door:'shaker',top:'marble',base:'legs',handle:'brass-knob'},
  {n:'ספרייה קלאסית',type:'book',W:120,H:210,D:32,shelves:5,body:'oak',base:'plinth',handle:'none',led:true},
  {n:'ארון בגדים',type:'doors',W:200,H:230,D:60,shelves:4,body:'birch',front:'sage',door:'shaker',base:'plinth',handle:'black-bar'},
@@ -443,6 +454,10 @@ const PRESETS=[
 /* ---------- חומרים וגיאומטריה ---------- */
 const mc={};
 const glassMat=new THREE.MeshPhysicalMaterial({color:'#c4dadc',transparent:true,opacity:.26,roughness:.04,metalness:0,envMapIntensity:1.6,depthWrite:false,side:THREE.DoubleSide});
+const frostM=new THREE.MeshPhysicalMaterial({color:'#e9efee',transparent:true,opacity:.8,roughness:.75,metalness:0,envMapIntensity:.9,depthWrite:false,side:THREE.DoubleSide});
+const smokeM=new THREE.MeshPhysicalMaterial({color:'#4a4640',transparent:true,opacity:.6,roughness:.05,metalness:0,envMapIntensity:1.8,depthWrite:false,side:THREE.DoubleSide});
+const ribM=new THREE.MeshPhysicalMaterial({color:'#dbe8e8',transparent:true,opacity:.42,roughness:.12,envMapIntensity:1.4,depthWrite:false});
+let caneT=null;function caneTex(){if(caneT)return caneT;const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#3b2a1a';x.fillRect(0,0,128,128);x.strokeStyle='#d9c08a';x.lineWidth=5;x.lineCap='round';for(let i=-128;i<256;i+=32){x.beginPath();x.moveTo(i,0);x.lineTo(i+128,128);x.stroke();x.beginPath();x.moveTo(i+128,0);x.lineTo(i,128);x.stroke()}x.strokeStyle='#c2a468';x.lineWidth=3;for(let i=0;i<128;i+=32){x.beginPath();x.moveTo(i+16,0);x.lineTo(i+16,128);x.stroke();x.beginPath();x.moveTo(0,i+16);x.lineTo(128,i+16);x.stroke()}x.fillStyle='#2a1c10';for(let i=0;i<4;i++)for(let j=0;j<4;j++){x.beginPath();x.arc(i*32+16,j*32+16,5,0,6.3);x.fill()}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return caneT=t}
 function MAT(k){if(mc[k])return mc[k];if(k==='glass')return mc[k]=glassMat;if(k==='fabric')return mc[k]=new THREE.MeshStandardMaterial({color:'#a89c88',roughness:1});
  if(STONES[k])return mc[k]=new THREE.MeshStandardMaterial({map:stoneTex(k),roughness:.2,metalness:0,envMapIntensity:1.2});if(WOODS[k]){const t=tex(k);return mc[k]=new THREE.MeshPhysicalMaterial({map:t,bumpMap:t,bumpScale:.35,roughness:.52,clearcoat:.22,clearcoatRoughness:.5})}
  return mc[k]=new THREE.MeshPhysicalMaterial({color:PAINT[k].c,roughness:.5,clearcoat:.18,clearcoatRoughness:.45})}
@@ -459,7 +474,12 @@ function board(par,role,key,name,w,h,d,x,y,z,count_=true){
  const g=new RoundedBoxGeometry(w,h,d,2,Math.min(.22,Math.min(w,h,d)*.45));fixUV(g,w,h,d);
  const m=new THREE.Mesh(g,MAT(key));m.position.set(x,y,z);m.castShadow=key!=='glass';m.receiveShadow=true;par.add(m);if(count_)addPiece(role,name,w,h,d);return m}
 function handle(par,kind,orient,len,x,y,z){
- if(kind==='none')return;count.handles++;const [mk,st]=kind.split('-'),mt=metal[mk];const g=new THREE.Group();g.position.set(x,y,z);
+ if(kind==='none'||cfg.opener==='push')return;count.handles++;if(kind==='leather-strap'||kind==='brass-ring'||kind==='black-ring'||kind==='brass-cup'||kind==='black-cup'){const gx=new THREE.Group();gx.position.set(x,y,z);const [mk2,st2]=kind.split('-');
+  if(st2==='strap'){const lm=new THREE.MeshStandardMaterial({color:'#7a4a2b',roughness:.7}),L2=Math.min(10,len*.5);const a=new THREE.Mesh(new THREE.BoxGeometry(1.5,L2,.35),lm);a.position.z=1.8;gx.add(a);for(const sy of [-1,1]){const pn=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,.5,12),metal.brass);pn.rotation.x=Math.PI/2;pn.position.set(0,sy*(L2/2-.8),2.1);gx.add(pn)}}
+  else if(st2==='ring'){const mt=metal[mk2];const pl=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,.4,28),mt);pl.rotation.x=Math.PI/2;pl.position.z=.2;const tr=new THREE.Mesh(new THREE.TorusGeometry(1.5,.28,12,32),mt);tr.position.set(0,-.6,1.2);tr.rotation.x=.25;gx.add(pl,tr)}
+  else{const mt=metal[mk2];const cu=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.1,6.5,24,1,false,0,Math.PI),mt);cu.rotation.set(0,0,Math.PI/2);cu.position.z=.9;gx.add(cu)}
+  gx.traverse(o=>{if(o.isMesh)o.castShadow=true});par.add(gx);return}
+ const [mk,st]=kind.split('-'),mt=metal[mk];const g=new THREE.Group();g.position.set(x,y,z);
  if(st==='bar'){const bar=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,len,16),mt);const po=2.6;
   const mkp=o=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,po,12),mt);p.rotation.x=Math.PI/2;p.position.set(0,0,po/2);return p};
   bar.position.z=po;g.add(bar);
@@ -472,18 +492,28 @@ const T=1.8;
 function topKey(){return(cfg.top==='glass'&&!['table','desk'].includes(cfg.type))?'body':cfg.top}
 function plain(par,key,w,h,d,x,y,z){const g=new THREE.BoxGeometry(w,h,d);fixUV(g,w,h,d);const m=new THREE.Mesh(g,MAT(key));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;par.add(m);return m}
 function cylUV(g){if(!g.attributes.uv)return;const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*.12+rr(),uv.getY(i)*.4)}
+const DNAME={flat:'שטוחה',shaker:'שייקר',raised:'פאנל מורם',ribbed:'חריצים',slat:'שלבי עץ',cane:'ראטן',louver:'תריס',glass:'זכוכית שקופה',frosted:'זכוכית חלבית',reeded:'זכוכית פסים',smoked:'זכוכית מעושנת',grid:'זכוכית עם חלוקה'},DX={raised:90,slat:120,cane:200,louver:150,glass:60,frosted:80,reeded:110,smoked:100,grid:140};const SEE=['glass','grid','smoked','reeded'];const DOORONLY=['glass','frosted','reeded','smoked','grid','louver'];
+const GM={glass:glassMat,frosted:frostM,reeded:glassMat,smoked:smokeM,grid:glassMat};
 function frontPanel(par,fkey,style,w,h,x,y,z,isDoor){
  const nm=isDoor?'דלת':'חזית מגירה';
- if(style==='flat'||(style==='glass'&&!isDoor)){board(par,'front',fkey,nm,w,h,T,x,y,z);return}
- if(style==='shaker'||style==='glass'){const s=style==='glass'?4.5:6.5;
-  board(par,'front',fkey,nm+' · עמוד מסגרת',s,h,T,x-w/2+s/2,y,z);board(par,'front',fkey,nm+' · עמוד מסגרת',s,h,T,x+w/2-s/2,y,z);
-  board(par,'front',fkey,nm+' · פס מסגרת',w-2*s,s,T,x,y+h/2-s/2,z);board(par,'front',fkey,nm+' · פס מסגרת',w-2*s,s,T,x,y-h/2+s/2,z);
-  const pw=w-2*s+1.2,ph=h-2*s+1.2;
-  if(style==='shaker')board(par,'front',fkey,nm+' · פאנל',pw,ph,.8,x,y,z-.5,true);
-  else{const g=new THREE.Mesh(new THREE.BoxGeometry(pw,ph,.5),glassMat);g.position.set(x,y,z);par.add(g);addPiece('glass','זכוכית מחוסמת',pw,ph,.5)}
+ if(!isDoor&&DOORONLY.includes(style))style='flat';
+ if(style==='flat'){board(par,'front',fkey,nm,w,h,T,x,y,z);return}
+ if(style==='ribbed'){board(par,'front',fkey,nm+' · בסיס',w,h,T*.5,x,y,z-T*.25);
+  const n=Math.max(3,Math.floor(w/3.4)),sw=w/n;for(let i=0;i<n;i++){plain(par,fkey,sw*.6,h,T*.5,x-w/2+sw*(i+.5),y,z+T*.25);addPiece('front','פס חריץ',sw*.6,h,T*.5)}return}
+ const glassy=!!GM[style],s=glassy?4.5:(style==='slat'?3:6.5);
+ const frameOf=()=>{board(par,'front',fkey,nm+' · עמוד מסגרת',s,h,T,x-w/2+s/2,y,z);board(par,'front',fkey,nm+' · עמוד מסגרת',s,h,T,x+w/2-s/2,y,z);
+  board(par,'front',fkey,nm+' · פס מסגרת',w-2*s,s,T,x,y+h/2-s/2,z);board(par,'front',fkey,nm+' · פס מסגרת',w-2*s,s,T,x,y-h/2+s/2,z)};
+ frameOf();const pw=w-2*s+1.2,ph=h-2*s+1.2,iw=w-2*s,ih=h-2*s;
+ if(style==='shaker'){board(par,'front',fkey,nm+' · פאנל',pw,ph,.8,x,y,z-.5,true);return}
+ if(style==='raised'){board(par,'front',fkey,nm+' · פאנל',pw,ph,.8,x,y,z-.4,true);board(par,'front',fkey,nm+' · פאנל מורם',Math.max(4,pw-5.5),Math.max(4,ph-5.5),1.1,x,y,z+.15,true);return}
+ if(glassy){const g=new THREE.Mesh(new THREE.BoxGeometry(pw,ph,.5),GM[style]);g.position.set(x,y,z);par.add(g);addPiece('glass',style==='frosted'?'זכוכית חלבית':style==='smoked'?'זכוכית מעושנת':style==='reeded'?'זכוכית פסים':'זכוכית מחוסמת',pw,ph,.5);
+  if(style==='reeded'){const n=Math.max(4,Math.floor(iw/2.3)),rw=iw/n;for(let i=0;i<n;i++){const r=new THREE.Mesh(new THREE.BoxGeometry(rw*.62,ih,.45),ribM);r.position.set(x-iw/2+rw*(i+.5),y,z+.35);par.add(r)}}
+  if(style==='grid'){const cn=iw>46?3:2,rn=Math.max(2,Math.round(ih/34));for(let i=1;i<cn;i++)board(par,'front',fkey,nm+' · חלוקה אנכית',1.5,ih,.9,x-iw/2+iw*i/cn,y,z+.1);for(let j=1;j<rn;j++)board(par,'front',fkey,nm+' · חלוקה אופקית',iw,1.5,.9,x,y-ih/2+ih*j/rn,z+.1)}
   return}
- board(par,'front',fkey,nm+' · בסיס',w,h,T*.5,x,y,z-T*.25);
- const n=Math.max(3,Math.floor(w/3.4)),sw=w/n;for(let i=0;i<n;i++){plain(par,fkey,sw*.6,h,T*.5,x-w/2+sw*(i+.5),y,z+T*.25);addPiece('front','פס חריץ',sw*.6,h,T*.5)}}
+ if(style==='cane'){const t=caneTex().clone();t.needsUpdate=true;t.repeat.set(Math.max(1,iw/7),Math.max(1,ih/7));const m=new THREE.Mesh(new THREE.BoxGeometry(pw,ph,.5),new THREE.MeshStandardMaterial({map:t,roughness:.85}));m.position.set(x,y,z-.2);m.castShadow=m.receiveShadow=true;par.add(m);addPiece('fabric','פאנל ראטן',pw,ph,.5);return}
+ if(style==='louver'){const n=Math.max(3,Math.floor(ih/4.3)),st=ih/n;for(let i=0;i<n;i++){const m=plain(par,fkey,iw,st*.85,.5,x,y-ih/2+st*(i+.5),z);m.rotation.x=-.62;addPiece('front','שלב תריס',iw,st*.85,.5)}return}
+ if(style==='slat'){board(par,'inner','char',nm+' · גב כהה',pw,ph,.4,x,y,z-.6,true);const n=Math.max(4,Math.floor(iw/3.4)),sw=iw/n;for(let i=0;i<n;i++){plain(par,fkey,sw*.62,ih,1.1,x-iw/2+sw*(i+.5),y,z+.1);addPiece('front','שלב עץ',sw*.62,ih,1.1)}return}
+}
 function addDrawer(xc,yc,zf,dw,dh,bw,bd,slide,fk){
  const g=new THREE.Group();g.position.set(xc,yc,zf);G.add(g);frontPanel(g,fk,cfg.door,dw,dh,0,0,0,false);count.drawers++;
  const bh=Math.max(6,dh-5.5),zc=-T/2-bd/2-.3;
@@ -512,7 +542,7 @@ function decor(){GD2.clear();G.add(GD2);if(!cfg.decor)return;const {type,W,H,D}=
 const rugM=(()=>{const N=256,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.fillStyle='#cfc6b6';x.fillRect(0,0,N,N);for(let i=0;i<9000;i++){x.fillStyle=`rgba(${Math.random()<.5?'255,250,240':'90,80,65'},${Math.random()*.12})`;x.fillRect(Math.random()*N,Math.random()*N,1.5,1.5)}
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(8,8);t.colorSpace=THREE.SRGBColorSpace;return new THREE.MeshStandardMaterial({map:t,roughness:1,bumpMap:t,bumpScale:.6})})();
 function build(){
- G.traverse(o=>{if(o.geometry)o.geometry.dispose()});G.clear();pieces={};count={handles:0,doors:0,drawers:0,legs:0};rr=rng(7);doorPivots=[];drawerGs=[];
+ G.traverse(o=>{if(o.geometry)o.geometry.dispose()});G.clear();pieces={};count={handles:0,doors:0,drawers:0,legs:0,hinges:0};rr=rng(7);doorPivots=[];drawerGs=[];
  const t=cfg.type;if(t==='table'||t==='desk')buildTable();else if(t==='bed')buildBed();else buildCabinet();
  const {W,H,D}=cfg;
  wall.position.set(0,250,-D/2-.1);skirt.position.set(0,4.5,-D/2-.7);
@@ -538,7 +568,7 @@ function buildCabinet(){
  if(type!=='drw'){const n=cfg.shelves,ch=(ih-n*T)/(n+1);
   for(let c=0;c<cols;c++)for(let k=1;k<=n;k++)board(G,'body',body,'מדף',cw,T,Dc-(hasF?1.5:0),cx(c),y0+k*ch+(k-.5)*T,zb-(hasF?.75:0));
   if(cfg.led)for(let c=0;c<cols;c++)for(let k=0;k<=n;k++){const topY=y0+(k+1)*ch+k*T;const m=new THREE.Mesh(new THREE.BoxGeometry(cw-3,.5,1.6),ledM);m.position.set(cx(c),topY-.3,zb+Dc/2-3.5-(hasF?.75:0));G.add(m)}
-  if((type==='book'||(type==='doors'&&cfg.door==='glass'))&&cfg.books)books(cols,cw,cx,n,ch,y0,Dc,zb)}
+  if((type==='book'||(type==='doors'&&SEE.includes(cfg.door)))&&cfg.books)books(cols,cw,cx,n,ch,y0,Dc,zb)}
  const fh=Hc-lh-.4,segW=W/cols;
  if(type==='doors'){const rows=fh>170?2:1,dh=(fh-(rows-1)*.3)/rows,dps=segW>55?2:1;
   for(let c=0;c<cols;c++)for(let q=0;q<dps;q++)for(let r=0;r<rows;r++){
@@ -548,13 +578,20 @@ function buildCabinet(){
    frontPanel(pv,fk,cfg.door,dw,dh,hingeLeft?dw/2:-dw/2,0,0,true);count.doors++;
    const hy=rows===2?(r===0?dh*.3:-dh*.3):(fh>120?Math.min(105-yc,dh/2-6):0);
    const ix=hingeLeft?dw-4.5:-dw+4.5;handle(pv,cfg.handle,'v',Math.min(20,Math.max(10,dh*.14)),ix,hy,T/2);
+   {const nh=dh>120?3:2;count.hinges+=nh;if(cfg.hinge==='brass')for(let k=0;k<nh;k++){const hy2=nh===2?(k?-1:1)*(dh/2-10):(k-1)*(dh/2-10);const hg=new THREE.Group();hg.position.set(hingeLeft?.2:-.2,hy2,T/2+.35);
+     const pin=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,5,14),metal.brass);const pl=new THREE.Mesh(new THREE.BoxGeometry(3.2,4.2,.25),metal.brass);pl.position.x=hingeLeft?1.7:-1.7;hg.add(pin,pl);hg.traverse(o=>{if(o.isMesh)o.castShadow=true});pv.add(hg)}}
    doorPivots.push({g:pv,s:hingeLeft?-1:1})}}
+ if(type==='doors'&&cfg.rod&&fh>110)for(let c=0;c<cols;c++){const rm=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,cw-1.5,18),metal.nickel);rm.rotation.z=Math.PI/2;rm.position.set(cx(c),Hc-T-9,zb);G.add(rm);addPiece('body','מוט תלייה',cw-1.5,2.4,2.4)}
  if(type==='drw'){const nd=cfg.drawers,dh=(fh-(nd-1)*.3)/nd,dw=segW-.3;
   for(let r=1;r<nd;r++)for(let c=0;c<cols;c++)board(G,'body',body,'מסילה בין מגירות',cw,T,Dc,cx(c),lh+.2+r*(dh+.3)-.15,zb,false);
   for(let c=0;c<cols;c++)for(let r=0;r<nd;r++)addDrawer(-W/2+c*segW+segW/2,lh+.2+r*(dh+.3)+dh/2,zf,dw,dh,cw-3.2,Dc-3,Dc*.62,fk)}
  if(base==='plinth')board(G,'body',body,'שוקל',W-6,lh,Dc-3,0,lh/2,zb,true);
  if(base==='legs')legs4(W/2-7,zb,Dc/2-6,lh,body,W>150);
  if(th)board(G,'top',tk,'משטח '+NAME(tk),W+2,th,D+1.5,0,Hc+th/2,.75);
+ const cn=cfg.cornice;if(cn!=='none'&&type!=='drw'||(cn!=='none'&&type==='drw')){const y1=H;
+  if(cn==='simple')board(G,'body',body,'קרניז',W+2,3,D+1,0,y1+1.5,.5);
+  else if(cn==='crown'){board(G,'body',body,'קרניז תחתון',W+1.6,2.4,D+.8,0,y1+1.2,.4);board(G,'body',body,'קרניז עליון',W+4,3,D+3,0,y1+3.9,1.5)}
+  else if(cn==='cove'){board(G,'body',body,'קרניז תאורה',W+2,4,D+1,0,y1+2.8,.5);const m=new THREE.Mesh(new THREE.BoxGeometry(W-4,.5,1.1),ledM);m.position.set(0,y1+.7,D/2-1.2);G.add(m)}}
 }
 function legs4(lx,zc,lz,lh,body,mid){const pts=[[-lx,zc-lz],[lx,zc-lz],[-lx,zc+lz],[lx,zc+lz]];if(mid)pts.push([0,zc-lz],[0,zc+lz]);
  for(const [x,z] of pts){const g=new THREE.CylinderGeometry(2.3,1.4,lh,20),m=new THREE.Mesh(g,MAT(body));if(WOODS[body])cylUV(g);m.position.set(x,lh/2,z);m.castShadow=true;G.add(m);count.legs++}}
@@ -631,7 +668,7 @@ function camUpdate(){if(goal){az+=(goal.a-az)*.13;el+=(goal.e-el)*.13;dirty=true
  if(Math.abs(dd)>.05||Math.abs(dy)>.05){cur.d+=dd*.14;cur.ty+=dy*.14;dirty=true}else{cur.d=td;cur.ty=ty}
  cam.position.set(Math.sin(az)*Math.cos(el)*cur.d,cur.ty+Math.sin(el)*cur.d,Math.cos(az)*Math.cos(el)*cur.d);cam.lookAt(0,cur.ty,0)}
 const ptrs=new Map();let pd=0;
-view.addEventListener('pointerdown',e=>{view.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2){const [a,b]=[...ptrs.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+view.addEventListener('pointerdown',e=>{if(e.target.closest('button,.vp,.vb'))return;view.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2){const [a,b]=[...ptrs.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
 view.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const o=ptrs.get(e.pointerId);const dx=e.clientX-o[0],dy=e.clientY-o[1];ptrs.set(e.pointerId,[e.clientX,e.clientY]);
  if(ptrs.size===2){const [a,b]=[...ptrs.values()],n=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoom=Math.min(1.8,Math.max(.45,zoom*pd/n));pd=n}
  else{goal=null;az=az-dx*.006;if(true)el=Math.max(.03,Math.min(1.5,el+dy*.005))}dirty=true});
@@ -656,11 +693,11 @@ function ui(){
  for(const p of P){const a=p.L*p.W*p.q/1e4;let key=cfg.body,pr;
   if(p.role==='front')key=cfg.front==='same'?cfg.body:cfg.front;else if(p.role==='inner')key='birch';else if(p.role==='top')key=tk==='body'?cfg.body:tk;else if(p.role==='glass')key='glass';
   pr=p.role==='fabric'?420:p.name.startsWith('גב')?180:PRICE(key);area+=a;cost+=a*pr*(p.role==='glass'||STONES[key]?1.15:1.3)}
- const labor=700+P.reduce((s,p)=>s+p.q,0)*11+count.doors*150+count.drawers*230+count.legs*30+(cfg.base==='plinth'&&!['table','desk','bed'].includes(cfg.type)?90:0)+count.handles*30+(cfg.led?260:0)+(cfg.door==='ribbed'?320:0)+(STONES[tk]?350:0);
+ const labor=700+P.reduce((s,p)=>s+p.q,0)*11+count.doors*150+count.drawers*230+count.legs*30+(cfg.base==='plinth'&&!['table','desk','bed'].includes(cfg.type)?90:0)+count.handles*30+(cfg.led?260:0)+(cfg.door==='ribbed'?320:0)+count.doors*(DX[cfg.door]||0)+(cfg.soft?count.doors*45+count.drawers*70:0)+(cfg.slides==='full'?count.drawers*110:0)+(cfg.hinge==='brass'?count.doors*55:0)+(cfg.opener==='push'?(count.doors+count.drawers)*60:0)+(cfg.rod?260:0)+({simple:260,crown:520,cove:780}[cfg.cornice]||0)+(STONES[tk]?350:0);
  const total=Math.round((cost+labor)*1.18/10)*10;animPrice(total);
  const TN={book:'ספרייה',doors:'ארון דלתות',drw:'שידת מגירות',table:'שולחן',desk:'שולחן עבודה',bed:'מיטה'},tn=TN[cfg.type];
- const bn={none:'על הרצפה',plinth:'שוקל',legs:'רגליים'}[cfg.base],ds={flat:'שטוחה',shaker:'שייקר',glass:'זכוכית',ribbed:'חריצים'}[cfg.door];
- const hn={'brass-bar':'מוט פליז','black-bar':'מוט שחור','nickel-bar':'מוט ניקל','brass-knob':'כפתור פליז','black-knob':'כפתור שחור','nickel-knob':'כפתור ניקל',none:'ללא'}[cfg.handle];
+ const bn={none:'על הרצפה',plinth:'שוקל',legs:'רגליים'}[cfg.base],ds=DNAME[cfg.door];
+ const hn={'brass-cup':'כוס פליז','black-cup':'כוס שחורה','brass-ring':'טבעת פליז','black-ring':'טבעת שחורה','leather-strap':'רצועת עור','brass-bar':'מוט פליז','black-bar':'מוט שחור','nickel-bar':'מוט ניקל','brass-knob':'כפתור פליז','black-knob':'כפתור שחור','nickel-knob':'כפתור ניקל',none:'ללא'}[cfg.handle];
  const ty=cfg.type,cab=['book','doors','drw'].includes(ty),L2=LAB[ty]||['רוחב','גובה','עומק'];
  const rows=[['סוג',tn],['מידות',`${cfg.W}×${cfg.H}×${cfg.D} ס״מ`],[ty==='bed'?'מסגרת':'גוף',NAME(cfg.body)]];
  if(ty==='doors'||ty==='drw')rows.push(['חזיתות',NAME(cfg.front==='same'?cfg.body:cfg.front)],['סגנון חזית',ds]);
@@ -672,14 +709,16 @@ function ui(){
  if(ty==='table')rows.push(['צורה',cfg.shape==='round'?'עגול/אליפטי':'מלבני'],['רגליים',{tapered:'מחודדות',trestle:'לוחות צד',pedestal:'עמוד מרכזי'}[cfg.leg]]);
  if(['doors','drw','desk'].includes(ty))rows.push(['ידיות',hn]);
  if(cfg.led&&(ty==='book'||ty==='doors'))rows.push(['תאורה','לד פנימי']);
+ if(count.doors||count.drawers){rows.push(['פתיחה',cfg.opener==='push'?'בלחיצה, ללא ידיות':'ידיות']);if(cfg.soft)rows.push(['סגירה','טריקה שקטה']);if(count.drawers)rows.push(['מסילות',cfg.slides==='full'?'פתיחה מלאה':'רגילות']);if(count.doors)rows.push(['צירים',cfg.hinge==='brass'?'פליז חיצוניים':'נסתרים'])}
+ if(cfg.cornice!=='none')rows.push(['קרניז',{simple:'ישר',crown:'מדורג',cove:'עם תאורה נסתרת'}[cfg.cornice]]);if(cfg.rod&&ty==='doors')rows.push(['מוט תלייה','כן']);
  rows.push(['שטח חומרים',area.toFixed(1)+' מ״ר']);
  document.getElementById('spec').innerHTML=rows.map(r=>`<li><span>${r[0]}</span><span>${r[1]}</span></li>`).join('');
  SPEC=rows.map(r=>r[0]+': '+r[1]).join(' · ');
- document.getElementById('cut').innerHTML='<tr><th>חלק</th><th>אורך</th><th>רוחב</th><th>עובי</th><th>כמות</th></tr>'+P.sort((a,b)=>b.L*b.W-a.L*a.W).map(p=>`<tr><td>${p.name}</td><td>${p.L}</td><td>${p.W}</td><td>${p.T}</td><td>${p.q}</td></tr>`).join('');
+ document.getElementById('cut').innerHTML='<tr><th>חלק</th><th>אורך</th><th>רוחב</th><th>עובי</th><th>כמות</th></tr>'+P.sort((a,b)=>b.L*b.W-a.L*a.W).map(p=>`<tr><td>${p.name}</td><td>${p.L}</td><td>${p.W}</td><td>${p.T}</td><td>${p.q}</td></tr>`).join('')+'<tr><th colspan=5 style="padding-top:12px">פירזול</th></tr>'+[[count.hinges&&'צירים '+(cfg.hinge==='brass'?'חיצוניים מפליז':'נסתרים'),count.hinges],[count.drawers&&'מסילות '+(cfg.slides==='full'?'פתיחה מלאה':'רגילות')+' (זוג)',count.drawers],[cfg.soft&&'בולמי טריקה שקטה',count.doors+count.drawers],[cfg.opener==='push'&&'מנגנוני פתיחה בלחיצה',count.doors+count.drawers],[count.handles&&'ידיות',count.handles]].filter(r=>r[0]&&r[1]).map(r=>`<tr><td colspan=4>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
  document.getElementById('pSub').textContent=ty==='bed'?'הערכת מחיר כולל מע״מ, בלי מזרן':'הערכת מחיר כולל מע״מ';
  document.getElementById('vShelves').textContent=cfg.shelves;document.getElementById('vDrawers').textContent=Math.min(cfg.drawers,ty==='desk'?5:8);
  document.querySelectorAll('[data-for]').forEach(e=>e.style.display=e.dataset.for.split(',').includes(cfg.type)?'':'none');
- if(ty==='doors'&&cfg.door!=='glass')document.getElementById("tBooks").style.display='none';
+ if(ty==='doors'&&!SEE.includes(cfg.door))document.getElementById("tBooks").style.display='none';
  document.querySelectorAll('[data-k]').forEach(g=>[...g.children].forEach(b=>b.classList.toggle('on',b.dataset.v==cfg[g.dataset.k])));
  ['W','H','D'].forEach((k,i)=>{const r=document.getElementById('r'+k),n=document.getElementById('n'+k);r.value=cfg[k];if(document.activeElement!==n)n.value=cfg[k];r.style.setProperty('--p',((cfg[k]-r.min)/(r.max-r.min)*100)+'%');document.getElementById('sl'+k).textContent=L2[i]||['רוחב','גובה','עומק'][i]});
  document.querySelectorAll('#swBody button').forEach(b=>b.classList.toggle('on',b.dataset.v===cfg.body));
@@ -691,7 +730,7 @@ function ui(){
  document.getElementById('tFront').textContent=ty==='bed'?'צבע ראש המיטה המרופד ומצעים':'עץ או צבע לחזיתות';
  document.getElementById('chipS').innerHTML=`<b>${tn}</b>${cfg.W}×${cfg.H}×${cfg.D} ס״מ · ${NAME(cfg.body)}`;
  document.querySelectorAll('[data-k] button,.sw button').forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('on')));document.querySelectorAll('.sw button[title]').forEach(b=>b.setAttribute('aria-label',b.title));clearTimeout(ui.t);ui.t=setTimeout(saveURL,400);
- document.getElementById('cLed').checked=cfg.led;document.getElementById('cDecor').checked=cfg.decor;document.getElementById('cBooks').checked=cfg.books;
+ document.getElementById('cSoft').checked=cfg.soft;document.getElementById('cRod').checked=cfg.rod;document.getElementById('cLed').checked=cfg.led;document.getElementById('cDecor').checked=cfg.decor;document.getElementById('cBooks').checked=cfg.books;
 }
 let SPEC='',shown=0,tgtP=0,pa=0;
 function animPrice(t){tgtP=t;if(!pa)pa=requestAnimationFrame(stepP)}
@@ -714,6 +753,7 @@ for(const k of ['W','H','D']){const r=document.getElementById('r'+k),n=document.
  r.oninput=()=>{cfg[k]=+r.value;rebuild()};n.oninput=()=>{const v=+n.value;if(v>=+r.min&&v<=+r.max){cfg[k]=v;rebuild()}};n.onblur=()=>{n.value=cfg[k]}}
 document.getElementById('cDims').onchange=e=>{cfg.dims=e.target.checked;dims();dirty=true};
 document.getElementById('cDecor').onchange=e=>{cfg.decor=e.target.checked;rebuild()};
+document.getElementById('cSoft').onchange=e=>{cfg.soft=e.target.checked;rebuild()};document.getElementById('cRod').onchange=e=>{cfg.rod=e.target.checked;rebuild()};
 document.getElementById('cLed').onchange=e=>{cfg.led=e.target.checked;rebuild()};
 document.getElementById('cBooks').onchange=e=>{cfg.books=e.target.checked;rebuild()};
 const mkSw=(id,key,same)=>{const h=document.getElementById(id);if(same)h.insertAdjacentHTML('beforeend','<button class="same" data-v="same" title="כמו הגוף">כמו הגוף</button>');
