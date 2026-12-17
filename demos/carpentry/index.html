@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ברוש · נגרות בהתאמה אישית</title>
 <meta name="description" content="אתר הדגמה לנגרייה: מעצבים ארון, ספרייה או שידה במידות, בעץ ובצבע שבוחרים, ורואים אותם בתלת מימד לפני שמתחילים לייצר.">
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1e1510;--wal:#33201a;--cream:#f3ead9;--cream2:#e8dcc4;--brass:#b98a43;--brass2:#d3a85f;--mute:#7b6a58;--line:rgba(30,21,16,.16);--disp:"Frank Ruhl Libre","Times New Roman",serif;--sans:"Assistant",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -341,6 +341,23 @@ footer{background:var(--forest2)}
 @media(max-width:560px){.gc b{font-size:18px}.gc small{font-size:14px}.gc em{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.fc{animation:none}.gc svg *{stroke-dashoffset:0;animation:none!important}}
 .back{background:var(--forest2);color:#cbbba3}
+
+/* ===== אותיות גדולות וקריאות ===== */
+body{font-size:19px}
+.chip,.chip.on{font-size:18px}
+.grp h3{font-size:21px}
+.ex,.grp .ex,.ds,.sn,.pc small,.swl,.ccn,.ccp,.ccb p{font-size:17px!important}
+.pc b{font-size:18px}.pc small{font-size:16px!important}
+.seg button,.tc span,.sw .swl{font-size:17px}
+td,th{font-size:17px}
+.fl,.snapb .btn,.vp button,.pn,.stepnav button{font-size:16px}
+.stepnav button{font-size:16px}
+.chipS,.dl{font-size:15px}
+.cc summary small{font-size:16px}
+.s2 p,.wt p,.hd p{font-size:19px}
+.bar nav{font-size:18px}
+@media(max-width:980px){.chip{font-size:17px}.ex,.ds,.sn{font-size:16px!important}.stepnav button{font-size:14.5px}.tip .tshort{font-size:15px}}
+.tip ol{font-size:16px!important}.tip b{font-size:20px!important}
 @media(prefers-reduced-motion:reduce){.in,.rv{animation:none;opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -1063,7 +1080,7 @@ const bar=document.getElementById('bar');addEventListener('scroll',()=>bar.class
 
 
 /* ---------- עיצוב האתר: טקסטורות, אור ומספרים ---------- */
-document.querySelectorAll('.wt').forEach(t=>{try{t.style.setProperty('--tx','url('+wcv(t.dataset.k).toDataURL('image/jpeg',.7)+')')}catch(e){}});
+const wtTex=()=>{document.querySelectorAll('.wt').forEach(t=>{try{t.style.setProperty('--tx','url('+wcv(t.dataset.k).toDataURL('image/jpeg',.7)+')')}catch(e){}});};
 {const h=document.getElementById('top');h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();h.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');h.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')})}
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,n=+el.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString('en-US');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});document.querySelectorAll('.nums b[data-n]').forEach(b=>io.observe(b))}
 
@@ -1074,7 +1091,9 @@ function loop(){requestAnimationFrame(loop);
  camUpdate();if(!dirty)return;draw();labels();dirty=false}
 function draw(){if(comp)comp.render();else R.render(scene,cam)}
 /* התחלה */
-mkSw('swBody','body',false);mkSw('swFront','front',true);mkTop();mkCustom('swBody','body');mkCustom('swFront','front');mkCustom('swTop','top');mkSw('swHand','handCol','כמו הידית שבחרתי');mkSw('swLeg','legCol','כמו הגוף');mkCustom('swHand','handCol');mkCustom('swLeg','legCol');paintHero();woodCards();reveal();size();build();loop();
+reveal();size();build();loop();
+const lateInit=()=>{mkSw('swBody','body',false);mkSw('swFront','front',true);mkTop();mkCustom('swBody','body');mkCustom('swFront','front');mkCustom('swTop','top');mkSw('swHand','handCol','כמו הידית שבחרתי');mkSw('swLeg','legCol','כמו הגוף');mkCustom('swHand','handCol');mkCustom('swLeg','legCol');woodCards();wtTex();reveal();rebuild()};
+(window.requestIdleCallback?requestIdleCallback(lateInit,{timeout:1200}):setTimeout(lateInit,500));
 window.__cfg=cfg;window.__build=build;window.__set=o=>{Object.assign(cfg,o);build()};window.__open=v=>{openG=openT=v;applyOpen();dirty=true};window.__cam=(a,e,z)=>{az=a;el=e;zoom=z;dirty=true};
 </script>
 </body>
