@@ -270,7 +270,7 @@ button{cursor:pointer}
 @media(max-width:640px){.tabs{width:100%;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{padding:0 16px;flex:none;font-size:14px;height:44px}}
 .panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .panel .card:first-child{grid-column:1/-1}
-.card{position:relative;border-radius:28px;overflow:hidden;background:var(--box);border:1px solid var(--line);text-decoration:none;display:block;transform-style:preserve-3d;transition:border-color .4s}
+.card{position:relative;border-radius:28px;overflow:hidden;background:var(--box);border:1px solid var(--line);text-decoration:none;display:block;transition:border-color .4s;contain:paint}
 .card:hover{border-color:rgba(255,228,92,.6)}
 .card .pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
 .panel .card:first-child .pic{aspect-ratio:21/9}
@@ -522,8 +522,8 @@ function tilt(){if(!matchMedia('(hover:hover)').matches||RM)return;$$('.card').f
 
 /* ===== live previews: real site scrolls inside the card ===== */
 const MOB=matchMedia('(max-width:760px)').matches||matchMedia('(hover:none)').matches;
-let pvCur=null;
-function stopPv(c){if(!c)return;c.classList.remove('act','ld');cancelAnimationFrame(c._raf);c._raf=null;const w=c.querySelector('.frw');if(w){w.classList.remove('on');const f=w.querySelector('iframe');if(f){try{f.contentWindow.scrollTo(0,0)}catch(e){}if(MOB)setTimeout(()=>{if(!c.classList.contains('act'))w.innerHTML=''},700)}}const l=c.querySelector('.lng');if(l)l.style.setProperty('--ty','0px')}
+let pvCur=null,lastScr=0;addEventListener('scroll',()=>{lastScr=performance.now()},{passive:true});
+function stopPv(c){if(!c)return;c.classList.remove('act','ld');cancelAnimationFrame(c._raf);c._raf=null;const w=c.querySelector('.frw');if(w){w.classList.remove('on');const f=w.querySelector('iframe');if(f){try{f.contentWindow.scrollTo(0,0)}catch(e){}setTimeout(()=>{if(!c.classList.contains('act'))w.innerHTML=''},500)}}const l=c.querySelector('.lng');if(l)l.style.setProperty('--ty','0px')}
 function runScroll(c,getY,setY,max){let last=performance.now(),y=getY(),wait=0;const sp=MOB?110:520;
   const step=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;const M=max();
     if(wait>0){wait-=dt;if(wait<=0&&y>=M-2){y=0;setY(0)}}
@@ -541,7 +541,7 @@ function startPv(c){if(RM)return;if(pvCur&&pvCur!==c)stopPv(pvCur);pvCur=c;c.cla
     f.style.cssText=`width:${VW}px;height:${VH}px;transform:scale(${sc})`;f.src=w.dataset.fr+'?preview=1';w.appendChild(f);c.classList.add('ld');f.onload=()=>setTimeout(begin,600)}
   else{f.style.cssText=`width:${VW}px;height:${VH}px;transform:scale(${sc})`;begin()}}
 function previews(){const cards=$$('.card').filter(c=>c.querySelector('.isfr,.islg'));
-  if(!MOB){cards.forEach(c=>{c.addEventListener('pointerenter',()=>startPv(c));c.addEventListener('pointerleave',()=>stopPv(c))})}
+  if(!MOB){cards.forEach(c=>{let tm=0;c.addEventListener('pointerenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(performance.now()-lastScr>250)startPv(c)},380)});c.addEventListener('pointerleave',()=>{clearTimeout(tm);stopPv(c)})})}
   else{if(window.__pvio)__pvio.disconnect();const vis=new Map();
     window.__pvio=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.intersectionRatio));let best=null,br=.6;vis.forEach((r,c)=>{if(r>br&&document.contains(c)){br=r;best=c}});
       if(best!==pvCur){if(best)startPv(best);else{stopPv(pvCur);pvCur=null}}},{threshold:[0,.3,.6,.8,1]});cards.forEach(c=>__pvio.observe(c))}}
