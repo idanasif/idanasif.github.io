@@ -26,7 +26,7 @@ img{display:block;width:100%;height:100%;object-fit:cover;background:var(--ph)}
 #ld i{position:absolute;bottom:12vh;left:50%;width:min(240px,50vw);height:1px;background:rgba(239,235,228,.2);transform:translateX(-50%);overflow:hidden}#ld i::after{content:"";position:absolute;inset:0;background:#efebe4;transform:scaleX(0);transform-origin:right;animation:ln 1.5s var(--e) forwards}
 @keyframes fi{to{opacity:1}}@keyframes ln{to{transform:scaleX(1)}}
 /* הדר */
-.hd{position:fixed;top:12px;inset-inline:clamp(12px,2.4vw,40px);z-index:60;display:flex;justify-content:space-between;align-items:center;padding:9px 12px 9px 26px;color:#1f2a22;background:rgba(240,233,219,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(169,130,79,.35);border-radius:99px;box-shadow:0 8px 28px rgba(20,22,16,.16)}
+.hd{position:fixed;top:12px;inset-inline:clamp(12px,2.4vw,40px);z-index:60;display:flex;justify-content:space-between;align-items:center;padding:9px 12px 9px 26px;color:#1f2a22;background:rgba(240,233,219,.94);border:1px solid rgba(169,130,79,.35);border-radius:99px;box-shadow:0 8px 28px rgba(20,22,16,.16)}
 .logo{font:400 28px var(--serif);text-decoration:none;letter-spacing:.01em;padding-inline-end:10px}.hd nav{display:flex;gap:34px;font-size:16px;font-weight:400}.hd nav a{text-decoration:none;position:relative;padding:4px 0;color:#1f2a22}.hd nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:#a9824f;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--e)}.hd nav a:hover::after{transform:scaleX(1)}
 .cta{background:#24382d;color:#f3ecdc;border-radius:99px;padding:9px 24px;text-decoration:none;font-size:15px;font-weight:500;transition:background .3s,transform .3s}.cta:hover{background:#a9824f;transform:translateY(-1px)}
 /* סמן */
@@ -36,7 +36,7 @@ img{display:block;width:100%;height:100%;object-fit:cover;background:var(--ph)}
 #hero{height:230vh;position:relative}
 .hs{position:sticky;top:0;height:100svh;overflow:hidden}
 .hw{position:absolute;inset:0;overflow:hidden;background:#2a2c27;will-change:inset,border-radius}
-.hw img{transform:scale(1.18);will-change:transform;filter:saturate(.92) brightness(.82)}
+.hw img{transform:scale(1.18);will-change:transform}.hw::after{content:'';position:absolute;inset:0;background:rgba(10,10,8,.2);pointer-events:none}
 .hw::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,11,9,.7),rgba(10,11,9,.05) 55%,rgba(10,11,9,.25))}
 .hl{position:absolute;inset-inline:clamp(20px,5vw,80px);bottom:9vh;z-index:3;color:#f6f2ea}
 .hl h1{font:200 clamp(50px,9vw,150px)/1.02 var(--serif);margin:0;letter-spacing:-.02em}
@@ -51,7 +51,7 @@ img{display:block;width:100%;height:100%;object-fit:cover;background:var(--ph)}
 #tour{height:700vh;position:relative}#gl{position:absolute;inset:0}#gl canvas{width:100%;height:100%;display:block}.nogl .ts{background:#2a2c27 url("https://images.unsplash.com/photo-1748063578185-3d68121b11ff?auto=format&fit=crop&w=1800&q=75") center/cover}
 .ts{position:sticky;top:0;height:100svh;overflow:hidden;background:#15160f}
 #rooms,.vg,.dr{position:absolute;inset:0}
-.rm{position:absolute;inset:0;will-change:transform,opacity;opacity:0}.rm img{filter:brightness(.78) saturate(.95)}
+.rm{position:absolute;inset:0;will-change:transform,opacity;opacity:0}.rm::after{content:'';position:absolute;inset:0;background:rgba(10,10,8,.22);pointer-events:none}
 .vg{background:radial-gradient(ellipse at 50% 55%,transparent 55%,rgba(8,9,6,.35)),linear-gradient(to top,rgba(8,9,6,.7),transparent 40%),linear-gradient(to bottom,rgba(8,9,6,.35),transparent 18%);pointer-events:none;z-index:2}
 .dr{background:#0b0b08;opacity:0;pointer-events:none;z-index:3}
 .ti{position:absolute;z-index:5;inset-inline:clamp(20px,5vw,80px);top:50%;transform:translateY(-62%);color:#f6f2ea;pointer-events:none}
@@ -110,10 +110,10 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(1100px
 .nm b{display:block;font:300 clamp(60px,9vw,150px)/1 var(--serif);direction:ltr;text-align:right}.nm span{color:var(--mute);font-size:16px}
 /* צור קשר */
 .ct{position:relative;color:#f6f2ea;overflow:hidden;background:var(--dk)}
-.ct .bg{position:absolute;inset:0}.ct .bg img{filter:brightness(.38) saturate(.85);transform:scale(1.1)}
+.ct .bg{position:absolute;inset:0}.ct .bg img{transform:scale(1.1)}.ct .bg::after{content:'';position:absolute;inset:0;background:rgba(10,10,8,.62)}
 .ct .in2{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,6vw,100px);padding:clamp(90px,12vw,180px) clamp(20px,5vw,80px)}
 .ct h2{font:300 clamp(46px,7.4vw,120px)/1 var(--serif);margin:0 0 24px;letter-spacing:-.02em}.ct p{color:rgba(246,242,234,.75);max-width:40ch;margin:0}
-.ct form{display:grid;gap:18px;align-content:start;background:rgba(239,235,228,.08);backdrop-filter:blur(18px);border:1px solid rgba(239,235,228,.18);border-radius:10px;padding:clamp(22px,3vw,40px)}
+.ct form{display:grid;gap:18px;align-content:start;background:rgba(239,235,228,.08);border:1px solid rgba(239,235,228,.18);border-radius:10px;padding:clamp(22px,3vw,40px)}
 .ct label{display:grid;gap:4px;font-size:13px;letter-spacing:.12em;color:rgba(246,242,234,.65)}
 .ct input,.ct textarea,.ct select{background:none;border:0;border-bottom:1px solid rgba(239,235,228,.3);padding:10px 0;font:300 19px var(--sans);color:#f6f2ea;border-radius:0}.ct select option{color:#000}
 .ct input:focus,.ct textarea:focus,.ct select:focus{outline:0;border-color:#f6f2ea}
@@ -158,8 +158,8 @@ footer{background:var(--dk);color:rgba(246,242,234,.6);padding:26px clamp(20px,5
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>1-Math.pow(1-t,3);
-const U=(id,w=1800)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
-const IMG=(id,w,alt='')=>{const i=new Image();i.alt=alt;i.decoding='async';i.src=U(id,w);i.onerror=()=>{i.style.opacity=0};return i};
+const U=(id,w=1500)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+const IMG=(id,w,alt='')=>{const i=new Image();i.alt=alt;i.decoding='async';i.loading='lazy';i.src=U(id,w);i.onerror=()=>{i.style.opacity=0};return i};
 const PJ=[
  ['1748063578185-3d68121b11ff','בית על הכרמל','בית פרטי','חיפה','2024','320 מ״ר','בית שנפתח אל הנוף. קירות זכוכית גדולים מכניסים את האור, ותאורה חמה הופכת אותו לפנס על הגבעה בערב.'],
  ['1766603636700-e9d80473f40f','בית בגליל','בית פרטי','הגליל העליון','2023','410 מ״ר','בית שקוע במדשאה. חלונות מהרצפה עד התקרה מחברים את הסלון לגינה, וכל חדר פונה לצד אחר של הנוף.'],
@@ -170,8 +170,8 @@ const IM=[['1608303588026-884930af2559','שולחן עם תוכניות אדרי
 /* תמונות */
 $('#cb').src=U('1657346088167-b982455bf29a',2000);
 $('#stack').innerHTML=PJ.map((p,i)=>`<article class="pc" data-i="${i}"><div class="im ph"><span class="vw">לפרטים וגלריה</span></div><div class="tx"><div><div class="n">0${i+1} / 0${PJ.length}</div><h3>${p[1]}</h3></div><div class="mt">${p[2]} · ${p[3]}<br>${p[4]} · ${p[5]}</div></div><button class="all" aria-label="פרטי הפרויקט ${p[1]}"></button></article>`).join('');
-$$('.pc').forEach((c,i)=>c.querySelector('.im').prepend(IMG(PJ[i][0],1400,PJ[i][1])));
-IM.forEach(([id,a],i)=>{const m=IMG(id,1400,a);if(!i)m.classList.add('on');$('#st').appendChild(m)});
+$$('.pc').forEach((c,i)=>c.querySelector('.im').prepend(IMG(PJ[i][0],1000,PJ[i][1])));
+IM.forEach(([id,a],i)=>{const m=IMG(id,1200,a);if(!i)m.classList.add('on');$('#st').appendChild(m)});
 
 /* סיור בבית: תלת ממד */
 const TR=[['הכניסה','מתקרבים אל הבית ונכנסים דרך הדלת. כבר מהמבואה רואים את הסלון נפתח קדימה.'],
@@ -215,7 +215,7 @@ function frame(){
  // גישה
  let best=0,bd=1e9;pri.forEach((x,i)=>{const b=x.getBoundingClientRect(),d=Math.abs(b.top+b.height/2-vh/2);if(d<bd){bd=d;best=i}});
  if(best!==lastI){lastI=best;pri.forEach((x,i)=>x.classList.toggle('on',i===best));sti.forEach((x,i)=>x.classList.toggle('on',i===best))}
- requestAnimationFrame(frame)}
+ if(!document.hidden)requestAnimationFrame(frame);else document.addEventListener('visibilitychange',()=>requestAnimationFrame(frame),{once:true})}
 frame();
 /* הופעה, מספרים, טופס */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
