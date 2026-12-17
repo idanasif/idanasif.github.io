@@ -58,6 +58,21 @@ a{color:inherit}button,input,textarea{font:inherit;color:inherit}button{cursor:p
 .chip{border:1.5px solid var(--line);background:transparent;border-radius:99px;padding:8px 16px;font-weight:600;font-size:16px;transition:all .2s}
 .chip:hover{border-color:var(--ink)}.chip.on{background:var(--ink);border-color:var(--ink);color:var(--cream)}
 .chip.pre{border-style:dashed}
+.panel{counter-reset:g;padding:6px 24px 24px;box-shadow:0 20px 50px -28px rgba(30,21,16,.4)}
+.grp h3{counter-increment:g;font:700 14px var(--sans);letter-spacing:.08em;color:var(--ink);justify-content:flex-start;gap:10px;margin-bottom:14px}
+.grp h3::before{content:counter(g,decimal-leading-zero);font:500 15px var(--disp);color:var(--brass);letter-spacing:0}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tc{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 12px;border:1.5px solid var(--line);border-radius:16px;background:#fbf6ea;font:700 15px var(--sans);color:var(--ink);transition:transform .25s,background .25s,border-color .25s,color .25s}
+.tc svg{width:58px;height:44px}
+.tc:hover{transform:translateY(-3px);border-color:var(--ink)}
+.tc.on{background:var(--ink);border-color:var(--ink);color:var(--cream)}.tc.on svg{color:var(--brass2)}
+.prow{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;margin-inline:-4px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.pc{flex:0 0 auto;scroll-snap-align:start;text-align:start;border:1.5px solid var(--line);border-radius:14px;background:#fbf6ea;padding:11px 16px;display:flex;flex-direction:column;gap:2px;min-width:132px;transition:transform .25s,border-color .25s,background .25s}
+.pc b{font:700 16px var(--sans)}.pc small{color:var(--mute);font-size:13px}
+.pc:hover{transform:translateY(-3px);border-color:var(--brass);background:#fff8e8}
+.chip{padding:9px 18px;background:#fbf6ea}.chip.on{background:var(--ink)}
+.sw button{border-radius:50%;width:46px;height:46px}.sw button.same{border-radius:23px;width:auto;padding:0 14px;height:46px}
+.sw button.on{box-shadow:0 0 0 3px var(--cream),0 0 0 5px var(--ink)}
 .rg{display:grid;grid-template-columns:62px 1fr 74px;gap:10px;align-items:center;margin-bottom:10px}
 .rg label{font-weight:600;font-size:16px}
 .rg input[type=number]{width:100%;border:1.5px solid var(--line);background:#fff8;border-radius:10px;padding:5px 6px;text-align:center;font-weight:700}
@@ -149,8 +164,8 @@ footer{background:var(--ink);color:#cbbba3;padding:26px 0;font-size:15px}footer 
 <div class="hd rv"><h2>הרהיט שלכם, <em>במידה</em></h2><p>הזיזו את המחוונים, החליפו עץ וצבע, פתחו דלתות ומגירות. הדגם והמחיר מתעדכנים מיד.</p></div>
 <div class="cg">
 <div class="panel" id="panel">
- <div class="grp"><h3>התחלה מהירה</h3><div class="chips" id="presets"></div></div>
- <div class="grp"><h3>סוג הרהיט</h3><div class="chips" data-k="type"><button class="chip" data-v="book">ספרייה</button><button class="chip" data-v="doors">ארון דלתות</button><button class="chip" data-v="drw">שידת מגירות</button><button class="chip" data-v="table">שולחן</button><button class="chip" data-v="desk">שולחן עבודה</button><button class="chip" data-v="bed">מיטה</button></div></div>
+ <div class="grp"><h3>התחלה מהירה</h3><div class="prow" id="presets"></div></div>
+ <div class="grp"><h3>סוג הרהיט</h3><div class="types" data-k="type"><button class="tc" data-v="book"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="5" width="36" height="38" rx="1.5"/><path d="M14 17h36M14 29h36M32 5v38"/><path d="M19 17v-8M23 17v-6M37 29v-8M42 29v-6M19 43v-8M24 43v-6" /></svg><span>ספרייה</span></button><button class="tc" data-v="doors"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="13" width="54" height="22" rx="1.5"/><path d="M32 13v22M11 35l-2 9M53 35l2 9"/><circle cx="28" cy="24" r="1.2"/><circle cx="36" cy="24" r="1.2"/></svg><span>ארון דלתות</span></button><button class="tc" data-v="drw"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="6" width="40" height="32" rx="1.5"/><path d="M12 17h40M12 28h40M16 38l-2 7M48 38l2 7"/><circle cx="32" cy="11.5" r="1.2"/><circle cx="32" cy="22.5" r="1.2"/><circle cx="32" cy="33.5" r="1.2"/></svg><span>שידת מגירות</span></button><button class="tc" data-v="table"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="54" height="4" rx="1"/><path d="M10 15l-2 29M54 15l2 29M17 15v6h30v-6"/></svg><span>שולחן</span></button><button class="tc" data-v="desk"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="54" height="4" rx="1"/><path d="M9 15v29"/><rect x="38" y="15" width="17" height="29"/><path d="M38 25h17M38 35h17M44 20h5M44 30h5M44 40h5"/></svg><span>שולחן עבודה</span></button><button class="tc" data-v="bed"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="6" height="30" rx="2"/><path d="M12 28h46v10H12M12 33h46M55 38v6M12 38v6"/><rect x="16" y="20" width="14" height="7" rx="3"/><rect x="33" y="20" width="14" height="7" rx="3"/></svg><span>מיטה</span></button></div></div>
  <div class="grp"><h3>מידות בסנטימטרים</h3>
   <div class="rg"><label id="slW">רוחב</label><input type="range" id="rW" min="40" max="320" step="1"><input type="number" id="nW" min="40" max="320"></div>
   <div class="rg"><label id="slH">גובה</label><input type="range" id="rH" min="40" max="280" step="1"><input type="number" id="nH" min="40" max="280"></div>
@@ -634,7 +649,8 @@ const mkTop=()=>{const h=document.getElementById('swTop');h.insertAdjacentHTML('
  for(const k in STONES)h.insertAdjacentHTML('beforeend',`<button data-v="${k}" title="${STONES[k].n}" style="background-image:url(${mkStone(k).toDataURL('image/jpeg',.7)})"></button>`);
  h.insertAdjacentHTML('beforeend','<button data-v="glass" data-for="table,desk" title="זכוכית" style="background:linear-gradient(135deg,#dff0f2,#a9c8cd 60%,#eef8f9)"></button>');
  h.onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.top=b.dataset.v;rebuild()}};
-document.getElementById('presets').innerHTML=PRESETS.map((p,i)=>`<button class="chip pre" data-i="${i}">${p.n}</button>`).join('');
+const TNAME={book:'ספרייה',doors:'ארון דלתות',drw:'שידת מגירות',table:'שולחן',desk:'שולחן עבודה',bed:'מיטה'};
+document.getElementById('presets').innerHTML=PRESETS.map((p,i)=>`<button class="pc" data-i="${i}"><b>${p.n}</b><small>${TNAME[p.type]} · ${p.W}×${p.H}</small></button>`).join('');
 document.getElementById('presets').onclick=e=>{const b=e.target.closest('button');if(!b)return;Object.assign(cfg,DEF,PRESETS[b.dataset.i]);delete cfg.n;applyRanges();openG=0;openT=0;document.getElementById('bOpen').textContent='פתיחה';rebuild()};
 
 /* ---------- טופס ---------- */
