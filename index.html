@@ -206,10 +206,10 @@ button{cursor:pointer}
 .sv .ex svg{width:16px;height:16px;transition:transform .4s var(--ease)}
 .sv:hover .ex svg{transform:translateX(-5px)}
 .sv.c1{--c:#e8a90c;--c2:#b07d00}.sv.c2{--c:#3b82f6;--c2:#1d5fd1}.sv.c3{--c:#ff6a3d;--c2:#d9480f}.sv.c4{--c:#22c3a6;--c2:#0f8a74}.sv.c5{--c:#ff4fa3;--c2:#d6247c}.sv.c6{--c:#ff2d2d;--c2:#d11a1a}.sv.c7{--c:#2d9cdb;--c2:#1b6fa3}.badd.yt{color:#fff}
-.sv.c7{grid-column:1/-1;flex-direction:row}.sv.c7 .sim{flex:0 0 38%;aspect-ratio:auto;min-height:230px}.sv.c7 .sb{justify-content:center}.sv.c7 p{max-width:62ch}
-@media(max-width:1000px){.sg{grid-template-columns:1fr 1fr}.sv{grid-column:span 1}.sv.c7{grid-column:1/-1}}
+.sv.c7{grid-column:3/span 2}
+@media(max-width:1000px){.sg{grid-template-columns:1fr 1fr}.sv{grid-column:span 1}.sv.c7{grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}}
 @media(max-width:700px){.sv.c7 .sim{flex:0 0 34%;min-height:200px}}
-@media(max-width:560px){.sg{grid-template-columns:1fr}}
+@media(max-width:560px){.sg{grid-template-columns:1fr}.sv.c7{width:100%}}
 
 @media(max-width:640px){
  .svc{padding-block:70px}
