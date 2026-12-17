@@ -167,9 +167,10 @@ footer{background:var(--ink);color:#cbbba3;padding:26px 0;font-size:15px}footer 
  <div class="grp" data-for="bed"><h3>ראש המיטה</h3><div class="chips" data-k="headb"><button class="chip" data-v="wood">עץ</button><button class="chip" data-v="padded">מרופד</button></div></div>
  <div class="grp" data-for="book,doors,drw"><h3>בסיס</h3><div class="chips" data-k="base"><button class="chip" data-v="none">על הרצפה</button><button class="chip" data-v="plinth">שוקל</button><button class="chip" data-v="legs">רגליים</button></div></div>
  <div class="grp" data-for="doors,drw,desk"><h3>ידיות</h3><div class="chips" data-k="handle"><button class="chip" data-v="brass-bar">מוט פליז</button><button class="chip" data-v="black-bar">מוט שחור</button><button class="chip" data-v="brass-knob">כפתור פליז</button><button class="chip" data-v="black-knob">כפתור שחור</button><button class="chip" data-v="nickel-bar">מוט ניקל</button><button class="chip" data-v="nickel-knob">כפתור ניקל</button><button class="chip" data-v="none">ללא</button></div></div>
- <div class="grp"><h3>החדר</h3><div class="sn" style="margin:0 0 6px">קיר</div><div class="chips" data-k="wall"><button class="chip" data-v="cream">קרם</button><button class="chip" data-v="white">לבן</button><button class="chip" data-v="grey">אפור</button><button class="chip" data-v="navy">כחול כהה</button></div><div class="sn" style="margin:12px 0 6px">רצפה</div><div class="chips" data-k="floor"><button class="chip" data-v="light">עץ בהיר</button><button class="chip" data-v="dark">עץ כהה</button><button class="chip" data-v="concrete">בטון</button></div></div>
+ <div class="grp"><h3>החדר</h3><div class="sn" style="margin:0 0 6px">קיר</div><div class="chips" data-k="wall"><button class="chip" data-v="cream">קרם</button><button class="chip" data-v="white">לבן</button><button class="chip" data-v="grey">אפור</button><button class="chip" data-v="navy">כחול כהה</button></div><div class="sn" style="margin:12px 0 6px">רצפה</div><div class="chips" data-k="floor"><button class="chip" data-v="light">אלון בהיר</button><button class="chip" data-v="dark">פרקט כהה</button><button class="chip" data-v="concrete">בטון</button></div></div>
  <div class="grp"><h3>תצוגה</h3>
   <label class="tg"><input type="checkbox" id="cDims" checked>הצגת קווי מידה</label>
+  <label class="tg" style="margin-top:10px"><input type="checkbox" id="cDecor" checked>קישוטים, צמח ושטיח</label>
   <label class="tg" data-for="book,doors" style="margin-top:10px"><input type="checkbox" id="cLed">תאורת לד פנימית</label>
   <label class="tg" id="tBooks" style="margin-top:10px" data-for="book,doors"><input type="checkbox" id="cBooks" checked>ספרים לדוגמה, להרגשת קנה מידה</label>
  </div>
@@ -238,26 +239,31 @@ footer{background:var(--ink);color:#cbbba3;padding:26px 0;font-size:15px}footer 
 import * as THREE from 'three';
 import {RoomEnvironment} from '../studio/lib/RoomEnvironment.js';
 import {RoundedBoxGeometry} from '../studio/lib/RoundedBoxGeometry.js';
+import {EffectComposer} from '../studio/lib/jsm/postprocessing/EffectComposer.js';
+import {RenderPass} from '../studio/lib/jsm/postprocessing/RenderPass.js';
+import {GTAOPass} from '../studio/lib/jsm/postprocessing/GTAOPass.js';
+import {OutputPass} from '../studio/lib/jsm/postprocessing/OutputPass.js';
+import {GLTFLoader} from '../studio/lib/jsm/loaders/GLTFLoader.js';
 
 /* ---------- עצים וצבעים ---------- */
 const WOODS={
- oak:{n:'אלון',lo:[172,130,80],hi:[219,181,124],rings:7,warp:1.2,fine:.55,seed:11,price:520,d:'חזק, בהיר וחם. סיבים בולטים, מחזיק שנים.'},
- walnut:{n:'אגוז',lo:[52,32,21],hi:[108,73,48],rings:6,warp:1.7,fine:.55,seed:23,price:780,d:'כהה ויוקרתי. הבחירה לשידות סלון ולספריות.'},
- birch:{n:'ליבנה',lo:[207,172,124],hi:[240,214,172],rings:5,warp:.9,fine:.35,seed:37,price:380,d:'בהיר ונקי, סיבים עדינים. מתאים לעיצוב סקנדינבי.'},
- pine:{n:'אורן',lo:[203,152,88],hi:[240,196,124],rings:9,warp:1.9,fine:.5,seed:41,knots:5,price:260,d:'חם וכפרי, עם פקעות. החסכוני בין העצים.'},
- beech:{n:'אשור',lo:[196,142,108],hi:[232,186,150],rings:8,warp:1.0,fine:.4,seed:53,price:430,d:'צפוף וחלק, גוון ורדרד. עמיד מאוד לשימוש יומיומי.'}
+ oak:{n:'אלון טבעי',lo:[186,152,108],hi:[221,193,150],rings:6,warp:.5,fine:.8,seed:11,price:520,d:'בהיר ושקט, סיבים עדינים. הבחירה הכי מבוקשת בעיצוב מודרני.'},
+ smoked:{n:'אלון מעושן',lo:[88,70,57],hi:[128,106,88],rings:6,warp:.5,fine:.8,seed:41,price:640,d:'גוון חום אפור עמוק. נראה יוקרתי ושקט, מתאים לחללים מודרניים.'},
+ walnut:{n:'אגוז אמריקאי',lo:[66,44,31],hi:[112,80,58],rings:5,warp:.9,fine:.8,seed:23,price:780,d:'חם ועמוק, עם ציור סיבים בולט. מתאים לשידות ולספריות.'},
+ birch:{n:'מייפל',lo:[216,194,158],hi:[240,223,192],rings:4,warp:.35,fine:.55,seed:37,price:420,d:'בהיר מאוד וחלק, בסגנון סקנדינבי נקי.'},
+ beech:{n:'אשור',lo:[206,164,134],hi:[231,198,170],rings:7,warp:.5,fine:.6,seed:53,price:430,d:'צפוף וחלק, גוון ורדרד עדין. עמיד מאוד לשימוש יומיומי.'}
 };
 const PAINT={
- white:{n:'לבן שבור',c:'#ece8df',price:340},
- sage:{n:'ירוק מרווה',c:'#8c9b80',price:340},
- navy:{n:'כחול לילה',c:'#243247',price:340},
- char:{n:'פחם',c:'#35373b',price:340},
- terra:{n:'טרקוטה',c:'#b3664b',price:340},
- mustard:{n:'חרדל',c:'#c79f3c',price:340},
- rose:{n:'ורוד אבקתי',c:'#cf9a92',price:340},
- forest:{n:'ירוק יער',c:'#2f4a3a',price:340},
- black:{n:'שחור מט',c:'#1b1b1d',price:340},
- sky:{n:'תכלת אבק',c:'#93b1c4',price:340}
+ white:{n:'לבן חמים',c:'#e8e5de',price:340},
+ sage:{n:'ירוק מרווה',c:'#7d8b78',price:340},
+ navy:{n:'כחול עמוק',c:'#27323f',price:340},
+ char:{n:'פחם',c:'#3a3c3f',price:340},
+ terra:{n:'חרס',c:'#a3624a',price:340},
+ mustard:{n:'אוכרה',c:'#b78a3b',price:340},
+ rose:{n:'בלאש',c:'#d3b2a6',price:340},
+ forest:{n:'ירוק בקבוק',c:'#2f4538',price:340},
+ black:{n:'שחור מט',c:'#18181a',price:340},
+ sky:{n:'כחול אבק',c:'#7f97a3',price:340}
 };
 const STONES={marble:{n:'שיש לבן',price:1400},nero:{n:'שיש שחור',price:1700},granite:{n:'גרניט אפור',price:900},terrazzo:{n:'טראצו',price:1100}};
 const PRICE=k=>(WOODS[k]||PAINT[k]||STONES[k]||{price:700}).price;
@@ -276,7 +282,7 @@ function mkWood(w,W=1024,H=512,dark=1){
   const t=v*w.rings*1.7+wp*.75+.12*Math.sin(u*6.2832*2);
   let ring=.5+.5*Math.sin(t*6.2832);ring=Math.pow(ring,1.5);
   const f1=nz(u*6,v*110,6,110),f2=nz(u*14,v*270,14,270);
-  let f=ring*.42+(f1*.6+f2*.4)*w.fine*1.15;f=Math.max(0,Math.min(1,f));f*=1-kd*.55;
+  const s1=nz(u*2,v*90,2,90),pore=nz(u*34,v*520,34,520)>.8?.09:0;let f=ring*.26+(f1*.5+f2*.3+s1*.25)*w.fine*1.05-pore;f=Math.max(0,Math.min(1,f*1.15));f*=1-kd*.55;
   const o=(j*W+i)*4;d[o]=(w.lo[0]+(w.hi[0]-w.lo[0])*f)*dark;d[o+1]=(w.lo[1]+(w.hi[1]-w.lo[1])*f)*dark;d[o+2]=(w.lo[2]+(w.hi[2]-w.lo[2])*f)*dark;d[o+3]=255}}
  x.putImageData(im,0,0);return c}
 const cvs={},texs={};
@@ -299,23 +305,30 @@ function tex(k){if(texs[k])return texs[k];const t=new THREE.CanvasTexture(wcv(k)
 /* ---------- סצנה ---------- */
 const view=document.getElementById('view'),cv=document.getElementById('gl');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
-R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.02;R.outputColorSpace=THREE.SRGBColorSpace;
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;R.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#d8ccb5');
-const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.62;
+const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.8;
 const cam=new THREE.PerspectiveCamera(32,1,5,3000);
-const sun=new THREE.DirectionalLight('#fff1dc',2.1);sun.position.set(190,330,260);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-260;sc.right=260;sc.top=260;sc.bottom=-260;sc.near=50;sc.far=900;sun.shadow.bias=-.0004;sun.shadow.normalBias=.35;sun.shadow.radius=4;
-scene.add(sun);scene.add(new THREE.HemisphereLight('#fff4e4','#8a7358',.45));
+const sun=new THREE.DirectionalLight('#fff0dc',2.3);sun.position.set(-210,300,240);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-260;sc.right=260;sc.top=260;sc.bottom=-260;sc.near=50;sc.far=900;sun.shadow.bias=-.0004;sun.shadow.normalBias=.35;sun.shadow.radius=7;sun.shadow.blurSamples=16;
+scene.add(sun);scene.add(new THREE.HemisphereLight('#fff4e4','#8a7358',.3));
 const fill=new THREE.DirectionalLight('#cfe0ff',.35);fill.position.set(-250,160,120);scene.add(fill);
 // רצפה
-function floorTex(){const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');const base=wcv('beech'),r=rng(5);
- for(let row=0;row<16;row++){const y=row*64;let px=0;while(px<1024){const len=(r()<.5?320:512)+(r()*200|0);const sx=r()*500|0,sy=(r()*430)|0;
-  x.drawImage(base,sx,sy,Math.min(len,512),64,px,y,len,62);x.fillStyle=`rgba(${r()<.5?'40,20,5':'255,235,200'},${.04+r()*.1})`;x.fillRect(px,y,len,62);
-  x.fillStyle='rgba(30,15,5,.5)';x.fillRect(px,y,2,64);px+=len}
-  x.fillStyle='rgba(70,60,50,.3)';x.fillRect(0,y,1024,64);
-  x.fillStyle='rgba(30,15,5,.45)';x.fillRect(0,y+62,1024,2)}
+function floorTex(){const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');const base=wcv('oak'),r=rng(5);
+ const rows=9,rh=1024/rows;
+ for(let row=0;row<rows;row++){const y=row*rh;let px=-r()*500;while(px<1024){const len=420+(r()*320|0);const sx=r()*400|0,sy=(r()*(512-rh))|0;
+  x.drawImage(base,sx,sy,Math.min(len,600),rh-2,px,y,len,rh-2);x.fillStyle=`rgba(${r()<.5?'60,40,20':'255,240,215'},${.03+r()*.09})`;x.fillRect(px,y,len,rh-2);
+  x.fillStyle='rgba(40,28,16,.38)';x.fillRect(px,y,1.5,rh);px+=len}
+  x.fillStyle='rgba(40,28,16,.4)';x.fillRect(0,y+rh-2,1024,2)}
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3.5,3.5);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+const TL=new THREE.TextureLoader();
+function hw(n,srgb){const t=TL.load('../studio/assets/hardwood2_'+n+'.jpg',()=>{dirty=true});t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(6,6);t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t}
+let hwT=null;
+function concreteTex(){const N=512;SEED=77;const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),im=x.createImageData(N,N),d=im.data;
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const u=i/N,v=j/N,o=(j*N+i)*4,n=nz(u*4,v*4,4,4)*.5+nz(u*12,v*12,12,12)*.3+nz(u*40,v*40,40,40)*.2,g=150+n*38;d[o]=g;d[o+1]=g-1;d[o+2]=g-4;d[o+3]=255}
+ x.putImageData(im,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,3);t.colorSpace=THREE.SRGBColorSpace;return t}
+let ctT=null;
 const ftex=floorTex();
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(800,800),new THREE.MeshStandardMaterial({map:ftex,roughness:.72}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
 const wall=new THREE.Mesh(new THREE.PlaneGeometry(900,500),new THREE.MeshStandardMaterial({color:'#e6dcc8',roughness:.95}));wall.receiveShadow=true;scene.add(wall);
@@ -326,12 +339,12 @@ const contact=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMat
 const G=new THREE.Group();scene.add(G);const GD=new THREE.Group();scene.add(GD);
 
 /* ---------- מצב ---------- */
-const DEF={shelves:1,drawers:4,front:'same',base:'legs',handle:'brass-bar',door:'flat',top:'body',leg:'tapered',shape:'rect',headb:'wood',led:false,books:true};
+const DEF={decor:true,shelves:1,drawers:4,front:'same',base:'legs',handle:'brass-bar',door:'flat',top:'body',leg:'tapered',shape:'rect',headb:'wood',led:false,books:true};
 const cfg={type:'doors',W:180,H:78,D:44,body:'walnut',dims:true,wall:'cream',floor:'light',...DEF};
 const TYPEDEF={book:[120,200,32],doors:[180,78,44],drw:[90,88,46],table:[200,75,95],desk:[140,75,65],bed:[160,100,205]};
 const RANGE={book:[[40,320],[40,280],[20,70]],doors:[[40,320],[40,280],[20,70]],drw:[[40,240],[40,140],[20,70]],table:[[80,300],[40,110],[50,130]],desk:[[80,220],[65,90],[45,90]],bed:[[80,220],[70,160],[170,230]]};
 const LAB={table:['אורך','גובה','רוחב'],desk:['אורך','גובה','עומק'],bed:['רוחב','ראש','אורך']};
-const WALLS={cream:'#e6dcc8',white:'#efeeea',grey:'#c9cccb',navy:'#33414d'},FLOORS={light:'#ffffff',dark:'#6d5a4c',concrete:'concrete'};
+const WALLS={cream:'#d8cdb7',white:'#efeeea',grey:'#c9cccb',navy:'#33414d'},FLOORS={light:1,dark:1,concrete:1};
 let openT=0,openG=0,dirty=true;
 const PRESETS=[
  {n:'שידת סלון',type:'doors',W:180,H:78,D:44,shelves:1,body:'walnut',base:'legs',handle:'brass-bar'},
@@ -350,9 +363,9 @@ const PRESETS=[
 const mc={};
 const glassMat=new THREE.MeshPhysicalMaterial({color:'#c4dadc',transparent:true,opacity:.26,roughness:.04,metalness:0,envMapIntensity:1.6,depthWrite:false,side:THREE.DoubleSide});
 function MAT(k){if(mc[k])return mc[k];if(k==='glass')return mc[k]=glassMat;if(k==='fabric')return mc[k]=new THREE.MeshStandardMaterial({color:'#a89c88',roughness:1});
- if(STONES[k])return mc[k]=new THREE.MeshStandardMaterial({map:stoneTex(k),roughness:.2,metalness:0,envMapIntensity:1.2});if(WOODS[k]){const t=tex(k);return mc[k]=new THREE.MeshStandardMaterial({map:t,bumpMap:t,bumpScale:.7,roughness:.58})}
- return mc[k]=new THREE.MeshStandardMaterial({color:PAINT[k].c,roughness:.55})}
-const metal={brass:new THREE.MeshStandardMaterial({color:'#c29a52',metalness:1,roughness:.28}),black:new THREE.MeshStandardMaterial({color:'#1c1c1e',metalness:.7,roughness:.4}),nickel:new THREE.MeshStandardMaterial({color:'#d6d8da',metalness:1,roughness:.18})};
+ if(STONES[k])return mc[k]=new THREE.MeshStandardMaterial({map:stoneTex(k),roughness:.2,metalness:0,envMapIntensity:1.2});if(WOODS[k]){const t=tex(k);return mc[k]=new THREE.MeshPhysicalMaterial({map:t,bumpMap:t,bumpScale:.35,roughness:.52,clearcoat:.22,clearcoatRoughness:.5})}
+ return mc[k]=new THREE.MeshPhysicalMaterial({color:PAINT[k].c,roughness:.5,clearcoat:.18,clearcoatRoughness:.45})}
+const metal={brass:new THREE.MeshStandardMaterial({color:'#b8955a',metalness:1,roughness:.3}),black:new THREE.MeshStandardMaterial({color:'#1c1c1e',metalness:.7,roughness:.4}),nickel:new THREE.MeshStandardMaterial({color:'#d6d8da',metalness:1,roughness:.18})};
 const ledM=new THREE.MeshStandardMaterial({color:'#fff2d6',emissive:'#ffd9a0',emissiveIntensity:2.4});
 let pieces,count,rr;
 function fixUV(g,w,h,d){const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv,ox=rr()*9,oy=rr()*9;
@@ -396,16 +409,39 @@ function addDrawer(xc,yc,zf,dw,dh,bw,bd,slide,fk){
  board(g,'inner','birch','תחתית מגירה',bw,1,bd,0,-bh/2,zc);board(g,'inner','birch','צד מגירה',1.2,bh,bd,-bw/2+.6,0,zc);board(g,'inner','birch','צד מגירה',1.2,bh,bd,bw/2-.6,0,zc);
  board(g,'inner','birch','גב מגירה',bw-2.4,bh,1.2,0,0,zc-bd/2+.6);
  handle(g,cfg.handle,'h',Math.min(24,Math.max(10,dw*.28)),0,0,T/2);drawerGs.push({g,d:slide,z0:zf})}
+const PLANT={o:null,loading:false};
+const GX=new THREE.Group();scene.add(GX);
+function loadPlant(){if(PLANT.o||PLANT.loading)return;PLANT.loading=true;new GLTFLoader().load('../studio/assets/DiffuseTransmissionPlant.glb',g=>{const o=g.scene,b=new THREE.Box3().setFromObject(o),sz=b.getSize(new THREE.Vector3()),sc=88/sz.y;o.scale.setScalar(sc);const b2=new THREE.Box3().setFromObject(o);o.position.y-=b2.min.y;const c=b2.getCenter(new THREE.Vector3());o.position.x-=c.x;o.position.z-=c.z;o.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true}});const w=new THREE.Group();w.add(o);PLANT.o=w;placePlant();dirty=true},undefined,()=>{PLANT.loading=false})}
+function placePlant(){GX.clear();if(!cfg.decor||!PLANT.o)return;const {W,D,type}=cfg,p=PLANT.o.clone(true);const bed=type==='bed';p.position.set(W/2+(bed?48:42),0,-D/2+(bed?22:24));p.rotation.y=.6;GX.add(p)}
+const dm=(c,r,m)=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,metalness:m||0});
+function vase(x,y,z,h,col){const pts=[[0,0],[.36,0],[.5,.22],[.46,.62],[.22,.86],[.2,1]].map(p=>new THREE.Vector2(p[0]*h*.26,p[1]*h));const m=new THREE.Mesh(new THREE.LatheGeometry(pts,40),dm(col,.38));m.position.set(x,y,z);m.castShadow=true;GD2.add(m);
+ const lm=dm('#3d5a3c',.7);for(let i=0;i<7;i++){const a=i/7*6.28,t=.2+(i%3)*.12,L=h*(1.1+(i%4)*.18),st=new THREE.Mesh(new THREE.CylinderGeometry(.18,.22,L,6),dm('#6b5a3c',.8));st.position.set(x+Math.sin(a)*L*t*.5,y+h*.9+L/2*.92,z+Math.cos(a)*L*t*.5);st.rotation.set(Math.cos(a)*t,0,-Math.sin(a)*t);st.castShadow=true;GD2.add(st);
+  for(let k=0;k<4;k++){const lf=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),lm);lf.scale.set(1.1,.32,2.6);const f=.35+k*.18;lf.position.set(x+Math.sin(a)*L*t*(.5+f*.5),y+h*.9+L*f,z+Math.cos(a)*L*t*(.5+f*.5));lf.rotation.set(0,a+k,.5);lf.castShadow=true;GD2.add(lf)}}}
+function bowl(x,y,z,r,col){const pts=[[0,0],[.5,0],[.8,.25],[1,.8],[.96,.86],[.76,.3],[0,.04]].map(p=>new THREE.Vector2(p[0]*r,p[1]*r*.7));const m=new THREE.Mesh(new THREE.LatheGeometry(pts,40),dm(col,.4));m.position.set(x,y,z);m.castShadow=true;GD2.add(m)}
+function bookStack(x,y,z,rot){const cs=['#d8d0c0','#4b5b4f','#b0856a','#2c3340'];let yy=y;for(let i=0;i<3;i++){const h=2.2+i%2*.8,w=24-i*2.5,d=17-i;const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,2,.25),dm(cs[(i+1)%4],.8));m.position.set(x+i*.6,yy+h/2,z);m.rotation.y=rot+i*.18;m.castShadow=true;GD2.add(m);yy+=h}}
+const GD2=new THREE.Group();G.add(GD2);
+function decor(){GD2.clear();G.add(GD2);if(!cfg.decor)return;const {type,W,H,D}=cfg;
+ if(['doors','drw','book'].includes(type)&&W>=60){const hv=Math.min(26,Math.max(16,H*.14));vase(-W/2+Math.min(26,W*.18),H,-D*.12,hv,'#d9d1c3');bookStack(W/2-Math.min(30,W*.2),H,0,.2);if(W>130)bowl(W*.05,H,D*.05,10,'#2f3a40')}
+ if(type==='table'){vase(0,H,0,24,'#d9d1c3');bowl(-W*.28,H,0,12,'#8a6f58');bowl(W*.28,H,D*.08,11,'#2f3a40')}
+ if(type==='desk'){const lp=new THREE.Mesh(new RoundedBoxGeometry(32,1.2,22,2,.3),dm('#b9b9bb',.35,.8));lp.position.set(-W*.2,H+.6,2);lp.castShadow=true;GD2.add(lp);const sc=new THREE.Mesh(new RoundedBoxGeometry(32,21,.8,2,.3),dm('#222428',.3,.4));sc.position.set(-W*.2,H+11.4,-9);sc.rotation.x=-.2;sc.castShadow=true;GD2.add(sc);
+  const mg=new THREE.Mesh(new THREE.CylinderGeometry(3.6,3.2,9,24),dm('#e6e1d6',.4));mg.position.set(-W*.2+28,H+4.5,6);mg.castShadow=true;GD2.add(mg);bookStack(-W*.2-32,H,-6,.1)}
+ // שטיח
+ if(['table','desk','bed'].includes(type)){const rw=type==='bed'?W+120:W+90,rd=type==='bed'?D*.8:D+90,rg=new THREE.Mesh(new THREE.PlaneGeometry(rw,rd),rugM);rg.rotation.x=-Math.PI/2;rg.position.set(0,.2,type==='bed'?D*.12:type==='desk'?35:0);rg.receiveShadow=true;GD2.add(rg)}
+ loadPlant();placePlant()}
+const rugM=(()=>{const N=256,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.fillStyle='#cfc6b6';x.fillRect(0,0,N,N);for(let i=0;i<9000;i++){x.fillStyle=`rgba(${Math.random()<.5?'255,250,240':'90,80,65'},${Math.random()*.12})`;x.fillRect(Math.random()*N,Math.random()*N,1.5,1.5)}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(8,8);t.colorSpace=THREE.SRGBColorSpace;return new THREE.MeshStandardMaterial({map:t,roughness:1,bumpMap:t,bumpScale:.6})})();
 function build(){
  G.traverse(o=>{if(o.geometry)o.geometry.dispose()});G.clear();pieces={};count={handles:0,doors:0,drawers:0,legs:0};rr=rng(7);doorPivots=[];drawerGs=[];
  const t=cfg.type;if(t==='table'||t==='desk')buildTable();else if(t==='bed')buildBed();else buildCabinet();
  const {W,H,D}=cfg;
  wall.position.set(0,250,-D/2-.1);skirt.position.set(0,4.5,-D/2-.7);
  wall.material.color.set(WALLS[cfg.wall]);scene.background.set(WALLS[cfg.wall]);skirt.material.color.set(cfg.wall==='navy'?'#e9e4d8':'#f2ece0');
- const fl=FLOORS[cfg.floor];if(fl==='concrete'){floor.material.map=null;floor.material.color.set('#9b9892');floor.material.roughness=.9}else{floor.material.map=ftex;floor.material.color.set(fl);floor.material.roughness=.72}floor.material.needsUpdate=true;
+ const fm=floor.material;if(cfg.floor==='concrete'){ctT=ctT||concreteTex();fm.map=ctT;fm.bumpMap=null;fm.roughnessMap=null;fm.roughness=.8;fm.color.set('#ffffff')}
+ else if(cfg.floor==='dark'){if(!hwT)hwT={d:hw('diffuse',1),b:hw('bump'),r:hw('roughness')};fm.map=hwT.d;fm.bumpMap=hwT.b;fm.bumpScale=1.2;fm.roughnessMap=hwT.r;fm.roughness=1;fm.color.set('#a8927c')}
+ else{fm.map=ftex;fm.bumpMap=null;fm.roughnessMap=null;fm.roughness=.55;fm.color.set('#cdbfa8')}fm.needsUpdate=true;
  contact.scale.set(W+14,D+14,1);contact.position.set(0,.12,0);
  sun.target.position.set(0,H/2,0);sun.target.updateMatrixWorld();
- dims();applyOpen();dirty=true;ui();
+ decor();dims();applyOpen();dirty=true;ui();
 }
 function buildCabinet(){
  const {type,W,H,D,body,base}=cfg,fk=cfg.front==='same'?body:cfg.front,hasF=type!=='book';
@@ -508,7 +544,7 @@ function labels(){if(!cfg.dims)return;const r=view.getBoundingClientRect();for(c
 
 /* ---------- מצלמה ---------- */
 let az=.5,el=.16,zoom=1,cur={d:300,ty:60};
-function fit(){const {W,H,D}=cfg,t=Math.tan(16*Math.PI/180),a=cam.aspect;return Math.max((H*1.28)/(2*t),(W*1.32/a)/(2*t))+D*.6}
+function fit(){const {W,H,D}=cfg,t=Math.tan(16*Math.PI/180),a=cam.aspect;return Math.max((H*1.28)/(2*t),((W+(cfg.decor?100:0))*1.3/a)/(2*t))+D*.6}
 function camUpdate(){const td=fit()*zoom,ty=cfg.H*.46;const dd=td-cur.d,dy=ty-cur.ty;
  if(Math.abs(dd)>.05||Math.abs(dy)>.05){cur.d+=dd*.14;cur.ty+=dy*.14;dirty=true}else{cur.d=td;cur.ty=ty}
  cam.position.set(Math.sin(az)*Math.cos(el)*cur.d,cur.ty+Math.sin(el)*cur.d,Math.cos(az)*Math.cos(el)*cur.d);cam.lookAt(0,cur.ty,0)}
@@ -522,8 +558,12 @@ view.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.min(1.8,Math.max(
 document.getElementById('bZi').onclick=()=>{zoom=Math.max(.45,zoom*.85);dirty=true};
 document.getElementById('bZo').onclick=()=>{zoom=Math.min(1.8,zoom*1.18);dirty=true};
 document.getElementById('bOpen').onclick=e=>{openG=openG?0:1;e.currentTarget.textContent=openG?'סגירה':'פתיחה';dirty=true};
-document.getElementById('bSnap').onclick=()=>{R.render(scene,cam);const a=document.createElement('a');a.download='ברוש-העיצוב-שלי.png';a.href=cv.toDataURL('image/png');a.click()};
-function size(){const r=view.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();dirty=true}
+document.getElementById('bSnap').onclick=()=>{draw();const a=document.createElement('a');a.download='ברוש-העיצוב-שלי.png';a.href=cv.toDataURL('image/png');a.click()};
+let comp=null;
+function initPost(w,h){if(/[?&]noao/.test(location.search)||matchMedia('(pointer:coarse)').matches||innerWidth<700)return;
+ try{const rt=new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType,samples:4});comp=new EffectComposer(R,rt);comp.addPass(new RenderPass(scene,cam));
+  const ao=new GTAOPass(scene,cam,w,h);ao.output=GTAOPass.OUTPUT.Default;ao.updateGtaoMaterial({radius:22,distanceExponent:1.3,thickness:5,scale:1.15,samples:16,distanceFallOff:1,screenSpaceRadius:false});ao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:6,rings:2,samples:16});comp.addPass(ao);comp.addPass(new OutputPass())}catch(e){comp=null}}
+function size(){const r=view.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();if(!comp&&r.width>0&&!size.done){size.done=1;initPost(r.width,r.height)}if(comp)comp.setSize(r.width,r.height);dirty=true}
 new ResizeObserver(size).observe(view);
 
 /* ---------- מחיר ורשימת חיתוכים ---------- */
@@ -566,7 +606,7 @@ function ui(){
  document.getElementById('snFront').textContent=cfg.front==='same'?'כמו הגוף':NAME(cfg.front);
  document.getElementById('snTop').textContent=tk==='body'?'כמו הגוף':NAME(tk);
  document.getElementById('tFront').textContent=ty==='bed'?'צבע ראש המיטה המרופד ומצעים':'עץ או צבע לחזיתות';
- document.getElementById('cLed').checked=cfg.led;document.getElementById('cBooks').checked=cfg.books;
+ document.getElementById('cLed').checked=cfg.led;document.getElementById('cDecor').checked=cfg.decor;document.getElementById('cBooks').checked=cfg.books;
 }
 let SPEC='',shown=0,tgtP=0,pa=0;
 function animPrice(t){tgtP=t;if(!pa)pa=requestAnimationFrame(stepP)}
@@ -583,6 +623,7 @@ document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const k=b.datas
 for(const k of ['W','H','D']){const r=document.getElementById('r'+k),n=document.getElementById('n'+k);
  r.oninput=()=>{cfg[k]=+r.value;rebuild()};n.oninput=()=>{const v=+n.value;if(v>=+r.min&&v<=+r.max){cfg[k]=v;rebuild()}};n.onblur=()=>{n.value=cfg[k]}}
 document.getElementById('cDims').onchange=e=>{cfg.dims=e.target.checked;dims();dirty=true};
+document.getElementById('cDecor').onchange=e=>{cfg.decor=e.target.checked;rebuild()};
 document.getElementById('cLed').onchange=e=>{cfg.led=e.target.checked;rebuild()};
 document.getElementById('cBooks').onchange=e=>{cfg.books=e.target.checked;rebuild()};
 const mkSw=(id,key,same)=>{const h=document.getElementById(id);if(same)h.insertAdjacentHTML('beforeend','<button class="same" data-v="same" title="כמו הגוף">כמו הגוף</button>');
@@ -615,7 +656,8 @@ const bar=document.getElementById('bar');addEventListener('scroll',()=>bar.class
 /* ---------- לולאה ---------- */
 function loop(){requestAnimationFrame(loop);
  if(Math.abs(openG-openT)>.002){openT+=(openG-openT)*.12;if(Math.abs(openG-openT)<.003)openT=openG;applyOpen();dirty=true}
- camUpdate();if(!dirty)return;R.render(scene,cam);labels();dirty=false}
+ camUpdate();if(!dirty)return;draw();labels();dirty=false}
+function draw(){if(comp)comp.render();else R.render(scene,cam)}
 /* התחלה */
 mkSw('swBody','body',false);mkSw('swFront','front',true);mkTop();paintHero();woodCards();reveal();size();build();loop();
 window.__cfg=cfg;window.__build=build;window.__set=o=>{Object.assign(cfg,o);build()};window.__open=v=>{openG=openT=v;applyOpen();dirty=true};window.__cam=(a,e,z)=>{az=a;el=e;zoom=z;dirty=true};
