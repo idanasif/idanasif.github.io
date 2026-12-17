@@ -360,6 +360,27 @@ td,th{font-size:17px}
 .tip ol{font-size:16px!important}.tip b{font-size:20px!important}
 @media(prefers-reduced-motion:reduce){.in,.rv{animation:none;opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
+<style>
+/* מובייל: תצוגה קטנה וקבועה למעלה, כדי שיישאר מקום לאפשרויות */
+@media(max-width:980px){
+ .stg{top:56px}
+ .stg .tip{display:none!important}
+ .view{height:30svh!important;min-height:210px!important;border-radius:18px}
+ .vb{top:8px!important;gap:5px}.vb button{width:38px!important;height:38px!important}
+ .vb #bHelp{display:none}
+ .chipS{display:none!important}
+ .dl{display:none!important}
+ .vp{bottom:6px}.vp button{padding:5px 9px;font-size:14px;min-height:36px}
+ .pbar{margin-top:6px;padding:8px 14px!important;border-radius:16px!important;grid-template-columns:auto 1fr;gap:12px}
+ .pbar small{display:none}
+ .pbar .pr{font-size:26px!important}
+ .pbar .btn{padding:10px 14px;font-size:16px;justify-self:end;white-space:nowrap}
+ .stepnav button{min-height:54px;padding:8px 2px}
+ .panel{overflow:clip!important}
+ .stepnav{top:var(--stgh,300px)!important;z-index:15}
+ .panel .grp{scroll-margin-top:var(--stgh,300px)}
+}
+</style>
 </head>
 <body>
 <header class="bar" id="bar"><div class="wrap"><a class="logo" href="#top"><i></i>ברוש</a><nav><a href="#design">מעצבים</a><a href="#how">איך זה עובד</a><a href="#woods">סוגי עץ</a></nav><a class="btn" href="#design" style="padding:10px 22px;font-size:15px">לעיצוב הרהיט</a></div></header>
@@ -1110,5 +1131,5 @@ const lateInit=()=>{mkSw('swBody','body',false);mkSw('swFront','front',true);mkT
 (window.requestIdleCallback?requestIdleCallback(lateInit,{timeout:1200}):setTimeout(lateInit,500));
 window.__cfg=cfg;window.__build=build;window.__set=o=>{Object.assign(cfg,o);build()};window.__open=v=>{openG=openT=v;applyOpen();dirty=true};window.__cam=(a,e,z)=>{az=a;el=e;zoom=z;dirty=true};
 </script>
-</body>
+<script>(function(){function f(){var g=document.querySelector('.stg');if(g)document.documentElement.style.setProperty('--stgh',(g.getBoundingClientRect().height+56)+'px')}addEventListener('resize',f);addEventListener('load',function(){f();setTimeout(f,800)});if(window.ResizeObserver){var g=document.querySelector('.stg');if(g)new ResizeObserver(f).observe(g)}})()</script></body>
 </html>
