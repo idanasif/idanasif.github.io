@@ -229,6 +229,52 @@ footer{background:var(--ink);color:#cbbba3;padding:26px 0;font-size:15px}footer 
 .tip[hidden]{display:none}
 #bHelp{font:900 22px var(--disp)}
 @media(max-width:980px){.tip{padding:12px 16px;border-radius:18px}.tip ol{font-size:14px;margin:6px 0 10px}.tip b{font-size:17px}}
+
+/* ===== עיצוב האתר: שרטוט נגר ===== */
+.hero{min-height:100svh}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(60% 60% at var(--mx,30%) var(--my,40%),rgba(211,168,95,.22),transparent 70%),repeating-linear-gradient(90deg,rgba(246,236,216,.05) 0 1px,transparent 1px 90px)}
+.hero .wrap{display:grid;grid-template-columns:1fr minmax(320px,.8fr);align-items:end;gap:30px}
+.hero .wrap>*{grid-column:1}
+.bp{position:absolute;z-index:2;left:max(18px,4vw);top:20%;width:min(46vw,640px);color:#f6ecd8;opacity:.9;pointer-events:none}
+.bp .d{stroke-dasharray:1200;stroke-dashoffset:1200;animation:dw 2.6s cubic-bezier(.4,.1,.2,1) forwards}
+.bp .d1{animation-delay:.3s}.bp .d2{animation-delay:1s}.bp .d3{animation-delay:1.4s}.bp .d4{animation-delay:1.8s}.bp .d5{animation-delay:2.1s}.bp .d6{animation-delay:2.4s}.bp .d7{animation-delay:2.6s}
+.bp text{font-family:var(--sans);opacity:0;animation:fi .8s 3s forwards}
+@keyframes dw{to{stroke-dashoffset:0}}@keyframes fi{to{opacity:1}}
+.hero h1{font-size:clamp(46px,7.4vw,124px);text-shadow:0 4px 40px rgba(0,0,0,.35)}
+.scrollc{position:absolute;z-index:2;bottom:22px;left:50%;transform:translateX(-50%);color:#f6ecd8;font-size:13px;letter-spacing:.2em;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.75}
+.scrollc i{width:1.5px;height:38px;background:linear-gradient(#f6ecd8,transparent);animation:sc 2s ease-in-out infinite;transform-origin:top}
+@keyframes sc{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.band{overflow:hidden;background:var(--brass);color:#1e1510;border-block:1px solid #0002;position:relative;z-index:3}
+.band .bt{display:flex;gap:46px;white-space:nowrap;width:max-content;padding:14px 0;font:900 22px var(--disp);animation:mq 38s linear infinite}
+.band .bt span::after{content:"✦";margin-inline-start:46px;font-size:14px;opacity:.6}
+@keyframes mq{to{transform:translateX(50%)}}
+.cfg{background-color:#ece1ca;background-image:linear-gradient(rgba(30,21,16,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(30,21,16,.045) 1px,transparent 1px);background-size:32px 32px}
+.hd h2{position:relative}
+.hd h2::after{content:"";display:block;width:84px;height:10px;margin-top:16px;background:repeating-linear-gradient(90deg,var(--brass) 0 2px,transparent 2px 8px);opacity:.9}
+.how{background:var(--cream)}
+.steps2{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px);position:relative}
+.steps2::before{content:"";position:absolute;top:43px;inset-inline:6%;border-top:2px dashed rgba(185,138,67,.55);z-index:0}
+.s2{position:relative;z-index:1;background:#fbf6ea;border:1px solid var(--line);border-radius:26px;padding:26px 24px 28px;transition:transform .35s,box-shadow .35s}
+.s2:hover{transform:translateY(-8px);box-shadow:0 30px 50px -30px rgba(30,21,16,.5)}
+.s2 .ic{width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--brass2);display:grid;place-items:center;margin-bottom:18px;box-shadow:0 0 0 8px var(--cream)}.s2 .ic svg{width:32px;height:32px}
+.s2 b{position:absolute;top:16px;inset-inline-end:20px;font:300 54px/1 var(--disp);color:transparent;-webkit-text-stroke:1.2px rgba(185,138,67,.7)}
+.s2 h3{font:900 28px var(--disp);margin:0 0 6px}.s2 p{margin:0;color:var(--mute);font-size:17px}
+.why{background:var(--ink);color:var(--cream)}.why .hd h2 em{color:var(--brass2)}
+.wy{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:16px}
+.wt{position:relative;overflow:hidden;border-radius:26px;padding:34px 28px;min-height:320px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;background:#24150f}
+.wt::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--tx) center/cover;transform:scale(1.06);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.wt::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(20,11,7,.94),rgba(20,11,7,.55) 55%,rgba(20,11,7,.3))}
+.wt:hover::before{transform:scale(1.14)}
+.wt span{font:300 22px var(--disp);color:var(--brass2);margin-bottom:10px}.wt h3{font:900 clamp(26px,2.6vw,38px)/1.05 var(--disp);margin:0 0 10px}.wt p{margin:0;color:#dccfb9;font-size:17px;max-width:34ch}
+.nums{position:relative}.nums>div{padding:10px}.nums b{background:linear-gradient(var(--brass),#7a5522);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer .wrap{display:block}footer{background:#140d09;padding:clamp(46px,6vw,90px) 0 22px;color:#cbbba3}
+.fbig{font:900 clamp(110px,24vw,380px)/.8 var(--disp);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(211,168,95,.45);text-align:center;margin-bottom:clamp(30px,4vw,60px);user-select:none}
+.frow{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid #fff2}
+.frow b{display:block;font:900 22px var(--disp);color:var(--cream);margin-bottom:8px}.frow span{display:block;font-size:17px;line-height:1.7}
+.fl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:18px;font-size:14px}
+@media(max-width:980px){.bp{position:relative;left:auto;top:auto;width:78%;margin:10px auto -10px;grid-column:1}.hero{padding-top:100px}.steps2{grid-template-columns:1fr 1fr}.steps2::before{display:none}.wy{grid-template-columns:1fr}.wt{min-height:240px}.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:560px){.steps2{grid-template-columns:1fr}.band .bt{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.band .bt,.scrollc i{animation:none}.bp .d{animation:none;stroke-dashoffset:0}.bp text{animation:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.in,.rv{animation:none;opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -238,12 +284,23 @@ footer{background:var(--ink);color:#cbbba3;padding:26px 0;font-size:15px}footer 
 <section class="hero" id="top">
 <canvas id="hc" width="1600" height="900"></canvas>
 <div class="wrap">
+<svg class="bp" viewBox="0 0 540 400" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+ <g class="d d1"><rect x="70" y="150" width="400" height="130"/><path d="M203 150v130M337 150v130M70 170h400"/></g>
+ <g class="d d2"><path d="M96 280v54M444 280v54M96 334h-8M444 334h8"/><path d="M110 280l-6 54M430 280l6 54" opacity=".5"/></g>
+ <g class="d d3"><path d="M180 205v30M226 205v30M314 205v30M360 205v30"/><circle cx="145" cy="150" r="0"/></g>
+ <g class="d d4"><path d="M70 112h400M70 104v16M470 104v16"/><path d="M70 112l10-5v10zM470 112l-10-5v10z" fill="currentColor"/><text x="270" y="100" text-anchor="middle" fill="currentColor" stroke="none" font-size="22" font-weight="700">180</text></g>
+ <g class="d d5"><path d="M494 150v130M486 150h16M486 280h16"/><path d="M494 150l-5 10h10zM494 280l-5-10h10z" fill="currentColor"/><text x="504" y="222" fill="currentColor" stroke="none" font-size="22" font-weight="700">78</text></g>
+ <g class="d d6" opacity=".55"><path d="M70 150l-30-30h400l30 30M40 120v130l30 30" stroke-dasharray="4 7"/></g>
+ <g class="d d7" opacity=".7"><path d="M40 360h200M40 354v12M240 354v12" /><text x="140" y="352" text-anchor="middle" fill="currentColor" stroke="none" font-size="15">שרטוט עבודה · 1:10</text></g>
+</svg>
 <div class="eb in">נגרות בהתאמה אישית · אתר הדגמה</div>
 <h1 class="in">מעצבים את הרהיט.<em>רואים אותו לפני שמתחילים.</em></h1>
 <p class="in">בוחרים מידות, סוג עץ, צבע, מדפים ודלתות, והרהיט נבנה מולכם בתלת מימד, בדיוק לפי הנתונים. כשהוא נראה נכון, אנחנו מייצרים אותו.</p>
 <div class="row in"><a class="btn" href="#design">מתחילים לעצב</a><a class="btn ghost" href="#how">איך זה עובד</a></div>
 </div>
+<div class="scrollc" aria-hidden="true"><i></i>גללו</div>
 </section>
+<div class="band" aria-hidden="true"><div class="bt"><span>אלון טבעי</span><span>אגוז אמריקאי</span><span>מייפל</span><span>אש מעושן</span><span>שיש</span><span>ראטן</span><span>זכוכית פסים</span><span>פליז</span><span>אלון טבעי</span><span>אגוז אמריקאי</span><span>מייפל</span><span>אש מעושן</span><span>שיש</span><span>ראטן</span><span>זכוכית פסים</span><span>פליז</span></div></div>
 
 <section class="sec cfg" id="design">
 <div class="wrap">
@@ -323,14 +380,24 @@ footer{background:var(--ink);color:#cbbba3;padding:26px 0;font-size:15px}footer 
   <div class="card"><details class="cut"><summary><h4 style="margin:0">רשימת חיתוכים לנגר</h4></summary><table id="cut"></table></details></div>
  </div>
 </div></div></section>
-<section class="sec" id="how">
+<section class="sec how" id="how">
 <div class="wrap">
-<div class="hd rv"><h2>מהמסך <em>לבית שלכם</em></h2></div>
-<div class="steps">
-<div class="st rv"><b>1</b><h3>מעצבים</h3><p>בוחרים רהיט ומידות, עץ וצבע, מדפים, דלתות וידיות.</p></div>
-<div class="st rv"><b>2</b><h3>מקבלים הצעה</h3><p>המחיר מחושב מרשימת החיתוכים האמיתית, לא מהערכה גסה.</p></div>
-<div class="st rv"><b>3</b><h3>מייצרים</h3><p>הנגר מקבל את אותה רשימה ואת אותו דגם, בלי אי הבנות.</p></div>
-<div class="st rv"><b>4</b><h3>מתקינים</h3><p>הרהיט מגיע מורכב, מתקינים ומיישרים אצלכם בבית.</p></div>
+<div class="hd rv"><h2>מהמסך <em>לבית שלכם</em></h2><p>ארבעה צעדים, בלי הפתעות בדרך.</p></div>
+<div class="steps2">
+<div class="s2 rv"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40l4-12L34 6l8 8-22 22z"/><path d="M28 12l8 8M8 40l8-4"/></svg></div><b>01</b><h3>מעצבים</h3><p>בוחרים רהיט, מידות, עץ וצבע, מדפים, דלתות וידיות.</p></div>
+<div class="s2 rv"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="5" width="28" height="38" rx="3"/><path d="M16 15h16M16 22h16M16 29h9"/><circle cx="32" cy="34" r="4"/></svg></div><b>02</b><h3>מקבלים הצעה</h3><p>המחיר מחושב מרשימת החיתוכים האמיתית, לא מהערכה גסה.</p></div>
+<div class="s2 rv"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="3"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6"/></svg></div><b>03</b><h3>מייצרים</h3><p>הנגר מקבל את אותה רשימה ואת אותו דגם, בלי אי הבנות.</p></div>
+<div class="s2 rv"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22L24 7l18 15"/><path d="M11 20v21h26V20"/><path d="M20 41V29h8v12"/></svg></div><b>04</b><h3>מתקינים</h3><p>הרהיט מגיע מורכב, מתקינים ומיישרים אצלכם בבית.</p></div>
+</div>
+</div>
+</section>
+<section class="sec why" id="why">
+<div class="wrap">
+<div class="hd rv"><h2>למה <em>ברוש</em></h2></div>
+<div class="wy">
+<div class="wt rv" data-k="walnut"><span>01</span><h3>עץ מלא, לא חיפוי</h3><p>לוחות עץ ואבן אמיתיים, נבחרים אחד אחד לפי הסיבים.</p></div>
+<div class="wt rv big" data-k="oak"><span>02</span><h3>מדויק עד המילימטר</h3><p>מה שאתם רואים בתלת מימד הוא מה שמגיע לבית: אותן מידות, אותו חיתוך, אותו צבע לפי קוד.</p></div>
+<div class="wt rv" data-k="smoked"><span>03</span><h3>עשר שנות אחריות</h3><p>על הצירים, המסילות והחיבורים.</p></div>
 </div>
 </div>
 </section>
@@ -344,14 +411,14 @@ footer{background:var(--ink);color:#cbbba3;padding:26px 0;font-size:15px}footer 
 
 <section class="sec">
 <div class="wrap"><div class="nums">
-<div class="rv"><b>28</b><span>שנות ניסיון בנגרות</span></div>
-<div class="rv"><b>2,400</b><span>רהיטים בבתים</span></div>
-<div class="rv"><b>10</b><span>שנות אחריות על העבודה</span></div>
+<div class="rv"><b data-n="28">28</b><span>שנות ניסיון בנגרות</span></div>
+<div class="rv"><b data-n="2400">2,400</b><span>רהיטים בבתים</span></div>
+<div class="rv"><b data-n="10">10</b><span>שנות אחריות על העבודה</span></div>
 </div></div>
 </section>
 
 <div class="toast" id="toast" role="status"></div>
-<footer><div class="wrap"><span>© 2026 ברוש · אתר הדגמה, השם והפרטים בדויים</span><span>עיצוב ופיתוח: עידן אסיף</span></div></footer>
+<footer><div class="wrap"><div class="fbig" aria-hidden="true">ברוש</div><div class="frow"><div><b>מגרש הנגרייה</b><span>רחוב הדוגמה 12, אזור התעשייה</span><span>ימים א׳ עד ה׳, 8:00 עד 17:00</span></div><div><b>מתחילים כאן</b><a class="btn" href="#design">לעיצוב הרהיט</a></div></div><div class="fl"><span>© 2026 ברוש · אתר הדגמה, השם והפרטים בדויים</span><span>עיצוב ופיתוח: עידן אסיף</span></div></div></footer>
 <a class="back" href="../../index.html#work">← חזרה לתיק העבודות</a>
 
 <script type="module">
@@ -884,6 +951,11 @@ function woodCards(){document.getElementById('wd').innerHTML=Object.keys(WOODS).
 function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv:not(.on)').forEach(e=>io.observe(e))}
 const bar=document.getElementById('bar');addEventListener('scroll',()=>bar.classList.toggle('s',scrollY>40),{passive:true});bar.classList.toggle('s',scrollY>40);
 
+
+/* ---------- עיצוב האתר: טקסטורות, אור ומספרים ---------- */
+document.querySelectorAll('.wt').forEach(t=>{try{t.style.setProperty('--tx','url('+wcv(t.dataset.k).toDataURL('image/jpeg',.7)+')')}catch(e){}});
+{const h=document.getElementById('top');h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();h.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');h.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')})}
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,n=+el.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString('en-US');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});document.querySelectorAll('.nums b[data-n]').forEach(b=>io.observe(b))}
 /* ---------- לולאה ---------- */
 function loop(){requestAnimationFrame(loop);
  if(Math.abs(openG-openT)>.002){openT+=(openG-openT)*.12;if(Math.abs(openG-openT)<.003)openT=openG;applyOpen();dirty=true}
