@@ -275,6 +275,25 @@ footer .wrap{display:block}footer{background:#140d09;padding:clamp(46px,6vw,90px
 @media(max-width:980px){.bp{position:relative;left:auto;top:auto;width:78%;margin:10px auto -10px;grid-column:1}.hero{padding-top:100px}.steps2{grid-template-columns:1fr 1fr}.steps2::before{display:none}.wy{grid-template-columns:1fr}.wt{min-height:240px}.hero .wrap{grid-template-columns:1fr}}
 @media(max-width:560px){.steps2{grid-template-columns:1fr}.band .bt{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.band .bt,.scrollc i{animation:none}.bp .d{animation:none;stroke-dashoffset:0}.bp text{animation:none;opacity:1}}
+
+/* ===== שיפור חוויית שימוש במעצב ===== */
+.cfg{padding-block:clamp(34px,4.5vw,60px) clamp(50px,7vw,100px);scroll-margin-top:62px}
+.cfg>.wrap>.hd{max-width:none;display:flex;align-items:baseline;gap:6px 22px;flex-wrap:wrap;margin-bottom:16px}
+.cfg>.wrap>.hd h2{font-size:clamp(30px,3.6vw,50px);margin:0}.cfg>.wrap>.hd h2::after{display:none}
+.cfg>.wrap>.hd p{margin:0;font-size:17px;max-width:62ch}
+.tip{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 22px;padding:12px 20px;border-radius:16px}
+.tip b{font-size:18px}.tip ol{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 22px;margin:0;padding-inline-start:20px;font-size:14.5px;line-height:1.5}
+.tip .tshort{display:none}.tip button{padding:9px 18px;font-size:15px;min-height:44px;white-space:nowrap}
+.pc small{font-size:14px}.pbar small{font-size:13px}.stepnav button{font-size:14px}.seg button small{font-size:14px}.chipS{font-size:14px}
+.vb button,.vp button,.bpart button,.chip{min-height:44px}
+.vb button{min-width:44px}
+@media(max-width:980px){
+ .tip{grid-template-columns:1fr auto;padding:10px 14px}.tip ol{display:none}.tip .tshort{display:block;font-size:14px;grid-column:1;line-height:1.45}.tip b{grid-column:1;font-size:16px}.tip button{grid-column:2;grid-row:1/3;align-self:center}
+ .cfg>.wrap>.hd{display:block}.cfg>.wrap>.hd p{font-size:15.5px;margin-top:6px}
+ .vb{top:56px;flex-direction:row;flex-wrap:wrap;gap:8px;max-width:calc(100% - 20px)}
+ .vb button,.vb button.wide{width:44px;height:44px}.vb button.wide{width:auto;padding:0 14px}
+ .vp button{min-height:44px;font-size:14px;padding:6px 12px}
+}
 @media(prefers-reduced-motion:reduce){.in,.rv{animation:none;opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -350,7 +369,7 @@ footer .wrap{display:block}footer{background:#140d09;padding:clamp(46px,6vw,90px
 </div>
 
 <div class="stg">
- <div class="tip" id="tip" role="region" aria-label="הסבר קצר"><b>איך משתמשים?</b><ol><li>בחרו רהיט והתחילו מעיצוב מוכן, בצד ימין.</li><li>עברו בין חמשת השלבים, והרהיט משתנה מיד.</li><li>גררו את התמונה כדי לסובב, וגללו כדי להתקרב.</li><li>לחצו "פתיחה" כדי לראות את הפנים, או לחצו על הרהיט עצמו.</li></ol><button type="button" id="tipX">הבנתי, תודה</button></div>
+ <div class="tip" id="tip" role="region" aria-label="הסבר קצר"><b>איך משתמשים?</b><span class="tshort">גררו כדי לסובב, לחצו על הרהיט כדי לפתוח, ועברו בין 5 השלבים.</span><ol><li>בחרו רהיט והתחילו מעיצוב מוכן, בצד ימין.</li><li>עברו בין חמשת השלבים, והרהיט משתנה מיד.</li><li>גררו את התמונה כדי לסובב, וגללו כדי להתקרב.</li><li>לחצו "פתיחה" כדי לראות את הפנים, או לחצו על הרהיט עצמו.</li></ol><button type="button" id="tipX">הבנתי, תודה</button></div>
  <div class="view" id="view" tabindex="0" role="group" aria-label="תצוגה תלת־ממדית של הרהיט. חיצים מסובבים, פלוס ומינוס מקרבים">
   <canvas id="gl"></canvas>
   <div class="dl" id="lW"></div><div class="dl" id="lH"></div><div class="dl" id="lD"></div>
