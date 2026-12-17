@@ -204,6 +204,24 @@ footer{background:var(--ink);color:#cbbba3;padding:26px 0;font-size:15px}footer 
 .fl{font-weight:700;font-size:15px;margin-top:4px}
 .fm input,.fm textarea{background:#fff;padding:13px 16px;font-size:17px}
 @media(max-width:980px){#bZi,#bZo{display:none}.vb{gap:6px}.vb button{width:38px;height:38px}.vb button.wide{height:38px}.chipS{max-width:calc(100% - 70px)}.sg3{grid-template-columns:1fr}.snapc{position:relative;top:0}.chipS{font-size:13px;padding:7px 12px}.chipS b{font-size:16px}.sth{padding:16px 18px 0}.sth h3{font-size:24px}}
+.cc{margin-top:12px;border:1.5px dashed var(--line);border-radius:16px;background:#fbf6ea}.cc.on{border-style:solid;border-color:var(--brass)}
+.cc summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;flex-direction:column;gap:2px}.cc summary::-webkit-details-marker{display:none}
+.cc summary small{font-weight:400;color:var(--mute);font-size:14px}
+.ccb{padding:0 16px 16px}.ccr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ccr input[type=color]{width:54px;height:46px;padding:2px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.ccr .hx{width:112px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px;font:700 16px monospace;text-align:center}
+.ccr .use{border:0;background:var(--ink);color:var(--cream);border-radius:99px;padding:11px 18px;font-weight:700}
+.ccn{margin:12px 0 8px;font-size:15px}.ccg{display:grid;grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:6px}
+.ccg button{aspect-ratio:1;border-radius:9px;border:1px solid rgba(0,0,0,.2);padding:0;transition:transform .15s}.ccg button:hover{transform:scale(1.18)}
+.ccp{margin:12px 0 0;font-size:14px;color:var(--mute);line-height:1.5}
+.ex{margin:-4px 0 12px;color:var(--mute);font-size:15px;line-height:1.5}
+.ds{margin-top:10px;padding:10px 14px;background:rgba(185,138,67,.14);border-radius:12px;font-size:15px;line-height:1.45;color:#4a3a2c}.ds:empty{display:none}
+.tip{background:var(--ink);color:var(--cream);border-radius:22px;padding:16px 22px 18px;margin-bottom:14px;position:relative}
+.tip b{font:900 20px var(--disp);color:var(--brass2)}.tip ol{margin:8px 0 12px;padding-inline-start:22px;font-size:16px;line-height:1.55}
+.tip button{border:0;background:var(--brass);color:#1e1510;border-radius:99px;padding:9px 22px;font-weight:700}
+.tip[hidden]{display:none}
+#bHelp{font:900 22px var(--disp)}
+@media(max-width:980px){.tip{padding:12px 16px;border-radius:18px}.tip ol{font-size:14px;margin:6px 0 10px}.tip b{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.in,.rv{animation:none;opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -227,34 +245,34 @@ footer{background:var(--ink);color:#cbbba3;padding:26px 0;font-size:15px}footer 
 <div class="panel" id="panel" data-step="1">
  <div class="stepnav" id="stepnav" role="tablist" aria-label="שלבי העיצוב"><button data-n="1" class="on"><i>1</i>רהיט</button><button data-n="2"><i>2</i>מידות</button><button data-n="3"><i>3</i>חומרים</button><button data-n="4"><i>4</i>פרטים</button><button data-n="5"><i>5</i>חדר</button></div>
 <div class="prog"><i id="progI"></i></div><div class="sth" id="sth" aria-live="polite"><h3></h3><p></p></div>
- <div class="grp" data-s="1"><h3>התחלה מהירה</h3><div class="prow" id="presets"></div></div>
- <div class="grp" data-s="1"><h3>סוג הרהיט</h3><div class="types" data-k="type"><button class="tc" data-v="book"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="5" width="36" height="38" rx="1.5"/><path d="M14 17h36M14 29h36M32 5v38"/><path d="M19 17v-8M23 17v-6M37 29v-8M42 29v-6M19 43v-8M24 43v-6" /></svg><span>ספרייה</span></button><button class="tc" data-v="doors"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="13" width="54" height="22" rx="1.5"/><path d="M32 13v22M11 35l-2 9M53 35l2 9"/><circle cx="28" cy="24" r="1.2"/><circle cx="36" cy="24" r="1.2"/></svg><span>ארון דלתות</span></button><button class="tc" data-v="drw"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="6" width="40" height="32" rx="1.5"/><path d="M12 17h40M12 28h40M16 38l-2 7M48 38l2 7"/><circle cx="32" cy="11.5" r="1.2"/><circle cx="32" cy="22.5" r="1.2"/><circle cx="32" cy="33.5" r="1.2"/></svg><span>שידת מגירות</span></button><button class="tc" data-v="table"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="54" height="4" rx="1"/><path d="M10 15l-2 29M54 15l2 29M17 15v6h30v-6"/></svg><span>שולחן</span></button><button class="tc" data-v="desk"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="54" height="4" rx="1"/><path d="M9 15v29"/><rect x="38" y="15" width="17" height="29"/><path d="M38 25h17M38 35h17M44 20h5M44 30h5M44 40h5"/></svg><span>שולחן עבודה</span></button><button class="tc" data-v="bed"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="6" height="30" rx="2"/><path d="M12 28h46v10H12M12 33h46M55 38v6M12 38v6"/><rect x="16" y="20" width="14" height="7" rx="3"/><rect x="33" y="20" width="14" height="7" rx="3"/></svg><span>מיטה</span></button></div></div>
- <div class="grp" data-s="2"><h3>מידות בסנטימטרים</h3>
+ <div class="grp" data-s="1"><h3>התחלה מהירה</h3><p class="ex">לחיצה על עיצוב מוכן טוענת אותו. אחרי זה אפשר לשנות כל דבר.</p><div class="prow" id="presets"></div></div>
+ <div class="grp" data-s="1"><h3>סוג הרהיט</h3><p class="ex">בחרו מה בונים. אפשר להחליף בכל רגע, והמידות יותאמו.</p><div class="types" data-k="type"><button class="tc" data-v="book"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="5" width="36" height="38" rx="1.5"/><path d="M14 17h36M14 29h36M32 5v38"/><path d="M19 17v-8M23 17v-6M37 29v-8M42 29v-6M19 43v-8M24 43v-6" /></svg><span>ספרייה</span></button><button class="tc" data-v="doors"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="13" width="54" height="22" rx="1.5"/><path d="M32 13v22M11 35l-2 9M53 35l2 9"/><circle cx="28" cy="24" r="1.2"/><circle cx="36" cy="24" r="1.2"/></svg><span>ארון דלתות</span></button><button class="tc" data-v="drw"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="6" width="40" height="32" rx="1.5"/><path d="M12 17h40M12 28h40M16 38l-2 7M48 38l2 7"/><circle cx="32" cy="11.5" r="1.2"/><circle cx="32" cy="22.5" r="1.2"/><circle cx="32" cy="33.5" r="1.2"/></svg><span>שידת מגירות</span></button><button class="tc" data-v="table"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="54" height="4" rx="1"/><path d="M10 15l-2 29M54 15l2 29M17 15v6h30v-6"/></svg><span>שולחן</span></button><button class="tc" data-v="desk"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="54" height="4" rx="1"/><path d="M9 15v29"/><rect x="38" y="15" width="17" height="29"/><path d="M38 25h17M38 35h17M44 20h5M44 30h5M44 40h5"/></svg><span>שולחן עבודה</span></button><button class="tc" data-v="bed"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="6" height="30" rx="2"/><path d="M12 28h46v10H12M12 33h46M55 38v6M12 38v6"/><rect x="16" y="20" width="14" height="7" rx="3"/><rect x="33" y="20" width="14" height="7" rx="3"/></svg><span>מיטה</span></button></div></div>
+ <div class="grp" data-s="2"><h3>מידות בסנטימטרים</h3><p class="ex">גררו את המחוון או הקלידו מספר. 100 סנטימטר הם מטר. הרהיט והמחיר מתעדכנים מיד.</p>
   <div class="rg"><label id="slW">רוחב</label><input type="range" id="rW" min="40" max="320" step="1"><input type="number" id="nW" min="40" max="320"></div>
   <div class="rg"><label id="slH">גובה</label><input type="range" id="rH" min="40" max="280" step="1"><input type="number" id="nH" min="40" max="280"></div>
   <div class="rg"><label id="slD">עומק</label><input type="range" id="rD" min="20" max="70" step="1"><input type="number" id="nD" min="20" max="70"></div>
  </div>
- <div class="grp" data-s="2" data-for="book,doors"><h3>מדפים בכל טור</h3><div class="stp"><button data-st="shelves" data-d="-1" aria-label="פחות">−</button><b id="vShelves">3</b><button data-st="shelves" data-d="1" aria-label="יותר">+</button></div></div>
- <div class="grp" data-s="2" data-for="drw,desk"><h3>כמות מגירות</h3><div class="stp"><button data-st="drawers" data-d="-1" aria-label="פחות">−</button><b id="vDrawers">4</b><button data-st="drawers" data-d="1" aria-label="יותר">+</button></div></div>
- <div class="grp" data-s="3"><h3>עץ או צבע לגוף</h3><div class="sw" id="swBody"></div><div class="sn" id="snBody"></div></div>
+ <div class="grp" data-s="2" data-for="book,doors"><h3>מדפים בכל טור</h3><p class="ex">יותר מדפים נותנים יותר מדפי אחסון, אבל כל תא נעשה נמוך יותר.</p><div class="stp"><button data-st="shelves" data-d="-1" aria-label="פחות">−</button><b id="vShelves">3</b><button data-st="shelves" data-d="1" aria-label="יותר">+</button></div></div>
+ <div class="grp" data-s="2" data-for="drw,desk"><h3>כמות מגירות</h3><p class="ex">יותר מגירות הן נמוכות וצרות יותר. מתאים לבגדים קטנים וכלי כתיבה.</p><div class="stp"><button data-st="drawers" data-d="-1" aria-label="פחות">−</button><b id="vDrawers">4</b><button data-st="drawers" data-d="1" aria-label="יותר">+</button></div></div>
+ <div class="grp" data-s="3"><h3>עץ או צבע לגוף</h3><p class="ex">הגוף הוא הקופסה עצמה: הדפנות, המדפים והגג. אפשר עץ טבעי או צבע.</p><div class="sw" id="swBody"></div><div class="sn" id="snBody"></div></div>
  <div class="grp" data-s="3" data-for="doors,drw,bed"><h3 id="tFront">עץ או צבע לחזיתות</h3><div class="sw" id="swFront"></div><div class="sn" id="snFront"></div></div>
- <div class="grp" data-s="4" data-for="doors,drw"><h3>סגנון החזית: עץ, זכוכית וחומרים מיוחדים</h3><div class="chips" data-k="door"><button class="chip" data-v="flat">שטוחה</button><button class="chip" data-v="shaker">שייקר</button><button class="chip" data-v="raised">פאנל מורם</button><button class="chip" data-v="ribbed">חריצים</button><button class="chip" data-v="slat">שלבי עץ</button><button class="chip" data-v="cane">ראטן</button><button class="chip" data-v="louver" data-for="doors">תריס</button><button class="chip" data-v="glass" data-for="doors">זכוכית שקופה</button><button class="chip" data-v="frosted" data-for="doors">זכוכית חלבית</button><button class="chip" data-v="reeded" data-for="doors">זכוכית פסים</button><button class="chip" data-v="smoked" data-for="doors">זכוכית מעושנת</button><button class="chip" data-v="grid" data-for="doors">זכוכית עם חלוקה</button></div></div>
- <div class="grp" data-s="3" data-for="doors,drw,table,desk"><h3>משטח עליון: עץ, שיש או זכוכית</h3><div class="sw" id="swTop"></div><div class="sn" id="snTop"></div></div>
- <div class="grp" data-s="4" data-for="table"><h3>צורה</h3><div class="chips" data-k="shape"><button class="chip" data-v="rect">מלבני</button><button class="chip" data-v="round">עגול</button></div></div>
- <div class="grp" data-s="4" data-for="table"><h3>רגליים</h3><div class="chips" data-k="leg"><button class="chip" data-v="tapered">מחודדות</button><button class="chip" data-v="trestle">לוחות צד</button><button class="chip" data-v="pedestal">עמוד מרכזי</button></div></div>
- <div class="grp" data-s="4" data-for="bed"><h3>ראש המיטה</h3><div class="chips" data-k="headb"><button class="chip" data-v="wood">עץ</button><button class="chip" data-v="padded">מרופד</button></div></div>
- <div class="grp" data-s="4" data-for="doors,drw,desk"><h3>פירזול ופתיחה</h3>
+ <div class="grp" data-s="4" data-for="doors,drw"><h3>סגנון החזית: עץ, זכוכית וחומרים מיוחדים</h3><p class="ex">החזית היא מה שרואים מבחוץ. מתחת לכפתורים תופיע הסבר קצר על הסגנון שבחרתם.</p><div class="chips" data-k="door"><button class="chip" data-v="flat">שטוחה</button><button class="chip" data-v="shaker">שייקר</button><button class="chip" data-v="raised">פאנל מורם</button><button class="chip" data-v="ribbed">חריצים</button><button class="chip" data-v="slat">שלבי עץ</button><button class="chip" data-v="cane">ראטן</button><button class="chip" data-v="louver" data-for="doors">תריס</button><button class="chip" data-v="glass" data-for="doors">זכוכית שקופה</button><button class="chip" data-v="frosted" data-for="doors">זכוכית חלבית</button><button class="chip" data-v="reeded" data-for="doors">זכוכית פסים</button><button class="chip" data-v="smoked" data-for="doors">זכוכית מעושנת</button><button class="chip" data-v="grid" data-for="doors">זכוכית עם חלוקה</button><button class="chip" data-v="mirror" data-for="doors">מראה</button></div></div>
+ <div class="grp" data-s="3" data-for="doors,drw,table,desk"><h3>משטח עליון: עץ, שיש או זכוכית</h3><p class="ex">המשטח העליון הוא מה שרואים ונוגעים בו כל יום. שיש וגרניט עמידים בפני כתמים וחום.</p><div class="sw" id="swTop"></div><div class="sn" id="snTop"></div></div>
+ <div class="grp" data-s="4" data-for="table"><h3>צורה</h3><p class="ex">מלבני מנצל כל פינה. עגול נוח יותר לישיבה ולמעבר.</p><div class="chips" data-k="shape"><button class="chip" data-v="rect">מלבני</button><button class="chip" data-v="round">עגול</button></div></div>
+ <div class="grp" data-s="4" data-for="table"><h3>רגליים</h3><p class="ex">סוג הרגליים משנה את כל האופי של השולחן.</p><div class="chips" data-k="leg"><button class="chip" data-v="tapered">מחודדות</button><button class="chip" data-v="trestle">לוחות צד</button><button class="chip" data-v="pedestal">עמוד מרכזי</button></div></div>
+ <div class="grp" data-s="4" data-for="bed"><h3>ראש המיטה</h3><p class="ex">ראש מיטה מרופד נוח להישען עליו. ראש עץ נראה נקי וקלאסי.</p><div class="chips" data-k="headb"><button class="chip" data-v="wood">עץ</button><button class="chip" data-v="padded">מרופד</button></div></div>
+ <div class="grp" data-s="4" data-for="doors,drw,desk"><h3>פירזול ופתיחה</h3><p class="ex">הפירזול הוא החלקים הקטנים שמזיזים את הדלתות והמגירות. כאן בוחרים איך נפתחים ואיך נסגרים.</p>
   <div class="sn" style="margin:0 0 6px">אופן פתיחה</div><div class="chips" data-k="opener"><button class="chip" data-v="handle">עם ידיות</button><button class="chip" data-v="push">בלחיצה, בלי ידיות</button></div>
   <div class="sn" style="margin:12px 0 6px" data-for="drw,desk">מסילות למגירות</div><div class="chips" data-k="slides" data-for="drw,desk"><button class="chip" data-v="std">רגילות</button><button class="chip" data-v="full">פתיחה מלאה</button></div>
   <div class="sn" style="margin:12px 0 6px" data-for="doors">צירים</div><div class="chips" data-k="hinge" data-for="doors"><button class="chip" data-v="hidden">נסתרים</button><button class="chip" data-v="brass">פליז חיצוניים</button></div>
   <label class="tg" style="margin-top:14px"><input type="checkbox" id="cSoft">טריקה שקטה בכל הדלתות והמגירות</label>
   <label class="tg" data-for="doors" style="margin-top:10px"><input type="checkbox" id="cRod">מוט תלייה לבגדים</label>
  </div>
- <div class="grp" data-s="4" data-for="book,doors,drw"><h3>קרניז בראש הארון</h3><div class="chips" data-k="cornice"><button class="chip" data-v="none">ללא</button><button class="chip" data-v="simple">ישר</button><button class="chip" data-v="crown">מדורג</button><button class="chip" data-v="cove">עם תאורה נסתרת</button></div></div>
- <div class="grp" data-s="4" data-for="book,doors,drw"><h3>בסיס</h3><div class="chips" data-k="base"><button class="chip" data-v="none">על הרצפה</button><button class="chip" data-v="plinth">שוקל</button><button class="chip" data-v="legs">רגליים</button></div></div>
- <div class="grp" data-s="4" data-for="doors,drw,desk"><h3>ידיות</h3><div class="chips" data-k="handle"><button class="chip" data-v="brass-bar">מוט פליז</button><button class="chip" data-v="black-bar">מוט שחור</button><button class="chip" data-v="brass-knob">כפתור פליז</button><button class="chip" data-v="black-knob">כפתור שחור</button><button class="chip" data-v="nickel-bar">מוט ניקל</button><button class="chip" data-v="nickel-knob">כפתור ניקל</button><button class="chip" data-v="brass-cup">כוס פליז</button><button class="chip" data-v="black-cup">כוס שחורה</button><button class="chip" data-v="brass-ring">טבעת פליז</button><button class="chip" data-v="leather-strap">רצועת עור</button><button class="chip" data-v="none">ללא ידית</button></div></div>
- <div class="grp" data-s="5"><h3>החדר</h3><div class="sn" style="margin:0 0 6px">קיר</div><div class="chips" data-k="wall"><button class="chip" data-v="cream">קרם</button><button class="chip" data-v="white">לבן</button><button class="chip" data-v="grey">אפור</button><button class="chip" data-v="navy">כחול כהה</button></div><div class="sn" style="margin:12px 0 6px">רצפה</div><div class="chips" data-k="floor"><button class="chip" data-v="light">אלון בהיר</button><button class="chip" data-v="dark">פרקט כהה</button><button class="chip" data-v="concrete">בטון</button></div></div>
- <div class="grp" data-s="5"><h3>תצוגה</h3>
+ <div class="grp" data-s="4" data-for="book,doors,drw"><h3>קרניז בראש הארון</h3><p class="ex">קרניז הוא פס עיטור בראש הארון. הוא סוגר את הרווח עד התקרה ומוסיף יוקרה.</p><div class="chips" data-k="cornice"><button class="chip" data-v="none">ללא</button><button class="chip" data-v="simple">ישר</button><button class="chip" data-v="crown">מדורג</button><button class="chip" data-v="cove">עם תאורה נסתרת</button></div></div>
+ <div class="grp" data-s="4" data-for="book,doors,drw"><h3>בסיס</h3><p class="ex">מה שמחזיק את הארון מהרצפה: שוקל סגור, או רגליים שנותנות תחושה קלילה ומאפשרות לנקות מתחת.</p><div class="chips" data-k="base"><button class="chip" data-v="none">על הרצפה</button><button class="chip" data-v="plinth">שוקל</button><button class="chip" data-v="legs">רגליים</button><button class="chip" data-v="hair">רגלי מתכת דקות</button><button class="chip" data-v="block">רגליים מרובעות</button></div></div>
+ <div class="grp" data-s="4" data-for="doors,drw,desk"><h3>ידיות</h3><p class="ex">הידיות הן מה שאוחזים בו כדי לפתוח. מתכת משפיעה על האופי: פליז חם, שחור מודרני, ניקל נקי.</p><div class="chips" data-k="handle"><button class="chip" data-v="brass-bar">מוט פליז</button><button class="chip" data-v="black-bar">מוט שחור</button><button class="chip" data-v="brass-knob">כפתור פליז</button><button class="chip" data-v="black-knob">כפתור שחור</button><button class="chip" data-v="nickel-bar">מוט ניקל</button><button class="chip" data-v="nickel-knob">כפתור ניקל</button><button class="chip" data-v="brass-cup">כוס פליז</button><button class="chip" data-v="black-cup">כוס שחורה</button><button class="chip" data-v="brass-ring">טבעת פליז</button><button class="chip" data-v="leather-strap">רצועת עור</button><button class="chip" data-v="none">ללא ידית</button></div></div>
+ <div class="grp" data-s="5"><h3>החדר</h3><p class="ex">בחרו צבע קיר ורצפה כדי לראות איך הרהיט ייראה בחלל דומה לשלכם.</p><div class="sn" style="margin:0 0 6px">קיר</div><div class="chips" data-k="wall"><button class="chip" data-v="cream">קרם</button><button class="chip" data-v="white">לבן</button><button class="chip" data-v="grey">אפור</button><button class="chip" data-v="navy">כחול כהה</button><button class="chip" data-v="sage">ירוק מרווה</button><button class="chip" data-v="blush">ורוד עדין</button><button class="chip" data-v="sand">חול</button><button class="chip" data-v="char">פחם</button></div><div class="sn" style="margin:12px 0 6px">רצפה</div><div class="chips" data-k="floor"><button class="chip" data-v="light">אלון בהיר</button><button class="chip" data-v="dark">פרקט כהה</button><button class="chip" data-v="ash">אפר בהיר</button><button class="chip" data-v="walnut">אגוז</button><button class="chip" data-v="concrete">בטון</button></div></div>
+ <div class="grp" data-s="5"><h3>תצוגה</h3><p class="ex">אלה רק עזרים לצפייה, הם לא משפיעים על המחיר: קווי מידה, קישוטים ותאורה.</p>
   <label class="tg"><input type="checkbox" id="cDims" checked>הצגת קווי מידה</label>
   <label class="tg" style="margin-top:10px"><input type="checkbox" id="cDecor" checked>קישוטים, צמח ושטיח</label>
   <label class="tg" data-for="book,doors" style="margin-top:10px"><input type="checkbox" id="cLed">תאורת לד פנימית</label>
@@ -264,10 +282,11 @@ footer{background:var(--ink);color:#cbbba3;padding:26px 0;font-size:15px}footer 
 </div>
 
 <div class="stg">
+ <div class="tip" id="tip" role="region" aria-label="הסבר קצר"><b>איך משתמשים?</b><ol><li>בחרו רהיט והתחילו מעיצוב מוכן, בצד ימין.</li><li>עברו בין חמשת השלבים, והרהיט משתנה מיד.</li><li>גררו את התמונה כדי לסובב, וגללו כדי להתקרב.</li><li>לחצו "פתיחה" כדי לראות את הפנים, או לחצו על הרהיט עצמו.</li></ol><button type="button" id="tipX">הבנתי, תודה</button></div>
  <div class="view" id="view" tabindex="0" role="group" aria-label="תצוגה תלת־ממדית של הרהיט. חיצים מסובבים, פלוס ומינוס מקרבים">
   <canvas id="gl"></canvas>
   <div class="dl" id="lW"></div><div class="dl" id="lH"></div><div class="dl" id="lD"></div>
-  <div class="chipS" id="chipS" aria-live="off"></div><div class="vb"><button id="bZi" aria-label="התקרבות">+</button><button id="bZo" aria-label="התרחקות">−</button><button id="bShare" aria-label="העתקת קישור לעיצוב" title="העתקת קישור לעיצוב"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button><button id="bReset" aria-label="איפוס העיצוב" title="איפוס העיצוב"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><button id="bSnap" aria-label="שמירת תמונה" title="שמירת תמונה">⤓</button><button class="wide" id="bOpen" data-for="doors,drw,desk">פתיחה</button></div>
+  <div class="chipS" id="chipS" aria-live="off"></div><div class="vb"><button id="bZi" aria-label="התקרבות">+</button><button id="bZo" aria-label="התרחקות">−</button><button id="bHelp" aria-label="הצגת ההסבר" title="הסבר קצר על השימוש">?</button><button id="bShare" aria-label="העתקת קישור לעיצוב" title="העתקת קישור לעיצוב"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button><button id="bReset" aria-label="איפוס העיצוב" title="איפוס העיצוב"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><button id="bSnap" aria-label="שמירת תמונה" title="שמירת תמונה">⤓</button><button class="wide" id="bOpen" aria-label="פתיחה וסגירה של הדלתות והמגירות" title="פתיחה וסגירה של הדלתות והמגירות" data-for="doors,drw,desk">פתיחה</button></div>
   <div class="vp" id="vp"><button data-a="0" data-e=".1">חזית</button><button data-a=".55" data-e=".22">מזווית</button><button data-a="1.45" data-e=".1">מהצד</button><button data-a="0" data-e="1.42">מלמעלה</button></div><div class="hint">גררו לסיבוב, גם מלמעלה</div>
  </div>
  <div class="pbar"><div><small id="pSub">הערכת מחיר כולל מע״מ</small><div class="pr" id="price" aria-hidden="true">0 ₪</div><span class="sr" id="priceSr" aria-live="polite"></span></div><a class="btn" href="#summary" id="goQ">לסיכום ולהצעה ›</a></div>
@@ -355,8 +374,13 @@ const PAINT={
  sky:{n:'כחול אבק',c:'#7f97a3',price:340}
 };
 const STONES={marble:{n:'שיש לבן',price:1400},nero:{n:'שיש שחור',price:1700},granite:{n:'גרניט אפור',price:900},terrazzo:{n:'טראצו',price:1100}};
-const PRICE=k=>(WOODS[k]||PAINT[k]||STONES[k]||{price:700}).price;
-const NAME=k=>k==='glass'?'זכוכית':(WOODS[k]||PAINT[k]||STONES[k]||{n:k}).n;
+const isC=k=>typeof k==='string'&&k.startsWith('c:');
+const COL=k=>isC(k)?k.slice(2):(PAINT[k]?PAINT[k].c:null);
+const RAL=[['9010','לבן טהור','#F1ECE1'],['9016','לבן תנועה','#F6F6F6'],['9003','לבן איתות','#ECECE7'],['9001','קרם','#FDF4E3'],['1013','לבן צדף','#EAE6CA'],['1015','שנהב בהיר','#E6D690'],['1001','בז׳','#C2B078'],['1019','בז׳ אפרפר','#A38F7A'],['1002','צהוב חול','#D2AA6D'],['1023','צהוב תנועה','#FAD201'],['1032','צהוב רותם','#E2B007'],['2004','כתום טהור','#E75B12'],['3012','אדום בז׳','#C1876B'],['3015','ורוד בהיר','#EA899A'],['3014','ורוד עתיק','#D36E70'],['3000','אדום להבה','#AF2B1E'],['3009','אדום תחמוצת','#6D342D'],['3005','אדום יין','#5E2129'],['8023','חום כתום','#A65E2E'],['8004','חום נחושת','#8D4931'],['8001','חום אוכרה','#955F20'],['8003','חום חרס','#7E4B26'],['8011','חום אגוז','#5A3A29'],['8017','חום שוקולד','#44322D'],['6021','ירוק חיוור','#89AC76'],['6019','ירוק פסטל','#B7D9B1'],['6013','ירוק קנה','#7E7B52'],['6011','ירוק רזדה','#587246'],['6028','ירוק אורן','#2C5545'],['6005','ירוק אזוב','#2F4538'],['6009','ירוק אשוח','#27352A'],['5024','כחול פסטל','#5D9B9B'],['5014','כחול יונה','#637D96'],['5012','כחול בהיר','#3B83BD'],['5002','כחול אולטרה','#20214F'],['5003','ספיר','#1D1E33'],['7035','אפור בהיר','#CBD0CC'],['7044','אפור משי','#CAC4B0'],['7045','אפור טלגרי','#909090'],['7037','אפור אבק','#7A7B7A'],['7039','אפור קוורץ','#6C6960'],['7024','אפור גרפיט','#474A51'],['7016','אפור אנתרציט','#293133'],['7021','אפור שחור','#23282B'],['9005','שחור עמוק','#0E0E10']];
+const hexRGB=h=>{h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.substr(i,2),16))};
+function nearRAL(h){const a=hexRGB(h);let best=null,bd=1e9;for(const r of RAL){const b=hexRGB(r[2]),d=(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;if(d<bd){bd=d;best=r}}return best}
+const PRICE=k=>isC(k)?400:(WOODS[k]||PAINT[k]||STONES[k]||{price:700}).price;
+const NAME=k=>k==='glass'?'זכוכית':isC(k)?'צבע \u200e'+k.slice(2).toUpperCase()+'\u200e':(WOODS[k]||PAINT[k]||STONES[k]||{n:k}).n;
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 let SEED=1;
 function hs(i,j){let h=Math.imul(i,374761393)+Math.imul(j,668265263)+Math.imul(SEED,1442695041)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967295}
@@ -433,7 +457,7 @@ const cfg={type:'doors',W:180,H:78,D:44,body:'walnut',dims:true,wall:'cream',flo
 const TYPEDEF={book:[120,200,32],doors:[180,78,44],drw:[90,88,46],table:[200,75,95],desk:[140,75,65],bed:[160,100,205]};
 const RANGE={book:[[40,320],[40,280],[20,70]],doors:[[40,320],[40,280],[20,70]],drw:[[40,240],[40,140],[20,70]],table:[[80,300],[40,110],[50,130]],desk:[[80,220],[65,90],[45,90]],bed:[[80,220],[70,160],[170,230]]};
 const LAB={table:['אורך','גובה','רוחב'],desk:['אורך','גובה','עומק'],bed:['רוחב','ראש','אורך']};
-const WALLS={cream:'#d8cdb7',white:'#efeeea',grey:'#c9cccb',navy:'#33414d'},FLOORS={light:1,dark:1,concrete:1};
+const WALLS={cream:'#d8cdb7',white:'#efeeea',grey:'#c9cccb',navy:'#33414d',sage:'#aab5a0',blush:'#e1cfc6',sand:'#e4d6bd',char:'#4a4d50'},FLOORS={light:1,dark:1,ash:1,walnut:1,concrete:1};
 let openT=0,openG=0,dirty=true;
 const PRESETS=[
  {n:'שידת סלון',type:'doors',W:180,H:78,D:44,shelves:1,body:'walnut',base:'legs',handle:'brass-bar'},
@@ -441,6 +465,13 @@ const PRESETS=[
  {n:'ויטרינה זכוכית פסים',type:'doors',W:120,H:185,D:40,shelves:3,body:'walnut',door:'reeded',led:true,base:'plinth',handle:'brass-cup'},
  {n:'מזנון ראטן',type:'doors',W:170,H:78,D:42,shelves:1,body:'oak',door:'cane',base:'legs',handle:'leather-strap'},
  {n:'ארון שלבי עץ',type:'doors',W:160,H:200,D:45,shelves:4,body:'smoked',door:'slat',base:'plinth',handle:'none'},
+ {n:'מזנון טלוויזיה',type:'doors',W:200,H:52,D:40,shelves:1,body:'smoked',door:'slat',base:'hair',handle:'none',opener:'push'},
+ {n:'ארון נעליים',type:'doors',W:90,H:120,D:32,shelves:3,body:'white',door:'louver',base:'plinth',handle:'black-cup'},
+ {n:'שידת לילה',type:'drw',W:48,H:52,D:40,drawers:2,body:'oak',door:'flat',base:'hair',handle:'brass-ring',slides:'full'},
+ {n:'ארון אמבטיה',type:'doors',W:70,H:85,D:30,shelves:1,body:'sky',door:'shaker',base:'legs',handle:'brass-knob',top:'marble'},
+ {n:'ארון עם מראה',type:'doors',W:110,H:200,D:45,shelves:4,body:'white',door:'mirror',base:'plinth',handle:'black-bar',cornice:'simple'},
+ {n:'ארון בגדים קלאסי',type:'doors',W:220,H:240,D:60,shelves:3,body:'white',door:'raised',base:'plinth',handle:'brass-knob',cornice:'crown',rod:true},
+ {n:'שולחן קפה שיש',type:'table',W:110,H:45,D:60,body:'oak',top:'marble',leg:'pedestal',shape:'round'},
  {n:'מזנון כחול עם שיש',type:'doors',W:170,H:82,D:42,shelves:1,body:'navy',door:'shaker',top:'marble',base:'legs',handle:'brass-knob'},
  {n:'ספרייה קלאסית',type:'book',W:120,H:210,D:32,shelves:5,body:'oak',base:'plinth',handle:'none',led:true},
  {n:'ארון בגדים',type:'doors',W:200,H:230,D:60,shelves:4,body:'birch',front:'sage',door:'shaker',base:'plinth',handle:'black-bar'},
@@ -458,7 +489,7 @@ const frostM=new THREE.MeshPhysicalMaterial({color:'#e9efee',transparent:true,op
 const smokeM=new THREE.MeshPhysicalMaterial({color:'#4a4640',transparent:true,opacity:.6,roughness:.05,metalness:0,envMapIntensity:1.8,depthWrite:false,side:THREE.DoubleSide});
 const ribM=new THREE.MeshPhysicalMaterial({color:'#dbe8e8',transparent:true,opacity:.42,roughness:.12,envMapIntensity:1.4,depthWrite:false});
 let caneT=null;function caneTex(){if(caneT)return caneT;const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#3b2a1a';x.fillRect(0,0,128,128);x.strokeStyle='#d9c08a';x.lineWidth=5;x.lineCap='round';for(let i=-128;i<256;i+=32){x.beginPath();x.moveTo(i,0);x.lineTo(i+128,128);x.stroke();x.beginPath();x.moveTo(i+128,0);x.lineTo(i,128);x.stroke()}x.strokeStyle='#c2a468';x.lineWidth=3;for(let i=0;i<128;i+=32){x.beginPath();x.moveTo(i+16,0);x.lineTo(i+16,128);x.stroke();x.beginPath();x.moveTo(0,i+16);x.lineTo(128,i+16);x.stroke()}x.fillStyle='#2a1c10';for(let i=0;i<4;i++)for(let j=0;j<4;j++){x.beginPath();x.arc(i*32+16,j*32+16,5,0,6.3);x.fill()}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return caneT=t}
-function MAT(k){if(mc[k])return mc[k];if(k==='glass')return mc[k]=glassMat;if(k==='fabric')return mc[k]=new THREE.MeshStandardMaterial({color:'#a89c88',roughness:1});
+function MAT(k){if(mc[k])return mc[k];if(isC(k))return mc[k]=new THREE.MeshPhysicalMaterial({color:k.slice(2),roughness:.5,clearcoat:.18,clearcoatRoughness:.45});if(k==='glass')return mc[k]=glassMat;if(k==='fabric')return mc[k]=new THREE.MeshStandardMaterial({color:'#a89c88',roughness:1});
  if(STONES[k])return mc[k]=new THREE.MeshStandardMaterial({map:stoneTex(k),roughness:.2,metalness:0,envMapIntensity:1.2});if(WOODS[k]){const t=tex(k);return mc[k]=new THREE.MeshPhysicalMaterial({map:t,bumpMap:t,bumpScale:.35,roughness:.52,clearcoat:.22,clearcoatRoughness:.5})}
  return mc[k]=new THREE.MeshPhysicalMaterial({color:PAINT[k].c,roughness:.5,clearcoat:.18,clearcoatRoughness:.45})}
 const metal={brass:new THREE.MeshStandardMaterial({color:'#b8955a',metalness:1,roughness:.3}),black:new THREE.MeshStandardMaterial({color:'#1c1c1e',metalness:.7,roughness:.4}),nickel:new THREE.MeshStandardMaterial({color:'#d6d8da',metalness:1,roughness:.18})};
@@ -492,8 +523,9 @@ const T=1.8;
 function topKey(){return(cfg.top==='glass'&&!['table','desk'].includes(cfg.type))?'body':cfg.top}
 function plain(par,key,w,h,d,x,y,z){const g=new THREE.BoxGeometry(w,h,d);fixUV(g,w,h,d);const m=new THREE.Mesh(g,MAT(key));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;par.add(m);return m}
 function cylUV(g){if(!g.attributes.uv)return;const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*.12+rr(),uv.getY(i)*.4)}
-const DNAME={flat:'שטוחה',shaker:'שייקר',raised:'פאנל מורם',ribbed:'חריצים',slat:'שלבי עץ',cane:'ראטן',louver:'תריס',glass:'זכוכית שקופה',frosted:'זכוכית חלבית',reeded:'זכוכית פסים',smoked:'זכוכית מעושנת',grid:'זכוכית עם חלוקה'},DX={raised:90,slat:120,cane:200,louver:150,glass:60,frosted:80,reeded:110,smoked:100,grid:140};const SEE=['glass','grid','smoked','reeded'];const DOORONLY=['glass','frosted','reeded','smoked','grid','louver'];
-const GM={glass:glassMat,frosted:frostM,reeded:glassMat,smoked:smokeM,grid:glassMat};
+const DNAME={flat:'שטוחה',shaker:'שייקר',raised:'פאנל מורם',ribbed:'חריצים',slat:'שלבי עץ',cane:'ראטן',louver:'תריס',glass:'זכוכית שקופה',frosted:'זכוכית חלבית',reeded:'זכוכית פסים',mirror:'דלת מראה',smoked:'זכוכית מעושנת',grid:'זכוכית עם חלוקה'},DX={mirror:130,raised:90,slat:120,cane:200,louver:150,glass:60,frosted:80,reeded:110,smoked:100,grid:140};const SEE=['glass','grid','smoked','reeded'];const DOORONLY=['mirror','glass','frosted','reeded','smoked','grid','louver'];
+const mirM=new THREE.MeshStandardMaterial({color:'#e3eaec',metalness:1,roughness:.03,envMapIntensity:1.7});
+const GM={mirror:mirM,glass:glassMat,frosted:frostM,reeded:glassMat,smoked:smokeM,grid:glassMat};
 function frontPanel(par,fkey,style,w,h,x,y,z,isDoor){
  const nm=isDoor?'דלת':'חזית מגירה';
  if(!isDoor&&DOORONLY.includes(style))style='flat';
@@ -506,7 +538,7 @@ function frontPanel(par,fkey,style,w,h,x,y,z,isDoor){
  frameOf();const pw=w-2*s+1.2,ph=h-2*s+1.2,iw=w-2*s,ih=h-2*s;
  if(style==='shaker'){board(par,'front',fkey,nm+' · פאנל',pw,ph,.8,x,y,z-.5,true);return}
  if(style==='raised'){board(par,'front',fkey,nm+' · פאנל',pw,ph,.8,x,y,z-.4,true);board(par,'front',fkey,nm+' · פאנל מורם',Math.max(4,pw-5.5),Math.max(4,ph-5.5),1.1,x,y,z+.15,true);return}
- if(glassy){const g=new THREE.Mesh(new THREE.BoxGeometry(pw,ph,.5),GM[style]);g.position.set(x,y,z);par.add(g);addPiece('glass',style==='frosted'?'זכוכית חלבית':style==='smoked'?'זכוכית מעושנת':style==='reeded'?'זכוכית פסים':'זכוכית מחוסמת',pw,ph,.5);
+ if(glassy){const g=new THREE.Mesh(new THREE.BoxGeometry(pw,ph,.5),GM[style]);g.position.set(x,y,z);par.add(g);addPiece('glass',style==='mirror'?'מראה':style==='frosted'?'זכוכית חלבית':style==='smoked'?'זכוכית מעושנת':style==='reeded'?'זכוכית פסים':'זכוכית מחוסמת',pw,ph,.5);
   if(style==='reeded'){const n=Math.max(4,Math.floor(iw/2.3)),rw=iw/n;for(let i=0;i<n;i++){const r=new THREE.Mesh(new THREE.BoxGeometry(rw*.62,ih,.45),ribM);r.position.set(x-iw/2+rw*(i+.5),y,z+.35);par.add(r)}}
   if(style==='grid'){const cn=iw>46?3:2,rn=Math.max(2,Math.round(ih/34));for(let i=1;i<cn;i++)board(par,'front',fkey,nm+' · חלוקה אנכית',1.5,ih,.9,x-iw/2+iw*i/cn,y,z+.1);for(let j=1;j<rn;j++)board(par,'front',fkey,nm+' · חלוקה אופקית',iw,1.5,.9,x,y-ih/2+ih*j/rn,z+.1)}
   return}
@@ -548,7 +580,7 @@ function build(){
  wall.position.set(0,250,-D/2-.1);skirt.position.set(0,4.5,-D/2-.7);
  wall.material.color.set(WALLS[cfg.wall]);scene.background.set(WALLS[cfg.wall]);skirt.material.color.set(cfg.wall==='navy'?'#e9e4d8':'#f2ece0');
  const fm=floor.material;if(cfg.floor==='concrete'){ctT=ctT||concreteTex();fm.map=ctT;fm.bumpMap=null;fm.roughnessMap=null;fm.roughness=.8;fm.color.set('#ffffff')}
- else if(cfg.floor==='dark'){if(!hwT)hwT={d:hw('diffuse',1),b:hw('bump'),r:hw('roughness')};fm.map=hwT.d;fm.bumpMap=hwT.b;fm.bumpScale=1.2;fm.roughnessMap=hwT.r;fm.roughness=1;fm.color.set('#a8927c')}
+ else if(cfg.floor==='dark'||cfg.floor==='ash'||cfg.floor==='walnut'){if(!hwT)hwT={d:hw('diffuse',1),b:hw('bump'),r:hw('roughness')};fm.map=hwT.d;fm.bumpMap=hwT.b;fm.bumpScale=1.2;fm.roughnessMap=hwT.r;fm.roughness=1;fm.color.set(cfg.floor==='ash'?'#e4e0d8':cfg.floor==='walnut'?'#7b6350':'#a8927c')}
  else{fm.map=ftex;fm.bumpMap=null;fm.roughnessMap=null;fm.roughness=.55;fm.color.set('#cdbfa8')}fm.needsUpdate=true;
  contact.scale.set(W+14,D+14,1);contact.position.set(0,.12,0);
  sun.target.position.set(0,H/2,0);sun.target.updateMatrixWorld();
@@ -557,7 +589,7 @@ function build(){
 function buildCabinet(){
  const {type,W,H,D,body,base}=cfg,fk=cfg.front==='same'?body:cfg.front,hasF=type!=='book';
  const tk=topKey(),th=tk==='body'?0:3,Hc=H-th;
- const lh=base==='legs'?16:base==='plinth'?8:0,Df=hasF?T:0,Db=D-Df-(hasF?.2:0);
+ const lh=base==='legs'?16:base==='hair'?24:base==='block'?12:base==='plinth'?8:0,Df=hasF?T:0,Db=D-Df-(hasF?.2:0);
  const bk=.6,Dc=Db-bk,zb=-D/2+bk+Dc/2,zf=D/2-T/2;
  const ih=Hc-lh-2*T,y0=lh+T,Wi=W-2*T;
  board(G,'body',body,'דופן צד',T,Hc-lh,Dc,-(W/2-T/2),lh+(Hc-lh)/2,zb);board(G,'body',body,'דופן צד',T,Hc-lh,Dc,W/2-T/2,lh+(Hc-lh)/2,zb);
@@ -586,7 +618,7 @@ function buildCabinet(){
   for(let r=1;r<nd;r++)for(let c=0;c<cols;c++)board(G,'body',body,'מסילה בין מגירות',cw,T,Dc,cx(c),lh+.2+r*(dh+.3)-.15,zb,false);
   for(let c=0;c<cols;c++)for(let r=0;r<nd;r++)addDrawer(-W/2+c*segW+segW/2,lh+.2+r*(dh+.3)+dh/2,zf,dw,dh,cw-3.2,Dc-3,Dc*.62,fk)}
  if(base==='plinth')board(G,'body',body,'שוקל',W-6,lh,Dc-3,0,lh/2,zb,true);
- if(base==='legs')legs4(W/2-7,zb,Dc/2-6,lh,body,W>150);
+ if(base==='legs')legs4(W/2-7,zb,Dc/2-6,lh,body,W>150);else if(base==='hair'||base==='block'){const hp=base==='hair',pts=[[-W/2+6,zb-Dc/2+5],[W/2-6,zb-Dc/2+5],[-W/2+6,zb+Dc/2-5],[W/2-6,zb+Dc/2-5]];if(W>150)pts.push([0,zb-Dc/2+5],[0,zb+Dc/2-5]);for(const [x,z] of pts){const m=hp?new THREE.Mesh(new THREE.CylinderGeometry(.75,.75,lh,12),metal.black):plain(G,body,5.5,lh,5.5,x,lh/2,z);if(hp){m.position.set(x,lh/2,z);m.castShadow=true;G.add(m)}count.legs++}}
  if(th)board(G,'top',tk,'משטח '+NAME(tk),W+2,th,D+1.5,0,Hc+th/2,.75);
  const cn=cfg.cornice;if(cn!=='none'&&type!=='drw'||(cn!=='none'&&type==='drw')){const y1=H;
   if(cn==='simple')board(G,'body',body,'קרניז',W+2,3,D+1,0,y1+1.5,.5);
@@ -621,7 +653,7 @@ function buildTable(){
 }
 function buildBed(){
  const {W,H,D,body}=cfg,legH=14,railH=20,top=legH+railH-5,padded=cfg.headb==='padded';
- const pc=(cfg.front!=='same'&&PAINT[cfg.front])?PAINT[cfg.front].c:'#a89c88';
+ const pc=(cfg.front!=='same'&&COL(cfg.front))?COL(cfg.front):'#a89c88';
  if(padded){const g=new RoundedBoxGeometry(W,H-8,9,4,3.2),m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:pc,roughness:1}));m.position.set(0,8+(H-8)/2,-D/2+4.5);m.castShadow=m.receiveShadow=true;G.add(m);addPiece('fabric','ראש מיטה מרופד',W,H-8,9);
   const n=Math.max(2,Math.round(W/38));for(let i=1;i<n;i++){const l=new THREE.Mesh(new THREE.BoxGeometry(.4,H-16,.6),new THREE.MeshStandardMaterial({color:'#000',transparent:true,opacity:.28}));l.position.set(-W/2+i*W/n,8+(H-8)/2,-D/2+9.1);G.add(l)}}
  else board(G,'body',body,'ראש מיטה',W,H-8,4,0,8+(H-8)/2,-D/2+2);
@@ -633,7 +665,7 @@ function buildBed(){
  const mt=new THREE.Mesh(new RoundedBoxGeometry(W-8,22,D-14,4,6),mat('#e8e4da'));mt.position.set(0,top+11,.5);mt.castShadow=mt.receiveShadow=true;G.add(mt);
  const np=W>130?2:1,pw=Math.min(62,(W-14)/np-5);
  for(let i=0;i<np;i++){const x=np===2?(i?1:-1)*W/4:0,p=new THREE.Mesh(new RoundedBoxGeometry(pw,13,38,4,5.5),mat('#f3efe6'));p.position.set(x,top+22+5.5,-D/2+26);p.rotation.x=-.12;p.castShadow=p.receiveShadow=true;G.add(p)}
- const bl=new THREE.Mesh(new RoundedBoxGeometry(W-2,5,D*.56,3,2),mat(PAINT[cfg.front]?PAINT[cfg.front].c:'#cdbf9f'));bl.position.set(0,top+22+1.8,D/2-D*.28-2);bl.castShadow=bl.receiveShadow=true;G.add(bl);
+ const bl=new THREE.Mesh(new RoundedBoxGeometry(W-2,5,D*.56,3,2),mat(COL(cfg.front)||'#cdbf9f'));bl.position.set(0,top+22+1.8,D/2-D*.28-2);bl.castShadow=bl.receiveShadow=true;G.add(bl);
  count.legs=4;
 }
 
@@ -668,11 +700,11 @@ function camUpdate(){if(goal){az+=(goal.a-az)*.13;el+=(goal.e-el)*.13;dirty=true
  if(Math.abs(dd)>.05||Math.abs(dy)>.05){cur.d+=dd*.14;cur.ty+=dy*.14;dirty=true}else{cur.d=td;cur.ty=ty}
  cam.position.set(Math.sin(az)*Math.cos(el)*cur.d,cur.ty+Math.sin(el)*cur.d,Math.cos(az)*Math.cos(el)*cur.d);cam.lookAt(0,cur.ty,0)}
 const ptrs=new Map();let pd=0;
-view.addEventListener('pointerdown',e=>{if(e.target.closest('button,.vp,.vb'))return;view.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2){const [a,b]=[...ptrs.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+view.addEventListener('pointerdown',e=>{if(e.target.closest('button,.vp,.vb'))return;view.setPointerCapture(e.pointerId);dn={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()};ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2){const [a,b]=[...ptrs.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
 view.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const o=ptrs.get(e.pointerId);const dx=e.clientX-o[0],dy=e.clientY-o[1];ptrs.set(e.pointerId,[e.clientX,e.clientY]);
  if(ptrs.size===2){const [a,b]=[...ptrs.values()],n=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoom=Math.min(1.8,Math.max(.45,zoom*pd/n));pd=n}
  else{goal=null;az=az-dx*.006;if(true)el=Math.max(.03,Math.min(1.5,el+dy*.005))}dirty=true});
-const up=e=>{ptrs.delete(e.pointerId);pd=0};view.addEventListener('pointerup',up);view.addEventListener('pointercancel',up);
+let dn=null;const up=e=>{ptrs.delete(e.pointerId);pd=0;if(dn&&dn.id===e.pointerId&&e.type==='pointerup'&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6&&performance.now()-dn.t<450){const bo=document.getElementById('bOpen');if(bo.style.display!=='none')bo.click()}dn=null};view.addEventListener('pointerup',up);view.addEventListener('pointercancel',up);
 view.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.min(1.8,Math.max(.45,zoom*(1+e.deltaY*.0012)));dirty=true},{passive:false});
 document.getElementById('vp').onclick=e=>{const b=e.target.closest('button');if(!b)return;az=((az+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;goal={a:+b.dataset.a,e:+b.dataset.e};dirty=true};
 document.getElementById('bZi').onclick=()=>{zoom=Math.max(.45,zoom*.85);dirty=true};
@@ -687,6 +719,23 @@ function size(){const r=view.getBoundingClientRect();R.setSize(r.width,r.height,
 new ResizeObserver(size).observe(view);
 
 /* ---------- מחיר ורשימת חיתוכים ---------- */
+const DESC={
+type:{book:'ספרייה פתוחה, בלי דלתות. מתאימה לספרים וקישוטים.',doors:'ארון עם דלתות, סוגר את התכולה ושומר על סדר.',drw:'שידה עם מגירות, נוחה לבגדים ולחפצים קטנים.',table:'שולחן אוכל או שולחן קפה, בצורה ובגודל לבחירה.',desk:'שולחן עבודה עם ארגז מגירות בצד.',bed:'מיטה עם מסגרת וראש מיטה.'},
+door:{flat:'חזית חלקה ונקייה. הסגנון הכי מודרני וקל לניקוי.',shaker:'מסגרת עם פאנל שקוע. סגנון קלאסי שמתאים לכל חדר.',raised:'פאנל מורם בתוך מסגרת. מראה מסורתי ומכובד.',ribbed:'חריצים אנכיים בעץ. מראה חם עם מרקם.',slat:'שלבי עץ עם רווחים. מאווררים ומעוצבים, מתאימים לטלוויזיה ולנעליים.',cane:'ראטן, מראה קליל. מאפשר לאוויר לעבור.',louver:'תריס עם שלבים משופעים. מאפשר אוורור, מתאים לנעליים וכביסה.',glass:'זכוכית שקופה. רואים מה בפנים, מתאים לוויטרינה וספרייה.',frosted:'זכוכית חלבית. מטשטשת את התכולה ומשאירה אור.',reeded:'זכוכית פסים. רואים צורות בלי פרטים, מראה מודרני.',smoked:'זכוכית מעושנת. מראה יוקרתי ומוצל.',grid:'זכוכית עם חלוקה למשבצות. מראה כפרי וחם.',mirror:'דלת מראה. מגדילה את החדר ומחליפה מראה נפרדת.'},
+handle:{'brass-bar':'מוט פליז. חם ויוקרתי.','black-bar':'מוט שחור. מודרני וחד.','brass-knob':'כפתור פליז. קטן וקלאסי.','black-knob':'כפתור שחור. קטן ומודרני.','nickel-bar':'מוט ניקל. נקי ובהיר.','nickel-knob':'כפתור ניקל. קטן ונקי.','brass-cup':'כוס פליז. אוחזים מלמטה, מתאימה למגירות.','black-cup':'כוס שחורה. מראה תעשייתי.','brass-ring':'טבעת פליז. מראה וינטג׳ מעודן.','leather-strap':'רצועת עור. מראה חם ונעים למגע.',none:'בלי ידיות. הרהיט נפתח בלחיצה או שהחזית מחורצת.'},
+opener:{handle:'פותחים בעזרת ידית.',push:'לוחצים על החזית והיא נפתחת. מראה נקי בלי ידיות. מצריך מנגנון מיוחד.'},
+slides:{std:'מסילות רגילות. המגירה נפתחת בערך שלושה רבעים.',full:'פתיחה מלאה. המגירה יוצאת עד הסוף ורואים את כל הפנים.'},
+hinge:{hidden:'צירים נסתרים בתוך הדלת. מראה נקי, הכי נפוץ.',brass:'צירי פליז גלויים. מראה כפרי ווינטג׳.'},
+cornice:{none:'בלי קרניז. ראש הארון חלק.',simple:'קרניז ישר. פס עיטור דק וחלק.',crown:'קרניז מדורג, עם שני שלבים. מראה קלאסי ומפואר.',cove:'קרניז עם תאורה נסתרת. האור מרוכך ויוצר אווירה.'},
+base:{none:'הארון עומד ישר על הרצפה.',plinth:'שוקל סגור בתחתית. יציב ומסתיר את הרצפה מתחת.',legs:'רגליים מעץ. קליל, אפשר לנקות מתחת.',hair:'רגלי מתכת דקות. מראה קליל ומודרני.',block:'רגליים מרובעות עבות. מראה חזק ויציב.'},
+shape:{rect:'שולחן מלבני. מנצל היטב את החלל ואת הפינות.',round:'שולחן עגול. נוח לשיחה ולמעבר.'},
+leg:{tapered:'רגליים מחודדות. מראה אמצע המאה, קליל.',trestle:'לוחות צד. מראה חזק ויציב.',pedestal:'עמוד מרכזי. אין רגליים בפינות, נוח לשבת.'},
+headb:{wood:'ראש מיטה מעץ. נקי וקלאסי.',padded:'ראש מיטה מרופד. נעים להישען.'},
+wall:{cream:'קיר בצבע קרם חם.',white:'קיר לבן ונקי.',grey:'קיר אפור בהיר.',navy:'קיר כחול כהה ודרמטי.',sage:'קיר ירוק מרווה רגוע.',blush:'קיר ורוד עדין.',sand:'קיר בצבע חול חם.',char:'קיר פחם כהה.'},
+floor:{light:'רצפת אלון בהיר.',dark:'פרקט כהה.',ash:'פרקט אפר בהיר, כמעט אפור.',walnut:'פרקט אגוז כהה וחם.',concrete:'רצפת בטון חשוף.'}
+};
+document.querySelectorAll('[data-k]').forEach(g=>{const k=g.dataset.k;if(!DESC[k])return;[...g.children].forEach(b=>{const t=DESC[k][b.dataset.v];if(t)b.title=t});if(!g.nextElementSibling||!g.nextElementSibling.classList.contains('ds'))g.insertAdjacentHTML('afterend','<div class="ds" data-ds="'+k+'" aria-live="polite"></div>')});
+function descUpd(){document.querySelectorAll('.ds').forEach(d=>{const k=d.dataset.ds;d.textContent=(DESC[k]||{})[cfg[k]]||''})}
 const fmt=n=>n.toLocaleString('he-IL');
 function ui(){
  let cost=0,area=0;const P=Object.values(pieces),tk=topKey();
@@ -696,7 +745,7 @@ function ui(){
  const labor=700+P.reduce((s,p)=>s+p.q,0)*11+count.doors*150+count.drawers*230+count.legs*30+(cfg.base==='plinth'&&!['table','desk','bed'].includes(cfg.type)?90:0)+count.handles*30+(cfg.led?260:0)+(cfg.door==='ribbed'?320:0)+count.doors*(DX[cfg.door]||0)+(cfg.soft?count.doors*45+count.drawers*70:0)+(cfg.slides==='full'?count.drawers*110:0)+(cfg.hinge==='brass'?count.doors*55:0)+(cfg.opener==='push'?(count.doors+count.drawers)*60:0)+(cfg.rod?260:0)+({simple:260,crown:520,cove:780}[cfg.cornice]||0)+(STONES[tk]?350:0);
  const total=Math.round((cost+labor)*1.18/10)*10;animPrice(total);
  const TN={book:'ספרייה',doors:'ארון דלתות',drw:'שידת מגירות',table:'שולחן',desk:'שולחן עבודה',bed:'מיטה'},tn=TN[cfg.type];
- const bn={none:'על הרצפה',plinth:'שוקל',legs:'רגליים'}[cfg.base],ds=DNAME[cfg.door];
+ const bn={none:'על הרצפה',plinth:'שוקל',legs:'רגליים',hair:'רגלי מתכת דקות',block:'רגליים מרובעות'}[cfg.base],ds=DNAME[cfg.door];
  const hn={'brass-cup':'כוס פליז','black-cup':'כוס שחורה','brass-ring':'טבעת פליז','black-ring':'טבעת שחורה','leather-strap':'רצועת עור','brass-bar':'מוט פליז','black-bar':'מוט שחור','nickel-bar':'מוט ניקל','brass-knob':'כפתור פליז','black-knob':'כפתור שחור','nickel-knob':'כפתור ניקל',none:'ללא'}[cfg.handle];
  const ty=cfg.type,cab=['book','doors','drw'].includes(ty),L2=LAB[ty]||['רוחב','גובה','עומק'];
  const rows=[['סוג',tn],['מידות',`${cfg.W}×${cfg.H}×${cfg.D} ס״מ`],[ty==='bed'?'מסגרת':'גוף',NAME(cfg.body)]];
@@ -724,13 +773,13 @@ function ui(){
  document.querySelectorAll('#swBody button').forEach(b=>b.classList.toggle('on',b.dataset.v===cfg.body));
  document.querySelectorAll('#swFront button').forEach(b=>b.classList.toggle('on',b.dataset.v===cfg.front));
  document.querySelectorAll('#swTop button').forEach(b=>b.classList.toggle('on',b.dataset.v===tk));
- document.getElementById('snBody').textContent=NAME(cfg.body)+(WOODS[cfg.body]?' · '+WOODS[cfg.body].d:'');
+ document.getElementById('snBody').textContent=NAME(cfg.body)+(WOODS[cfg.body]?' · '+WOODS[cfg.body].d:'')+(isC(cfg.body)?' · RAL קרוב '+nearRAL(cfg.body.slice(2))[0]:'');
  document.getElementById('snFront').textContent=cfg.front==='same'?'כמו הגוף':NAME(cfg.front);
  document.getElementById('snTop').textContent=tk==='body'?'כמו הגוף':NAME(tk);
  document.getElementById('tFront').textContent=ty==='bed'?'צבע ראש המיטה המרופד ומצעים':'עץ או צבע לחזיתות';
  document.getElementById('chipS').innerHTML=`<b>${tn}</b>${cfg.W}×${cfg.H}×${cfg.D} ס״מ · ${NAME(cfg.body)}`;
  document.querySelectorAll('[data-k] button,.sw button').forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('on')));document.querySelectorAll('.sw button[title]').forEach(b=>b.setAttribute('aria-label',b.title));clearTimeout(ui.t);ui.t=setTimeout(saveURL,400);
- document.getElementById('cSoft').checked=cfg.soft;document.getElementById('cRod').checked=cfg.rod;document.getElementById('cLed').checked=cfg.led;document.getElementById('cDecor').checked=cfg.decor;document.getElementById('cBooks').checked=cfg.books;
+ descUpd();document.querySelectorAll('details.cc').forEach(d=>d._sync&&d._sync());document.getElementById('cSoft').checked=cfg.soft;document.getElementById('cRod').checked=cfg.rod;document.getElementById('cLed').checked=cfg.led;document.getElementById('cDecor').checked=cfg.decor;document.getElementById('cBooks').checked=cfg.books;
 }
 let SPEC='',shown=0,tgtP=0,pa=0;
 function animPrice(t){tgtP=t;if(!pa)pa=requestAnimationFrame(stepP)}
@@ -764,6 +813,19 @@ const mkTop=()=>{const h=document.getElementById('swTop');h.insertAdjacentHTML('
  for(const k in STONES)h.insertAdjacentHTML('beforeend',`<button data-v="${k}" title="${STONES[k].n}" style="background-image:url(${mkStone(k).toDataURL('image/jpeg',.7)})"></button>`);
  h.insertAdjacentHTML('beforeend','<button data-v="glass" data-for="table,desk" title="זכוכית" style="background:linear-gradient(135deg,#dff0f2,#a9c8cd 60%,#eef8f9)"></button>');
  h.onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.top=b.dataset.v;rebuild()}};
+function mkCustom(id,key){const h=document.getElementById(id);const d=document.createElement('details');d.className='cc';
+ d.innerHTML='<summary>צבע מדויק לפי קוד<small>כל צבע שתרצו, והנגר מקבל את הקוד</small></summary><div class="ccb"><div class="ccr"><input type="color" value="#7d8b78" aria-label="בחירת צבע"><input type="text" class="hx" maxlength="7" value="#7D8B78" dir="ltr" aria-label="קוד צבע בהקסה"><button type="button" class="use">השתמשו בצבע</button></div><div class="ccn"></div><div class="ccg"></div><p class="ccp">הצבעים על המסך משתנים קצת בין מסכים. לפני ייצור הנגר ימסור דוגמית צבע שמחזיקים ביד.</p></div>';
+ h.parentNode.insertBefore(d,h.nextSibling.classList&&h.nextSibling.classList.contains('sn')?h.nextSibling.nextSibling:h.nextSibling);
+ const ci=d.querySelector('input[type=color]'),hx=d.querySelector('.hx'),nn=d.querySelector('.ccn'),gr=d.querySelector('.ccg');
+ gr.innerHTML=RAL.map(r=>`<button type="button" data-h="${r[2]}" title="RAL ${r[0]} · ${r[1]}" aria-label="RAL ${r[0]} ${r[1]}" style="background:${r[2]}"></button>`).join('');
+ const info=c=>{const r=nearRAL(c);nn.innerHTML=`קוד: <b dir="ltr">${c.toUpperCase()}</b> · הכי קרוב ב־RAL: <b dir="ltr">${r[0]}</b> ${r[1]}`};
+ const set=c=>{c=c.toLowerCase();ci.value=c;hx.value=c.toUpperCase();info(c)};
+ const apply=c=>{set(c);cfg[key]='c:'+c.toLowerCase();rebuild()};
+ ci.oninput=()=>set(ci.value);ci.onchange=()=>apply(ci.value);
+ hx.oninput=()=>{let v=hx.value.trim();if(v[0]!=='#')v='#'+v;if(/^#[0-9a-fA-F]{6}$/.test(v)){ci.value=v;info(v)}};
+ d.querySelector('.use').onclick=()=>{let v=hx.value.trim();if(v[0]!=='#')v='#'+v;if(/^#[0-9a-fA-F]{6}$/.test(v))apply(v);else toast('הקוד צריך להיות בן שש ספרות, למשל 7D8B78')};
+ gr.onclick=e=>{const b=e.target.closest('button');if(b)apply(b.dataset.h)};
+ info(ci.value);d._sync=()=>{if(isC(cfg[key])){set(cfg[key].slice(2));d.classList.add('on')}else d.classList.remove('on')};d.dataset.key=key;return d}
 const TNAME={book:'ספרייה',doors:'ארון דלתות',drw:'שידת מגירות',table:'שולחן',desk:'שולחן עבודה',bed:'מיטה'};
 document.getElementById('presets').innerHTML=PRESETS.map((p,i)=>`<button class="pc" data-i="${i}"><b>${p.n}</b><small>${TNAME[p.type]} · ${p.W}×${p.H}</small></button>`).join('');
 document.getElementById('presets').onclick=e=>{const b=e.target.closest('button');if(!b)return;Object.assign(cfg,DEF,PRESETS[b.dataset.i]);delete cfg.n;applyRanges();openG=0;openT=0;document.getElementById('bOpen').textContent='פתיחה';rebuild()};
@@ -784,6 +846,9 @@ function snapUpd(){try{draw();document.getElementById('snapImg').src=cv.toDataUR
 new IntersectionObserver(es=>{if(es[0].isIntersecting)snapUpd()},{threshold:.1}).observe(document.getElementById('summary'));
 view.addEventListener('keydown',e=>{const k=e.key;let h=1;if(k==='ArrowLeft')az+=.12;else if(k==='ArrowRight')az-=.12;else if(k==='ArrowUp')el=Math.min(1.5,el+.08);else if(k==='ArrowDown')el=Math.max(.03,el-.08);else if(k==='+'||k==='=')zoom=Math.max(.45,zoom*.92);else if(k==='-')zoom=Math.min(1.8,zoom*1.08);else h=0;if(h){e.preventDefault();goal=null;dirty=true}});
 goStep(1);
+{const tip=document.getElementById('tip');let seen=0;try{seen=localStorage.getItem('brosh_tip')}catch(e){}if(seen)tip.hidden=true;
+ document.getElementById('tipX').onclick=()=>{tip.hidden=true;try{localStorage.setItem('brosh_tip','1')}catch(e){}};
+ document.getElementById('bHelp').onclick=()=>{tip.hidden=false;tip.scrollIntoView({behavior:'smooth',block:'nearest'})}}
 /* ---------- טופס ---------- */
 const fm=document.getElementById('fm');
 fm.onsubmit=e=>{e.preventDefault();const n=document.getElementById('fn').value.trim().replace(/\s+/g,' '),p=document.getElementById('fp').value.replace(/[\s-]/g,'');let ok=true;
@@ -806,7 +871,7 @@ function loop(){requestAnimationFrame(loop);
  camUpdate();if(!dirty)return;draw();labels();dirty=false}
 function draw(){if(comp)comp.render();else R.render(scene,cam)}
 /* התחלה */
-mkSw('swBody','body',false);mkSw('swFront','front',true);mkTop();paintHero();woodCards();reveal();size();build();loop();
+mkSw('swBody','body',false);mkSw('swFront','front',true);mkTop();mkCustom('swBody','body');mkCustom('swFront','front');mkCustom('swTop','top');paintHero();woodCards();reveal();size();build();loop();
 window.__cfg=cfg;window.__build=build;window.__set=o=>{Object.assign(cfg,o);build()};window.__open=v=>{openG=openT=v;applyOpen();dirty=true};window.__cam=(a,e,z)=>{az=a;el=e;zoom=z;dirty=true};
 </script>
 </body>
