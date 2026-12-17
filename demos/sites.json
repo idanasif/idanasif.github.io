@@ -1,0 +1,74 @@
+[
+ {
+  "slug": "app",
+  "title": "קופי · אפליקציית תקציב",
+  "desc": "אפליקציה לדוגמה",
+  "kw": "תקציב כסף אפליקציה",
+  "icon": "gauge",
+  "url": "https://idanasif.github.io/demos/app/"
+ },
+ {
+  "slug": "carpentry",
+  "title": "ברוש · נגרות בהתאמה אישית",
+  "desc": "מעצב רהיטים בתלת מימד",
+  "kw": "נגרות רהיטים ארון מעצב",
+  "icon": "wrench",
+  "url": "https://idanasif.github.io/demos/carpentry/"
+ },
+ {
+  "slug": "coffee",
+  "title": "פול · קפה טרי במנוי",
+  "desc": "חנות מנוי לדוגמה",
+  "kw": "קפה מנוי",
+  "icon": "fork",
+  "url": "https://idanasif.github.io/demos/coffee/"
+ },
+ {
+  "slug": "dashboard",
+  "title": "דשבורד ניהול",
+  "desc": "דשבורד לדוגמה",
+  "kw": "דשבורד נתונים ניהול",
+  "icon": "bars",
+  "url": "https://idanasif.github.io/demos/dashboard/"
+ },
+ {
+  "slug": "lawfirm",
+  "title": "לוי ושות׳ · עורכי דין",
+  "desc": "אתר משרד לדוגמה",
+  "kw": "עורכי דין משרד",
+  "icon": "brief",
+  "url": "https://idanasif.github.io/demos/lawfirm/"
+ },
+ {
+  "slug": "plants",
+  "title": "עלה · חנות צמחים",
+  "desc": "חנות לדוגמה",
+  "kw": "צמחים חנות",
+  "icon": "globe",
+  "url": "https://idanasif.github.io/demos/plants/"
+ },
+ {
+  "slug": "studio",
+  "title": "סטודיו אופק · אדריכלות",
+  "desc": "אתר אדריכלים לדוגמה",
+  "kw": "אדריכלים אדריכלות סטודיו",
+  "icon": "folder",
+  "url": "https://idanasif.github.io/demos/studio/"
+ },
+ {
+  "slug": "workshop",
+  "title": "חומר · סדנת קדרות",
+  "desc": "אתר סדנה לדוגמה",
+  "kw": "קדרות סדנה",
+  "icon": "folder",
+  "url": "https://idanasif.github.io/demos/workshop/"
+ },
+ {
+  "slug": "shira",
+  "title": "שירה אסיף ניילס",
+  "desc": "אתר לקוחה · קביעת תור",
+  "kw": "שירה ציפורניים לקוחה",
+  "icon": "cal",
+  "url": "https://idanasif.github.io/demos/shira/"
+ }
+]
