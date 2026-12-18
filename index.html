@@ -589,8 +589,8 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#fn').val
   if($('#fh').value){return}
   E.style.color='';E.textContent='שולח...';B.disabled=true;
   fetch('https://formsubmit.co/ajax/idanasif123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'פנייה חדשה מאתר אסיף ווב',_template:'table',_captcha:'false',שם:n,'טלפון או מייל':c,'מה צריך':$('#need [aria-pressed=true]').textContent,פירוט:m||'-'})})
-  .then(r=>r.json()).then(d=>{if(String(d.success)==='true'){E.style.color='#86efac';E.textContent='תודה, קיבלתי! אחזור אליכם בהקדם.';$('#form').reset()}else{throw 0}})
-  .catch(()=>{E.textContent='משהו השתבש. אפשר לשלוח לי בוואטסאפ או במייל, מעל הטופס.'})
+  .then(r=>r.json()).then(d=>{if(String(d.success)==='true'){E.style.color='#86efac';E.textContent='תודה, קיבלתי! אחזור אליכם בהקדם.';$('#form').reset()}else{console.warn('form',d);throw d}})
+  .catch(d=>{console.warn('form',d);const m=String((d&&d.message)||'');E.textContent=/activat/i.test(m)?'הטופס עדיין ממתין לאישור במייל של בעל האתר. בינתיים אפשר לשלוח בוואטסאפ.':'משהו השתבש. אפשר לשלוח לי בוואטסאפ או במייל, מעל הטופס.'})
   .finally(()=>{B.disabled=false})});
 $('#acc').addEventListener('click',()=>{$('#dlgC').innerHTML='<div class="dbd" style="margin-top:0;padding-top:70px"><h3 id="dlgT">הצהרת נגישות</h3><p class="lead">האתר נבנה כך שיהיה נוח לשימוש לכולם, ברוח תקן ישראלי 5568 והנחיות WCAG 2.2 ברמה AA: ניווט במקלדת, ניגודיות צבעים, טקסט חלופי לתמונות ותמיכה בהפחתת תנועה.</p><p class="lead">נתקלתם בבעיה? כתבו לי: <a href="mailto:idanasif123@gmail.com">idanasif123@gmail.com</a> או <a href="https://wa.me/972506598774" target="_blank" rel="noopener">בוואטסאפ</a>.</p></div>';D.showModal()});
 $('#yr').textContent=new Date().getFullYear();
