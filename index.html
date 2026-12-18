@@ -302,29 +302,7 @@ button{cursor:pointer}
 
 <style>
 .wnote{color:var(--mute);font-size:15px;margin-top:22px}
-.prc{padding-block:clamp(52px,7vw,92px)}
-.prc h2{font-size:clamp(38px,5.6vw,84px);font-weight:900;letter-spacing:-.045em;line-height:.95;margin-top:14px}
-.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
-.pk{background:var(--box);border:1px solid var(--line);border-radius:24px;padding:26px 22px;display:flex;flex-direction:column;gap:10px}
-.pk h3{font-size:22px;font-weight:900}
-.pk .pp{font-size:34px;font-weight:900;color:var(--y);letter-spacing:-.03em}
-.pk .pp small{font-size:15px;color:var(--mute);font-weight:500;margin-inline-start:6px}
-.pk p{color:#cfcbd8;font-size:15.5px;line-height:1.55}
-.pn{color:var(--mute);font-size:14.5px;margin-top:22px;max-width:70ch;line-height:1.6}
-@media(max-width:980px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.pg{grid-template-columns:1fr}}
 </style>
-<section class="prc" id="prices"><div class="wrap">
-  <span class="eye">חבילות ומחירים</span>
-  <h2>מחיר ברור<br>מראש</h2>
-  <div class="pg">
-    <div class="pk"><h3>דף נחיתה</h3><div class="pp"><small>החל מ</small> 1,900 ₪</div><p>דף אחד, עיצוב מותאם, מתאים לטלפון, טופס שמגיע למייל וכפתור וואטסאפ.</p></div>
-    <div class="pk"><h3>אתר תדמית</h3><div class="pp"><small>החל מ</small> 2,900 ₪</div><p>עד 3 עמודים. 3,900 ₪ עד 6 עמודים, 5,500 ₪ עד 10 עמודים, ו-350 ₪ לכל עמוד נוסף. כולל טופס, נגישות ומדיניות פרטיות.</p></div>
-    <div class="pk"><h3>אתר עם הזמנת תורים</h3><div class="pp"><small>החל מ</small> 4,900 ₪</div><p>אתר תדמית ובנוסף מערכת שבה הלקוחות קובעים תור בעצמם (תוספת 2,000 ₪ לכל אתר).</p></div>
-    <div class="pk"><h3>חנות אונליין</h3><div class="pp"><small>החל מ</small> 7,500 ₪</div><p>כולל עד 10 מוצרים, תשלום מקוון ומשלוחים. כל מוצר נוסף 50 ₪, וכל וריאציה 10 ₪. עלות פלטפורמת החנות החודשית משולמת ישירות על ידך.</p></div>
-  </div>
-  <p class="pn">המחירים לפני מע"מ, אם חל. משלמים 50% בהתחלה ו-50% בעלייה לאוויר. שני סבבי תיקונים כלולים. האתר והדומיין רשומים על שמך. תחזוקה שנתית אופציונלית מ-480 ₪. המחירים הם נקודת פתיחה ולא הצעה מחייבת. אתר קטן עולה פחות ואתר גדול יותר, ומחיר מדויק נקבע אחרי שיחה קצרה, לפי מספר העמודים, המוצרים והתוספות.</p>
-</div></section>
 
 
 
@@ -422,6 +400,19 @@ footer button{background:none;border:0;color:var(--mute);text-decoration:underli
 45%{transform:translateY(-.16em);color:#ffe45c;text-shadow:0 .08em .5em rgba(255,214,10,.45),0 0 .3em rgba(184,146,0,.3)}}
 </style>
 <div class="sep s4 ch" aria-hidden="true" id="chart" style="background:#09090b"><svg viewBox="0 0 1200 130" preserveAspectRatio="none"><path d="M0 0H1200V112L1040 98 930 108 790 74 680 84 540 52 420 62 270 30 150 40 22 14V0Z" fill="#101a24"/><path class="ln" pathLength="1" d="M1200 112L1040 98 930 108 790 74 680 84 540 52 420 62 270 30 150 40 22 14"/></svg><span class="pt"></span></div>
+<style>
+.promo{background:#0f0f13;border-block:1px solid rgba(255,214,10,.35);padding:clamp(22px,3vw,34px) 0}
+.promo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.promo b{display:block;font-size:clamp(22px,2.6vw,34px);font-weight:900;letter-spacing:-.02em}
+.promo b em{font-style:normal;color:var(--y)}
+.promo span{color:var(--mute);font-size:15.5px;display:block;margin-top:6px}
+.promo del{opacity:.6}
+</style>
+<section class="promo" id="promo"><div class="wrap">
+  <div><b>מבצע פתיחה: דף נחיתה ב-<em>1,400 ₪</em> <del>1,900 ₪</del></b><span>ל-3 הלקוחות הראשונים, עד <i id="pdt">31 בינואר 2027</i>. בתמורה לביקורת ולהרשאה להציג את העבודה.</span></div>
+  <a class="btn mag" href="https://wa.me/972506598774?text=%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%9E%D7%91%D7%A6%D7%A2%20%D7%94%D7%A4%D7%AA%D7%99%D7%97%D7%94%20%D7%9C%D7%93%D7%A3%20%D7%A0%D7%97%D7%99%D7%AA%D7%94" target="_blank" rel="noopener">לשיחה בוואטסאפ</a>
+</div></section>
+<script>(function(){var e=document.getElementById('promo');if(e&&Date.now()>new Date('2027-02-01T00:00:00+02:00').getTime())e.remove()})()</script>
 <section id="contact">
   <div class="cta">
     <div class="wrap">
