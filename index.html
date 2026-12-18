@@ -588,7 +588,7 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#fn').val
   if(!c){E.textContent='כתבו טלפון או מייל, כדי שאוכל לחזור אליכם';$('#fc').focus();return}
   if($('#fh').value){return}
   E.style.color='';E.textContent='שולח...';B.disabled=true;
-  fetch('https://formsubmit.co/ajax/idanasif123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'פנייה חדשה מאתר אסיף ווב',_template:'table',_captcha:'false',שם:n,'טלפון או מייל':c,'מה צריך':$('#need [aria-pressed=true]').textContent,פירוט:m||'-'})})
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'06213063-9f32-4209-b463-a86ee90a1d54',subject:'פנייה חדשה מאתר אסיף ווב',from_name:'אתר אסיף ווב',name:n,contact:c,service:$('#need [aria-pressed=true]').textContent,message:m||'-'})})
   .then(r=>r.json()).then(d=>{if(String(d.success)==='true'){E.style.color='#86efac';E.textContent='תודה, קיבלתי! אחזור אליכם בהקדם.';$('#form').reset()}else{console.warn('form',d);throw d}})
   .catch(d=>{console.warn('form',d);const m=String((d&&d.message)||'');E.textContent=/activat/i.test(m)?'הטופס עדיין ממתין לאישור במייל של בעל האתר. בינתיים אפשר לשלוח בוואטסאפ.':'משהו השתבש. אפשר לשלוח לי בוואטסאפ או במייל, מעל הטופס.'})
   .finally(()=>{B.disabled=false})});
