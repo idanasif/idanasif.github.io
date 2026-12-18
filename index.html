@@ -408,9 +408,12 @@ footer button{background:none;border:0;color:var(--mute);text-decoration:underli
         <b class="fh">או השאירו פרטים:</b>
         <div class="chips" id="need" role="group" aria-label="מה צריך"><button type="button" aria-pressed="true">דף נחיתה</button><button type="button" aria-pressed="false">אתר לעסק</button><button type="button" aria-pressed="false">חנות</button><button type="button" aria-pressed="false">מערכת תורים</button></div>
         <label>שם<input id="fn" autocomplete="name"></label>
+        <label>טלפון או מייל לחזרה<input id="fc" autocomplete="tel" dir="auto"></label>
         <label><span id="fmL">מה תרצו לקדם?</span><input id="fm" placeholder="למשל: סדנת אפייה לילדים בירושלים"></label>
+        <input id="fh" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
+        <p class="lead" style="font-size:13px;opacity:.7;margin:4px 0">בשליחה אתם מאשרים שאחזור אליכם בנוגע לפנייה. הפרטים לא יועברו לאף גורם אחר.</p>
         <p class="err" id="ferr" aria-live="polite"></p>
-        <button class="btn mag" type="submit">שליחה בוואטסאפ<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></i></button>
+        <button class="btn mag" type="submit">שליחה<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></i></button>
       </form>
     </div>
   </div>
@@ -580,10 +583,15 @@ $('#mq').innerHTML=[...W,...W,...W,...W].map(w=>`<span class="${w==='✦'?'s':''
 
 const FQ={'דף נחיתה':['מה תרצו לקדם?','למשל: סדנת אפייה לילדים בירושלים'],'אתר לעסק':['על העסק, במשפט','למשל: משרד עורכי דין בתל אביב'],'חנות':['מה תרצו למכור?','למשל: תכשיטים בעבודת יד'],'מערכת תורים':['איזה עסק, ואיך קובעים תורים היום?','למשל: מספרה, היום הכול בטלפון']};
 $('#need').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#need button').forEach(x=>x.setAttribute('aria-pressed',x===b));const q=FQ[b.textContent.trim()];if(q){const L=$('#fmL'),I=$('#fm');L.textContent=q[0];I.placeholder=q[1];[L,I].forEach(el=>el.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'}))}});
-$('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#fn').value.trim(),m=$('#fm').value.trim();
-  if(!n){$('#ferr').textContent='כתבו שם';$('#fn').focus();return}$('#ferr').textContent='';
-  const msg=`היי עידן, אני ${n}.\nמחפש/ת: ${$('#need [aria-pressed=true]').textContent}.${m?'\n'+m:''}`;
-  window.open('https://wa.me/972506598774?text='+encodeURIComponent(msg),'_blank','noopener')});
+$('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#fn').value.trim(),c=$('#fc').value.trim(),m=$('#fm').value.trim(),E=$('#ferr'),B=$('#form button[type=submit]');
+  if(!n){E.textContent='כתבו שם';$('#fn').focus();return}
+  if(!c){E.textContent='כתבו טלפון או מייל, כדי שאוכל לחזור אליכם';$('#fc').focus();return}
+  if($('#fh').value){return}
+  E.style.color='';E.textContent='שולח...';B.disabled=true;
+  fetch('https://formsubmit.co/ajax/idanasif123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'פנייה חדשה מאתר אסיף ווב',_template:'table',_captcha:'false',שם:n,'טלפון או מייל':c,'מה צריך':$('#need [aria-pressed=true]').textContent,פירוט:m||'-'})})
+  .then(r=>r.json()).then(d=>{if(String(d.success)==='true'){E.style.color='#86efac';E.textContent='תודה, קיבלתי! אחזור אליכם בהקדם.';$('#form').reset()}else{throw 0}})
+  .catch(()=>{E.textContent='משהו השתבש. אפשר לשלוח לי בוואטסאפ או במייל, מעל הטופס.'})
+  .finally(()=>{B.disabled=false})});
 $('#acc').addEventListener('click',()=>{$('#dlgC').innerHTML='<div class="dbd" style="margin-top:0;padding-top:70px"><h3 id="dlgT">הצהרת נגישות</h3><p class="lead">האתר נבנה כך שיהיה נוח לשימוש לכולם, ברוח תקן ישראלי 5568 והנחיות WCAG 2.2 ברמה AA: ניווט במקלדת, ניגודיות צבעים, טקסט חלופי לתמונות ותמיכה בהפחתת תנועה.</p><p class="lead">נתקלתם בבעיה? כתבו לי: <a href="mailto:idanasif123@gmail.com">idanasif123@gmail.com</a> או <a href="https://wa.me/972506598774" target="_blank" rel="noopener">בוואטסאפ</a>.</p></div>';D.showModal()});
 $('#yr').textContent=new Date().getFullYear();
 {const r=document.getElementById('rot');if(r&&!RM){const s=[...r.children];let k=0;setInterval(()=>{const a=s[k];k=(k+1)%s.length;const b=s[k];a.classList.remove('on');a.classList.add('out');b.classList.remove('out');b.classList.add('on');setTimeout(()=>a.classList.remove('out'),950)},2400)}}
