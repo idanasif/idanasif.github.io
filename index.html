@@ -644,5 +644,17 @@ addEventListener('load',()=>ST.refresh());
 </script>
 <script>document.querySelectorAll('.sp').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}))</script>
 <script>(()=>{const io=new IntersectionObserver((en,o)=>{en.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.4});document.querySelectorAll('.ch').forEach(c=>io.observe(c))})()</script>
+<div id="ck" role="dialog" aria-label="הודעת עוגיות" hidden style="position:fixed;inset-inline:12px;bottom:12px;z-index:9999;max-width:520px;margin-inline:auto;background:#18181d;color:#f2f2f5;border:1px solid #333;border-radius:16px;padding:16px 18px;font:15px/1.6 Heebo,Arial,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.5)">
+<p style="margin:0 0 12px">האתר משתמש בעוגיות לניתוח אנונימי של הביקורים, כדי לשפר אותו. תוכלו לאשר או לסרב. <a href="/privacy.html" style="color:#ffe14d">מדיניות פרטיות</a></p>
+<div style="display:flex;gap:10px"><button type="button" id="ckY" style="flex:1;height:44px;border:0;border-radius:999px;background:#ffe14d;color:#111;font:700 15px Heebo,Arial,sans-serif;cursor:pointer">מאשר</button><button type="button" id="ckN" style="flex:1;height:44px;border:1px solid #555;border-radius:999px;background:transparent;color:#f2f2f5;font:600 15px Heebo,Arial,sans-serif;cursor:pointer">לא תודה</button></div></div>
+<script>
+(function(){var ID='G-WSQ7310XEH',K='aw_consent',b=document.getElementById('ck');
+function load(){if(window.__ga)return;window.__ga=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',ID,{anonymize_ip:true})}
+var v=null;try{v=localStorage.getItem(K)}catch(e){}
+if(v==='yes')load();else if(v!=='no')b.hidden=false;
+function set(x){try{localStorage.setItem(K,x)}catch(e){}b.hidden=true;if(x==='yes')load()}
+document.getElementById('ckY').onclick=function(){set('yes')};document.getElementById('ckN').onclick=function(){set('no')};
+})();
+</script>
 </body>
 </html>
