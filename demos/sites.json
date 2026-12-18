@@ -5,7 +5,7 @@
   "desc": "אפליקציה לדוגמה",
   "kw": "תקציב כסף אפליקציה",
   "icon": "gauge",
-  "url": "https://idanasif.github.io/demos/app/"
+  "url": "https://asifweb.com/demos/app/"
  },
  {
   "slug": "carpentry",
@@ -13,7 +13,7 @@
   "desc": "מעצב רהיטים בתלת מימד",
   "kw": "נגרות רהיטים ארון מעצב",
   "icon": "wrench",
-  "url": "https://idanasif.github.io/demos/carpentry/"
+  "url": "https://asifweb.com/demos/carpentry/"
  },
  {
   "slug": "coffee",
@@ -21,7 +21,7 @@
   "desc": "חנות מנוי לדוגמה",
   "kw": "קפה מנוי",
   "icon": "fork",
-  "url": "https://idanasif.github.io/demos/coffee/"
+  "url": "https://asifweb.com/demos/coffee/"
  },
  {
   "slug": "dashboard",
@@ -29,7 +29,7 @@
   "desc": "דשבורד לדוגמה",
   "kw": "דשבורד נתונים ניהול",
   "icon": "bars",
-  "url": "https://idanasif.github.io/demos/dashboard/"
+  "url": "https://asifweb.com/demos/dashboard/"
  },
  {
   "slug": "lawfirm",
@@ -37,7 +37,7 @@
   "desc": "אתר משרד לדוגמה",
   "kw": "עורכי דין משרד",
   "icon": "brief",
-  "url": "https://idanasif.github.io/demos/lawfirm/"
+  "url": "https://asifweb.com/demos/lawfirm/"
  },
  {
   "slug": "plants",
@@ -45,7 +45,7 @@
   "desc": "חנות לדוגמה",
   "kw": "צמחים חנות",
   "icon": "globe",
-  "url": "https://idanasif.github.io/demos/plants/"
+  "url": "https://asifweb.com/demos/plants/"
  },
  {
   "slug": "studio",
@@ -53,7 +53,7 @@
   "desc": "אתר אדריכלים לדוגמה",
   "kw": "אדריכלים אדריכלות סטודיו",
   "icon": "folder",
-  "url": "https://idanasif.github.io/demos/studio/"
+  "url": "https://asifweb.com/demos/studio/"
  },
  {
   "slug": "workshop",
@@ -61,7 +61,7 @@
   "desc": "אתר סדנה לדוגמה",
   "kw": "קדרות סדנה",
   "icon": "folder",
-  "url": "https://idanasif.github.io/demos/workshop/"
+  "url": "https://asifweb.com/demos/workshop/"
  },
  {
   "slug": "shira",
@@ -69,6 +69,6 @@
   "desc": "אתר לקוחה · קביעת תור",
   "kw": "שירה ציפורניים לקוחה",
   "icon": "cal",
-  "url": "https://idanasif.github.io/demos/shira/"
+  "url": "https://asifweb.com/demos/shira/"
  }
 ]
