@@ -182,7 +182,7 @@ dialog::backdrop{background:rgba(43,27,31,.55);backdrop-filter:blur(4px)}
    <div class="tl-empty" id="tlEmpty">
     <div class="tl-ic" aria-hidden="true">✋</div>
     <b>צלמי את גב כף היד</b>
-    <span>אצבעות פתוחות, באור טוב, בלי לק קודם</span>
+    <span>יד אחת, אצבעות פתוחות, באור טוב, בלי לק קודם</span>
     <div class="tl-btns">
      <label class="btn" for="tlCam">📷 צילום עכשיו</label>
      <label class="btn ghost" for="tlFile">בחירה מהגלריה</label>
@@ -198,12 +198,14 @@ dialog::backdrop{background:rgba(43,27,31,.55);backdrop-filter:blur(4px)}
    <div class="tl-row" id="tlRow" hidden>
     <label class="btn ghost sm" for="tlCam">📷 תמונה חדשה</label>
     <button class="btn ghost sm" id="tlUndo" type="button">ביטול אחרון</button>
+    <button class="btn ghost sm" id="tlCmp" type="button">לפני / אחרי</button>
     <button class="btn ghost sm" id="tlSave" type="button">שמירת התמונה</button>
    </div>
    <input type="file" id="tlCam" accept="image/*" capture="environment" hidden>
    <input type="file" id="tlFile" accept="image/*" hidden>
   </div>
   <div class="tl-ctl">
+   <div class="tl-steps"><span><i>1</i>צילום</span><span><i>2</i>בחירת לק</span><span><i>3</i>קביעת תור</span></div>
    <div class="tl-g"><b>סוג הלק</b><div class="tl-chips" id="tlTypes"></div></div>
    <div class="tl-g"><b>צבע</b><div class="tl-sw" id="tlSw"></div><div class="tl-name" id="tlName"></div></div>
    <div class="tl-g"><b>צורת ציפורן</b><div class="tl-chips" id="tlShapes"></div></div>
@@ -270,6 +272,7 @@ dialog::backdrop{background:rgba(43,27,31,.55);backdrop-filter:blur(4px)}
 .tl-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
 .btn.sm{padding:11px 18px;font-size:15px}
 .tl-ctl{display:grid;gap:18px}
+.tl-steps{display:flex;gap:8px;flex-wrap:wrap}.tl-steps span{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-weight:700;font-size:14px}.tl-steps i{width:24px;height:24px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px}
 .tl-g b{display:block;font-size:15px;margin-bottom:8px}
 .tl-chips{display:flex;flex-wrap:wrap;gap:8px}
 .tl-chips button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font:600 15px Heebo,sans-serif;color:var(--ink);cursor:pointer;transition:.2s}
@@ -341,26 +344,25 @@ function drawReal(g,n,p,sel){
  offc.save();offc.translate(c,c);offc.rotate(n.r*Math.PI/180);path(offc,n.w,n.h,n.shape);offc.fillStyle=p.c1;offc.fill();offc.save();offc.clip();paint(offc,n,p,true);offc.restore();offc.restore();
  mkc.clearRect(0,0,sz,sz);mkc.drawImage(off,0,0);
  // מרקם וצללים אמיתיים מהתמונה, כדי שייראה צבוע ולא מודבק
- offc.save();offc.globalCompositeOperation=p.t==='matte'?'soft-light':'soft-light';offc.globalAlpha=p.t==='chrome'?.25:.6;offc.drawImage(S.img,c-n.x,c-n.y);offc.restore();
- offc.save();offc.globalCompositeOperation='multiply';offc.globalAlpha=.18;offc.drawImage(S.img,c-n.x,c-n.y);offc.restore();
+ offc.save();offc.globalCompositeOperation=p.t==='matte'?'soft-light':'soft-light';offc.globalAlpha=p.t==='chrome'?.12:.3;offc.drawImage(S.img,c-n.x,c-n.y);offc.restore();
  offc.globalCompositeOperation='destination-in';offc.drawImage(mk,0,0);offc.globalCompositeOperation='source-over';
  // קימור הציפורן: בהיר באמצע, כהה בצדדים
  offc.save();offc.translate(c,c);offc.rotate(n.r*Math.PI/180);path(offc,n.w,n.h,n.shape);offc.clip();
- const bg=offc.createRadialGradient(-n.w*.12,-n.h*.12,n.w*.05,0,0,Math.max(n.w,n.h)*.62);bg.addColorStop(0,'rgba(255,255,255,'+(p.t==='matte'?.06:.16)+')');bg.addColorStop(.7,'rgba(0,0,0,0)');bg.addColorStop(1,'rgba(30,10,15,.30)');offc.fillStyle=bg;offc.fillRect(-n.w,-n.h,n.w*2,n.h*2);
+ const bg=offc.createRadialGradient(-n.w*.12,-n.h*.12,n.w*.05,0,0,Math.max(n.w,n.h)*.62);bg.addColorStop(0,'rgba(255,255,255,'+(p.t==='matte'?.06:.16)+')');bg.addColorStop(.7,'rgba(0,0,0,0)');bg.addColorStop(1,'rgba(30,10,15,.16)');offc.fillStyle=bg;offc.fillRect(-n.w,-n.h,n.w*2,n.h*2);
  // קצה קירות הציפורן, כמו צל דק של העור
- path(offc,n.w,n.h,n.shape);offc.lineWidth=n.w*.09;offc.strokeStyle='rgba(40,15,20,.35)';offc.stroke();
+ path(offc,n.w,n.h,n.shape);offc.lineWidth=n.w*.09;offc.strokeStyle='rgba(40,15,20,.22)';offc.stroke();
  // באזור הקוטיקולה הלק מתחיל מעט אחרי העור
  const cg=offc.createLinearGradient(0,n.h/2,0,n.h/2-n.h*.2);cg.addColorStop(0,'rgba(255,255,255,0)');cg.addColorStop(1,'rgba(255,255,255,0)');
  offc.restore();
  offc.save();offc.globalCompositeOperation='destination-out';offc.translate(c,c);offc.rotate(n.r*Math.PI/180);const fg=offc.createLinearGradient(0,n.h/2,0,n.h/2-n.h*.16);fg.addColorStop(0,'rgba(0,0,0,.55)');fg.addColorStop(1,'rgba(0,0,0,0)');offc.fillStyle=fg;offc.fillRect(-n.w,n.h/2-n.h*.16,n.w*2,n.h*.2);offc.restore();
  offc.save();offc.translate(c,c);offc.rotate(n.r*Math.PI/180);path(offc,n.w,n.h,n.shape);offc.clip();shine(offc,n,p,true);offc.restore();
- g.save();g.filter='blur('+Math.max(.5,n.w/90)+'px)';g.globalAlpha=.97;g.drawImage(off,n.x-c,n.y-c);g.restore();
+ g.save();g.filter='blur('+Math.max(.5,n.w/90)+'px)';g.globalAlpha=1;g.drawImage(off,n.x-c,n.y-c);g.restore();
  if(sel){g.save();g.translate(n.x,n.y);g.rotate(n.r*Math.PI/180);path(g,n.w+10,n.h+10,n.shape);g.setLineDash([8,6]);g.lineWidth=Math.max(2,cv.width/400);g.strokeStyle='#fff';g.stroke();g.lineDashOffset=7;g.strokeStyle='#7a2e3f';g.stroke();g.restore()}}
 /* ===== מצב ===== */
 const S={type:'gloss',pol:P.find(p=>p.t==='gloss'),shape:'natural',len:1,size:1,all:true,sel:-1,nails:[],img:null,hands:null,engine:null};
 let uid=1;
 function render(){
- if(!S.img)return;cx.drawImage(S.img,0,0,cv.width,cv.height);
+ if(!S.img)return;cx.drawImage(S.img,0,0,cv.width,cv.height);if(S.cmp)return;
  S.nails.forEach((n,i)=>{n.w=n.bw*S.size*(n.aw||1);n.h=n.bh*S.len*(n.ah||1);drawReal(cx,n,n.pol,i===S.sel)})}
 function swatches(){
  const box=$('#tlSw');box.innerHTML='';
@@ -405,14 +407,14 @@ function nailsFrom(lm,W,H){
 function loadEngine(){
  if(S.engine)return S.engine;
  S.engine=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='mp/hands.js';sc.onload=()=>{
-  try{const h=new Hands({locateFile:f=>'mp/'+f});h.setOptions({maxNumHands:2,modelComplexity:1,minDetectionConfidence:.4,staticImageMode:true});
+  try{const h=new Hands({locateFile:f=>'mp/'+f});h.setOptions({maxNumHands:1,modelComplexity:1,minDetectionConfidence:.4,staticImageMode:true});
    h.onResults(r=>{S.onRes&&S.onRes(r)});h.initialize().then(()=>res(h)).catch(rej)}catch(e){rej(e)}};sc.onerror=rej;document.head.appendChild(sc)});
  return S.engine}
 async function detect(){
  $('#tlLoad').hidden=false;S.nails=[];S.sel=-1;
  try{const h=await loadEngine();
   const r=await new Promise((res,rej)=>{const to=setTimeout(()=>rej(new Error('timeout')),45000);S.onRes=r=>{clearTimeout(to);res(r)};h.send({image:cv}).catch(rej)});
-  (r.multiHandLandmarks||[]).forEach(lm=>{S.nails.push(...nailsFrom(lm,cv.width,cv.height))});
+  (r.multiHandLandmarks||[]).slice(0,1).forEach(lm=>{S.nails.push(...nailsFrom(lm,cv.width,cv.height))});
   S.hands=(r.multiHandLandmarks||[]).length;
  }catch(e){S.hands=-1}
  $('#tlLoad').hidden=true;
@@ -425,6 +427,7 @@ function setImage(src){
   const tmp=document.createElement('canvas');tmp.width=cv.width;tmp.height=cv.height;tmp.getContext('2d').drawImage(im,0,0,cv.width,cv.height);S.img=tmp;S.px=tmp.getContext('2d').getImageData(0,0,tmp.width,tmp.height);
   detect()};im.onerror=()=>{$('#tlHint').textContent='לא הצלחנו לקרוא את התמונה'};im.src=src}
 ['#tlCam','#tlFile'].forEach(id=>$(id).onchange=e=>{const f=e.target.files[0];if(!f)return;setImage(URL.createObjectURL(f));e.target.value=''});
+$('#tlCmp').onclick=()=>{S.cmp=!S.cmp;$('#tlCmp').textContent=S.cmp?'מציג: לפני (לחצי לאחרי)':'לפני / אחרי';render()};
 $('#tlUndo').onclick=()=>{S.nails.pop();S.sel=S.nails.length-1;render()};
 $('#tlSave').onclick=()=>{const a=document.createElement('a');a.download='lak.jpg';a.href=cv.toDataURL('image/jpeg',.92);a.click()};
 const demo=new Image();demo.onload=()=>{$('#tlDemo').hidden=false;$('#tlDemo').onclick=()=>setImage('hand-demo.jpg')};demo.src='hand-demo.jpg';
@@ -434,7 +437,7 @@ function hit(p){for(let i=S.nails.length-1;i>=0;i--){const n=S.nails[i],dx=p.x-n
 let drag=null;
 cv.addEventListener('pointerdown',e=>{if(!S.img)return;const p=pos(e),i=hit(p);
  if(i>=0){S.sel=i;delete S.nails[i].r0;fine();if(!S.all){S.pol=S.nails[i].pol;swatches()}drag={dx:S.nails[i].x-p.x,dy:S.nails[i].y-p.y};cv.setPointerCapture(e.pointerId);render();return}
- if(S.nails.length>=10)return;const base=Math.min(cv.width,cv.height)*.07;
+ if(S.nails.length>=5)return;const base=Math.min(cv.width,cv.height)*.07;
  S.nails.push({id:uid++,x:p.x,y:p.y,r:0,aw:1,ah:1,bw:base,bh:base*1.25,w:base,h:base*1.25,shape:S.shape,pol:S.pol});S.sel=S.nails.length-1;render()});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const p=pos(e),n=S.nails[S.sel];n.x=p.x+drag.dx;n.y=p.y+drag.dy;render()});
 ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
