@@ -147,7 +147,7 @@ dialog::backdrop{background:rgba(43,27,31,.55);backdrop-filter:blur(4px)}
 <body>
 <header class="top"><div class="wrap">
  <a class="logo" href="#top" aria-label="שירה אסיף ניילס, לראש הדף"><i>✦</i>שירה אסיף ניילס</a>
- <nav aria-label="ניווט"><a href="#services">שירותים</a><a href="#gallery">עבודות</a><a href="#visit">איך מגיעים</a></nav>
+ <nav aria-label="ניווט"><a href="#services">שירותים</a><a href="#colors">צבעים</a><a href="#gallery">עבודות</a><a href="#visit">איך מגיעים</a></nav>
  <button class="btn sm" data-book>קביעת תור</button>
 </div></header>
 
@@ -172,6 +172,38 @@ dialog::backdrop{background:rgba(43,27,31,.55);backdrop-filter:blur(4px)}
 <section id="services"><div class="wrap">
  <span class="eye">שירותים</span><h2 class="rv">מה עושים אצלי?</h2>
  <div class="svc" id="svcList"></div>
+</div></section>
+
+<section id="colors" style="padding-top:0"><div class="wrap">
+ <span class="eye">סטודיו צבעים</span><h2 class="rv">רואים את הלק לפני שבוחרים</h2>
+ <p class="tl-sub">בוחרות סוג לק, צבע וצורת ציפורן, ורואות מיד איך זה נראה על היד. אפשר גם לצלם את היד שלך ולמרוח עליה.</p>
+ <div class="tl">
+  <div class="tl-stage">
+   <div class="tl-modes" role="tablist"><button class="on" id="mHand" role="tab">יד לדוגמה</button><button id="mPhoto" role="tab">היד שלי</button></div>
+   <canvas id="tlc" width="760" height="800" aria-label="תצוגת ציפורניים"></canvas>
+   <div class="tl-hint" id="tlHint">לחצי על אצבע כדי לבחור אותה</div>
+   <div class="tl-photo" id="tlPhoto" hidden>
+    <label class="btn sm" for="tlFile">📷 צילום או בחירת תמונה</label>
+    <input type="file" id="tlFile" accept="image/*" capture="environment" hidden>
+    <button class="btn ghost sm" id="tlUndo" type="button">ביטול אחרון</button>
+    <button class="btn ghost sm" id="tlClear" type="button">איפוס</button>
+    <p>התמונה נשארת רק אצלך במכשיר ולא נשלחת לשום מקום.</p>
+   </div>
+  </div>
+  <div class="tl-ctl">
+   <div class="tl-g"><b>סוג הלק</b><div class="tl-chips" id="tlTypes"></div></div>
+   <div class="tl-g"><b>צבע</b><div class="tl-sw" id="tlSw"></div><div class="tl-name" id="tlName"></div></div>
+   <div class="tl-g"><b>צורת ציפורן</b><div class="tl-chips" id="tlShapes"></div></div>
+   <div class="tl-g two">
+    <label>אורך<input type="range" id="tlLen" min="70" max="150" value="100"></label>
+    <label>גודל<input type="range" id="tlSize" min="60" max="150" value="100"></label>
+    <label id="tlRotL" hidden>סיבוב<input type="range" id="tlRot" min="-90" max="90" value="0"></label>
+   </div>
+   <div class="tl-g"><label class="tl-chk"><input type="checkbox" id="tlAll" checked> אותו צבע לכל האצבעות</label></div>
+   <div class="tl-g" id="tlSkinG"><b>גוון עור</b><div class="tl-skin" id="tlSkin"></div></div>
+   <button class="btn" data-book>אהבתי, קובעים תור</button>
+  </div>
+ </div>
 </div></section>
 
 <section id="gallery" style="padding-top:0"><div class="wrap">
@@ -207,6 +239,185 @@ dialog::backdrop{background:rgba(43,27,31,.55);backdrop-filter:blur(4px)}
 </div></dialog>
 
 <dialog id="pop" aria-label="חלון"><div class="pop"><div class="p" id="popC"></div></div></dialog>
+
+<style>
+.tl [hidden]{display:none!important}
+.tl-sub{max-width:60ch;color:var(--mute);margin:-8px 0 24px}
+.tl{display:grid;gap:22px;align-items:start}
+@media(min-width:900px){.tl{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px}}
+.tl-stage{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:14px;position:relative;box-shadow:0 30px 60px -40px rgba(122,46,63,.4)}
+.tl-stage canvas{width:100%;height:auto;display:block;border-radius:20px;background:linear-gradient(160deg,#fdf6f0,#f6e3e0);touch-action:none;cursor:pointer}
+.tl-modes{display:flex;gap:6px;background:var(--bg);padding:5px;border-radius:999px;width:max-content;margin:0 auto 12px}
+.tl-modes button{border:0;background:transparent;padding:10px 20px;border-radius:999px;font:700 15px Heebo,sans-serif;color:var(--mute);cursor:pointer}
+.tl-modes button.on{background:var(--wine);color:#fff}
+.tl-hint{text-align:center;color:var(--mute);font-size:14px;margin-top:10px;min-height:22px}
+.tl-photo{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.tl-photo p{flex-basis:100%;text-align:center;font-size:13px;color:var(--mute);margin:2px 0 0}
+.btn.sm{padding:11px 18px;font-size:15px}
+.tl-ctl{display:grid;gap:18px}
+.tl-g b{display:block;font-size:15px;margin-bottom:8px}
+.tl-chips{display:flex;flex-wrap:wrap;gap:8px}
+.tl-chips button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font:600 15px Heebo,sans-serif;color:var(--ink);cursor:pointer;transition:.2s}
+.tl-chips button.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.tl-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:10px}
+.tl-sw button{aspect-ratio:1;border-radius:16px;border:2px solid transparent;background:var(--card);padding:0;cursor:pointer;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line)}
+.tl-sw button.on{border-color:var(--wine);box-shadow:0 8px 18px -8px rgba(122,46,63,.6)}
+.tl-sw canvas{width:70%;height:auto;pointer-events:none}
+.tl-name{margin-top:8px;font-weight:700;color:var(--wine);min-height:24px}
+.tl-g.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tl-g.two label{font-size:14px;font-weight:600;display:grid;gap:6px}
+.tl-g input[type=range]{width:100%;accent-color:var(--wine)}
+.tl-chk{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer}
+.tl-chk input{width:20px;height:20px;accent-color:var(--wine)}
+.tl-skin{display:flex;gap:10px}
+.tl-skin button{width:38px;height:38px;border-radius:50%;border:2px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.tl-skin button.on{border-color:var(--wine)}
+</style>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const cv=$('#tlc'),cx=cv.getContext('2d'),W=cv.width,H=cv.height;
+/* ===== סוגי לק וצבעים ===== */
+const TYPES=[
+ {id:'cream',n:'קרם'},{id:'gloss',n:"ג'ל מבריק"},{id:'matte',n:'מט'},{id:'glitter',n:'נצנצים'},
+ {id:'chrome',n:'כרום'},{id:'cat',n:'עין חתול'},{id:'ombre',n:'אומברה'},{id:'french',n:'צרפתי'}];
+const P=[
+ ['cream','ורוד רך','#f1b6c0'],['cream','אדום יין','#8e1f3a'],['cream','נוד חם','#e8c3a8'],['cream','שזיף','#5b2a4e'],['cream','כחול כהה','#25355e'],['cream','ירוק זית','#5d6b3a'],
+ ['gloss','אדום קלאסי','#c1121f'],['gloss','אפרסק','#ff9f80'],['gloss','לילך','#c3a1d8'],['gloss','ורוד בועה','#f58fb0'],['gloss','בורדו','#7a1230'],['gloss','תכלת','#8fd0e8'],
+ ['matte','שחור','#1c1b1f'],['matte','אבן','#b8a99a'],['matte','ורוד אבק','#c98e97'],['matte','חרדל','#c9983a'],
+ ['glitter','זהב','#d9a441'],['glitter','רוז גולד','#e0a0a0'],['glitter','כסף','#cfd3d9'],['glitter','ורוד נוצץ','#f4a6c8'],
+ ['chrome','כרום כסף','#d6dae0'],['chrome','כרום זהב','#e2bb6a'],['chrome','כרום רוז','#e8aeb0'],['chrome','כרום ים','#9fd6d8'],
+ ['cat','עין חתול ירוק','#1f6a52'],['cat','עין חתול כחול','#1e3f8a'],['cat','עין חתול בורדו','#8a1c3d'],['cat','עין חתול זהב','#8a6420'],
+ ['ombre','ורוד ולבן','#f4a6c0','#fff4f4'],['ombre','אדום ושחור','#b3122a','#1c1b1f'],['ombre','נוד וורוד','#ecc9ae','#e98ba4'],['ombre','תכלת ולבן','#7ec3e6','#ffffff'],
+ ['french','צרפתי קלאסי','#f3d6c8','#ffffff'],['french','צרפתי אדום','#f3d6c8','#b3122a'],['french','צרפתי זהב','#f3d6c8','#d9a441'],['french','צרפתי שחור','#f3d6c8','#1c1b1f']
+].map((a,i)=>({id:i,t:a[0],n:a[1],c1:a[2],c2:a[3]||null}));
+const SHAPES=[{id:'round',n:'עגול'},{id:'square',n:'מרובע'},{id:'oval',n:'אובלי'},{id:'almond',n:'שקד'}];
+const SKINS=['#f6d7c3','#e9b99a','#c98f67','#8d5a3b'];
+/* ===== ציור ציפורן ===== */
+function hex(c){const n=parseInt(c.slice(1),16);return[n>>16,n>>8&255,n&255]}
+function mix(a,b,t){const x=hex(a),y=hex(b);return'rgb('+x.map((v,i)=>Math.round(v+(y[i]-v)*t)).join(',')+')'}
+function shade(c,t){return t>=0?mix(c,'#ffffff',t):mix(c,'#000000',-t)}
+function path(g,w,h,shape){
+ const hw=w/2,hh=h/2;g.beginPath();
+ if(shape==='square'){const r=w*.12;g.moveTo(-hw,hh-w*.28);g.lineTo(-hw,-hh+r);g.quadraticCurveTo(-hw,-hh,-hw+r,-hh);g.lineTo(hw-r,-hh);g.quadraticCurveTo(hw,-hh,hw,-hh+r);g.lineTo(hw,hh-w*.28);g.quadraticCurveTo(hw,hh,0,hh);g.quadraticCurveTo(-hw,hh,-hw,hh-w*.28)}
+ else if(shape==='oval'){g.ellipse(0,0,hw,hh,0,0,Math.PI*2)}
+ else if(shape==='almond'){g.moveTo(-hw,hh-w*.3);g.bezierCurveTo(-hw,-hh*.3,-hw*.6,-hh,-hw*.16,-hh);g.quadraticCurveTo(0,-hh-2,hw*.16,-hh);g.bezierCurveTo(hw*.6,-hh,hw,-hh*.3,hw,hh-w*.3);g.quadraticCurveTo(hw,hh,0,hh);g.quadraticCurveTo(-hw,hh,-hw,hh-w*.3)}
+ else{const r=hw;g.moveTo(-hw,hh-w*.3);g.lineTo(-hw,-hh+r);g.arc(0,-hh+r,r,Math.PI,0);g.lineTo(hw,hh-w*.3);g.quadraticCurveTo(hw,hh,0,hh);g.quadraticCurveTo(-hw,hh,-hw,hh-w*.3)}
+ g.closePath()}
+function rnd(seed){let s=seed*9301+49297;return()=>{s=(s*9301+49297)%233280;return s/233280}}
+function drawNail(g,n,p,sel){
+ const w=n.w,h=n.h;g.save();g.translate(n.x,n.y);g.rotate(n.r*Math.PI/180);
+ path(g,w,h,n.shape);
+ g.save();g.shadowColor='rgba(60,20,30,.28)';g.shadowBlur=w*.12;g.shadowOffsetY=w*.05;g.fillStyle=p.c1;g.fill();g.restore();
+ g.save();g.clip();
+ const t=p.t,hh=h/2;
+ if(t==='cream'||t==='gloss'||t==='matte'){
+  const gr=g.createLinearGradient(-w/2,-hh,w/2,hh);gr.addColorStop(0,shade(p.c1,t==='matte'?.05:.12));gr.addColorStop(1,shade(p.c1,-.12));g.fillStyle=gr;g.fillRect(-w,-hh,w*2,h);
+ }else if(t==='glitter'){
+  g.fillStyle=shade(p.c1,-.05);g.fillRect(-w,-hh,w*2,h);const R=rnd(n.id+3);
+  for(let i=0;i<90;i++){const x=(R()-.5)*w,y=(R()-.5)*h,s=w*(.012+R()*.03);g.fillStyle=R()>.5?'rgba(255,255,255,.95)':shade(p.c1,.55);g.beginPath();g.arc(x,y,s,0,7);g.fill()}
+  for(let i=0;i<10;i++){const x=(R()-.5)*w,y=(R()-.5)*h,s=w*.05;g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=1.4;g.beginPath();g.moveTo(x-s,y);g.lineTo(x+s,y);g.moveTo(x,y-s);g.lineTo(x,y+s);g.stroke()}
+ }else if(t==='chrome'){
+  const gr=g.createLinearGradient(-w/2,-hh,w/2,hh);const c=p.c1;
+  [[0,'#ffffff'],[.2,shade(c,.1)],[.42,shade(c,-.28)],[.58,shade(c,.2)],[.8,shade(c,-.18)],[1,'#ffffff']].forEach(s=>gr.addColorStop(s[0],s[1]));g.fillStyle=gr;g.fillRect(-w,-hh,w*2,h);
+ }else if(t==='cat'){
+  g.fillStyle=shade(p.c1,-.45);g.fillRect(-w,-hh,w*2,h);
+  const gr=g.createLinearGradient(-w*.5,hh*.3,w*.5,-hh*.1);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,shade(p.c1,.55));gr.addColorStop(1,'rgba(255,255,255,0)');
+  g.save();g.rotate(-.35);g.fillStyle=gr;g.fillRect(-w,-hh*.35,w*2,h*.3);g.restore();
+  const gr2=g.createLinearGradient(0,-hh,0,hh);gr2.addColorStop(0,shade(p.c1,.05));gr2.addColorStop(1,'rgba(0,0,0,.25)');g.globalAlpha=.55;g.fillStyle=gr2;g.fillRect(-w,-hh,w*2,h);g.globalAlpha=1;
+ }else if(t==='ombre'){
+  const gr=g.createLinearGradient(0,hh,0,-hh);gr.addColorStop(0,p.c1);gr.addColorStop(1,p.c2);g.fillStyle=gr;g.fillRect(-w,-hh,w*2,h);
+ }else if(t==='french'){
+  const gr=g.createLinearGradient(-w/2,-hh,w/2,hh);gr.addColorStop(0,shade(p.c1,.12));gr.addColorStop(1,shade(p.c1,-.06));g.fillStyle=gr;g.fillRect(-w,-hh,w*2,h);
+  g.fillStyle=p.c2;g.beginPath();g.moveTo(-w,-hh-2);g.lineTo(w,-hh-2);g.lineTo(w,-hh+h*.2);g.quadraticCurveTo(0,-hh+h*.4,-w,-hh+h*.2);g.closePath();g.fill();
+ }
+ if(t!=='matte'&&t!=='chrome'){
+  const gl=g.createLinearGradient(-w/2,0,w/2,0);gl.addColorStop(0,'rgba(255,255,255,0)');gl.addColorStop(.18,'rgba(255,255,255,.5)');gl.addColorStop(.3,'rgba(255,255,255,0)');
+  g.fillStyle=gl;g.fillRect(-w,-hh+h*.06,w*2,h*.62);
+  g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.ellipse(-w*.2,-hh+h*.22,w*.07,h*.16,0,0,7);g.fill();
+ }
+ g.restore();
+ path(g,w,h,n.shape);g.lineWidth=Math.max(1,w*.02);g.strokeStyle='rgba(60,20,30,.22)';g.stroke();
+ if(sel){path(g,w+8,h+8,n.shape);g.setLineDash([8,6]);g.lineWidth=3;g.strokeStyle='#7a2e3f';g.stroke();g.setLineDash([])}
+ g.restore()}
+/* ===== מצב ===== */
+const S={type:'gloss',pol:P.find(p=>p.t==='gloss'),shape:'oval',len:1,size:1,skin:0,all:true,mode:'hand',sel:0,nails:[],photo:null,pimg:null};
+const FING=[ /* בסיס x,y, זווית, אורך, רוחב */
+ {nm:'זרת',x:262,y:470,a:-12,l:175,w:62},{nm:'קמיצה',x:322,y:448,a:-5,l:225,w:68},{nm:'אמה',x:386,y:442,a:0,l:250,w:70},
+ {nm:'מורה',x:450,y:450,a:6,l:222,w:68},{nm:'אגודל',x:512,y:600,a:54,l:185,w:78}];
+function buildHand(){
+ S.nails=FING.map((f,i)=>{const r=f.a*Math.PI/180,len=f.l;const nh=f.w*1.15*S.len,nw=f.w*.9*S.size;
+  const tx=f.x+Math.sin(r)*len,ty=f.y-Math.cos(r)*len;
+  return{id:i,x:tx-Math.sin(r)*nh*.5,y:ty+Math.cos(r)*nh*.5,w:nw,h:nh,r:f.a,shape:S.shape,pol:S.pol}})}
+function drawHand(){
+ const sk=SKINS[S.skin];cx.lineCap='round';cx.lineJoin='round';
+ const sd=shade(sk,-.16);
+ // כף יד
+ cx.fillStyle=sd;cx.beginPath();cx.roundRect(214,452,330,330,110);cx.fill();
+ cx.fillStyle=sk;cx.beginPath();cx.roundRect(222,458,314,318,104);cx.fill();
+ FING.forEach(f=>{const r=f.a*Math.PI/180,tx=f.x+Math.sin(r)*f.l,ty=f.y-Math.cos(r)*f.l;
+  cx.strokeStyle=sd;cx.lineWidth=f.w+8;cx.beginPath();cx.moveTo(f.x,f.y);cx.lineTo(tx,ty);cx.stroke()});
+ FING.forEach(f=>{const r=f.a*Math.PI/180,tx=f.x+Math.sin(r)*f.l,ty=f.y-Math.cos(r)*f.l;
+  const g=cx.createLinearGradient(f.x-f.w/2,0,f.x+f.w/2,0);g.addColorStop(0,shade(sk,-.06));g.addColorStop(.45,shade(sk,.08));g.addColorStop(1,shade(sk,-.08));
+  cx.strokeStyle=g;cx.lineWidth=f.w;cx.beginPath();cx.moveTo(f.x,f.y);cx.lineTo(tx,ty);cx.stroke()});
+ cx.strokeStyle=shade(sk,-.1);cx.lineWidth=2;[[300,520],[370,520],[430,520]].forEach(([x,y])=>{cx.beginPath();cx.moveTo(x-18,y);cx.quadraticCurveTo(x,y+8,x+18,y);cx.stroke()})}
+function render(){
+ cx.clearRect(0,0,W,H);
+ if(S.mode==='hand'){drawHand()}
+ else if(S.pimg){const im=S.pimg,r=Math.min(W/im.width,H/im.height),w=im.width*r,h=im.height*r;S.box={x:(W-w)/2,y:(H-h)/2,w,h};cx.fillStyle='#f4ece6';cx.fillRect(0,0,W,H);cx.drawImage(im,S.box.x,S.box.y,w,h)}
+ else{cx.fillStyle='#f6ebe6';cx.fillRect(0,0,W,H);cx.fillStyle='#9b7f84';cx.font='700 30px Heebo,Arial';cx.textAlign='center';cx.fillText('צלמי או בחרי תמונה של היד',W/2,H/2-10);cx.font='400 22px Heebo,Arial';cx.fillText('ואז לחצי על כל ציפורן',W/2,H/2+30)}
+ S.nails.forEach((n,i)=>drawNail(cx,n,n.pol,(S.mode==='photo'||!S.all)&&i===S.sel))}
+/* ===== בקרה ===== */
+function sw(){
+ const box=$('#tlSw');box.innerHTML='';
+ P.filter(p=>p.t===S.type).forEach(p=>{const b=document.createElement('button');b.title=p.n;b.className=p===S.pol?'on':'';
+  const c=document.createElement('canvas');c.width=60;c.height=76;b.appendChild(c);
+  drawNail(c.getContext('2d'),{id:p.id,x:30,y:38,w:40,h:58,r:0,shape:'oval'},p,false);
+  b.onclick=()=>{S.pol=p;sw();apply()};box.appendChild(b)});
+ $('#tlName').textContent=S.pol.n}
+function apply(){
+ if(S.all)S.nails.forEach(n=>n.pol=S.pol);
+ else if(S.nails[S.sel])S.nails[S.sel].pol=S.pol;
+ $('#tlName').textContent=S.pol.n;render()}
+function chips(id,arr,key){const el=$(id);el.innerHTML='';arr.forEach(o=>{const b=document.createElement('button');b.textContent=o.n;b.className=S[key]===o.id?'on':'';
+ b.onclick=()=>{S[key]=o.id;
+  if(key==='type'){const f=P.find(p=>p.t===o.id);S.pol=f;chips(id,arr,key);sw();apply();return}
+  if(key==='shape'){S.nails.forEach(n=>n.shape=o.id)}
+  chips(id,arr,key);render()};el.appendChild(b)})}
+function skin(){const el=$('#tlSkin');el.innerHTML='';SKINS.forEach((c,i)=>{const b=document.createElement('button');b.style.background=c;b.setAttribute('aria-label','גוון '+(i+1));b.className=i===S.skin?'on':'';b.onclick=()=>{S.skin=i;skin();render()};el.appendChild(b)})}
+$('#tlLen').oninput=e=>{S.len=e.target.value/100;if(S.mode==='hand'){const old=S.nails.map(n=>n.pol);buildHand();S.nails.forEach((n,i)=>n.pol=old[i])}else if(S.nails[S.sel]){const n=S.nails[S.sel];n.h=n.base*1.25*S.len}render()};
+$('#tlSize').oninput=e=>{S.size=e.target.value/100;if(S.mode==='hand'){const old=S.nails.map(n=>n.pol);buildHand();S.nails.forEach((n,i)=>n.pol=old[i])}else if(S.nails[S.sel]){const n=S.nails[S.sel];n.w=n.base*S.size;n.h=n.base*1.25*S.len}render()};
+$('#tlRot').oninput=e=>{if(S.nails[S.sel]){S.nails[S.sel].r=+e.target.value;render()}};
+$('#tlAll').onchange=e=>{S.all=e.target.checked;if(S.all)apply();else render()};
+function setMode(m){S.mode=m;$('#mHand').classList.toggle('on',m==='hand');$('#mPhoto').classList.toggle('on',m==='photo');
+ $('#tlPhoto').hidden=m!=='photo';$('#tlRotL').hidden=m!=='photo';$('#tlSkinG').hidden=m!=='hand';
+ S.sel=0;
+ if(m==='hand'){buildHand();$('#tlHint').textContent='לחצי על אצבע כדי לבחור אותה (כשהסימון "לכל האצבעות" כבוי)'}
+ else{S.nails=S.photoNails||[];$('#tlHint').textContent=S.pimg?'לחצי על כל ציפורן בתמונה. אפשר לגרור כדי להזיז':'צלמי או בחרי תמונה, ואז לחצי על כל ציפורן'}
+ render()}
+$('#mHand').onclick=()=>{if(S.mode==='photo')S.photoNails=S.nails;setMode('hand')};
+$('#mPhoto').onclick=()=>setMode('photo');
+$('#tlFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{S.pimg=im;S.nails=[];S.photoNails=S.nails;S.sel=0;$('#tlHint').textContent='לחצי על כל ציפורן בתמונה. אפשר לגרור כדי להזיז';render();URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f);e.target.value=''};
+$('#tlUndo').onclick=()=>{S.nails.pop();S.sel=Math.max(0,S.nails.length-1);render()};
+$('#tlClear').onclick=()=>{S.nails.length=0;S.sel=0;render()};
+/* ===== עכבר ומגע ===== */
+function pos(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+function hit(p){for(let i=S.nails.length-1;i>=0;i--){const n=S.nails[i],dx=p.x-n.x,dy=p.y-n.y,a=-n.r*Math.PI/180,x=dx*Math.cos(a)-dy*Math.sin(a),y=dx*Math.sin(a)+dy*Math.cos(a);if(Math.abs(x)<=n.w/2+10&&Math.abs(y)<=n.h/2+10)return i}return -1}
+let drag=null;
+cv.addEventListener('pointerdown',e=>{const p=pos(e),i=hit(p);
+ if(S.mode==='hand'){if(i>=0){S.sel=i;if(!S.all){S.pol=S.nails[i].pol;sw()}render()}return}
+ if(!S.pimg)return;
+ if(i>=0){S.sel=i;drag={dx:S.nails[i].x-p.x,dy:S.nails[i].y-p.y};cv.setPointerCapture(e.pointerId);$('#tlRot').value=S.nails[i].r;render();return}
+ if(S.nails.length>=10)return;
+ const base=Math.min(S.box.w,S.box.h)*.1;
+ const n={id:S.nails.length+7,x:p.x,y:p.y,w:base*S.size,h:base*1.25*S.len,base,r:0,shape:S.shape,pol:S.pol};
+ S.nails.push(n);S.sel=S.nails.length-1;$('#tlRot').value=0;render()});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const p=pos(e),n=S.nails[S.sel];n.x=p.x+drag.dx;n.y=p.y+drag.dy;render()});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+chips('#tlTypes',TYPES,'type');chips('#tlShapes',SHAPES,'shape');skin();sw();buildHand();render();
+window.__tl={S,render,setMode,apply,P,drawNail};
+})();
+</script>
 
 <script>
 /* ===== הגדרות: כאן משנים שעות, שירותים וסיסמה ===== */
