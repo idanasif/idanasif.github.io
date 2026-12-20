@@ -67,7 +67,9 @@ const mv=(x,y)=>{const b=host.getBoundingClientRect();tx=((x-b.left)/b.width)*2-
 host.addEventListener('pointermove',e=>mv(e.clientX,e.clientY),{passive:true});host.addEventListener('touchmove',e=>mv(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
 addEventListener('scroll',()=>{sy=Math.min(1,scrollY/(H*.9))},{passive:true});
 function draw(t){t*=.001;mat.uniforms.uT.value=t;mx+=(tx-mx)*.06;my+=(ty-my)*.06;const sp=Math.hypot(tx-lx,ty-ly);lx=tx;ly=ty;en=Math.max(en*.95,Math.min(1,sp*9));
-const dsk=W>760;orb.position.set(dsk?(-2.95+.205*5.9*(W/H)/1.7)+mx*.2:0,(dsk?.0:1.0)+my*.15+sy*1.2,0);const s=(dsk?.46:.36)*(1-sy*.45);orb.scale.setScalar(s);
+const dsk=W>760,sl=document.getElementById('logoSlot');let px=0,py=0,sc2=.5;
+if(sl){const r=sl.getBoundingClientRect(),hb=host.getBoundingClientRect(),hh=Math.tan(19*Math.PI/180)*5,hw=hh*W/H,cx=r.left+r.width/2-hb.left,cy=r.top+r.height/2-hb.top;px=(cx/W*2-1)*hw;py=(1-cy/H*2)*hh;sc2=Math.min((r.height/H*2*hh)/2.95,(r.width/W*2*hw)/3.2)}
+orb.position.set(px+mx*.12,py+my*.1+sy*1.2,0);const s=sc2*(1-sy*.45);orb.scale.setScalar(s);
 orb.rotation.y=Math.sin(t*.5)*.45+mx*.7;orb.rotation.x=my*.35+Math.sin(t*.37)*.1;
 for(let i=0;i<N;i++){const d=seed[i],a=d[0]+t*d[3]*(dsk?1:1.2);pos[i*3]=Math.cos(a)*d[1]*(dsk?1:.7)+(dsk?orb.position.x:0);pos[i*3+1]=d[2]*.8+Math.sin(a*2)*.15+orb.position.y*.6;pos[i*3+2]=Math.sin(a)*d[1]*.6}
 g.attributes.position.needsUpdate=true;pts.rotation.z=sy*.6;r.render(sc,cam)}
