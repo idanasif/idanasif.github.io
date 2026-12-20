@@ -907,5 +907,54 @@ T.forEach(function(el){el.addEventListener('pointermove',function(e){mv(e.client
 @keyframes sepRun{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}}
 @media(max-width:760px) and (prefers-reduced-motion:reduce){.sep::after{animation:none;-webkit-mask-image:none;mask-image:none;opacity:.6}}
 </style>
+<style>
+@media(max-width:760px){
+.sep::before{border-bottom:3px solid rgba(242,172,20,.45)}
+.sep::after{border-bottom:5px solid #ffe08a;filter:drop-shadow(0 0 4px #fff3b0) drop-shadow(0 0 12px #f2ac14) drop-shadow(0 0 22px rgba(242,172,20,.8));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%,#000 52%,transparent 72%);mask-image:linear-gradient(90deg,transparent 0,#000 40%,#000 52%,transparent 72%);-webkit-mask-size:220% 100%;mask-size:220% 100%;animation:sepRun 2.8s linear infinite}
+.sep{height:76px!important}}
+/* שאלות ותשובות */
+.faq{background:#07070a;position:relative;overflow:hidden;padding:clamp(64px,9vw,130px) 0}
+.faq::before{content:"";position:absolute;inset:0;background:radial-gradient(45% 40% at 85% 10%,rgba(242,172,20,.14),transparent 70%),radial-gradient(40% 35% at 5% 90%,rgba(242,172,20,.09),transparent 70%);pointer-events:none}
+.faq .wrap{position:relative}
+.faq h2{font-size:clamp(38px,7vw,96px);font-weight:900;letter-spacing:-.045em;line-height:.98;margin:0 0 clamp(28px,4vw,56px)}
+.faq h2 em{font-style:normal;background:var(--gold);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s ease-in-out infinite alternate}
+.fql.fx{display:block;max-width:none}
+.fa{position:relative;border-top:1px solid rgba(255,255,255,.12);transition:background .6s}
+.fa:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
+.fa::before{content:"";position:absolute;inset-inline:0;top:-1px;height:2px;background:linear-gradient(90deg,transparent,#ffe08a 20%,#f2ac14 60%,transparent);transform:scaleX(0);transform-origin:right;transition:transform .9s cubic-bezier(.2,.7,.1,1);box-shadow:0 0 18px rgba(242,172,20,.8)}
+.fa.on::before{transform:scaleX(1)}
+.fa::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(242,172,20,.10),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.fa:hover::after,.fa.on::after{opacity:1}
+.fa.on{background:linear-gradient(90deg,rgba(242,172,20,.07),transparent 70%)}
+.fq-b{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(14px,3vw,40px);padding:clamp(20px,3vw,34px) clamp(4px,1vw,14px);position:relative;z-index:1}
+.fq-n{font:900 clamp(34px,5vw,64px)/1 Heebo,Arial;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.28);transition:all .6s cubic-bezier(.2,.7,.1,1);min-width:1.6em}
+.fa.on .fq-n,.fa:hover .fq-n{color:#f2ac14;-webkit-text-stroke:1.2px #f2ac14;text-shadow:0 0 28px rgba(242,172,20,.55)}
+.fq-q{font-size:clamp(18px,2.4vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.25;transition:color .4s,transform .6s cubic-bezier(.2,.7,.1,1)}
+.fa:hover .fq-q{transform:translateX(-8px)}.fa.on .fq-q{color:#ffe08a}
+.fq-i{position:relative;width:clamp(40px,4.4vw,56px);height:clamp(40px,4.4vw,56px);border-radius:50%;border:1.5px solid rgba(255,255,255,.25);transition:all .6s cubic-bezier(.2,.7,.1,1);flex:none}
+.fq-i::before,.fq-i::after{content:"";position:absolute;left:50%;top:50%;width:38%;height:2px;margin:-1px 0 0 -19%;background:#fff;border-radius:1px;transition:transform .6s cubic-bezier(.2,.7,.1,1),background .3s}
+.fq-i::after{transform:rotate(90deg)}
+.fa:hover .fq-i{border-color:#f2ac14}
+.fa.on .fq-i{background:var(--gold);border-color:transparent;transform:rotate(180deg);box-shadow:0 0 30px rgba(242,172,20,.55)}
+.fa.on .fq-i::before,.fa.on .fq-i::after{background:#111}.fa.on .fq-i::after{transform:rotate(0)}
+.fq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s cubic-bezier(.2,.7,.1,1)}
+.fa.on .fq-a{grid-template-rows:1fr}
+.fq-a>div{overflow:hidden}
+.fq-a p{margin:0;padding:0 clamp(4px,1vw,14px) clamp(24px,3vw,38px);padding-inline-start:calc(clamp(34px,5vw,64px)*1.6 + clamp(14px,3vw,40px));max-width:900px;color:#c9c6d1;font-size:clamp(16px,1.5vw,19px);line-height:1.85}
+.fq-a .wd{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(5px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.1,1),filter .5s;transition-delay:calc(var(--i)*14ms + .15s)}
+.fa.on .fq-a .wd{opacity:1;transform:none;filter:none}
+@media(max-width:700px){.fq-a p{padding-inline-start:4px}.fq-n{min-width:1.4em}}
+@media(prefers-reduced-motion:reduce){.fa::before,.fq-a,.fq-a .wd{transition:none}}
+</style>
+<script>
+(function(){var L=document.querySelector('.fql');if(!L)return;var items=[].slice.call(L.querySelectorAll('details.fq'));if(!items.length)return;
+var H='';items.forEach(function(d,i){var q=d.querySelector('summary').textContent.trim(),a=d.querySelector('p').textContent.trim().split(/\s+/).map(function(w,k){return '<span class="wd" style="--i:'+k+'">'+w+'</span> '}).join('');
+H+='<div class="fa"><button class="fq-b" type="button" aria-expanded="false" aria-controls="fa'+i+'"><span class="fq-n">'+String(i+1).padStart(2,'0')+'</span><span class="fq-q">'+q+'</span><span class="fq-i" aria-hidden="true"></span></button><div class="fq-a" id="fa'+i+'" role="region"><div><p>'+a+'</p></div></div></div>'});
+L.innerHTML=H;L.classList.add('fx');var F=[].slice.call(L.querySelectorAll('.fa'));
+function set(f,on){f.classList.toggle('on',on);f.querySelector('.fq-b').setAttribute('aria-expanded',on)}
+F.forEach(function(f){f.querySelector('.fq-b').addEventListener('click',function(){var on=!f.classList.contains('on');F.forEach(function(x){set(x,false)});set(f,on)});
+f.addEventListener('pointermove',function(e){var r=f.getBoundingClientRect();f.style.setProperty('--mx',(e.clientX-r.left)+'px');f.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+setTimeout(function(){set(F[0],true)},600)})();
+</script>
 </body>
 </html>
