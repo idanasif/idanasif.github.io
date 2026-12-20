@@ -605,8 +605,8 @@ const P={
   {t:'יום חורף',d:'פרק מהסדרה.',img:'img/h1-winter.webp',vid:'img/h1-winter.mp4',tag:'פרק',url:'https://www.youtube.com/@popo-kids12',pts:['שלג, מזחלת ומשפחה','קצב איטי וברור','שיר בסוף כל פרק']}
  ]
 };
-{const W=P.web,by=n=>W.filter(x=>n.includes(x.t));
- P.biz=by(['POPO KIDS','זעתר','ברק','ברוש · נגרות','סטודיו אופק','לוי ושות׳']);P.land=by(['נועה','קופי','חומר']);P.shop=by(['מלח','עלה','פול']);delete P.web}
+{const W=P.web,by=n=>n.map(k=>W.find(x=>x.t===k)).filter(Boolean);
+ P.biz=by(['POPO KIDS','ברוש · נגרות','זעתר','ברק','סטודיו אופק','לוי ושות׳']);P.land=by(['נועה','קופי','חומר']);P.shop=by(['מלח','עלה','פול']);delete P.web}
 let cur='biz';
 const tabs=$('#tabs'),ind=$('#ind'),panel=$('#panel');
 tabs.insertAdjacentHTML('beforeend',CATS.map(([id,n])=>`<button role="tab" type="button" data-c="${id}" aria-selected="${id===cur}">${n}</button>`).join(''));
