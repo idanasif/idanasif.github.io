@@ -956,5 +956,9 @@ F.forEach(function(f){f.querySelector('.fq-b').addEventListener('click',function
 f.addEventListener('pointermove',function(e){var r=f.getBoundingClientRect();f.style.setProperty('--mx',(e.clientX-r.left)+'px');f.style.setProperty('--my',(e.clientY-r.top)+'px')})});
 setTimeout(function(){set(F[0],true)},600)})();
 </script>
+<style>
+#sp{top:84px!important;height:3px!important;border-radius:0 0 3px 3px;box-shadow:0 0 12px rgba(242,172,20,.7)}
+@media(max-width:899px){#sp{top:84px!important}}
+</style>
 </body>
 </html>
