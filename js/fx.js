@@ -59,7 +59,7 @@ if(RM){draw(1500)}}
 
 /* ===== מעבדה ===== */
 function knot(){const cv=document.querySelector('#lab1 canvas');if(!cv)return;const box=cv.parentElement;
-const r=mkRenderer(cv),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,50);cam.position.z=4.6;
+const r=mkRenderer(cv),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,50);cam.position.z=5.6;
 const m=new THREE.Mesh(new THREE.TorusKnotGeometry(1,.34,MOB?160:260,MOB?24:40,2,3),solidMat());sc.add(m);
 let vx=.008,vy=.004,drag=false,px=0,py=0,vis=false,run=false;
 const size=()=>{const b=box.getBoundingClientRect();r.setSize(b.width,b.height,false);cam.aspect=b.width/b.height;cam.updateProjectionMatrix()};size();addEventListener('resize',size);

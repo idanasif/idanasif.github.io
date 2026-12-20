@@ -327,12 +327,12 @@ function t(){var d=end-Date.now();if(d<=0){e.remove();return}var m=Math.floor(d/
 t();setInterval(t,30000)})()</script>
 <section class="lab" id="lab" aria-label="מה אפשר לבנות"><div class="wrap">
 <span class="eye">מה אפשר לבנות לך</span>
-<h2 class="lh">לא עוד אתר <em>כמו כולם.</em><br>נסו בעצמכם.</h2>
-<p class="ls">שלוש דוגמאות חיות לדברים שאני בונה. גררו, געו והזיזו את העכבר. ככה גם האתר שלך יכול להרגיש.</p>
+<h2 class="lh">אפקטים שגורמים ללקוח <em>לקנות ולהתקשר.</em></h2>
+<p class="ls">אלה לא קישוטים. כל אפקט כאן פותר בעיה אמיתית של עסק: איך מראים מוצר, איך מרשימים בתמונה אחת, ואיך גורמים לכותרת להיזכר. נסו כל דוגמה בעצמכם.</p>
 <div class="lg">
-<article class="lt" id="lab1"><div class="lv"><canvas></canvas></div><div class="lc"><b>עצמים בתלת מימד</b><span>גוללים, מסובבים ומרגישים את המוצר. מתאים לתכשיטים, ריהוט, מוצרים ומיתוג.</span><i class="hint">גררו כדי לסובב</i></div></article>
-<article class="lt" id="lab2"><div class="lv"><canvas></canvas></div><div class="lc"><b>תמונות שמגיבות כמו מים</b><span>כל מגע יוצר גל. תמונה הופכת מחומר שמסתכלים עליו, לחוויה שנוגעים בה.</span><i class="hint">געו בתמונה</i></div></article>
-<article class="lt" id="lab3"><div class="lv"><canvas></canvas></div><div class="lc"><b>טקסט שמתפרק ומתחבר</b><span>כותרות שמרגישות חיות, ונשארות בראש של מי שביקר אצלך באתר.</span><i class="hint">עברו על המילים</i></div></article>
+<article class="lt" id="lab1"><div class="lv"><canvas></canvas><div class="mk"><span>דוגמה: חנות תכשיטים</span></div><div class="shopbar"><div><small>טבעת קשר זהב</small><b>₪1,290</b></div><i>הוספה לסל</i></div></div><div class="lc"><b>מוצר שהלקוח מסובב לפני שהוא קונה</b><span>במקום תמונה שטוחה, הלקוח בוחן את המוצר מכל הצדדים. זה מעלה ביטחון, ובדרך כלל גם את המכירות. מתאים לתכשיטים, ריהוט, אופנה ומוצרי מותג.</span><i class="hint">גררו כדי לסובב</i></div></article>
+<article class="lt" id="lab2"><div class="lv"><canvas></canvas><div class="mk"><span>דוגמה: אתר מסעדה</span></div></div><div class="lc"><b>תמונה שמגיבה למגע, ומרשימה מהשנייה הראשונה</b><span>אפקט מים על תמונת הפתיחה גורם למבקר לעצור ולשחק, ומשדר עסק מקצועי ויוקרתי. מתאים למסעדות, מלונות, אולמות וסטודיו.</span><i class="hint">געו בתמונה</i></div></article>
+<article class="lt" id="lab3"><div class="lv"><canvas></canvas><div class="mk"><span>דוגמה: כותרת פתיחה של עסק</span></div></div><div class="lc"><b>כותרת שמושכת את העין וקשה לשכוח</b><span>מילים שמתפרקות ומתחברות תופסות תשומת לב הרבה יותר מטקסט רגיל. מתאים לדף נחיתה ולמבצע שרוצים שיבלוט.</span><i class="hint">עברו על המילים</i></div></article>
 </div>
 <a class="btn mag" href="#contact" style="margin-top:34px">רוצה אתר כזה? בוא נדבר<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></i></a>
 </div></section>
@@ -800,7 +800,7 @@ G.utils.toArray('.faq details').forEach(function(e,i){G.from(e,{y:30,duration:.8
 .lc{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px}
 .lc b{font-size:22px;font-weight:800}.lc span{color:#a8a5b0;font-size:15.5px;line-height:1.65}
 .hint{align-self:flex-start;margin-top:6px;font-style:normal;font-size:13px;font-weight:700;color:#f2ac14;padding:5px 12px;border:1px solid rgba(242,172,20,.4);border-radius:999px}
-@media(max-width:900px){.lg{grid-template-columns:1fr}.lv{aspect-ratio:1/.8}}
+@media(max-width:900px){.lg{grid-template-columns:1fr}.lv{aspect-ratio:1/.9}}
 .sv{position:relative}
 .sv::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(242,172,20,.22),transparent 60%);opacity:0;transition:opacity .4s}
 .sv:hover::after{opacity:1}
@@ -884,5 +884,15 @@ G.utils.toArray('.faq details').forEach(function(e,i){G.from(e,{y:30,duration:.8
 <script>
 document.querySelectorAll('.sim.sx').forEach(function(e){var h=e.closest('.sv');if(!h||!matchMedia('(hover:hover)').matches)return;h.addEventListener('pointermove',function(ev){var r=e.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;e.style.setProperty('--ry',(x*26)+'deg');e.style.setProperty('--rx',(-y*20)+'deg')});h.addEventListener('pointerleave',function(){e.style.setProperty('--ry','0deg');e.style.setProperty('--rx','0deg')})});
 </script>
+<style>
+.mk{position:absolute;top:14px;inset-inline-start:14px;z-index:3;pointer-events:none}.mk span{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(10,10,13,.8);border:1px solid rgba(255,255,255,.14);font-size:12.5px;font-weight:700;color:#e9e6ee}
+.shopbar{position:absolute;inset-inline:14px;bottom:14px;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 14px;border-radius:16px;background:rgba(14,14,19,.88);border:1px solid rgba(255,255,255,.12);pointer-events:none}
+.shopbar small{display:block;font-size:12px;color:#a8a5b0}.shopbar b{font-size:18px;font-weight:900}.shopbar i{font-style:normal;font-weight:800;font-size:13px;padding:9px 16px;border-radius:999px;background:linear-gradient(90deg,#f2a50c,#ffd75e);color:#111}
+@media(max-width:760px){
+.sep{height:64px!important;position:relative;overflow:hidden}.sep svg,.sep .pt{display:none!important}
+.sep::before{content:"";position:absolute;left:-10%;right:-10%;top:0;height:100%;background:var(--sf,#f3efe6);border-radius:0 0 50% 50%/0 0 100% 100%}
+.sep::after{content:"";position:absolute;left:-10%;right:-10%;top:0;height:100%;border-radius:0 0 50% 50%/0 0 100% 100%;border-bottom:2px solid #f2ac14;opacity:.85}}
+</style>
+<script>document.querySelectorAll('.sep').forEach(function(e){var p=e.querySelector('svg path');if(p)e.style.setProperty('--sf',p.getAttribute('fill'))});</script>
 </body>
 </html>
