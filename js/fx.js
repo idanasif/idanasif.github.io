@@ -37,7 +37,12 @@ function visWatch(el,cb){const io=new IntersectionObserver(e=>cb(e[0].isIntersec
 function hero(){const host=document.getElementById('top');if(!host)return;
 const cv=document.createElement('canvas');cv.id='orbcv';host.insertBefore(cv,host.firstChild);
 const r=mkRenderer(cv),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,50);cam.position.z=5;
-const mat=orbMat(),orb=new THREE.Mesh(new THREE.IcosahedronGeometry(1,MOB?40:64),mat);sc.add(orb);
+const mat=solidMat(),orb=new THREE.Group();sc.add(orb);
+const U=1/15,P=(x,y)=>new THREE.Vector3((x-24)*U,-(y-24)*U,0),TH=.30,DP=.34;
+function seg(a,b,th=TH){const A=P(...a),B=P(...b),L=A.distanceTo(B)+th*.9,m=new THREE.Mesh(new THREE.BoxGeometry(L,th,DP),mat);m.position.copy(A.clone().add(B).multiplyScalar(.5));m.rotation.z=Math.atan2(B.y-A.y,B.x-A.x);orb.add(m)}
+const lam=[[3.6,35],[12.8,12.6],[22,35]],dub=[[25.5,12.6],[30,35],[35,19.5],[40,35],[44.5,12.6]];
+for(let i=0;i<lam.length-1;i++)seg(lam[i],lam[i+1]);for(let i=0;i<dub.length-1;i++)seg(dub[i],dub[i+1]);
+seg([3,5.3],[45,5.3],.17);seg([3,42.7],[45,42.7],.17);
 const N=MOB?160:340,pos=new Float32Array(N*3),col=new Float32Array(N*3),seed=[];
 for(let i=0;i<N;i++){const a=Math.random()*6.283,rr=1.5+Math.random()*1.8,y=(Math.random()-.5)*2.6;seed.push([a,rr,y,.1+Math.random()*.35]);const k=Math.random();col[i*3]=1;col[i*3+1]=.7+k*.3;col[i*3+2]=.2+k*.55}
 const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
@@ -48,9 +53,8 @@ const mv=(x,y)=>{const b=host.getBoundingClientRect();tx=((x-b.left)/b.width)*2-
 host.addEventListener('pointermove',e=>mv(e.clientX,e.clientY),{passive:true});host.addEventListener('touchmove',e=>mv(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
 addEventListener('scroll',()=>{sy=Math.min(1,scrollY/(H*.9))},{passive:true});
 function draw(t){t*=.001;mx+=(tx-mx)*.06;my+=(ty-my)*.06;const sp=Math.hypot(tx-lx,ty-ly);lx=tx;ly=ty;en=Math.max(en*.95,Math.min(1,sp*9));
-mat.uniforms.uT.value=t;mat.uniforms.uAmp.value=.2+en*.28+sy*.35;
-const dsk=W>760;orb.position.set(dsk?-1.75*(W/H)/1.7+mx*.25:0,(dsk?.0:.72)+my*.2+sy*1.2,0);const s=(dsk?.82:.62)*(1-sy*.45);orb.scale.setScalar(s);
-orb.rotation.y=t*.15+mx*.6;orb.rotation.x=my*.4;
+const dsk=W>760;orb.position.set(dsk?(-2.95+.205*5.9*(W/H)/1.7)+mx*.2:0,(dsk?.0:1.0)+my*.15+sy*1.2,0);const s=(dsk?.46:.36)*(1-sy*.45);orb.scale.setScalar(s);
+orb.rotation.y=Math.sin(t*.5)*.45+mx*.7;orb.rotation.x=my*.35+Math.sin(t*.37)*.1;
 for(let i=0;i<N;i++){const d=seed[i],a=d[0]+t*d[3]*(dsk?1:1.2);pos[i*3]=Math.cos(a)*d[1]*(dsk?1:.7)+(dsk?orb.position.x:0);pos[i*3+1]=d[2]*.8+Math.sin(a*2)*.15+orb.position.y*.6;pos[i*3+2]=Math.sin(a)*d[1]*.6}
 g.attributes.position.needsUpdate=true;pts.rotation.z=sy*.6;r.render(sc,cam)}
 function loop(t){if(!vis){run=false;return}requestAnimationFrame(loop);draw(t)}
@@ -102,5 +106,5 @@ function loop(){if(!vis){run=false;return}requestAnimationFrame(loop);cx.clearRe
 p.vx+=(p.hx-p.x)*.05;p.vy+=(p.hy-p.y)*.05;p.vx*=.85;p.vy*=.85;p.x+=p.vx;p.y+=p.vy;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.s,p.s)}}
 visWatch(box,v=>{vis=v;if(v&&!run){run=true;loop()}});}
 
-const go=()=>{try{hero()}catch(e){console.warn(e)}try{knot()}catch(e){console.warn(e)}try{ripple()}catch(e){console.warn(e)}try{words()}catch(e){console.warn(e)}};
+const go=()=>{try{hero()}catch(e){console.warn(e)}};
 go();
