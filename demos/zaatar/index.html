@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ink:#140f0b;--ink2:#1e1712;--bone:#f2ebe0;--mute:#9a8c7c;--ember:#ff5a2c;--line:rgba(242,235,224,.14);--ease:cubic-bezier(.2,.7,.1,1)}
+:root{color-scheme:dark;--ink:#140f0b;--ink2:#1e1712;--bone:#f2ebe0;--mute:#9a8c7c;--ember:#d1683f;--line:rgba(242,235,224,.14);--ease:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--ink)}
 body{margin:0;background:var(--ink);color:var(--bone);font:400 17px/1.6 Heebo,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -67,7 +67,7 @@ nav .cta i{width:36px;height:36px}
 @media(max-width:900px){nav{grid-template-columns:1fr auto}nav ul,.open{display:none}}
 </style>
 <nav class="px" id="nav">
-  <a class="logo" href="#top" aria-label="זעתר, לראש העמוד"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V6" stroke="#ff5a2c" stroke-width="2" stroke-linecap="round"/><g fill="#ff5a2c"><ellipse cx="11" cy="11" rx="5" ry="2.2" transform="rotate(35 11 11)"/><ellipse cx="21" cy="11" rx="5" ry="2.2" transform="rotate(-35 21 11)"/><ellipse cx="11" cy="18" rx="5" ry="2.2" transform="rotate(35 11 18)"/><ellipse cx="21" cy="18" rx="5" ry="2.2" transform="rotate(-35 21 18)"/></g></svg>זעתר</a>
+  <a class="logo" href="#top" aria-label="זעתר, לראש העמוד"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V6" stroke="#d1683f" stroke-width="2" stroke-linecap="round"/><g fill="#d1683f"><ellipse cx="11" cy="11" rx="5" ry="2.2" transform="rotate(35 11 11)"/><ellipse cx="21" cy="11" rx="5" ry="2.2" transform="rotate(-35 21 11)"/><ellipse cx="11" cy="18" rx="5" ry="2.2" transform="rotate(35 11 18)"/><ellipse cx="21" cy="18" rx="5" ry="2.2" transform="rotate(-35 21 18)"/></g></svg>זעתר</a>
   <ul><li><a href="#menu">תפריט</a></li><li><a href="#story">הסיפור</a></li><li><a href="#visit">שעות ומיקום</a></li></ul>
   <div class="navr"><span class="open" id="openNow"><b></b><span></span></span><a class="cta mag" href="#book">הזמנת שולחן<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
 </nav>
@@ -161,6 +161,14 @@ nav .cta i{width:36px;height:36px}
 .more{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 28px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:500;transition:background .3s,color .3s}
 .more:hover{background:var(--bone);color:var(--ink)}
 @media(max-width:768px){.pin{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.pin::-webkit-scrollbar{display:none}.dish{scroll-snap-align:center;width:82vw}}
+
+/* תנועה עדינה */
+.cta{overflow:hidden}.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s var(--ease);pointer-events:none}.cta:hover::after{transform:translateX(120%)}
+.dish{transition:transform .6s var(--ease),box-shadow .6s var(--ease)}.dish:hover{transform:translateY(-10px);box-shadow:0 30px 50px -24px rgba(0,0,0,.6)}
+.eyebrow::before{transform-origin:right center}
+.mq span.s{display:inline-block;animation:spinS 9s linear infinite}@keyframes spinS{to{transform:rotate(360deg)}}
+.badge{animation:floatB 5s ease-in-out infinite}@keyframes floatB{50%{translate:0 -8px}}
+@media(prefers-reduced-motion:reduce){.mq span.s,.badge{animation:none}}
 </style>
 
 <style>
@@ -340,12 +348,12 @@ const HRS=[[12,23],[12,23],[12,23],[12,23],[12,24],[9,15],null];
 
 /* data */
 const dishes=[
- ['שקשוקה במחבת','עגבניות שמבשלות שעה, פלפל חריף וביצים. מגיע עם לחם חם.',58,'הכי אהוב','#ff5a2c','#160b05','photo-1590412200988-a436970781fa'],
+ ['שקשוקה במחבת','עגבניות שמבשלות שעה, פלפל חריף וביצים. מגיע עם לחם חם.',58,'הכי אהוב','#d1683f','#160b05','photo-1590412200988-a436970781fa'],
  ['חומוס חם','גרגירים חמים, טחינה גולמית, שמן זית ופפריקה מעושנת.',38,'טבעוני','#e9dcc4','#160b05','photo-1697126248475-a537cc5cce28'],
  ['לחם טאבון','יוצא מהטאבון כל עשר דקות, עם שומשום וחמאת שום.',22,'יוצא חם','#2f3a24','#f2ebe0','photo-1772758632889-b3518f24a4a7'],
  ['קציצות ברוטב','בקר טחון במקום, רוטב עגבניות עם בהרט ועשבי תיבול.',74,'','#f2ebe0','#160b05','photo-1781941622549-1a54f4364845'],
  ['פלאפל של הבית','כדורים פריכים מהשמן, טחינה ולפת כבושה ורודה.',36,'טבעוני','#b8a37f','#160b05','photo-1786174045076-1cd880429ef1'],
- ['טבולה','הרבה פטרוזיליה, עגבניות, בורגול ולימון סחוט.',34,'קליל','#ffb648','#160b05','photo-1786174044919-c2119725afa1']
+ ['טבולה','הרבה פטרוזיליה, עגבניות, בורגול ולימון סחוט.',34,'קליל','#d8a85a','#160b05','photo-1786174044919-c2119725afa1']
 ];
 const full={'פתיחים':[['חומוס חם','טחינה גולמית ושמן זית',38],['לחם טאבון','זעתר וחמאת שום',22],['טבולה','פטרוזיליה, בורגול ולימון',34],['כרובית צלויה','טחינה וצנוברים',42]],'עיקריות':[['שקשוקה במחבת','עגבניות, פלפל ושתי ביצים',58],['שקשוקה ירוקה','תרד, פטה ושום ירוק',62],['קציצות ברוטב','בקר, בהרט ואורז',74],['פלאפל של הבית','טחינה ולפת כבושה',36],['מג׳דרה','עדשים ובצל מקורמל',52]],'קינוחים':[['כנאפה','גבינה מתוקה ופיסטוק',42],['מלבי','מי ורדים וסירופ',32]],'שתייה':[['לימונענע','לימונים ונענע טרייה',18],['קפה שחור עם הל','בפינג׳אן',12]]};
 
@@ -513,6 +521,14 @@ G.fromTo('#ovenImg',{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger
 G.from('.gal figure',{y:80,opacity:0,duration:1.1,stagger:.12,ease:'power4.out',scrollTrigger:{trigger:'.gal',start:'top 80%'}});
 G.from('.huge',{yPercent:60,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
 addEventListener('load',()=>ST.refresh());
+})();
+</script>
+<script>
+(function(){var G=window.gsap,ST=window.ScrollTrigger;if(!G||!ST||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.querySelectorAll('.gal figure').forEach(function(f,i){var im=f.querySelector('img');
+G.fromTo(f,{clipPath:'inset(14% 8% 14% 8% round 28px)',opacity:.4},{clipPath:'inset(0% 0% 0% 0% round 28px)',opacity:1,ease:'power3.out',scrollTrigger:{trigger:f,start:'top 88%',end:'top 40%',scrub:.6}});
+if(im)G.fromTo(im,{yPercent:-6,scale:1.12},{yPercent:6,scale:1.12,ease:'none',scrollTrigger:{trigger:f,start:'top bottom',end:'bottom top',scrub:true}});});
+document.querySelectorAll('.fgrid li,.nums>*').forEach(function(l,i){G.from(l,{opacity:0,y:24,duration:.8,delay:(i%4)*.08,ease:'power3.out',scrollTrigger:{trigger:l,start:'top 92%'}});});
 })();
 </script>
 </body>
