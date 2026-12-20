@@ -173,7 +173,7 @@ button{cursor:pointer}
   <div class="wrap">
     <div id="logoSlot" aria-hidden="true"></div>
     <span class="eye fd">אסיף ווב · אתרים לעסקים</span>
-    <h1 class="split" style="margin-top:20px" aria-label="תן לעסק שלך לעבוד, למכור ולצמוח, גם כשאתה ישן"><span class="l1">תן לעסק שלך</span><span class="l2"><span class="rot" id="rot"><span class="on">לעבוד</span><span>למכור</span><span>לצמוח</span><span>לבלוט</span></span></span><span class="l3">גם כשאתה ישן</span></h1>
+    <h1 class="split" style="margin-top:20px" aria-label="העסק שלך עובד מסביב לשעון"><span class="l1">העסק שלך</span><span class="l2"><span class="rot" id="rot"><span class="on">עובד</span></span></span><span class="l3">מסביב לשעון</span></h1>
     <div class="hb">
       <p class="fd">דפי נחיתה, אתרים, חנויות אונליין וסרטוני אנימציה לעסקים.<br>בעיצוב שלקוחות זוכרים, ופונים.</p>
       <div class="acts fd"><a class="btn mag" href="https://wa.me/972506598774?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%93%D7%9F%2C%20%D7%90%D7%A0%D7%99%20%D7%A6%D7%A8%D7%99%D7%9A%2F%D7%94%20%D7%90%D7%AA%D7%A8%20%D7%9C%D7%A2%D7%A1%D7%A7" target="_blank" rel="noopener">לשיחה איתי בוואטסאפ<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></i></a><a class="ghost" href="#work" style="font-size:15px;opacity:.65;margin-inline-start:18px">לעבודות</a></div>
@@ -737,7 +737,7 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#fn').val
   .finally(()=>{B.disabled=false})});
 $('#acc').addEventListener('click',()=>{$('#dlgC').innerHTML='<div class="dbd" style="margin-top:0;padding-top:70px"><h3 id="dlgT">הצהרת נגישות</h3><p class="lead">האתר נבנה כך שיהיה נוח לשימוש לכולם, ברוח תקן ישראלי 5568 והנחיות WCAG 2.2 ברמה AA: ניווט במקלדת, ניגודיות צבעים, טקסט חלופי לתמונות ותמיכה בהפחתת תנועה.</p><p class="lead">נתקלתם בבעיה? כתבו לי: <a href="mailto:idanasif123@gmail.com">idanasif123@gmail.com</a> או <a href="https://wa.me/972506598774" target="_blank" rel="noopener">בוואטסאפ</a>.</p></div>';D.showModal()});
 $('#yr').textContent=new Date().getFullYear();
-{const r=document.getElementById('rot');if(r&&!RM){const s=[...r.children];let k=0;setInterval(()=>{const a=s[k];k=(k+1)%s.length;const b=s[k];a.classList.remove('on');a.classList.add('out');b.classList.remove('out');b.classList.add('on');setTimeout(()=>a.classList.remove('out'),950)},2400)}}
+{const r=document.getElementById('rot');if(r&&!RM&&r.children.length>1){const s=[...r.children];let k=0;setInterval(()=>{const a=s[k];k=(k+1)%s.length;const b=s[k];a.classList.remove('on');a.classList.add('out');b.classList.remove('out');b.classList.add('on');setTimeout(()=>a.classList.remove('out'),950)},2400)}}
 
 $$('.sv video').forEach(v=>{const c=v.closest('.sv');if(matchMedia('(hover:none)').matches){new IntersectionObserver(es=>es[0].isIntersecting?v.play().catch(()=>{}):v.pause()).observe(c)}else{c.addEventListener('pointerenter',()=>v.play().catch(()=>{}));c.addEventListener('pointerleave',()=>v.pause())}});
 
