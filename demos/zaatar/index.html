@@ -144,8 +144,8 @@ nav .cta i{width:36px;height:36px}
 .dish .no{font-size:14px;font-weight:500;display:flex;justify-content:space-between;position:absolute;top:22px;inset-inline:22px;z-index:2;color:#fff}
 .dish .no .tg{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);border-color:rgba(255,255,255,.5)}
 .dish .ph{position:absolute;inset:0 0 auto 0;height:60%;overflow:hidden;border-radius:28px 28px 0 0}
-.dish .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.2s var(--ease)}
-.dish:hover .ph img{transform:scale(1.16)}
+.dish .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.2s var(--ease)}
+.dish:hover .ph img{transform:scale(1.18)}
 .dish .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.25),transparent 40%,rgba(0,0,0,.35))}
 .dish{justify-content:flex-end}
 .dish h3{font-size:clamp(40px,4.4vw,68px)}
@@ -496,7 +496,7 @@ mm.add('(min-width:769px)',()=>{
   const dist=()=>tr.scrollWidth-innerWidth;
   const tw=G.to(tr,{x:()=>dist(),ease:'none',scrollTrigger:{trigger:'#pin',start:'center center',end:()=>'+='+dist(),pin:true,scrub:.8,invalidateOnRefresh:true,onUpdate:s=>{$('#cur').textContent=String(Math.min(6,1+Math.floor(s.progress*5.99))).padStart(2,'0')}}});
   $$('.dish').forEach(d=>{
-    G.fromTo(d.querySelector('.ph img'),{xPercent:-6},{xPercent:6,ease:'none',scrollTrigger:{trigger:d,containerAnimation:tw,start:'left right',end:'right left',scrub:true}});
+    G.fromTo(d.querySelector('.ph img'),{xPercent:-4},{xPercent:4,ease:'none',scrollTrigger:{trigger:d,containerAnimation:tw,start:'left right',end:'right left',scrub:true}});
   });
 });
 mm.add('(max-width:768px)',()=>{
