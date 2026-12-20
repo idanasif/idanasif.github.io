@@ -647,7 +647,9 @@ function previews(){const cards=$$('.card').filter(c=>c.querySelector('.isfr,.is
 /* ===== mobile carousel: iris reveal + 3D exit ===== */
 function czInit(panel){
   if(window.__czio){window.__czio.disconnect();window.__czio=null}
+  if(window.__czro){window.__czro.disconnect();window.__czro=null}
   const cards=[...panel.querySelectorAll('.card')];
+  panel.style.height='';
   if(!matchMedia('(max-width:760px)').matches||cards.length<2){panel.classList.remove('cz');return false}
   panel.classList.add('cz');if(window.__pvio)__pvio.disconnect();
   let i=0,busy=false,moved=false;cards[0].classList.add('on');
@@ -656,7 +658,7 @@ function czInit(panel){
   ctl.innerHTML='<button type="button" class="czb" data-d="-1" aria-label="הקודם">'+ARRW+'</button><div class="czd">'+cards.map((_,k)=>'<i'+(k?'':' class="on"')+'></i>').join('')+'</div><button type="button" class="czb flip" data-d="1" aria-label="הבא">'+ARRW+'</button>';
   const ring=document.createElement('span');ring.className='czr';panel.append(ctl,ring);
   const dots=[...ctl.querySelectorAll('.czd i')],fit=c=>c.offsetHeight+74,setH=c=>{panel.style.height=fit(c)+'px'};setH(cards[0]);
-  const ro=window.ResizeObserver?new ResizeObserver(()=>{if(!busy)setH(cards[i])}):null;if(ro)cards.forEach(c=>ro.observe(c));
+  const ro=window.ResizeObserver?new ResizeObserver(()=>{if(!busy&&cards[i].isConnected)setH(cards[i])}):null;window.__czro=ro;if(ro)cards.forEach(c=>ro.observe(c));
   function go(d,px,py){
     if(busy)return;const to=(i+d+cards.length)%cards.length,out=cards[i],inn=cards[to];busy=true;
     const pr=panel.getBoundingClientRect(),W=pr.width,H=out.getBoundingClientRect().height,ox=px==null?(d>0?W*.1:W*.9):Math.max(0,Math.min(W,px-pr.left)),oy=py==null?H*.5:Math.max(0,Math.min(H,py-pr.top));
