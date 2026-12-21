@@ -55,8 +55,14 @@ const U=1/15,P=(x,y)=>new THREE.Vector3((x-24)*U,-(y-24)*U,0),TH=.30,DP=.34;
 function rbar(L,th,r){const s=new THREE.Shape(),x=-L/2,y=-th/2,w=L,h=th;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);const g=new THREE.ExtrudeGeometry(s,{depth:DP,bevelEnabled:true,bevelThickness:.06,bevelSize:.05,bevelSegments:5,curveSegments:8});g.translate(0,0,-DP/2);return g}
 function seg(a,b,th=TH){const A=P(...a),B=P(...b),L=A.distanceTo(B)+th*.9,m=new THREE.Mesh(rbar(L,th*.8,th*.25),mat);m.position.copy(A.clone().add(B).multiplyScalar(.5));m.rotation.z=Math.atan2(B.y-A.y,B.x-A.x);orb.add(m)}
 const lam=[[3.6,35],[12.8,12.6],[22,35]],dub=[[25.5,12.6],[30,35],[35,19.5],[40,35],[44.5,12.6]];
-for(let i=0;i<lam.length-1;i++)seg(lam[i],lam[i+1]);for(let i=0;i<dub.length-1;i++)seg(dub[i],dub[i+1]);
-seg([3,5.3],[45,5.3],.17);seg([3,42.7],[45,42.7],.17);
+let LH=2.95;const LOGO=new URLSearchParams(location.search).get('logo')==='aw'?'aw':'text';
+if(LOGO==='aw'){for(let i=0;i<lam.length-1;i++)seg(lam[i],lam[i+1]);for(let i=0;i<dub.length-1;i++)seg(dub[i],dub[i+1]);
+seg([3,5.3],[45,5.3],.17);seg([3,42.7],[45,42.7],.17)}else{
+fetch('js/logo.json').then(r=>r.json()).then(d=>{LH=d.h;const DPt=.2;
+for(const m of d.s){const sh=new THREE.Shape(m.o.map(p=>new THREE.Vector2(p[0],p[1])));
+for(const h of m.h)sh.holes.push(new THREE.Path(h.map(p=>new THREE.Vector2(p[0],p[1]))));
+const g=new THREE.ExtrudeGeometry(sh,{depth:DPt,bevelEnabled:true,bevelThickness:.035,bevelSize:.028,bevelSegments:4,curveSegments:1,steps:1});g.translate(0,0,-DPt/2);
+orb.add(new THREE.Mesh(g,mat))}}).catch(()=>{})}
 const N=MOB?160:340,pos=new Float32Array(N*3),col=new Float32Array(N*3),seed=[];
 for(let i=0;i<N;i++){const a=Math.random()*6.283,rr=1.5+Math.random()*1.8,y=(Math.random()-.5)*2.6;seed.push([a,rr,y,.1+Math.random()*.35]);const k=Math.random();col[i*3]=1;col[i*3+1]=.78+k*.22;col[i*3+2]=.35+k*.6}
 const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
@@ -68,7 +74,7 @@ host.addEventListener('pointermove',e=>mv(e.clientX,e.clientY),{passive:true});h
 addEventListener('scroll',()=>{sy=Math.min(1,scrollY/(H*.9))},{passive:true});
 function draw(t){t*=.001;mat.uniforms.uT.value=t;mx+=(tx-mx)*.06;my+=(ty-my)*.06;const sp=Math.hypot(tx-lx,ty-ly);lx=tx;ly=ty;en=Math.max(en*.95,Math.min(1,sp*9));
 const dsk=W>760,sl=document.getElementById('logoSlot');let px=0,py=0,sc2=.5;
-if(sl){const r=sl.getBoundingClientRect(),hb=host.getBoundingClientRect(),hh=Math.tan(19*Math.PI/180)*5,hw=hh*W/H,cx=r.left+r.width/2-hb.left,cy=r.top+r.height/2-hb.top;px=(cx/W*2-1)*hw;py=(1-cy/H*2)*hh;sc2=Math.min((r.height/H*2*hh)/2.95,(r.width/W*2*hw)/3.2)}
+if(sl){const r=sl.getBoundingClientRect(),hb=host.getBoundingClientRect(),hh=Math.tan(19*Math.PI/180)*5,hw=hh*W/H,cx=r.left+r.width/2-hb.left,cy=r.top+r.height/2-hb.top;px=(cx/W*2-1)*hw;py=(1-cy/H*2)*hh;sc2=Math.min((r.height/H*2*hh)/LH,(r.width/W*2*hw)/3.2)*(LOGO==="aw"?1:.86)}
 orb.position.set(px+mx*.12,py+my*.1+sy*1.2,0);const s=sc2*(1-sy*.45);orb.scale.setScalar(s);
 orb.rotation.y=Math.sin(t*.5)*.45+mx*.7;orb.rotation.x=my*.35+Math.sin(t*.37)*.1;
 for(let i=0;i<N;i++){const d=seed[i],a=d[0]+t*d[3]*(dsk?1:1.2);pos[i*3]=Math.cos(a)*d[1]*(dsk?1:.7)+(dsk?orb.position.x:0);pos[i*3+1]=d[2]*.8+Math.sin(a*2)*.15+orb.position.y*.6;pos[i*3+2]=Math.sin(a)*d[1]*.6}
