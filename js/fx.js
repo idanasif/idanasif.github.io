@@ -79,7 +79,7 @@ vec3 col=vec3(.022,.019,.013)+gold*(r1*.2+r2*.1+f*.035)*(.45+L*1.7);
 col+=vec3(1.,.8,.35)*L*.07;
 float vg=smoothstep(1.7,.2,length(v-.5)*1.6);col*=.4+.6*vg;
 gl_FragColor=vec4(col,1.);}`});
-const silk=new THREE.Mesh(new THREE.PlaneGeometry(1,1),silkM);silk.position.z=-7;silk.renderOrder=-10;sc.add(silk);
+const silk=new THREE.Mesh(new THREE.PlaneGeometry(1,1),silkM);silk.position.z=-7;silk.visible=false;silk.renderOrder=-10;sc.add(silk);
 let W=1,H=1,mx=0,my=0,tx=0,ty=0,en=0,lx=0,ly=0,vis=true,run=false,sy=0;
 const size=()=>{const b=host.getBoundingClientRect();W=b.width;H=b.height;r.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();const sh=2*Math.tan(19*Math.PI/180)*12;silk.scale.set(sh*W/H,sh,1);silkM.uniforms.ar.value=W/H};size();addEventListener('resize',size);
 const mv=(x,y)=>{const b=host.getBoundingClientRect();tx=((x-b.left)/b.width)*2-1;ty=-(((y-b.top)/b.height)*2-1)};

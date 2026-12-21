@@ -849,7 +849,7 @@ G.utils.toArray('.faq details').forEach(function(e,i){G.from(e,{y:30,duration:.8
 .sv:hover::after{opacity:1}
 @media(prefers-reduced-motion:reduce){.btn,.cta,.tabs .ind,.arrow,.lab .lh em{animation:none}}
 </style>
-<script type="module" src="js/fx.js?v=20261221d"></script>
+<script type="module" src="js/fx.js?v=20261221e"></script>
 <script>
 (function(){var G=window.gsap;document.querySelectorAll('.sv').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
 })();
@@ -1033,5 +1033,13 @@ setTimeout(function(){set(F[0],true)},600)})();
 .czr{position:absolute;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;border:3px solid #ffd75e;box-shadow:0 0 34px rgba(255,201,60,.8),inset 0 0 34px rgba(255,201,60,.5);pointer-events:none;z-index:6;opacity:0}
 }
 </style>
+<style>
+#silk{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+html{background:#09090b}body{background:transparent!important}
+.how,.faq,footer{background:transparent!important}
+.sep.s1,.sep.s3,.sep.s4{background:transparent!important}
+.hero{background:transparent}
+</style>
+<script src="js/bg.js?v=1" defer></script>
 </body>
 </html>
