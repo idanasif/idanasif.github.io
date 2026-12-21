@@ -849,7 +849,7 @@ G.utils.toArray('.faq details').forEach(function(e,i){G.from(e,{y:30,duration:.8
 .sv:hover::after{opacity:1}
 @media(prefers-reduced-motion:reduce){.btn,.cta,.tabs .ind,.arrow,.lab .lh em{animation:none}}
 </style>
-<script type="module" src="js/fx.js?v=20261221e"></script>
+<script type="module" src="js/fx.js?v=20261221f"></script>
 <script>
 (function(){var G=window.gsap;document.querySelectorAll('.sv').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
 })();
@@ -1014,7 +1014,7 @@ setTimeout(function(){set(F[0],true)},600)})();
 </style>
 <style>
 #logoSlot{height:clamp(90px,15vh,150px);width:100%;pointer-events:none}
-@media(max-width:899px){#logoSlot{height:15svh}.hero{padding-top:84px!important}}
+@media(max-width:899px){#logoSlot{height:25svh}.hero{padding-top:84px!important}}
 </style>
 <style>.cta{background:linear-gradient(135deg,#b9780a 0%,#e9a211 38%,#f7bd2c 70%,#e29a0c 100%)!important;background-size:100% 100%!important;animation:none!important}</style>
 <style>.cta,.cta form{transform:none!important}</style>
@@ -1041,5 +1041,12 @@ html{background:#09090b}body{background:transparent!important}
 .hero{background:transparent}
 </style>
 <script src="js/bg.js?v=1" defer></script>
+<style>
+@media(max-width:760px){
+.sep.s2{background:radial-gradient(ellipse 60% 100% at 50% 0,transparent calc(100% - 1px),#f7f0e2 100%)!important}
+.sep.s2::before{background:transparent!important}
+.sep.s4::before{background:transparent!important}
+}
+</style>
 </body>
 </html>
