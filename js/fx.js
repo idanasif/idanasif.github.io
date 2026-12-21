@@ -57,8 +57,8 @@ function seg(a,b,th=TH){const A=P(...a),B=P(...b),L=A.distanceTo(B)+th*.9,m=new 
 const lam=[[3.6,35],[12.8,12.6],[22,35]],dub=[[25.5,12.6],[30,35],[35,19.5],[40,35],[44.5,12.6]];
 const yMat=new THREE.ShaderMaterial({uniforms:{t:{value:0}},vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;uniform float t;void main(){float g=clamp(.5+p.y*.9+p.x*.12,0.,1.);vec3 c=mix(vec3(1.,.72,.04),vec3(1.,.9,.3),g);float s=smoothstep(.05,0.,abs(fract(p.x*.22+p.y*.18-t*.18)-.5)-.42)*.35;gl_FragColor=vec4(c+vec3(s),1.);}'});
 const bMat=new THREE.MeshBasicMaterial({color:0x050505});
-let LH=2.95;{const _s=document.getElementById('logoSlot');if(_s&&innerWidth>760&&!/logo=aw/.test(location.search))_s.style.height='clamp(110px,19vh,190px)'}const LOGO=new URLSearchParams(location.search).get('logo')==='aw'?'aw':'text';
-if(LOGO==='aw'){for(let i=0;i<lam.length-1;i++)seg(lam[i],lam[i+1]);for(let i=0;i<dub.length-1;i++)seg(dub[i],dub[i+1]);
+let LH=2.95;{const _s=document.getElementById('logoSlot');if(_s&&innerWidth>760)_s.style.height=/logo=text/.test(location.search)?'clamp(110px,19vh,190px)':'clamp(210px,36vh,350px)'}const LOGO=new URLSearchParams(location.search).get('logo')==='text'?'text':'aw';const WW=LOGO==='aw'?3.75:3.2;
+if(LOGO==='aw'){LH=3.45;{const rr=(x0,y0,x1,y1,r)=>{const q=new THREE.Path();q.moveTo(x0+r,y0);q.lineTo(x1-r,y0);q.quadraticCurveTo(x1,y0,x1,y0+r);q.lineTo(x1,y1-r);q.quadraticCurveTo(x1,y1,x1-r,y1);q.lineTo(x0+r,y1);q.quadraticCurveTo(x0,y1,x0,y1-r);q.lineTo(x0,y0+r);q.quadraticCurveTo(x0,y0,x0+r,y0);return q},a=-1.85,b=1.85,c=-1.7,d=1.7,k=.075,fs=new THREE.Shape(rr(a,c,b,d,.55).getPoints(12)),hp=rr(a+k,c+k,b-k,d-k,.5).getPoints(12).reverse();fs.holes.push(new THREE.Path(hp));const fg=new THREE.ExtrudeGeometry(fs,{depth:DP,bevelEnabled:true,bevelThickness:.045,bevelSize:.03,bevelSegments:4,curveSegments:12});fg.translate(0,0,-DP/2);orb.add(new THREE.Mesh(fg,mat))}for(let i=0;i<lam.length-1;i++)seg(lam[i],lam[i+1]);for(let i=0;i<dub.length-1;i++)seg(dub[i],dub[i+1]);
 seg([3,5.3],[45,5.3],.17);seg([3,42.7],[45,42.7],.17)}else{
 fetch(innerWidth>760?'js/logo1.json?v=7':'js/logo2.json?v=7').then(r=>r.json()).then(d=>{LH=d.h;const DPt=.3;
 for(const m of d.s){const sh=new THREE.Shape(m.o.map(p=>new THREE.Vector2(p[0],p[1])));
@@ -89,7 +89,7 @@ host.addEventListener('pointermove',e=>mv(e.clientX,e.clientY),{passive:true});h
 addEventListener('scroll',()=>{sy=Math.min(1,scrollY/(H*.9))},{passive:true});
 function draw(t){t*=.001;mat.uniforms.uT.value=t;mx+=(tx-mx)*.06;my+=(ty-my)*.06;const sp=Math.hypot(tx-lx,ty-ly);lx=tx;ly=ty;en=Math.max(en*.95,Math.min(1,sp*9));
 const dsk=W>760,sl=document.getElementById('logoSlot');let px=0,py=0,sc2=.5;
-if(sl){const r=sl.getBoundingClientRect(),hb=host.getBoundingClientRect(),hh=Math.tan(19*Math.PI/180)*5,hw=hh*W/H,cx=r.left+r.width/2-hb.left,cy=r.top+r.height/2-hb.top;px=(cx/W*2-1)*hw;py=(1-cy/H*2)*hh;sc2=Math.min((r.height/H*2*hh)/LH,(r.width/W*2*hw)/3.2)*(LOGO==="aw"?1:(innerWidth>760?.92:.98))}
+if(sl){const r=sl.getBoundingClientRect(),hb=host.getBoundingClientRect(),hh=Math.tan(19*Math.PI/180)*5,hw=hh*W/H,cx=r.left+r.width/2-hb.left,cy=r.top+r.height/2-hb.top;px=(cx/W*2-1)*hw;py=(1-cy/H*2)*hh;sc2=Math.min((r.height/H*2*hh)/LH,(r.width/W*2*hw)/WW)*(LOGO==="aw"?1:(innerWidth>760?.92:.98))}
 orb.position.set(px+mx*.12,py+my*.1+sy*1.2,0);const s=sc2*(1-sy*.45);orb.scale.setScalar(s);
 if(LOGO==='aw'){orb.rotation.y=Math.sin(t*.5)*.45+mx*.7;orb.rotation.x=my*.35+Math.sin(t*.37)*.1}else{orb.rotation.y=0;orb.rotation.x=0}
 for(let i=0;i<N;i++){const d=seed[i],a=d[0]+t*d[3]*(dsk?1:1.2);pos[i*3]=Math.cos(a)*d[1]*(dsk?1:.7)+(dsk?orb.position.x:0);pos[i*3+1]=d[2]*.8+Math.sin(a*2)*.15+orb.position.y*.6;pos[i*3+2]=Math.sin(a)*d[1]*.6}
