@@ -623,7 +623,7 @@ function runScroll(c,getY,setY,max){let last=performance.now(),y=getY(),wait=0;c
     if(wait>0){wait-=dt;if(wait<=0&&y>=M-2){y=0;setY(0)}}
     else{y=Math.min(M,y+sp*dt);setY(y);if(y>=M-1)wait=1.4}
     c._raf=requestAnimationFrame(step)};c._raf=requestAnimationFrame(step)}
-function startPv(c){if(RM)return;if(pvCur&&pvCur!==c)stopPv(pvCur);pvCur=c;c.classList.add('act');
+function startPv(c){if(RM)return;if(performance.now()-LS<500){clearTimeout(c._d);c._d=setTimeout(()=>startPv(c),520);return}if(pvCur&&pvCur!==c)stopPv(pvCur);pvCur=c;c.classList.add('act');
   const pic=c.querySelector('.pic'),w=c.querySelector('.frw'),l=c.querySelector('.lng');
   if(l){const go=()=>{const s=pic.clientWidth/l.naturalWidth;runScroll(c,()=>0,y=>{l.style.setProperty('--ty',(-y*s)+'px')},()=>Math.max(0,l.naturalHeight-pic.clientHeight/s))};l.complete&&l.naturalWidth?go():l.onload=go;return}
   if(!w)return;
@@ -635,9 +635,10 @@ function startPv(c){if(RM)return;if(pvCur&&pvCur!==c)stopPv(pvCur);pvCur=c;c.cla
     f.style.cssText=`width:${VW}px;height:${VH}px;transform:scale(${sc})`;f.src=w.dataset.fr+'?preview=1';w.appendChild(f);c.classList.add('ld');f.onload=()=>setTimeout(begin,600)}
   else{f.style.cssText=`width:${VW}px;height:${VH}px;transform:scale(${sc})`;begin()}}
 function warm(c){const w=c.querySelector('.frw');if(!w||w.querySelector('iframe')||!w.dataset.fr)return;const pic=c.querySelector('.pic'),VW=MOB?390:1440,sc=pic.clientWidth/VW,VH=Math.round(pic.clientHeight/sc),f=document.createElement('iframe');f.setAttribute('tabindex','-1');f.setAttribute('aria-hidden','true');f.title='';f.style.cssText=`width:${VW}px;height:${VH}px;transform:scale(${sc})`;f.src=w.dataset.fr+'?preview=1';w.appendChild(f)}
-let WQ=[],WB=0;function runWQ(){if(WB||!WQ.length)return;WB=1;const c=WQ.shift(),go=()=>{warm(c);setTimeout(()=>{WB=0;runWQ()},2200)};'requestIdleCallback' in window?requestIdleCallback(go,{timeout:2500}):setTimeout(go,400)}
+let LS=0;addEventListener('scroll',()=>{LS=performance.now()},{passive:true});
+let WQ=[],WB=0;function runWQ(){if(WB||!WQ.length)return;WB=1;const c=WQ.shift(),go=()=>{if(performance.now()-LS<700){WQ.unshift(c);WB=0;setTimeout(runWQ,500);return}warm(c);setTimeout(()=>{WB=0;runWQ()},2200)};'requestIdleCallback' in window?requestIdleCallback(go,{timeout:2500}):setTimeout(go,400)}
 function previews(){const cards=$$('.card').filter(c=>c.querySelector('.isfr,.islg'));
-  if('IntersectionObserver' in window){const wio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){wio.unobserve(e.target);WQ.push(e.target);runWQ()}}),{rootMargin:'900px 0px'});cards.forEach(c=>wio.observe(c))}
+  if('IntersectionObserver' in window){const wio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){wio.unobserve(e.target);WQ.push(e.target);runWQ()}}),{rootMargin:'500px 0px'});cards.forEach(c=>wio.observe(c))}
   if(!MOB){cards.forEach(c=>{let tm=0;c.addEventListener('pointerenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(performance.now()-lastScr>250)startPv(c)},380)});c.addEventListener('pointerleave',()=>{clearTimeout(tm);stopPv(c)})})}
   else{if(window.__pvio)__pvio.disconnect();const vis=new Map();
     window.__pvio=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.intersectionRatio));let best=null,br=.6;vis.forEach((r,c)=>{if(r>br&&document.contains(c)){br=r;best=c}});
@@ -945,7 +946,7 @@ function mv(x,y,el){var sp=Math.hypot(x-lx,y-ly);lx=x;ly=y;if(cur!==el){if(cur)c
 T.forEach(function(el){el.addEventListener('pointermove',function(e){mv(e.clientX,e.clientY,el)},{passive:true});el.addEventListener('touchmove',function(e){var t=e.touches[0];mv(t.clientX,t.clientY,el)},{passive:true})})})();
 </script>
 <style>
-@media(min-width:900px){.hero h1{font-size:clamp(54px,6.4vw,104px)}.hero .wrap{padding-inline-start:0}}
+@media(min-width:900px){.hero h1{font-size:clamp(50px,5.6vw,96px)}.hero .wrap{padding-inline-start:0}}
 @media(max-width:899px){.hero{padding-top:270px!important}}
 </style>
 <style>
@@ -1012,7 +1013,7 @@ setTimeout(function(){set(F[0],true)},600)})();
 @media(max-width:899px){#sp{top:84px!important}}
 </style>
 <style>
-#logoSlot{height:clamp(150px,28vh,300px);width:100%;pointer-events:none}
+#logoSlot{height:clamp(200px,35vh,340px);width:100%;pointer-events:none}
 @media(max-width:899px){#logoSlot{height:30svh}.hero{padding-top:84px!important}}
 </style>
 <style>.cta{background:linear-gradient(135deg,#b9780a 0%,#e9a211 38%,#f7bd2c 70%,#e29a0c 100%)!important;background-size:100% 100%!important;animation:none!important}</style>
