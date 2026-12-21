@@ -58,7 +58,7 @@ const lam=[[3.6,35],[12.8,12.6],[22,35]],dub=[[25.5,12.6],[30,35],[35,19.5],[40,
 let LH=2.95;const LOGO=new URLSearchParams(location.search).get('logo')==='aw'?'aw':'text';
 if(LOGO==='aw'){for(let i=0;i<lam.length-1;i++)seg(lam[i],lam[i+1]);for(let i=0;i<dub.length-1;i++)seg(dub[i],dub[i+1]);
 seg([3,5.3],[45,5.3],.17);seg([3,42.7],[45,42.7],.17)}else{
-fetch('js/logo.json').then(r=>r.json()).then(d=>{LH=d.h;const DPt=.2;
+fetch('js/logo.json?v=20261221b').then(r=>r.json()).then(d=>{LH=d.h;const DPt=.2;
 for(const m of d.s){const sh=new THREE.Shape(m.o.map(p=>new THREE.Vector2(p[0],p[1])));
 for(const h of m.h)sh.holes.push(new THREE.Path(h.map(p=>new THREE.Vector2(p[0],p[1]))));
 const g=new THREE.ExtrudeGeometry(sh,{depth:DPt,bevelEnabled:true,bevelThickness:.035,bevelSize:.028,bevelSegments:4,curveSegments:1,steps:1});g.translate(0,0,-DPt/2);
