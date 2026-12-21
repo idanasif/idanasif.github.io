@@ -67,8 +67,21 @@ const N=MOB?160:340,pos=new Float32Array(N*3),col=new Float32Array(N*3),seed=[];
 for(let i=0;i<N;i++){const a=Math.random()*6.283,rr=1.5+Math.random()*1.8,y=(Math.random()-.5)*2.6;seed.push([a,rr,y,.1+Math.random()*.35]);const k=Math.random();col[i*3]=1;col[i*3+1]=.78+k*.22;col[i*3+2]=.35+k*.6}
 const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
 const pts=new THREE.Points(g,new THREE.PointsMaterial({size:MOB?.035:.03,vertexColors:true,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending}));sc.add(pts);
+const silkM=new THREE.ShaderMaterial({uniforms:{t:{value:0},m:{value:new THREE.Vector2(.5,.5)},ar:{value:1}},depthWrite:false,depthTest:false,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 v;uniform float t,ar;uniform vec2 m;
+void main(){vec2 p=(v-.5)*vec2(ar,1.)*2.4;vec2 q=p;
+for(int i=0;i<4;i++){q+=vec2(sin(q.y*1.7+t*.22+float(i)),cos(q.x*1.4-t*.18+float(i)*1.3))*.34;}
+float f=sin(q.x*2.4+q.y*1.8+t*.25)*.5+.5;
+float r1=pow(1.-abs(sin(q.x*3.0+q.y*2.2+sin(q.y*1.4+t*.18)*1.5)),7.);
+float r2=pow(1.-abs(sin(q.x*1.7-q.y*2.6+t*.12)),12.);
+vec2 mm=(m-.5)*vec2(ar,1.)*2.4;float d=length(p-mm);float L=exp(-d*d*1.4);
+vec3 gold=mix(vec3(.5,.28,.02),vec3(1.,.84,.4),r1);
+vec3 col=vec3(.022,.019,.013)+gold*(r1*.2+r2*.1+f*.035)*(.45+L*1.7);
+col+=vec3(1.,.8,.35)*L*.07;
+float vg=smoothstep(1.7,.2,length(v-.5)*1.6);col*=.4+.6*vg;
+gl_FragColor=vec4(col,1.);}`});
+const silk=new THREE.Mesh(new THREE.PlaneGeometry(1,1),silkM);silk.position.z=-7;silk.renderOrder=-10;sc.add(silk);
 let W=1,H=1,mx=0,my=0,tx=0,ty=0,en=0,lx=0,ly=0,vis=true,run=false,sy=0;
-const size=()=>{const b=host.getBoundingClientRect();W=b.width;H=b.height;r.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
+const size=()=>{const b=host.getBoundingClientRect();W=b.width;H=b.height;r.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();const sh=2*Math.tan(19*Math.PI/180)*12;silk.scale.set(sh*W/H,sh,1);silkM.uniforms.ar.value=W/H};size();addEventListener('resize',size);
 const mv=(x,y)=>{const b=host.getBoundingClientRect();tx=((x-b.left)/b.width)*2-1;ty=-(((y-b.top)/b.height)*2-1)};
 host.addEventListener('pointermove',e=>mv(e.clientX,e.clientY),{passive:true});host.addEventListener('touchmove',e=>mv(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
 addEventListener('scroll',()=>{sy=Math.min(1,scrollY/(H*.9))},{passive:true});
@@ -78,7 +91,7 @@ if(sl){const r=sl.getBoundingClientRect(),hb=host.getBoundingClientRect(),hh=Mat
 orb.position.set(px+mx*.12,py+my*.1+sy*1.2,0);const s=sc2*(1-sy*.45);orb.scale.setScalar(s);
 orb.rotation.y=Math.sin(t*.5)*.45+mx*.7;orb.rotation.x=my*.35+Math.sin(t*.37)*.1;
 for(let i=0;i<N;i++){const d=seed[i],a=d[0]+t*d[3]*(dsk?1:1.2);pos[i*3]=Math.cos(a)*d[1]*(dsk?1:.7)+(dsk?orb.position.x:0);pos[i*3+1]=d[2]*.8+Math.sin(a*2)*.15+orb.position.y*.6;pos[i*3+2]=Math.sin(a)*d[1]*.6}
-g.attributes.position.needsUpdate=true;pts.rotation.z=sy*.6;r.render(sc,cam)}
+g.attributes.position.needsUpdate=true;pts.rotation.z=sy*.6;silkM.uniforms.t.value=t;silkM.uniforms.m.value.set(mx*.5+.5,my*.5+.5);r.render(sc,cam)}
 function loop(t){if(!vis){run=false;return}requestAnimationFrame(loop);draw(t)}
 visWatch(host,v=>{vis=v;if(v&&!run){run=true;requestAnimationFrame(loop)}});
 if(RM){draw(1500)}}
