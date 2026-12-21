@@ -55,14 +55,16 @@ const U=1/15,P=(x,y)=>new THREE.Vector3((x-24)*U,-(y-24)*U,0),TH=.30,DP=.34;
 function rbar(L,th,r){const s=new THREE.Shape(),x=-L/2,y=-th/2,w=L,h=th;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);const g=new THREE.ExtrudeGeometry(s,{depth:DP,bevelEnabled:true,bevelThickness:.06,bevelSize:.05,bevelSegments:5,curveSegments:8});g.translate(0,0,-DP/2);return g}
 function seg(a,b,th=TH){const A=P(...a),B=P(...b),L=A.distanceTo(B)+th*.9,m=new THREE.Mesh(rbar(L,th*.8,th*.25),mat);m.position.copy(A.clone().add(B).multiplyScalar(.5));m.rotation.z=Math.atan2(B.y-A.y,B.x-A.x);orb.add(m)}
 const lam=[[3.6,35],[12.8,12.6],[22,35]],dub=[[25.5,12.6],[30,35],[35,19.5],[40,35],[44.5,12.6]];
+const yMat=new THREE.ShaderMaterial({uniforms:{t:{value:0}},vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;uniform float t;void main(){float g=clamp(.5+p.y*.9+p.x*.12,0.,1.);vec3 c=mix(vec3(1.,.72,.04),vec3(1.,.9,.3),g);float s=smoothstep(.05,0.,abs(fract(p.x*.22+p.y*.18-t*.18)-.5)-.42)*.35;gl_FragColor=vec4(c+vec3(s),1.);}'});
+const bMat=new THREE.MeshBasicMaterial({color:0x050505});
 let LH=2.95;{const _s=document.getElementById('logoSlot');if(_s&&innerWidth>760&&!/logo=aw/.test(location.search))_s.style.height='clamp(110px,19vh,190px)'}const LOGO=new URLSearchParams(location.search).get('logo')==='aw'?'aw':'text';
 if(LOGO==='aw'){for(let i=0;i<lam.length-1;i++)seg(lam[i],lam[i+1]);for(let i=0;i<dub.length-1;i++)seg(dub[i],dub[i+1]);
 seg([3,5.3],[45,5.3],.17);seg([3,42.7],[45,42.7],.17)}else{
-fetch(innerWidth>760?'js/logo1.json?v=5':'js/logo2.json?v=5').then(r=>r.json()).then(d=>{LH=d.h;const DPt=.2;
+fetch(innerWidth>760?'js/logo1.json?v=6':'js/logo2.json?v=6').then(r=>r.json()).then(d=>{LH=d.h;const DPt=.3;
 for(const m of d.s){const sh=new THREE.Shape(m.o.map(p=>new THREE.Vector2(p[0],p[1])));
 for(const h of m.h)sh.holes.push(new THREE.Path(h.map(p=>new THREE.Vector2(p[0],p[1]))));
 const g=new THREE.ExtrudeGeometry(sh,{depth:DPt,bevelEnabled:true,bevelThickness:.035,bevelSize:.028,bevelSegments:4,curveSegments:1,steps:1});g.translate(0,0,-DPt/2);
-orb.add(new THREE.Mesh(g,mat))}}).catch(()=>{})}
+orb.add(new THREE.Mesh(g,[yMat,bMat]))}}).catch(()=>{})}
 const N=MOB?160:340,pos=new Float32Array(N*3),col=new Float32Array(N*3),seed=[];
 for(let i=0;i<N;i++){const a=Math.random()*6.283,rr=1.5+Math.random()*1.8,y=(Math.random()-.5)*2.6;seed.push([a,rr,y,.1+Math.random()*.35]);const k=Math.random();col[i*3]=1;col[i*3+1]=.78+k*.22;col[i*3+2]=.35+k*.6}
 const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
@@ -91,7 +93,7 @@ if(sl){const r=sl.getBoundingClientRect(),hb=host.getBoundingClientRect(),hh=Mat
 orb.position.set(px+mx*.12,py+my*.1+sy*1.2,0);const s=sc2*(1-sy*.45);orb.scale.setScalar(s);
 if(LOGO==='aw'){orb.rotation.y=Math.sin(t*.5)*.45+mx*.7;orb.rotation.x=my*.35+Math.sin(t*.37)*.1}else{orb.rotation.y=0;orb.rotation.x=0}
 for(let i=0;i<N;i++){const d=seed[i],a=d[0]+t*d[3]*(dsk?1:1.2);pos[i*3]=Math.cos(a)*d[1]*(dsk?1:.7)+(dsk?orb.position.x:0);pos[i*3+1]=d[2]*.8+Math.sin(a*2)*.15+orb.position.y*.6;pos[i*3+2]=Math.sin(a)*d[1]*.6}
-g.attributes.position.needsUpdate=true;pts.rotation.z=sy*.6;silkM.uniforms.t.value=t;silkM.uniforms.m.value.set(mx*.5+.5,my*.5+.5);r.render(sc,cam)}
+g.attributes.position.needsUpdate=true;pts.rotation.z=sy*.6;silkM.uniforms.t.value=t;yMat.uniforms.t.value=t;silkM.uniforms.m.value.set(mx*.5+.5,my*.5+.5);r.render(sc,cam)}
 function loop(t){if(!vis){run=false;return}requestAnimationFrame(loop);draw(t)}
 visWatch(host,v=>{vis=v;if(v&&!run){run=true;requestAnimationFrame(loop)}});
 if(RM){draw(1500)}}
