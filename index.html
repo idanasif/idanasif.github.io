@@ -577,7 +577,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const G=window.gsap,ST=window.ScrollTrigger;
 const ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>';
 
-const CATS=[['biz','אתרי תדמית'],['land','דפי נחיתה'],['shop','חנויות'],['dash','דשבורדים'],['sys','מערכות'],['vid','אנימציה']];
+const CATS=[['biz','אתרי תדמית'],['land','דפי נחיתה'],['shop','חנויות'],['dash','דשבורדים'],['sys','מערכות'],['vid','אנימציה'],['ads','סרטוני פרסומת לעסקים']];
 const P={
  web:[
   {cs:[["הרעיון", "סדרה לפעוטות שמלמדת אנגלית. בניגוד להרבה סרטוני ילדים, אין בה אלימות, והסצנות רצות לאט, כדי לא לפגוע בקשב של הילדים. גם האתר בנוי באותה רוח: נקי, רגוע ובלי פרסומות קופצות."], ["הצבעים", "רקע לילה כהה, ועליו הצבעים העזים של הדמויות. לכל נושא צבע משלו, כדי שגם ילד שלא יודע לקרוא ימצא את הדרך."], ["הגופן", "גופן עגול וידידותי, שמתאים לעולם של ילדים ונשאר קריא גם להורים."], ["המבנה", "32 עמודים: עמוד לכל נושא ולכל דמות, כדי שכל אחד מהם יופיע בגוגל בפני עצמו."]],t:'POPO KIDS',d:'סדרת אנימציה לילדים, ואתר של 32 עמודים.',img:'img/w-popo.webp',tag:'באוויר',live:1,url:'https://www.popo-kids.com',url2:'https://www.youtube.com/@popo-kids12',l2:'לערוץ ביוטיוב',hd:'img/popo-long.webp',lg:'img/popo-long.webp',pts:['32 עמודים, כל אחד בנוי להופיע בגוגל','סצנות וידאו במסך מלא, נגיש לפי החוק','מחובר ל־Analytics, לפיקסלים ולחנות'],gal:['img/pk-animals.webp','img/pk-meet.webp']},
@@ -599,6 +599,9 @@ const P={
  sys:[
   {cs:[["הרעיון", "מערכת תורים לקליניקות ומסעדות שעובדת באמת: אפשר לקבוע, לבטל ולראות את היומן."], ["הצבעים", "רקע בהיר כמו נייר, וירוק־כהה רגוע. צבעים של סדר ושקט, כמו ביומן טוב."], ["הגופן", "גופן נקי וקריא, כדי שהשעות והתאריכים יהיו ברורים."], ["המבנה", "מצד אחד המסך של הלקוח, ומצד שני היומן של בעל העסק. מתחת, הסבר קצר איך המערכת מונעת תורים כפולים."]],t:'בזמן · מערכת תורים',d:'תורים לקליניקות ושולחנות למסעדות. אפשר לנסות עכשיו.',img:'img/w-booking.webp',tag:'הדגמה חיה',live:1,url:'demos/booking/',fr:'demos/booking/',pts:['רק שעות שבאמת פנויות','השעה ננעלת ללקוח, בלי תורים כפולים','יומן לבעל העסק בזמן אמת']},
   {cs:[["הרעיון", "מצלמים תקלה בבית ומקבלים הסבר איך לתקן אותה, עם אזהרה ברורה כשצריך איש מקצוע."], ["המבנה", "צילום, אבחון, ואז מדריך בשלבים עם רשימת כלים."]],t:'FixByYourself',d:'מצלמים תקלה בבית ומקבלים הסבר.',img:'img/fix-site.webp',tag:'בבדיקות',url:'https://claude.ai/artifact/FMfHdxi8vwdyJM2iDN7nTX',lg:'img/fix-long.webp',pts:['מצלמים ומקבלים מדריך','שלבים פשוטים עם רשימת כלים','אזהרה כשצריך איש מקצוע']}
+ ],
+ ads:[
+  {t:'פרסומת לחנות אינטרנטית',d:'סרטון אנימציה עם עלילה: מחנות שכמעט נסגרת, לחנות אינטרנטית שמוכרת בכל הארץ ובעולם.',img:'img/ad-store.webp',vid:'img/ad-store.mp4',snd:1,tag:'סרטון פרסומת',url:'#contact',btn:'רוצים פרסומת כזאת? דברו איתי',pts:['דמויות אנימציה ועלילה שמחזיקה את הצופה','מפות, מסכי טלפון וכתוביות בעברית','מוזיקה וצלילים שמותאמים לכל סצנה','מתאים לפרסום ממומן ברשתות']}
  ],
  vid:[
   {cs:[["הרעיון", "סדרה לפעוטות שמלמדת אנגלית. בניגוד להרבה סרטוני ילדים, אין בה אלימות, והסצנות רצות לאט, כדי לא לפגוע בקשב של הילדים."], ["הצבעים", "צבעים חמים ורכים, ותנועה איטית שנעימה לעין."], ["המבנה", "דמויות קבועות, קריינות ברורה ושיר בסוף כל פרק."]],t:'POPO · סדרת אנימציה',d:'דמויות, תסריט, קול ומוזיקה. מעל 100 אלף צפיות.',img:'img/reel-poster.webp',vid:'img/reel.mp4',tag:'ביוטיוב',live:1,url:'https://www.youtube.com/@popo-kids12',url2:'https://www.popo-kids.com',l2:'לאתר של פופו',pts:['דמויות קבועות וסגנון אחיד','תסריט, קריינות ומוזיקה לכל פרק','מעל 100 אלף צפיות בכל הפלטפורמות']},
@@ -712,9 +715,9 @@ draw();requestAnimationFrame(moveInd);addEventListener('resize',moveInd);documen
 
 const D=$('#dlg');
 panel.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const p=P[cur][+b.dataset.i];
-  $('#dlgC').innerHTML=`<div class="dhd${p.hd?' tall':''}" style="--bg:url('${p.img}')">${p.vid?`<video src="${p.vid}" poster="${p.img}" autoplay muted loop playsinline controls></video>`:`<img src="${p.hd||p.img}" alt="">`}</div>
+  $('#dlgC').innerHTML=`<div class="dhd${p.hd?' tall':''}" style="--bg:url('${p.img}')">${p.vid?`<video src="${p.vid}" poster="${p.img}" ${p.snd?'':'autoplay muted '}loop playsinline controls></video>`:`<img src="${p.hd||p.img}" alt="">`}</div>
   <div class="dbd"><h3 id="dlgT">${p.t}</h3><p class="lead">${p.d}</p>
-  ${p.url?`<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><a class="btn" href="${p.url}" ${p.url.startsWith('http')?'target="_blank" rel="noopener"':''}>${p.live?(p.vid?'לצפייה בערוץ':'כניסה לאתר'):'לפתוח ולנסות'}<i>${ARR}</i></a>${p.url2?`<a class="ghost" href="${p.url2}" target="_blank" rel="noopener">${p.l2} ←</a>`:''}
+  ${p.url?`<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><a class="btn" href="${p.url}" ${p.url.startsWith('http')?'target="_blank" rel="noopener"':p.url[0]==='#'?'data-close':''}>${p.btn||(p.live?(p.vid?'לצפייה בערוץ':'כניסה לאתר'):'לפתוח ולנסות')}<i>${ARR}</i></a>${p.url2?`<a class="ghost" href="${p.url2}" target="_blank" rel="noopener">${p.l2} ←</a>`:''}
   ${p.cs?`<div class="cs"><b class="csh">מה עשינו בפרויקט</b>${p.cs.map(([h,x])=>`<div class="csr"><span>${h}</span><p>${x}</p></div>`).join('')}</div>`:`<ul class="pts">${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul>`}</div>`:''}
   ${p.gal?`<div class="gal">${p.gal.map(g=>`<img src="${g}" alt="צילום מסך: ${esc(p.t)}" loading="lazy">`).join('')}</div>`:''}
   ${p.note?`<p class="dnote">${p.note}</p>`:''}</div>`;
