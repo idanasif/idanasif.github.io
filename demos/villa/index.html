@@ -11,15 +11,20 @@
 <style>
 :root{--ink:#f6f1e7;--mute:rgba(246,241,231,.68);--gold:#d9b36c;--dk:#0d0c0a;--serif:"Frank Ruhl Libre",Georgia,serif;--sans:Assistant,Arial,sans-serif;--e:cubic-bezier(.22,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:var(--dk);color:var(--ink);font:400 17px/1.6 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+html{background:var(--dk)}body{margin:0;background:var(--dk);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 a{color:inherit}
 .pv .back,.pv .ui,.pv #ld{display:none!important}
+.pv #spacer{display:none}
 /* במה */
 #stage{position:fixed;inset:0;background:#000}
-.v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);filter:blur(14px) brightness(.8);transition:opacity 1.1s var(--e),transform 1.6s var(--e),filter 1.1s var(--e)}
-.v.on{opacity:1;transform:none;filter:none;z-index:2}
-.v.off{opacity:0;transform:scale(.97);filter:blur(10px);z-index:1}
+.v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#spacer{height:700vh}
+.hint{top:44%;inset-inline-start:50%;transform:translateX(50%);text-align:center;font-size:13px;letter-spacing:.24em;color:var(--ink);pointer-events:none;transition:opacity .8s}
+.hint i{display:block;width:1px;height:46px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);animation:dr 1.8s ease-in-out infinite}
+@keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hint.gone{opacity:0}
 #stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,transparent 22%,transparent 52%,rgba(0,0,0,.78) 100%)}
 .ui{position:fixed;z-index:10}
 /* כותרת עליונה */
@@ -100,10 +105,13 @@ a{color:inherit}
 </head>
 <body>
 <div id="ld"><div><b>וילה אלמוג</b><span>קיסריה</span><div class="ln"><i></i></div></div></div>
-<main id="stage" aria-label="סיור וידאו בוילה"></main>
+<main id="stage" aria-label="סיור וידאו בוילה"><video class="v" id="vd" muted playsinline preload="auto" poster="media2/walk.jpg"></video></main>
+<div id="spacer" aria-hidden="true"></div>
+<audio id="au" preload="auto" src="media2/walk_audio.m4a"></audio>
+<div class="ui hint" id="hint">גללו כדי להיכנס<i></i></div>
 
 <header class="ui top">
- <div class="brand">סטודיו קדם · אדריכלות<b>וילה אלמוג</b><small>קיסריה · שבעה חדרים וסיור אחד</small></div>
+ <div class="brand">סטודיו קדם · אדריכלות<b>וילה אלמוג</b><small>קיסריה · סיור אחד, מהשער ועד הפטיו</small></div>
  <div class="tools">
   <button class="pill" id="tour" aria-pressed="false">סיור אוטומטי</button>
   <button class="pill" id="snd" aria-pressed="false">צליל כבוי</button>
@@ -138,57 +146,63 @@ a{color:inherit}
 
 <script>
 const R=[
- {id:"outside",n:"חוץ הבית",k:"שער הכניסה",d:"קווים נקיים של אבן גיר וזכוכית, בריכה שקטה בחזית, והים באופק. כך הבית נראה בשעת השקיעה.",f:"v1"},
- {id:"entry",n:"כניסה",k:"לובי כפול גובה",d:"דלת אלון גבוהה נפתחת אל חלל מואר, עם מדרגות מפוסלות ונוף ישיר אל הים.",f:"v2"},
- {id:"living",n:"סלון",k:"הלב של הבית",d:"קיר זכוכית שנפתח כולו אל המרפסת, רצפת אבן וריהוט טבעי בגוונים חמים.",f:"v3"},
- {id:"kitchen",n:"מטבח",k:"מטבח ופינת אוכל",d:"אי רחב מאבן, תאורה חמה ופינת אוכל שפונה אל הגינה.",f:"v4"},
- {id:"bedroom",n:"חדר שינה",k:"סוויטת הורים",d:"מיטה מול הים, וילונות פשתן וחלון שמכניס את אור הבוקר.",f:"v5"},
- {id:"pool",n:"בריכה",k:"בריכת אינפיניטי",d:"בריכה שנמשכת עד קו האופק, עם שזלונגים ותאורת ערב.",f:"v6"},
- {id:"patio",n:"פטיו",k:"פטיו וגינה",d:"פינת ישיבה מקורה, אח חיצוני ועצי זית, למפגשי ערב עם המשפחה.",f:"v7"}
+ {n:"חוץ הבית",k:"שער הכניסה",d:"קווים נקיים של אבן גיר וזכוכית, גינה מעוצבת והים באופק. כך מתחיל הסיור, בשעת השקיעה.",t:0},
+ {n:"כניסה",k:"דלת אלון ולובי",d:"דלת אלון גבוהה נפתחת אל חלל מואר, עם נוף ישיר אל הים.",t:4.9},
+ {n:"סלון",k:"הלב של הבית",d:"קיר זכוכית לכל האורך, רצפת אבן וספה רחבה מול הים.",t:9.9},
+ {n:"מטבח",k:"מטבח ופינת אוכל",d:"אי רחב מאבן, תאורת פליז חמה ושולחן ארוך שפונה אל הים.",t:14.9},
+ {n:"חדר שינה",k:"סוויטת הורים",d:"מיטה מול השקיעה, וילונות פשתן וקיר זכוכית אל המרפסת.",t:19.9},
+ {n:"בריכה",k:"בריכת אינפיניטי",d:"בריכה שנמשכת עד קו האופק, עם שזלונגים ודקלים.",t:24.7},
+ {n:"פטיו",k:"פטיו ואח",d:"פינת ישיבה מקורה, אח בוער ושולחן ארוך, למפגשי ערב.",t:29.2}
 ];
-const $=s=>document.querySelector(s),st=$("#stage"),nav=$("#rooms"),cap=$("#cap");
-let cur=-1,busy=false,tour=false,snd=false,vids=[];
+const $=s=>document.querySelector(s),nav=$("#rooms"),cap=$("#cap"),vd=$("#vd"),au=$("#au");
+const small=matchMedia("(max-width:760px)").matches;
+vd.src=small?"media2/walk_sm.mp4":"media2/walk.mp4";
+let cur=-1,tour=false,snd=false,dur=30,tgt=0,pos=0,anim=null,lastY=0,lastMove=0,ready=false;
 const lead=n=>String(n).padStart(2,"0");
-R.forEach((r,i)=>{
- const v=document.createElement("video");v.className="v";v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload=i<2?"auto":"metadata";v.loop=false;
- v.poster="media/"+r.f+".jpg";v.src="media/"+r.f+".mp4";v.setAttribute("aria-label",r.n);st.appendChild(v);vids.push(v);
- const b=document.createElement("button");b.innerHTML=r.n+"<i>"+lead(i+1)+"</i>";b.onclick=()=>{stopTour();go(i)};nav.appendChild(b);
-});
+R.forEach((r,i)=>{const b=document.createElement("button");b.innerHTML=r.n+"<i>"+lead(i+1)+"</i>";b.onclick=()=>{stopTour();jump(i)};nav.appendChild(b)});
 function paint(i){
  const r=R[i];$("#k").textContent=r.k;$("#h").textContent=r.n;$("#p").textContent=r.d;
  $("#n").innerHTML=lead(i+1)+"<small>/ "+lead(R.length)+"</small>";
  [...nav.children].forEach((b,j)=>b.setAttribute("aria-current",j===i));
  $("#nxt").textContent=i===R.length-1?"חזרה להתחלה":"ל"+R[i+1].n;
 }
-function go(i){
- i=(i+R.length)%R.length;if(i===cur||busy)return;busy=true;
- cap.classList.add("swap");
- const old=cur>=0?vids[cur]:null,nw=vids[i];
- nw.currentTime=0;nw.muted=!snd;const pl=nw.play();if(pl&&pl.catch)pl.catch(()=>{nw.muted=true;nw.play().catch(()=>{})});
- nw.classList.remove("off");nw.classList.add("on");
- if(old){old.classList.remove("on");old.classList.add("off");setTimeout(()=>{old.pause();old.classList.remove("off")},1200)}
- const prev=cur;cur=i;
- setTimeout(()=>{paint(i);cap.classList.remove("swap")},prev<0?0:450);
- const nx=vids[(i+1)%R.length];if(nx.preload!=="auto"){nx.preload="auto";nx.load()}
- setTimeout(()=>busy=false,700);
+function setRoom(i){if(i===cur)return;const f=cur<0;cur=i;if(f){paint(i);return}cap.classList.add("swap");setTimeout(()=>{paint(i);cap.classList.remove("swap")},320)}
+const maxY=()=>document.documentElement.scrollHeight-innerHeight;
+function toY(t){return Math.max(0,Math.min(1,t/dur))*maxY()}
+function glide(y,ms,done){
+ cancelAnimationFrame(anim);const y0=scrollY,t0=performance.now();
+ const step=n=>{const k=Math.min(1,(n-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;scrollTo(0,y0+(y-y0)*e);if(k<1)anim=requestAnimationFrame(step);else{anim=null;done&&done()}};
+ anim=requestAnimationFrame(step);
 }
-function tick(){
- const v=vids[cur];if(v&&v.duration){$("#pr").style.width=Math.min(100,v.currentTime/v.duration*100)+"%"}
- requestAnimationFrame(tick);
-}
-vids.forEach((v,i)=>v.addEventListener("ended",()=>{if(i!==cur)return;if(tour)go(cur+1);else{v.currentTime=0;v.play().catch(()=>{})}}));
+function jump(i){i=(i+R.length)%R.length;const y=toY(R[i].t),d=Math.abs(y-scrollY)/maxY()*dur;glide(y,Math.max(900,Math.min(6000,d*520)))}
 function stopTour(){tour=false;$("#tour").setAttribute("aria-pressed","false");$("#tour").textContent="סיור אוטומטי"}
-$("#tour").onclick=()=>{tour=!tour;$("#tour").setAttribute("aria-pressed",tour);$("#tour").textContent=tour?"עצור סיור":"סיור אוטומטי";if(tour){if(cur!==0)go(0);else{vids[0].currentTime=0;vids[0].play().catch(()=>{})}}};
-$("#snd").onclick=()=>{snd=!snd;$("#snd").setAttribute("aria-pressed",snd);$("#snd").textContent=snd?"צליל פעיל":"צליל כבוי";vids.forEach(v=>v.muted=!snd||v!==vids[cur]);const v=vids[cur];v.muted=!snd;if(snd)v.play().catch(()=>{})};
-$("#nx").onclick=()=>{stopTour();go(cur+1)};
-/* ניווט: מקלדת, גלגלת, החלקה */
+$("#tour").onclick=()=>{
+ if(tour){stopTour();cancelAnimationFrame(anim);return}
+ tour=true;$("#tour").setAttribute("aria-pressed","true");$("#tour").textContent="עצור סיור";
+ const run=()=>glide(maxY(),Math.max(3000,(1-scrollY/maxY())*dur*1500),()=>{if(tour){stopTour()}});
+ if(scrollY>maxY()-40){scrollTo(0,0);setTimeout(run,400)}else run();
+};
+$("#snd").onclick=()=>{snd=!snd;$("#snd").setAttribute("aria-pressed",snd);$("#snd").textContent=snd?"צליל פעיל":"צליל כבוי";if(!snd)au.pause()};
+$("#nx").onclick=()=>{stopTour();jump(cur+1)};
+addEventListener("wheel",()=>{if(tour){stopTour();cancelAnimationFrame(anim)}},{passive:true});
+addEventListener("touchstart",()=>{if(tour){stopTour();cancelAnimationFrame(anim)}},{passive:true});
 addEventListener("keydown",e=>{if($("#contact").classList.contains("open")){if(e.key==="Escape")closeC();return}
- if(e.key==="ArrowLeft"||e.key==="ArrowDown"||e.key==="PageDown"){stopTour();go(cur+1)}
- if(e.key==="ArrowRight"||e.key==="ArrowUp"||e.key==="PageUp"){stopTour();go(cur-1)}});
-let wl=0;addEventListener("wheel",e=>{if($("#contact").classList.contains("open"))return;const t=Date.now();if(t-wl<1100||Math.abs(e.deltaY)<18)return;wl=t;stopTour();go(cur+(e.deltaY>0?1:-1))},{passive:true});
-let tx=0,ty=0;addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
-addEventListener("touchend",e=>{if(e.target.closest(".rooms,#contact"))return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
- if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){stopTour();go(cur+(dx<0?1:-1))}else if(Math.abs(dy)>70){stopTour();go(cur+(dy<0?1:-1))}},{passive:true});
+ if(e.key==="ArrowLeft"||e.key==="ArrowDown"||e.key==="PageDown"){e.preventDefault();stopTour();jump(cur+1)}
+ if(e.key==="ArrowRight"||e.key==="ArrowUp"||e.key==="PageUp"){e.preventDefault();stopTour();jump(cur-1)}});
+function frame(now){
+ if(dur&&ready){
+  const p=maxY()>0?scrollY/maxY():0;tgt=p*dur;
+  pos+=(tgt-pos)*.14;if(Math.abs(tgt-pos)<.004)pos=tgt;
+  if(Math.abs(vd.currentTime-pos)>.012&&!vd.seeking)vd.currentTime=Math.max(0,Math.min(dur-.03,pos));
+  let ri=0;for(let i=0;i<R.length;i++)if(pos>=R[i].t-1.2)ri=i;setRoom(ri);
+  $("#pr").style.width=(pos/dur*100)+"%";
+  const mv=Math.abs(tgt-pos)>.02||Math.abs(scrollY-lastY)>0.5;lastY=scrollY;if(mv)lastMove=now;
+  if(snd){const fwd=tgt>=pos-.01&&now-lastMove<250;
+   if(fwd){if(au.paused)au.play().catch(()=>{});if(Math.abs(au.currentTime-pos)>.6)au.currentTime=pos}else if(!au.paused)au.pause()}
+  if(scrollY>30)$("#hint").classList.add("gone");else $("#hint").classList.remove("gone");
+ }
+ requestAnimationFrame(frame);
+}
 /* יצירת קשר */
 const C=$("#contact");function openC(){C.classList.add("open");C.classList.remove("sent");$("#nm").focus()}function closeC(){C.classList.remove("open")}
 $("#ct").onclick=openC;$("#cc").onclick=closeC;$("#cc2").onclick=closeC;C.addEventListener("click",e=>{if(e.target===C)closeC()});
@@ -198,11 +212,13 @@ $("#cf").addEventListener("submit",e=>{e.preventDefault();const n=$("#nm").value
  $("#er").textContent="";C.classList.add("sent")});
 /* טעינה ופתיחה */
 (function(){
- let done=0;const need=[vids[0],vids[1]],ln=$("#ld .ln i");
- const fin=()=>{done++;ln.style.width=Math.min(100,done/need.length*100)+"%";if(done>=need.length)start()};
- let started=false;function start(){if(started)return;started=true;setTimeout(()=>{$("#ld").classList.add("out");go(0);tick()},350)}
- need.forEach(v=>{if(v.readyState>=3)fin();else v.addEventListener("canplaythrough",fin,{once:true})});
- setTimeout(start,6000);
+ const ln=$("#ld .ln i");let started=false;
+ function start(){if(started)return;started=true;dur=vd.duration||30;ready=true;setRoom(0);document.body.classList.remove("lock");setTimeout(()=>$("#ld").classList.add("out"),250);requestAnimationFrame(frame)}
+ document.body.classList.add("lock");
+ vd.addEventListener("progress",()=>{try{const b=vd.buffered;if(b.length&&vd.duration)ln.style.width=Math.min(100,b.end(b.length-1)/vd.duration*100)+"%"}catch(e){}});
+ vd.addEventListener("canplaythrough",start,{once:true});
+ vd.addEventListener("loadeddata",()=>{dur=vd.duration||30;ln.style.width="40%"});
+ setTimeout(start,9000);vd.load();
 })();
 </script>
 </body>
