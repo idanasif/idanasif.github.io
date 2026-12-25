@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>if(/[?&]preview/.test(location.search))document.documentElement.classList.add("pv")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>וילה אלמוג, קיסריה · סיור בבית</title>
+<meta name="description" content="אתר הדגמה: סיור וירטואלי מציאותי בתוך וילה יוקרתית בקיסריה, חדר אחרי חדר. השם והפרטים בדויים.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700&family=Assistant:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f6f1e7;--mute:rgba(246,241,231,.68);--gold:#d9b36c;--dk:#0d0c0a;--serif:"Frank Ruhl Libre",Georgia,serif;--sans:Assistant,Arial,sans-serif;--e:cubic-bezier(.22,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--dk);color:var(--ink);font:400 17px/1.6 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+a{color:inherit}
+.pv .back,.pv .ui,.pv #ld{display:none!important}
+/* במה */
+#stage{position:fixed;inset:0;background:#000}
+.v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);filter:blur(14px) brightness(.8);transition:opacity 1.1s var(--e),transform 1.6s var(--e),filter 1.1s var(--e)}
+.v.on{opacity:1;transform:none;filter:none;z-index:2}
+.v.off{opacity:0;transform:scale(.97);filter:blur(10px);z-index:1}
+#stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,transparent 22%,transparent 52%,rgba(0,0,0,.78) 100%)}
+.ui{position:fixed;z-index:10}
+/* כותרת עליונה */
+.top{top:0;inset-inline:0;display:flex;justify-content:space-between;align-items:flex-start;padding:max(22px,env(safe-area-inset-top)) clamp(20px,4vw,56px) 0;gap:16px}
+.brand{font:300 15px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.92}
+.brand b{display:block;font:400 clamp(24px,2.6vw,34px)/1.1 var(--serif);letter-spacing:.02em;text-transform:none;margin-top:3px}
+.brand small{display:block;margin-top:6px;font-size:12px;letter-spacing:.06em;color:var(--mute);text-transform:none}
+.tools{display:flex;gap:10px;align-items:center}
+.pill{padding:9px 18px;border-radius:99px;border:1px solid rgba(246,241,231,.28);background:rgba(20,18,14,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:14px;transition:background .3s,border-color .3s}
+.pill:hover,.pill[aria-pressed=true]{background:rgba(246,241,231,.92);color:#16130d;border-color:transparent}
+/* חדרים */
+.rooms{top:50%;inset-inline-end:clamp(14px,3vw,44px);transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;align-items:flex-end}
+.rooms button{padding:9px 18px;border-radius:99px;border:1px solid rgba(246,241,231,.24);background:rgba(20,18,14,.34);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:15px;white-space:nowrap;transition:all .35s var(--e);display:flex;gap:10px;align-items:center}
+.rooms button i{font:normal 300 12px/1 var(--sans);opacity:.55;letter-spacing:.08em}
+.rooms button:hover{transform:translateX(4px);border-color:rgba(246,241,231,.6)}
+.rooms button[aria-current=true]{background:rgba(246,241,231,.94);color:#16130d;border-color:transparent;transform:translateX(8px)}
+/* כיתוב חדר */
+.cap{bottom:0;inset-inline:0;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 clamp(20px,4vw,56px) max(52px,calc(env(safe-area-inset-bottom) + 40px));pointer-events:none}
+.cap>*{pointer-events:auto}
+.txt{max-width:560px}
+.txt .k{font-size:13px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.txt h2{margin:6px 0 8px;font:300 clamp(40px,6vw,84px)/1 var(--serif);letter-spacing:-.01em}
+.txt p{margin:0 0 20px;color:var(--mute);font-size:clamp(15px,1.4vw,18px);max-width:46ch}
+.txt h2,.txt p,.txt .k{transition:opacity .6s var(--e),transform .8s var(--e),filter .6s}
+.swap .txt h2,.swap .txt p,.swap .txt .k{opacity:0;transform:translateY(16px);filter:blur(6px)}
+.go{display:inline-flex;align-items:center;gap:12px;padding:13px 26px;border-radius:99px;background:var(--ink);color:#16130d;font-weight:600;font-size:16px;transition:transform .3s var(--e),box-shadow .3s}
+.go:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.cnt{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.num{font:200 clamp(44px,5vw,72px)/1 var(--serif);letter-spacing:.02em}
+.num small{font-size:.32em;color:var(--mute);margin-inline-start:6px;letter-spacing:.1em}
+.bar{width:min(240px,40vw);height:2px;background:rgba(246,241,231,.2);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+/* יצירת קשר */
+#contact{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:rgba(8,7,5,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;visibility:hidden;transition:opacity .5s var(--e),visibility .5s}
+#contact.open{opacity:1;visibility:visible}
+#contact form{width:min(460px,100%);background:#14120e;border:1px solid rgba(246,241,231,.14);border-radius:22px;padding:34px 30px;transform:translateY(24px);transition:transform .7s var(--e)}
+#contact.open form{transform:none}
+#contact h3{margin:0 0 6px;font:300 32px/1.1 var(--serif)}
+#contact p{margin:0 0 22px;color:var(--mute);font-size:15px}
+#contact label{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
+#contact input{width:100%;padding:13px 15px;border-radius:12px;border:1px solid rgba(246,241,231,.2);background:rgba(246,241,231,.05);color:var(--ink);font:inherit;outline:0}
+#contact input:focus{border-color:var(--gold)}
+#contact .err{color:#f0a48a;font-size:13px;min-height:18px;margin-top:6px}
+#contact .row{display:flex;gap:10px;margin-top:20px}
+#contact .row .go{flex:1;justify-content:center}
+.ok{display:none;text-align:center;padding:20px 0}
+.sent .ok{display:block}.sent .f{display:none}
+/* חזרה + כניסה */
+.back{position:fixed;z-index:40;bottom:12px;inset-inline-end:14px;font-size:12px;color:rgba(246,241,231,.55);text-decoration:none;padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.35)}
+.back:hover{color:#fff}
+.demo{position:fixed;z-index:9;bottom:12px;inset-inline-start:50%;transform:translateX(50%);font-size:11px;letter-spacing:.04em;color:rgba(246,241,231,.42);white-space:nowrap}
+#ld{position:fixed;inset:0;z-index:100;background:var(--dk);display:grid;place-items:center;text-align:center;transition:opacity .9s var(--e),visibility .9s}
+#ld.out{opacity:0;visibility:hidden}
+#ld b{display:block;font:200 clamp(40px,8vw,90px)/1 var(--serif)}
+#ld span{display:block;margin-top:14px;font-size:13px;letter-spacing:.3em;color:var(--gold)}
+#ld .ln{width:160px;height:1px;background:rgba(246,241,231,.18);margin:22px auto 0;overflow:hidden}
+#ld .ln i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+@media(max-width:760px){
+ .brand small,.demo{display:none}
+ .top{flex-direction:column;gap:12px;align-items:stretch}
+ .brand{font-size:12px}.brand b{font-size:24px}
+ .tools{gap:6px;flex-wrap:nowrap}
+ .pill{padding:7px 12px;font-size:12.5px;white-space:nowrap}
+ .rooms{top:calc(max(22px,env(safe-area-inset-top)) + 112px);bottom:auto;inset-inline:0;transform:none;flex-direction:row;overflow-x:auto;padding:0 16px;gap:8px;scrollbar-width:none;align-items:center}
+ .rooms::-webkit-scrollbar{display:none}
+ .rooms button{padding:8px 15px;font-size:14px}
+ .rooms button[aria-current=true],.rooms button:hover{transform:none}
+ .rooms button i{display:none}
+ .cap{flex-direction:column;align-items:stretch;gap:14px;padding-bottom:max(46px,calc(env(safe-area-inset-bottom) + 34px))}
+ .cnt{flex-direction:row;align-items:center;justify-content:space-between}
+ .bar{flex:1;margin-inline:16px}
+ .txt p{margin-bottom:14px}
+ .go{padding:12px 22px}
+}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+</style>
+</head>
+<body>
+<div id="ld"><div><b>וילה אלמוג</b><span>קיסריה</span><div class="ln"><i></i></div></div></div>
+<main id="stage" aria-label="סיור וידאו בוילה"></main>
+
+<header class="ui top">
+ <div class="brand">סטודיו קדם · אדריכלות<b>וילה אלמוג</b><small>קיסריה · שבעה חדרים וסיור אחד</small></div>
+ <div class="tools">
+  <button class="pill" id="tour" aria-pressed="false">סיור אוטומטי</button>
+  <button class="pill" id="snd" aria-pressed="false">צליל כבוי</button>
+  <button class="pill" id="ct">רוצים לבקר?</button>
+ </div>
+</header>
+
+<nav class="ui rooms" id="rooms" aria-label="חדרי הבית"></nav>
+
+<section class="ui cap" id="cap">
+ <div class="txt"><div class="k" id="k"></div><h2 id="h"></h2><p id="p"></p><button class="go" id="nx"><span id="nxt">לחדר הבא</span><span aria-hidden="true">←</span></button></div>
+ <div class="cnt"><div class="num" id="n"></div><div class="bar"><i id="pr"></i></div></div>
+</section>
+
+<div class="demo ui">אתר הדגמה, השם והפרטים בדויים · עיצוב ופיתוח: אסיף ווב</div>
+
+<div id="contact" role="dialog" aria-modal="true" aria-labelledby="ch">
+ <form id="cf" novalidate>
+  <div class="f">
+   <h3 id="ch">נשמח להראות לכם את הבית</h3>
+   <p>השאירו פרטים ונחזור אליכם לתיאום ביקור. (טופס הדגמה, לא נשלח באמת)</p>
+   <label for="nm">שם מלא</label><input id="nm" autocomplete="name">
+   <label for="ph">טלפון</label><input id="ph" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right">
+   <div class="err" id="er" role="alert"></div>
+   <div class="row"><button type="submit" class="go">שליחה</button><button type="button" class="pill" id="cc">סגירה</button></div>
+  </div>
+  <div class="ok"><h3>תודה!</h3><p>זה טופס הדגמה, ולכן שום דבר לא נשלח. באתר אמיתי נחזור אליכם בהקדם.</p><button type="button" class="pill" id="cc2">סגירה</button></div>
+ </form>
+</div>
+
+<a class="back" href="../../index.html#work">← חזרה לתיק העבודות</a>
+
+<script>
+const R=[
+ {id:"outside",n:"חוץ הבית",k:"שער הכניסה",d:"קווים נקיים של אבן גיר וזכוכית, בריכה שקטה בחזית, והים באופק. כך הבית נראה בשעת השקיעה.",f:"v1"},
+ {id:"entry",n:"כניסה",k:"לובי כפול גובה",d:"דלת אלון גבוהה נפתחת אל חלל מואר, עם מדרגות מפוסלות ונוף ישיר אל הים.",f:"v2"},
+ {id:"living",n:"סלון",k:"הלב של הבית",d:"קיר זכוכית שנפתח כולו אל המרפסת, רצפת אבן וריהוט טבעי בגוונים חמים.",f:"v3"},
+ {id:"kitchen",n:"מטבח",k:"מטבח ופינת אוכל",d:"אי רחב מאבן, תאורה חמה ופינת אוכל שפונה אל הגינה.",f:"v4"},
+ {id:"bedroom",n:"חדר שינה",k:"סוויטת הורים",d:"מיטה מול הים, וילונות פשתן וחלון שמכניס את אור הבוקר.",f:"v5"},
+ {id:"pool",n:"בריכה",k:"בריכת אינפיניטי",d:"בריכה שנמשכת עד קו האופק, עם שזלונגים ותאורת ערב.",f:"v6"},
+ {id:"patio",n:"פטיו",k:"פטיו וגינה",d:"פינת ישיבה מקורה, אח חיצוני ועצי זית, למפגשי ערב עם המשפחה.",f:"v7"}
+];
+const $=s=>document.querySelector(s),st=$("#stage"),nav=$("#rooms"),cap=$("#cap");
+let cur=-1,busy=false,tour=false,snd=false,vids=[];
+const lead=n=>String(n).padStart(2,"0");
+R.forEach((r,i)=>{
+ const v=document.createElement("video");v.className="v";v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload=i<2?"auto":"metadata";v.loop=false;
+ v.poster="media/"+r.f+".jpg";v.src="media/"+r.f+".mp4";v.setAttribute("aria-label",r.n);st.appendChild(v);vids.push(v);
+ const b=document.createElement("button");b.innerHTML=r.n+"<i>"+lead(i+1)+"</i>";b.onclick=()=>{stopTour();go(i)};nav.appendChild(b);
+});
+function paint(i){
+ const r=R[i];$("#k").textContent=r.k;$("#h").textContent=r.n;$("#p").textContent=r.d;
+ $("#n").innerHTML=lead(i+1)+"<small>/ "+lead(R.length)+"</small>";
+ [...nav.children].forEach((b,j)=>b.setAttribute("aria-current",j===i));
+ $("#nxt").textContent=i===R.length-1?"חזרה להתחלה":"ל"+R[i+1].n;
+}
+function go(i){
+ i=(i+R.length)%R.length;if(i===cur||busy)return;busy=true;
+ cap.classList.add("swap");
+ const old=cur>=0?vids[cur]:null,nw=vids[i];
+ nw.currentTime=0;nw.muted=!snd;const pl=nw.play();if(pl&&pl.catch)pl.catch(()=>{nw.muted=true;nw.play().catch(()=>{})});
+ nw.classList.remove("off");nw.classList.add("on");
+ if(old){old.classList.remove("on");old.classList.add("off");setTimeout(()=>{old.pause();old.classList.remove("off")},1200)}
+ const prev=cur;cur=i;
+ setTimeout(()=>{paint(i);cap.classList.remove("swap")},prev<0?0:450);
+ const nx=vids[(i+1)%R.length];if(nx.preload!=="auto"){nx.preload="auto";nx.load()}
+ setTimeout(()=>busy=false,700);
+}
+function tick(){
+ const v=vids[cur];if(v&&v.duration){$("#pr").style.width=Math.min(100,v.currentTime/v.duration*100)+"%"}
+ requestAnimationFrame(tick);
+}
+vids.forEach((v,i)=>v.addEventListener("ended",()=>{if(i!==cur)return;if(tour)go(cur+1);else{v.currentTime=0;v.play().catch(()=>{})}}));
+function stopTour(){tour=false;$("#tour").setAttribute("aria-pressed","false");$("#tour").textContent="סיור אוטומטי"}
+$("#tour").onclick=()=>{tour=!tour;$("#tour").setAttribute("aria-pressed",tour);$("#tour").textContent=tour?"עצור סיור":"סיור אוטומטי";if(tour){if(cur!==0)go(0);else{vids[0].currentTime=0;vids[0].play().catch(()=>{})}}};
+$("#snd").onclick=()=>{snd=!snd;$("#snd").setAttribute("aria-pressed",snd);$("#snd").textContent=snd?"צליל פעיל":"צליל כבוי";vids.forEach(v=>v.muted=!snd||v!==vids[cur]);const v=vids[cur];v.muted=!snd;if(snd)v.play().catch(()=>{})};
+$("#nx").onclick=()=>{stopTour();go(cur+1)};
+/* ניווט: מקלדת, גלגלת, החלקה */
+addEventListener("keydown",e=>{if($("#contact").classList.contains("open")){if(e.key==="Escape")closeC();return}
+ if(e.key==="ArrowLeft"||e.key==="ArrowDown"||e.key==="PageDown"){stopTour();go(cur+1)}
+ if(e.key==="ArrowRight"||e.key==="ArrowUp"||e.key==="PageUp"){stopTour();go(cur-1)}});
+let wl=0;addEventListener("wheel",e=>{if($("#contact").classList.contains("open"))return;const t=Date.now();if(t-wl<1100||Math.abs(e.deltaY)<18)return;wl=t;stopTour();go(cur+(e.deltaY>0?1:-1))},{passive:true});
+let tx=0,ty=0;addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener("touchend",e=>{if(e.target.closest(".rooms,#contact"))return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+ if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){stopTour();go(cur+(dx<0?1:-1))}else if(Math.abs(dy)>70){stopTour();go(cur+(dy<0?1:-1))}},{passive:true});
+/* יצירת קשר */
+const C=$("#contact");function openC(){C.classList.add("open");C.classList.remove("sent");$("#nm").focus()}function closeC(){C.classList.remove("open")}
+$("#ct").onclick=openC;$("#cc").onclick=closeC;$("#cc2").onclick=closeC;C.addEventListener("click",e=>{if(e.target===C)closeC()});
+$("#cf").addEventListener("submit",e=>{e.preventDefault();const n=$("#nm").value.trim(),p=$("#ph").value.replace(/[\s-]/g,"");
+ if(n.split(/\s+/).filter(Boolean).length<2){$("#er").textContent="נא לכתוב שם מלא (שם פרטי ושם משפחה).";return}
+ if(!/^(0(5\d|[23489])\d{7}|\+?9725\d{8})$/.test(p)){$("#er").textContent="נא לכתוב מספר טלפון ישראלי תקין.";return}
+ $("#er").textContent="";C.classList.add("sent")});
+/* טעינה ופתיחה */
+(function(){
+ let done=0;const need=[vids[0],vids[1]],ln=$("#ld .ln i");
+ const fin=()=>{done++;ln.style.width=Math.min(100,done/need.length*100)+"%";if(done>=need.length)start()};
+ let started=false;function start(){if(started)return;started=true;setTimeout(()=>{$("#ld").classList.add("out");go(0);tick()},350)}
+ need.forEach(v=>{if(v.readyState>=3)fin();else v.addEventListener("canplaythrough",fin,{once:true})});
+ setTimeout(start,6000);
+})();
+</script>
+</body>
+</html>

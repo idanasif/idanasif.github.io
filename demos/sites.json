@@ -70,5 +70,13 @@
   "kw": "שירה ציפורניים לקוחה",
   "icon": "cal",
   "url": "https://asifweb.com/demos/shira/"
+ },
+ {
+  "slug": "villa",
+  "title": "וילה אלמוג · סיור בבית",
+  "desc": "סיור וידאו מציאותי חדר אחרי חדר",
+  "kw": "וילה סיור בית אדריכלים נדלן קיסריה",
+  "icon": "film",
+  "url": "https://asifweb.com/demos/villa/"
  }
 ]
