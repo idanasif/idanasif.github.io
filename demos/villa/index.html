@@ -179,7 +179,7 @@ function stopTour(){tour=false;$("#tour").setAttribute("aria-pressed","false");$
 $("#tour").onclick=()=>{
  if(tour){stopTour();cancelAnimationFrame(anim);return}
  tour=true;$("#tour").setAttribute("aria-pressed","true");$("#tour").textContent="עצור סיור";
- const run=()=>glide(maxY(),Math.max(3000,(1-scrollY/maxY())*dur*1500),()=>{if(tour){stopTour()}});
+ const run=()=>glide(maxY(),Math.max(1500,(1-scrollY/maxY())*dur*1000),()=>{if(tour){stopTour()}});
  if(scrollY>maxY()-40){scrollTo(0,0);setTimeout(run,400)}else run();
 };
 $("#snd").onclick=()=>{snd=!snd;$("#snd").setAttribute("aria-pressed",snd);$("#snd").textContent=snd?"צליל פעיל":"צליל כבוי";if(!snd)au.pause()};
