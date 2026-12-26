@@ -120,6 +120,7 @@ footer{background:var(--dk);color:rgba(246,242,234,.6);padding:26px clamp(20px,5
 @media(max-width:900px){.hd nav{display:none}.ap,.ct .in2,.dl,.nm{grid-template-columns:1fr}.ap .st{position:relative;top:0;height:46vh;order:-1;margin-bottom:10px}.pri{min-height:0;opacity:1;padding:24px 0}.cap{display:none}.nm{grid-template-columns:1fr}.dl .im{min-height:300px}.stack{grid-template-columns:1fr}.pc,.pc:nth-child(n){grid-column:auto}.pc:nth-child(n) .im{aspect-ratio:4/3;height:auto;min-height:0}.pc:nth-child(2){display:flex}.pc .vw{opacity:1;transform:none}.stm{font-size:clamp(30px,8vw,48px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.stm span{opacity:1}#ld{display:none}.hl h1 .l span{transform:none}.hl .row{opacity:1}}
 
+#cv{position:absolute;inset:0;width:100%;height:100%;display:none}.fr #cv{display:block}
 #vd{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#15160f}
 .rail{position:absolute;z-index:5;inset-inline-end:clamp(20px,5vw,80px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:20px;align-items:flex-end;padding-inline-end:22px}
 .rail::before,.rail::after{content:"";position:absolute;inset-inline-end:4px;top:8px;bottom:8px;width:1px;background:rgba(246,242,234,.3)}
@@ -148,7 +149,7 @@ footer{background:var(--dk);color:rgba(246,242,234,.6);padding:26px clamp(20px,5
 <div id="cur" aria-hidden="true">צפייה</div>
 <header class="hd"><a class="logo" href="#top">אופק</a><nav aria-label="ראשי"><a href="#tour">סיור</a><a href="#projects">פרויקטים</a><a href="#approach">הגישה</a><a href="#contact">צור קשר</a></nav><a class="cta" href="#contact">נתחיל לדבר</a></header>
 <main id="top">
-<section id="tour"><div class="ts"><video id="vd" muted playsinline preload="auto" poster="../villa/media2/walk.jpg" aria-label="סיור וידאו בתוך הבית"></video><div class="vg"></div>
+<section id="tour"><div class="ts"><video id="vd" muted playsinline preload="auto" poster="../villa/media2/walk.jpg" aria-label="סיור וידאו בתוך הבית"></video><canvas id="cv" aria-hidden="true"></canvas><div class="vg"></div>
  <div class="ti" id="ti"><h1><span class="l"><span>בואו ניכנס</span></span><span class="l"><span><em>הביתה</em></span></span></h1><p>סיור בבית שתכננו. גללו, והמצלמה תיכנס פנימה ותעבור מחדר לחדר.</p></div>
  <div class="rt" id="rt"><div class="rn" id="rn"></div><h2 id="rh"></h2><p id="rp"></p></div>
  <nav class="rail" id="rail" aria-label="חדרי הבית"></nav>
@@ -203,7 +204,19 @@ const R=[
  ['בריכה','בריכת אינפיניטי','בריכה שנמשכת עד קו האופק, עם שזלונגים ודקלים.',24.7],
  ['פטיו','פטיו ואח','פינת ישיבה מקורה, אח בוער ושולחן ארוך, למפגשי ערב.',29.2]];
 const NR=R.length,vd=$('#vd'),au=$('#au'),rtE=$('#rt'),ti=$('#ti'),rail=$('#rail'),tour=$('#tour');
-vd.src=matchMedia('(max-width:760px)').matches?'../villa/media2/walk_sm.mp4':'../villa/media2/walk.mp4';
+const FR=matchMedia('(max-width:760px)').matches||/iPhone|iPad|iPod/.test(navigator.userAgent);
+const NF=362,FPS=12,fimg=new Array(NF+1),cv=$('#cv'),cx2=cv.getContext('2d');let cvW=0,cvH=0,lastDraw=-1;
+if(FR){document.documentElement.classList.add('fr');
+ const order=[];for(const st of [16,8,4,2,1])for(let i=1;i<=NF;i+=st)if(!order.includes(i))order.push(i);
+ let q=0;const next=()=>{if(q>=order.length)return;const i=order[q++],im=new Image();im.onload=()=>{fimg[i]=im;next()};im.onerror=next;im.src='frames/f'+String(i).padStart(3,'0')+'.webp'};
+ for(let k=0;k<6;k++)next();
+}else vd.src='../villa/media2/walk.mp4';
+function nearest(i){for(let d=0;d<NF;d++){if(fimg[i-d])return fimg[i-d];if(fimg[i+d])return fimg[i+d]}return null}
+function sizeCv(){const d=Math.min(devicePixelRatio||1,2);cvW=Math.round(innerWidth*d);cvH=Math.round(innerHeight*d);cv.width=cvW;cv.height=cvH;lastDraw=-1}
+function cover(im,al){if(!im)return;const sc=Math.max(cvW/im.width,cvH/im.height),w=im.width*sc,h=im.height*sc;cx2.globalAlpha=al;cx2.drawImage(im,(cvW-w)/2,(cvH-h)/2,w,h)}
+function drawF(t){const f=clamp(t*FPS,0,NF-1.001),a=Math.floor(f),m=f-a,k=a+'_'+Math.round(m*10)+'_'+(fimg[a+1]?1:0)+(fimg[a+2]?1:0);if(k===lastDraw)return;lastDraw=k;
+ cx2.globalAlpha=1;cover(nearest(a+1),1);if(m>.05)cover(nearest(a+2),m);cx2.globalAlpha=1}
+if(FR){sizeCv();addEventListener('resize',sizeCv)}
 let dur=30,pos=0,curR=-1,snd=false,anim=null,autoOn=false,lastTgt=0,lastMv=0;
 R.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.textContent=r[0];b.setAttribute('aria-label',r[0]);b.onclick=()=>{stopAuto();jumpTo(i)};rail.appendChild(b)});
 vd.addEventListener('loadedmetadata',()=>{dur=vd.duration||30});
@@ -223,7 +236,7 @@ $('#snd').onclick=()=>{snd=!snd;$('#snd').setAttribute('aria-pressed',snd);$('#s
 function tourFrame(){
  const r=tour.getBoundingClientRect(),L=tLen(),p=clamp(-r.top/L);
  const tgt=p*dur;pos+=(tgt-pos)*.3;if(Math.abs(tgt-pos)<.004)pos=tgt;
- if(Math.abs(vd.currentTime-pos)>.012&&!vd.seeking&&vd.readyState>=1)vd.currentTime=clamp(pos,0,dur-.03);
+ if(FR)drawF(pos);else if(Math.abs(vd.currentTime-pos)>.012&&!vd.seeking&&vd.readyState>=1)vd.currentTime=clamp(pos,0,dur-.03);
  let ri=0;for(let i=0;i<NR;i++)if(pos>=R[i][3]-1.2)ri=i;setRoom(ri);
  const a=R[ri][3],bb=ri<NR-1?R[ri+1][3]:dur;rail.style.setProperty('--f',clamp((ri+clamp((pos-a)/(bb-a)))/(NR-1)));
  ti.style.opacity=1-clamp(p/.05);rtE.style.opacity=clamp((p-.04)/.05);
