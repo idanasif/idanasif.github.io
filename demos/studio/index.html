@@ -5,10 +5,10 @@
 <script>if(/[?&]preview/.test(location.search))document.documentElement.classList.add("pv")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>סטודיו אופק · אדריכלות</title>
+<title>אופק אדריכלות</title>
 <meta name="description" content="אתר הדגמה לסטודיו אדריכלות בדוי: צילומי בתים, כרטיסי פרויקטים שנערמים בגלילה, עקרונות עבודה וטופס פנייה.">
 <link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;500;600&family=Assistant:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;500;600&family=Rubik:wght@300;400;500;600;700&family=Assistant:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eceae4;--ink:#15160f;--dk:#12130e;--mute:#6c6a62;--br:#8f6d3f;--line:rgba(28,29,26,.14);--ph:#cfc8bb;--serif:Heebo,Arial,sans-serif;--sans:Assistant,Arial,sans-serif;--e:cubic-bezier(.2,.7,.1,1);--e2:cubic-bezier(.7,0,.2,1)}
 *{box-sizing:border-box;min-width:0}
@@ -196,12 +196,33 @@ footer{letter-spacing:.06em;font-size:13px}
  .ctl{top:74px;inset-inline-start:22px;inset-inline-end:auto;gap:22px}
  .ctl button{font-size:11px;letter-spacing:.18em;padding:6px 0!important}
 }
+
+/* v-brand: אופק אדריכלות, אותיות גדולות וגופן ארכיטקטוני */
+:root{--serif:Rubik,Heebo,Arial,sans-serif;--sans:Rubik,Assistant,Arial,sans-serif}
+body{font-family:Assistant,Arial,sans-serif}
+#ld b{font:500 clamp(44px,9vw,120px)/1.05 var(--serif);letter-spacing:-.01em}
+.logo{align-items:center;gap:12px;font:600 34px/1 var(--serif);letter-spacing:-.01em}
+.logo b{font-weight:700}.logo span{font:400 34px/1 var(--serif);color:var(--br);position:relative;padding-inline-start:14px}
+.logo span::before{content:"";position:absolute;inset-inline-start:0;top:12%;bottom:12%;width:2px;background:var(--br)}
+.hd{padding:16px clamp(18px,3vw,48px)}
+.hd nav{font:500 17px var(--sans);letter-spacing:.01em;gap:38px}
+.hd .cta{font:500 16px var(--sans)}
+.ti h1{font:500 clamp(54px,9.4vw,156px)/1.02 var(--serif);letter-spacing:-.03em}.ti em{font-weight:500}
+.ti p{font-weight:400;font-size:22px}
+.rt h2{font:500 clamp(40px,5vw,80px)/1.05 var(--serif);letter-spacing:-.02em}
+.stm{font:400 clamp(34px,5.2vw,82px)/1.2 var(--serif);letter-spacing:-.02em}
+.pj-h h2,.ap h2,.ct h2{font-weight:500;letter-spacing:-.025em}
+.pc h3,.pri h3{font-weight:500}.dl h3{font-weight:500}.nm b{font-weight:500}
+.eye{font:500 15px var(--sans);letter-spacing:.14em}
+.rail button{font:500 16px/1 var(--sans);letter-spacing:.04em}
+.ctl button{font:500 15px var(--sans)}
+@media(max-width:900px){.logo,.logo span{font-size:25px}.logo{gap:8px}.logo span{padding-inline-start:10px}.hd{padding:13px 18px}.ti p{font-size:18px}}
 </style>
-<meta property="og:type" content="website"><meta property="og:title" content="סטודיו אופק · אדריכלות"><meta property="og:description" content="אתר הדגמה לסטודיו אדריכלות בדוי: צילומי בתים, כרטיסי פרויקטים שנערמים בגלילה, עקרונות עבודה וטופס פנייה."><meta property="og:image" content="https://asifweb.com/img/og-studio.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://asifweb.com/demos/studio/"><meta name="twitter:card" content="summary_large_image"></head>
+<meta property="og:type" content="website"><meta property="og:title" content="אופק אדריכלות"><meta property="og:description" content="אתר הדגמה לסטודיו אדריכלות בדוי: צילומי בתים, כרטיסי פרויקטים שנערמים בגלילה, עקרונות עבודה וטופס פנייה."><meta property="og:image" content="https://asifweb.com/img/og-studio.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://asifweb.com/demos/studio/"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
-<div id="ld" aria-hidden="true"><b>אופק</b><i></i></div>
+<div id="ld" aria-hidden="true"><b>אופק אדריכלות</b><i></i></div>
 <div id="cur" aria-hidden="true">צפייה</div>
-<header class="hd"><a class="logo" href="#top">אופק<small>סטודיו לאדריכלות</small></a><nav aria-label="ראשי"><a href="#tour">סיור</a><a href="#projects">פרויקטים</a><a href="#approach">הגישה</a><a href="#contact">צור קשר</a></nav><a class="cta" href="#contact">נתחיל לדבר</a></header>
+<header class="hd"><a class="logo" href="#top"><b>אופק</b><span>אדריכלות</span></a><nav aria-label="ראשי"><a href="#tour">סיור</a><a href="#projects">פרויקטים</a><a href="#approach">הגישה</a><a href="#contact">צור קשר</a></nav><a class="cta" href="#contact">נתחיל לדבר</a></header>
 <main id="top">
 <section id="tour"><div class="ts"><video id="vd" muted playsinline preload="auto" poster="../villa/media2/walk.jpg" aria-label="סיור וידאו בתוך הבית"></video><canvas id="cv" aria-hidden="true"></canvas><div class="vg"></div>
  <div class="ti" id="ti"><h1><span class="l"><span>בואו ניכנס</span></span><span class="l"><span><em>הביתה</em></span></span></h1><p>סיור בבית שתכננו. גללו, והמצלמה תיכנס פנימה ותעבור מחדר לחדר.</p></div>
@@ -226,7 +247,7 @@ footer{letter-spacing:.06em;font-size:13px}
 
 <section class="ct" id="contact"><div class="bg"><img id="cb" alt=""></div><div class="in2"><div class="rv"><div class="eye" style="color:#e0cfa8">בואו נדבר</div><h2>יש לכם מגרש,<br>דירה או רעיון?</h2><p>ספרו לנו בקצרה מה אתם מתכננים, ונחזור אליכם תוך יום עבודה לפגישת היכרות ללא התחייבות.</p></div>
  <form class="rv" id="f" novalidate><label>שם מלא<input name="n" autocomplete="name"></label><label>טלפון<input name="p" type="tel" inputmode="tel" autocomplete="tel"></label><label>סוג הפרויקט<select name="t"><option>בית פרטי</option><option>שיפוץ דירה</option><option>משרדים ומסחר</option><option>עוד לא יודעים</option></select></label><label>ספרו לנו עוד<textarea name="m" rows="3"></textarea></label><button class="btn" type="submit">שליחה</button><div class="er" id="er"></div><div class="ok" id="ok">תודה, קיבלנו. נחזור אליכם בקרוב.</div></form></div></section>
-<footer><span>© 2026 סטודיו אופק · אתר הדגמה, השם והפרטים בדויים</span><span>עיצוב ופיתוח: אסיף ווב</span></footer>
+<footer><span>© 2026 אופק אדריכלות · אתר הדגמה, השם והפרטים בדויים</span><span>עיצוב ופיתוח: אסיף ווב</span></footer>
 <a class="back" href="../../index.html#work">← חזרה לתיק העבודות</a>
 </main>
 <dialog id="dlg" aria-label="פרטי פרויקט"></dialog>
