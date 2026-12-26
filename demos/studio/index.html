@@ -178,6 +178,24 @@ footer{letter-spacing:.06em;font-size:13px}
  .ctl button{height:38px;padding:0 14px;font-size:11px;letter-spacing:.14em}#snd{width:auto;padding:0 14px}
 }
 @media(max-width:560px){#aut{display:inline}#auto{width:auto;padding:0 14px}}
+
+/* ===== תוכן שזורם על הוידאו ===== */
+.vg{background:linear-gradient(to top,rgba(8,9,6,.82),rgba(8,9,6,.45) 28%,transparent 58%),linear-gradient(to bottom,rgba(8,9,6,.35),transparent 16%)!important}
+.rt{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;color:#f6f3ec;max-width:min(560px,86vw)}
+.rt::before{content:"";display:block;width:56px;height:1px;background:#e0cfa8;margin-bottom:18px}
+.rn{color:#e0cfa8;text-align:start;letter-spacing:.34em;font-size:12px}
+.rt h2{color:#fff;font:200 clamp(40px,5.4vw,84px)/1.04 var(--serif);margin:10px 0 14px;text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.rt p{color:rgba(246,243,236,.88);font-size:17px;line-height:1.7;max-width:34ch;text-shadow:0 1px 16px rgba(0,0,0,.55)}
+.ctl{border:0!important;background:none!important;gap:26px}
+.ctl button{height:auto;padding:6px 0!important;border:0!important;border-bottom:1px solid rgba(246,243,236,.55)!important;background:none!important;color:#f6f3ec;text-shadow:0 1px 12px rgba(0,0,0,.6);font:400 12px var(--sans);letter-spacing:.22em}
+.ctl button+button{border-inline-start:0}
+.ctl button:hover,.ctl button[aria-pressed=true]{background:none!important;color:#e0cfa8;border-bottom-color:#e0cfa8!important}
+@media(max-width:900px){
+ .rt{inset-inline:22px;max-width:none;bottom:calc(max(26px,env(safe-area-inset-bottom)) + 22px)}
+ .rt p{font-size:16px}
+ .ctl{top:74px;inset-inline-start:22px;inset-inline-end:auto;gap:22px}
+ .ctl button{font-size:11px;letter-spacing:.18em;padding:6px 0!important}
+}
 </style>
 <meta property="og:type" content="website"><meta property="og:title" content="סטודיו אופק · אדריכלות"><meta property="og:description" content="אתר הדגמה לסטודיו אדריכלות בדוי: צילומי בתים, כרטיסי פרויקטים שנערמים בגלילה, עקרונות עבודה וטופס פנייה."><meta property="og:image" content="https://asifweb.com/img/og-studio.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://asifweb.com/demos/studio/"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
