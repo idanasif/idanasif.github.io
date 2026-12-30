@@ -219,46 +219,53 @@ body{font-family:Assistant,Arial,sans-serif}
 .ctl button{font:500 15px var(--sans)}
 @media(max-width:900px){.logo,.logo span{font-size:25px}.logo{gap:8px}.logo span{padding-inline-start:10px}.hd{padding:13px 18px}.ti p{font-size:18px}}
 /* גלו את הבית */
-#explore{position:relative;height:100svh;min-height:640px;background:#10130f;overflow:hidden;color:#f6f2ea}
-#xgl{position:absolute;inset:0}#xgl canvas{width:100%;height:100%;display:block;touch-action:pan-y}
-#explore::after{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(to bottom,rgba(10,12,9,.6),rgba(10,12,9,.12) 26%,transparent 40%,transparent 66%,rgba(10,12,9,.62))}
-.xh{position:absolute;z-index:5;top:92px;inset-inline-start:clamp(20px,5vw,80px);pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+#explore{position:relative;height:100svh;min-height:620px;background:#0f1210;overflow:hidden;color:#f6f2ea;user-select:none;-webkit-user-select:none}
+#explore .L{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .7s}
+#explore[data-m=out] .Lo,#explore[data-m=plan] .Lp,#explore[data-m=room] .Lr{opacity:1;pointer-events:auto}
+.Lo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.Lp{background:#f1eee6}
+.pw{position:absolute;left:50%;top:calc(50% + 14px);transform:translate(-50%,-50%);width:min(96vw,calc((100svh - 210px)*1.7917));aspect-ratio:2752/1536}
+.pw img{width:100%;height:100%;display:block;border-radius:6px;box-shadow:0 18px 60px rgba(0,0,0,.22)}
+.Lr canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}.Lr canvas:active{cursor:grabbing}
+.xtd,.xtn{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0}
+.xtd{background:rgb(175,208,255);mix-blend-mode:soft-light}.xtn{background:rgb(6,14,44);mix-blend-mode:multiply}
+#explore[data-m=out] .xtd,#explore[data-m=out] .xtn{display:none}
+#explore::after{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(to bottom,rgba(10,12,9,.55),transparent 24%,transparent 70%,rgba(10,12,9,.6))}
+#explore[data-m=plan]::after{background:linear-gradient(to top,rgba(10,12,9,.5),transparent 22%)}
+.xh{position:absolute;z-index:5;top:92px;inset-inline-start:clamp(20px,5vw,80px);pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.6);transition:opacity .5s}
+#explore:not([data-m=out]) .xh{opacity:0}
 .xh .eye{color:#e8d3a6;margin-bottom:12px}.xh .eye::before{background:#e8d3a6}
-.xh{transition:opacity .5s}#explore[data-m=room] .xh{opacity:0}
 .xh h2{font:300 clamp(34px,4.6vw,66px)/1.02 var(--serif);margin:0;letter-spacing:-.01em}
-.xh p{margin:10px 0 0;max-width:30ch;font-size:16px;line-height:1.6;color:rgba(246,242,234,.92)}
-.xt{position:absolute;z-index:6;top:92px;inset-inline-end:clamp(20px,5vw,80px);display:flex;gap:4px;background:rgba(243,236,222,.95);border-radius:99px;padding:4px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
-.xt button{border:0;background:none;padding:9px 20px;border-radius:99px;font-size:15px;color:#24382d;transition:background .3s,color .3s}.xt button[aria-pressed=true]{background:#24382d;color:#f3ecdc}
-#xdots{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
-.xd{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid #f6f2ea;background:rgba(21,25,19,.74);color:#f6f2ea;font:600 17px var(--sans);display:grid;place-items:center;backdrop-filter:blur(4px);transition:opacity .45s,background .3s,border-color .3s;pointer-events:auto;padding:0;will-change:transform}
-.xd::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid rgba(246,242,234,.65);animation:xp 2s infinite;pointer-events:none}@keyframes xp{from{transform:scale(.7);opacity:.9}to{transform:scale(1.35);opacity:0}}
-.xd:hover,.xd.on{background:#a9824f;border-color:#fff}
-.xd span{position:absolute;top:100%;margin-top:8px;white-space:nowrap;background:rgba(243,236,222,.96);color:#24382d;font-size:13px;line-height:1.5;padding:2px 12px;border-radius:99px;opacity:0;transition:opacity .25s;pointer-events:none}
-.xd:hover span,.xd:focus-visible span{opacity:1}
-@media(min-width:901px){.xd span{opacity:1}}
-.xd.hid{opacity:0;pointer-events:none}
-.xb{position:absolute;z-index:6;inset-inline:clamp(12px,3vw,48px);bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;pointer-events:none}
+.xh p{margin:10px 0 0;max-width:30ch;font-size:16px;line-height:1.6;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85),0 2px 18px rgba(0,0,0,.7)}
+.xt{position:absolute;z-index:6;top:92px;inset-inline-end:clamp(20px,5vw,80px);display:flex;gap:4px;background:rgba(243,236,222,.95);border-radius:99px;padding:4px;box-shadow:0 8px 30px rgba(0,0,0,.25);transition:opacity .4s}
+#explore[data-m=room] .xt{opacity:0;pointer-events:none}
+.xt button{border:0;background:none;padding:9px 20px;border-radius:99px;font-size:15px;color:#24382d;cursor:pointer;transition:background .3s,color .3s}.xt button[aria-pressed=true]{background:#24382d;color:#f3ecdc}
+.xgo{position:absolute;z-index:6;left:50%;bottom:100px;transform:translateX(-50%);background:#f3ecdc;color:#24382d;border:0;border-radius:99px;padding:15px 34px;font-size:18px;font-weight:600;box-shadow:0 10px 40px rgba(0,0,0,.35);cursor:pointer;transition:opacity .4s,background .3s}.xgo:hover{background:#fff}
+#explore:not([data-m=out]) .xgo{opacity:0;pointer-events:none}
+.xdots{position:absolute;inset:0}
+.xd{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:2px solid #fff;background:rgba(21,25,19,.8);color:#fff;font:600 17px var(--sans);display:grid;place-items:center;backdrop-filter:blur(4px);padding:0;cursor:pointer;transition:background .3s;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.xd::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid rgba(21,25,19,.55);animation:xp 2s infinite;pointer-events:none}@keyframes xp{from{transform:scale(.7);opacity:.9}to{transform:scale(1.35);opacity:0}}
+.xd:hover{background:#a9824f}
+.xd span{position:absolute;top:100%;margin-top:8px;white-space:nowrap;background:#24382d;color:#f3ecdc;font-size:14px;line-height:1.5;padding:2px 13px;border-radius:99px;pointer-events:none}
+.xb{position:absolute;z-index:7;inset-inline:clamp(12px,3vw,48px);bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;pointer-events:none}
 .xb>*{pointer-events:auto}
-.xch{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:2px;scrollbar-width:none}.xch::-webkit-scrollbar{display:none}
-.xch button{flex:none;border:1px solid rgba(246,242,234,.35);background:rgba(21,25,19,.68);color:#f6f2ea;backdrop-filter:blur(6px);border-radius:99px;padding:9px 18px;font-size:15px;transition:background .3s,color .3s}
+.xch{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:2px;scrollbar-width:none;transition:opacity .4s}.xch::-webkit-scrollbar{display:none}
+#explore[data-m=out] .xch{opacity:0;pointer-events:none}
+.xch button{flex:none;border:1px solid rgba(246,242,234,.4);background:rgba(21,25,19,.7);color:#f6f2ea;backdrop-filter:blur(6px);border-radius:99px;padding:9px 18px;font-size:15px;cursor:pointer;transition:background .3s,color .3s}
 .xch button:hover,.xch button.on{background:#f3ecdc;color:#24382d}
 .xtm{display:flex;align-items:center;gap:12px;background:rgba(243,236,222,.95);color:#24382d;border-radius:99px;padding:9px 20px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
 .xtm svg{width:22px;height:22px;flex:none}.xtm input{width:clamp(130px,22vw,260px);accent-color:#a9824f;height:28px;margin:0}
 .xtm output{font:600 16px var(--sans);direction:ltr;min-width:48px;text-align:center}
-.xc{position:absolute;z-index:7;inset-inline-start:clamp(16px,5vw,80px);top:50%;width:min(380px,calc(100% - 32px));transform:translateY(-46%);background:rgba(243,236,222,.96);color:#1f2a22;border-radius:8px;border-top:3px solid #a9824f;padding:24px 26px 22px;box-shadow:0 20px 70px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .5s,transform .6s var(--e)}
-.xc.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
-.xc .rn{margin-bottom:4px}.xc h3{font:400 clamp(34px,3.4vw,48px)/1.05 var(--serif);margin:0 0 10px}.xc p{margin:0;font-size:17px;line-height:1.65;color:#4a4a3f}
-.xc dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 0;padding-top:14px;border-top:1px solid rgba(28,29,26,.16)}.xc dt{font-size:12px;letter-spacing:.1em;color:#6b665b}.xc dd{margin:2px 0 0;font-size:15px;font-weight:600}
-.xc .row2{display:flex;align-items:center;gap:8px;margin-top:18px;flex-wrap:wrap}
-.xc .go2{background:#24382d;color:#f3ecdc;border-radius:99px;padding:11px 22px;text-decoration:none;font-size:15px;font-weight:500}.xc .go2:hover{background:#a9824f}
-.xc .nv{width:42px;height:42px;border-radius:50%;border:1px solid rgba(28,29,26,.25);background:none;font-size:18px;color:#24382d}.xc .nv:hover{background:#24382d;color:#f3ecdc}
-.xc .cl{position:absolute;top:10px;inset-inline-end:12px;border:0;background:none;font-size:20px;color:#6b665b;width:36px;height:36px}
-.xhint{position:absolute;z-index:6;left:50%;bottom:92px;transform:translate(-50%,0);background:rgba(243,236,222,.96);color:#24382d;border-radius:99px;padding:11px 24px;font-size:17px;font-weight:600;box-shadow:0 10px 40px rgba(0,0,0,.3);transition:opacity .6s;pointer-events:none}
-.xhint.off{opacity:0}
-@media(max-width:900px){.xh{top:134px}.xh h2{font-size:30px}.xhint{bottom:150px;font-size:15px;white-space:nowrap}.xh p{display:none}.xt{top:78px}.xt button{padding:8px 14px;font-size:14px}.xb{bottom:14px;flex-direction:column;align-items:stretch}.xtm{justify-content:center}.xtm input{flex:1;width:auto}.xc{top:auto;bottom:128px;transform:translateY(16px);padding:18px 20px}.xc.on{transform:none}.xc p{font-size:15px}.xc h3{font-size:30px}}
-
-#explore .xld{position:absolute;inset:0;z-index:3;display:grid;place-items:center;font-size:20px;color:rgba(246,242,234,.8);letter-spacing:.06em;transition:opacity .6s}#explore.rdy .xld{opacity:0;pointer-events:none}.nogl #explore{display:none}
-.xc .rn{direction:rtl;text-align:right;padding-inline-end:34px;font-size:13px;letter-spacing:.2em;color:#8f6d3f;font-weight:600}
+.xback{position:absolute;z-index:8;top:92px;inset-inline-end:clamp(20px,5vw,80px);background:rgba(243,236,222,.95);color:#24382d;border:0;border-radius:99px;padding:10px 20px;font-size:15px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.25);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
+#explore[data-m=room] .xback{opacity:1;pointer-events:auto}
+.xi{position:absolute;z-index:8;top:92px;inset-inline-start:clamp(16px,4vw,64px);width:min(300px,calc(100% - 32px));background:rgba(243,236,222,.95);color:#1f2a22;border-radius:8px;border-top:3px solid #a9824f;padding:12px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .5s,transform .5s}
+#explore[data-m=room] .xi{opacity:1;transform:none;pointer-events:auto}
+.xi h3{font:500 22px/1.2 var(--serif);margin:0;cursor:pointer;display:flex;justify-content:space-between;align-items:center}.xi h3::after{content:"▾";font-size:14px;color:#8f6d3f;transition:transform .3s}.xi.min h3::after{transform:rotate(90deg)}
+.xi p{margin:8px 0 0;font-size:15px;line-height:1.55;color:#4a4a3f;overflow:hidden;max-height:140px;transition:max-height .4s,margin .4s,opacity .4s}.xi.min p{max-height:0;margin:0;opacity:0}
+.xhint{position:absolute;z-index:6;left:50%;bottom:92px;transform:translateX(-50%);background:rgba(243,236,222,.96);color:#24382d;border-radius:99px;padding:10px 22px;font-size:16px;font-weight:600;white-space:nowrap;box-shadow:0 10px 40px rgba(0,0,0,.3);transition:opacity .6s;pointer-events:none;opacity:0}
+.xhint.on{opacity:1}
+.xld{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:rgba(15,18,16,.55);font-size:20px;letter-spacing:.05em;opacity:0;pointer-events:none;transition:opacity .35s}.xld.on{opacity:1}
+@media(max-width:900px){.xh{top:134px}.xh h2{font-size:30px}.xh p{display:none}.xt{top:78px}.xt button{padding:8px 14px;font-size:14px}.xback{top:78px;inset-inline-end:14px;padding:9px 14px;font-size:14px}.xi{top:78px;inset-inline-start:14px;width:min(250px,calc(100% - 136px));padding:10px 14px 12px}.xi h3{font-size:19px}.xi p{font-size:14px}.xb{bottom:14px;flex-direction:column;align-items:stretch}.xtm{justify-content:center}.xtm input{flex:1;width:auto}.xhint{bottom:136px;font-size:14px}.xgo{bottom:96px}.Lp{overflow-x:auto;overflow-y:hidden;direction:ltr;-webkit-overflow-scrolling:touch}.pw{left:0;top:calc(50% + 24px);transform:translateY(-50%);width:175vw}.xd{width:40px;height:40px;margin:-20px 0 0 -20px;font-size:15px}.xd span{font-size:12px;padding:1px 9px}}
 </style>
 <meta property="og:type" content="website"><meta property="og:title" content="אופק אדריכלות"><meta property="og:description" content="אתר הדגמה לסטודיו אדריכלות בדוי: צילומי בתים, כרטיסי פרויקטים שנערמים בגלילה, עקרונות עבודה וטופס פנייה."><meta property="og:image" content="https://asifweb.com/img/og-studio.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://asifweb.com/demos/studio/"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
@@ -274,14 +281,20 @@ body{font-family:Assistant,Arial,sans-serif}
  <div class="sc2">גללו<i></i></div>
  <audio id="au" preload="auto" src="../villa/media2/walk_audio.m4a"></audio></div></section>
 
-<section id="explore" aria-label="גלו את הבית"><div id="xgl"></div><div class="xld">טוענים את הבית…</div>
- <div class="xh"><div class="eye">תוכנית אינטראקטיבית</div><h2>גלו את הבית,<br>חדר אחרי חדר</h2><p>לחצו על נקודה בתוכנית כדי להיכנס לחדר, והזיזו את הסליידר כדי לראות את הבית בשעות היום.</p></div>
+<section id="explore" data-m="out" aria-label="גלו את הבית">
+ <div class="L Lo"><img id="xd0" src="img/day.webp" alt="" loading="lazy"><img id="xd1" src="img/sunset.webp" alt="" loading="lazy"><img id="xd2" src="img/night.webp" alt="" loading="lazy"></div>
+ <div class="L Lp"><div class="pw"><img src="img/plan.webp" alt="תוכנית הבית מלמעלה" loading="lazy"><div class="xdots" id="xdots"></div></div></div>
+ <div class="L Lr"><canvas id="xcv"></canvas></div>
+ <div class="xtd" id="xtd"></div><div class="xtn" id="xtn"></div>
+ <div class="xh"><div class="eye">סיור אינטראקטיבי</div><h2>גלו את הבית,<br>חדר אחרי חדר</h2><p>היכנסו לבית, בחרו חדר, והסתובבו בו ב-360 מעלות. הזיזו את הסליידר כדי לראות אותו בשעות שונות של היום.</p></div>
  <div class="xt" role="group" aria-label="תצוגה"><button data-m="out" aria-pressed="true">מבט מבחוץ</button><button data-m="plan" aria-pressed="false">תוכנית הבית</button></div>
- <div id="xdots"></div>
- <div class="xhint" id="xhint">לחצו על נקודה כדי להיכנס לחדר</div>
- <div class="xc" id="xc" aria-live="polite"><button class="cl" id="xcl" aria-label="חזרה לתוכנית">✕</button><div class="rn" id="xrn"></div><h3 id="xh3"></h3><p id="xp"></p><dl id="xdl"></dl><div class="row2"><a class="go2" href="#contact">לתיאום פגישה על בית כזה</a><button class="nv" id="xpv" aria-label="החדר הקודם">›</button><button class="nv" id="xnx" aria-label="החדר הבא">‹</button></div></div>
+ <button class="xgo" id="xgo">היכנסו לבית ←</button>
+ <button class="xback" id="xback">→ לתוכנית</button>
+ <div class="xi" id="xi"><h3 id="xit"></h3><p id="xip"></p></div>
+ <div class="xhint" id="xhint"></div>
+ <div class="xld" id="xld">טוענים את החדר…</div>
  <div class="xb"><div class="xch" id="xch"></div>
-  <label class="xtm"><svg viewBox="0 0 24 24" fill="none" stroke="#a9824f" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><input id="xtm" type="range" min="0" max="1000" value="860" aria-label="שעה ביום"><output id="xtv">19:00</output></label></div>
+  <label class="xtm"><svg viewBox="0 0 24 24" fill="none" stroke="#a9824f" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><input id="xtm" type="range" min="7" max="22" step="0.25" value="18.5" aria-label="שעה ביום"><output id="xtv">18:30</output></label></div>
 </section>
 
 <section class="sec" id="about"><div class="eye rv">הסטודיו</div><p class="stm" id="stm">אנחנו מאמינים שבית טוב לא מתחיל בקירות, אלא באור, בנוף ובאנשים שיגורו בו. לכן כל פרויקט נבנה סביב אורח החיים שלכם, ולא סביב תבנית.</p></section>
@@ -406,8 +419,69 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();const f=e.target,nm=f.n
  er('');f.querySelector('.btn').style.display='none';$('#ok').style.display='block'});
 </script>
 
-<script>
-(()=>{const s=document.getElementById('explore');if(!s)return;new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();import('./house.js').catch(()=>document.documentElement.classList.add('nogl'))}},{rootMargin:'700px'}).observe(s)})();
+<script type="module">
+const S=document.getElementById('explore');if(S){
+const $=i=>document.getElementById(i),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const R=[
+{id:'entry',n:'הכניסה',x:49.6,y:81.3,u:.42,t:'מבואה גבוהה עם דלת עץ מסתובבת, קירות אבן טבעית וגרם מדרגות צף. כבר מהדלת רואים דרך הבית עד לים.'},
+{id:'living',n:'הסלון',x:40.8,y:49.3,u:.3,t:'חלל פתוח עם ספות רחבות, חלונות מהרצפה עד התקרה ונוף לשקיעה. הסלון נפתח אל המטבח ואל הטרסה.'},
+{id:'kitchen',n:'המטבח',x:57,y:52,u:.42,t:'אי שיש גדול, ארונות עץ אלון ושולחן אוכל ארוך מול הים. מקום לבישול ולארוח בלי להפסיק לדבר.'},
+{id:'bedroom',n:'חדר השינה',x:71.7,y:50.7,u:.3,t:'חדר שינה הורים עם נוף לים, חדר ארונות פתוח וחדר רחצה צמוד. וילונות שקופים מחממים את אור השקיעה.'},
+{id:'bath',n:'חדר הרחצה',x:78.3,y:73,u:.5,t:'אמבט עומד מול החלון, כיור כפול מאבן ומקלחת זכוכית. חומרים טבעיים ואור רך.'},
+{id:'pool',n:'הבריכה והטרסה',x:70,y:16.4,u:.5,t:'בריכת אינסוף, דק עץ ומיטות שיזוף. הטרסה הקרובה לבית מתאימה לארוחה בחוץ עד הערב.'}];
+let mode='out',cur=0,three=null,tex={},auto=true,idle=0,lon=0,lat=0,fov=62,on=false;
+/* שעה ביום */
+function applyTime(){const h=+$('xtm').value;$('xtv').textContent=String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h%1)*60)).padStart(2,'0');
+ const p=h<=13?0:h<=18.5?(h-13)/5.5:h<=21?1+(h-18.5)/2.5:2;
+ $('xd1').style.opacity=Math.min(p,1);$('xd2').style.opacity=Math.max(p-1,0);
+ $('xtd').style.opacity=p<1?(1-p)*.55:0;$('xtn').style.opacity=p>1?(p-1)*.7:0;}
+$('xtm').addEventListener('input',applyTime);applyTime();
+/* מצבים */
+function setMode(m){mode=m;S.dataset.m=m;document.querySelectorAll('.xt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===(m==='room'?'plan':m)));
+ if(m==='room'){on=true;loop()}else on=false;
+ const h=$('xhint');if(m==='plan'){if(innerWidth<900){const L=document.querySelector('.Lp');L.scrollLeft=(L.scrollWidth-L.clientWidth)/2}h.textContent='לחצו על נקודה כדי להיכנס לחדר';h.classList.add('on');setTimeout(()=>h.classList.remove('on'),4500)}else if(m!=='room')h.classList.remove('on')}
+document.querySelectorAll('.xt button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+$('xgo').addEventListener('click',()=>setMode('plan'));
+$('xback').addEventListener('click',()=>setMode('plan'));
+/* נקודות ותפריט חדרים */
+R.forEach((r,i)=>{const d=document.createElement('button');d.className='xd';d.style.left=r.x+'%';d.style.top=r.y+'%';d.innerHTML=(i+1)+'<span>'+r.n+'</span>';d.setAttribute('aria-label',r.n);d.addEventListener('click',()=>enter(i));$('xdots').appendChild(d);
+ const c=document.createElement('button');c.textContent=r.n;c.addEventListener('click',()=>enter(i));$('xch').appendChild(c)});
+$('xit').addEventListener('click',()=>$('xi').classList.toggle('min'));
+/* צופה 360 */
+async function boot(){if(three)return three;const T=await import('three');const cv=$('xcv');
+ const ren=new T.WebGLRenderer({canvas:cv,antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(fov,1,.1,10);
+ const geo=new T.CylinderGeometry(1,1,2*Math.PI*1024/3828,128,1,true);
+ const mat=new T.MeshBasicMaterial({side:T.BackSide});const mesh=new T.Mesh(geo,mat);sc.add(mesh);
+ const ld=new T.TextureLoader();
+ three={T,ren,sc,cam,mat,ld};return three}
+function tx(id){return new Promise((ok,no)=>{if(tex[id])return ok(tex[id]);three.ld.load('img/pano-'+id+'.webp',t=>{t.colorSpace=three.T.SRGBColorSpace;t.wrapS=three.T.RepeatWrapping;t.repeat.x=-1;t.offset.x=1;t.anisotropy=4;tex[id]=t;ok(t)},undefined,no)})}
+async function enter(i){cur=i;const r=R[i];$('xld').classList.add('on');
+ try{await boot();const t=await tx(r.id);three.mat.map=t;three.mat.needsUpdate=true;lon=r.u*360;lat=0;fov=window.innerWidth<900?70:62;auto=true;idle=0;
+  $('xit').textContent=r.n;$('xip').textContent=r.t;$('xi').classList.remove('min');clearTimeout(enter.tm);enter.tm=setTimeout(()=>$('xi').classList.add('min'),7000);
+  document.querySelectorAll('.xch button').forEach((b,k)=>b.classList.toggle('on',k===i));
+  setMode('room');const h=$('xhint');h.textContent='גררו עם האצבע כדי להסתובב ב-360 מעלות';h.classList.add('on');setTimeout(()=>h.classList.remove('on'),5000);
+  tx(R[(i+1)%R.length].id).catch(()=>0);
+ }catch(e){S.dataset.m='plan'}
+ $('xld').classList.remove('on')}
+function size(){if(!three)return;const cv=$('xcv'),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;three.ren.setSize(w,h,false);three.cam.aspect=w/h;three.cam.updateProjectionMatrix()}
+addEventListener('resize',size);
+function loop(){if(!on||!three)return;requestAnimationFrame(loop);size();
+ if(auto&&++idle>30)lon+=.07;
+ const lim=Math.max(0,Math.atan(1.68/2*0.96)*57.3-fov/2-4);lat=cl(lat,-lim,lim);
+ three.cam.fov=fov;three.cam.updateProjectionMatrix();
+ const ph=(90-lat)*Math.PI/180,th=-lon*Math.PI/180;three.cam.lookAt(Math.sin(ph)*Math.sin(th),Math.cos(ph),-Math.sin(ph)*Math.cos(th));
+ three.ren.render(three.sc,three.cam)}
+(()=>{const cv=$('xcv');let d=null,pts=new Map(),pd=0;
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);d=[e.clientX,e.clientY];auto=false;if(pts.size===2){const[a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+ cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===2){const[a,b]=[...pts.values()],n=Math.hypot(a[0]-b[0],a[1]-b[1]);fov=cl(fov-(n-pd)*.12,38,85);pd=n;return}
+  const k=fov/cv.clientHeight;lon-=(e.clientX-d[0])*k;lat+=(e.clientY-d[1])*k;d=[e.clientX,e.clientY]});
+ const up=e=>{pts.delete(e.pointerId);d=pts.size?[...pts.values()][0]:null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('wheel',e=>{e.preventDefault();fov=cl(fov+e.deltaY*.04,38,85)},{passive:false})})();
+/* טעינה מוקדמת של הפנורמה הראשונה כשהסקציה קרובה */
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();boot().then(()=>tx('living')).catch(()=>0)}},{rootMargin:'600px'}).observe(S);
+}
 </script>
 </body>
 </html>
