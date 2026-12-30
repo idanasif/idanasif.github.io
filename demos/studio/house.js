@@ -10,7 +10,7 @@ import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 
-const host=document.getElementById('gl'),tour=document.getElementById('tour');
+const hasTour=!!document.getElementById('gl'),host=document.getElementById('gl')||document.createElement('div'),tour=document.getElementById('tour'),xsec=document.getElementById('explore'),xgl=document.getElementById('xgl');let xon=false;
 const PV=/[?&]preview/.test(location.search),mobile=matchMedia('(max-width:900px)').matches;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let renderer;
@@ -28,7 +28,7 @@ function canv(w,h,fn,rep){const c=document.createElement('canvas');c.width=w;c.h
 scene.background=canv(4,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#5f93c6');gr.addColorStop(.5,'#bcd8ea');gr.addColorStop(.78,'#f4e8d2');gr.addColorStop(1,'#f4e8d2');g.fillStyle=gr;g.fillRect(0,0,w,h)});
 scene.fog=new THREE.Fog(0xcdd9e0,70,520);
 const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.42;
-scene.add(new THREE.HemisphereLight(0xdbeaff,0x8a7c63,.5));
+const hemi=new THREE.HemisphereLight(0xdbeaff,0x8a7c63,.5);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff0d8,4.4);sun.position.set(-22,26,-28);sun.target.position.set(10,0,6);scene.add(sun,sun.target);
 sun.castShadow=true;sun.shadow.mapSize.set(mobile?1024:2048,mobile?1024:2048);const sc=sun.shadow.camera;sc.left=-27;sc.right=27;sc.top=27;sc.bottom=-27;sc.near=1;sc.far=110;sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;sun.shadow.radius=3;
 
@@ -257,8 +257,9 @@ B(4.4,.1,.1,mat.white,15.3,H-.05,8.14,{cs:false});B(4.4,.1,.1,mat.white,15.3,H-.
 /* ---------- חדר עבודה (נראה מבחוץ) ---------- */
 B(1.7,.05,.75,mat.wood,3.2,.75,11.2);B(.05,.72,.7,mat.black,2.4,.36,11.2);B(.05,.72,.7,mat.black,4.0,.36,11.2);chair(3.2,10.5,0,mat.black);B(.5,.3,.03,mat.black,3.2,1.05,11.5);
 
+function grassGeo(){const s=new THREE.Shape();s.moveTo(-200,-115);s.lineTo(200,-115);s.lineTo(200,115);s.lineTo(-200,115);s.closePath();const h=new THREE.Path();h.moveTo(-8.1,77.4);h.lineTo(-8.1,82.4);h.lineTo(1.1,82.4);h.lineTo(1.1,77.4);h.closePath();s.holes.push(h);const g=new THREE.ShapeGeometry(s),p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)+200)/400,(p.getY(i)+115)/230);return g}
 /* ---------- חוץ: קרקע, שביל, בריכה, צמחים ---------- */
-add(new THREE.PlaneGeometry(400,230),M(0xe6e6d8,1,0,{map:ld('assets/grass.jpg',110,64),bumpMap:ld('assets/grass.jpg',110,64,false),bumpScale:2}),10,-.02,75,{rx:-Math.PI/2,cs:false});
+add(grassGeo(),M(0xe6e6d8,1,0,{map:ld('assets/grass.jpg',110,64),bumpMap:ld('assets/grass.jpg',110,64,false),bumpScale:2}),10,-.02,75,{rx:-Math.PI/2,cs:false});
 add(new THREE.PlaneGeometry(500,34),M(0xe8d9ba,1,0,{map:tx(concTex,60,3),bumpMap:tx(concTex,60,3),bumpScale:.5}),10,-.03,-57,{rx:-Math.PI/2,cs:false});
 const sea=add(new THREE.PlaneGeometry(900,500),new THREE.MeshPhysicalMaterial({color:0x1d7f98,roughness:.08,metalness:0,clearcoat:1,normalMap:ld('assets/Water_1_M_Normal.jpg',260,140,false),normalScale:new THREE.Vector2(.5,.5),envMapIntensity:1.6}),10,-.35,-324,{rx:-Math.PI/2,cs:false});
 mat.sea=sea.material;
@@ -323,14 +324,14 @@ slots.forEach(sl=>sl.pg&&sl.pg.traverse(n=>n.userData.keep=1));sofaG.traverse(n=
  buckets.forEach(b=>{if(!b.g.length)return;const mg=mergeGeometries(b.g,false);if(!mg)return;const me=new THREE.Mesh(mg,b.m);me.castShadow=b.cs;me.receiveShadow=b.rs;me.matrixAutoUpdate=false;scene.add(me);b.g.forEach(g=>g.dispose())})}
 
 /* ---------- לולאת ציור ---------- */
-let slow=0,fc=0,ps=0,tgt=0,last=performance.now(),vis=true,stage=-1;
-function size(){const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;renderer.setSize(w,h,false);if(comp)comp.setSize(w,h);cam.aspect=w/h;cam.fov=w/h<.8?74:60;cam.updateProjectionMatrix()}
+let slow=0,fc=0,ps=0,tgt=0,last=performance.now(),vis=hasTour,stage=-1;
+function size(){const el=xon?xgl:host,w=el.clientWidth||innerWidth,h=el.clientHeight||innerHeight;renderer.setSize(w,h,false);if(comp)comp.setSize(w,h);cam.aspect=w/h;cam.fov=w/h<.8?74:60;cam.updateProjectionMatrix()}
 addEventListener('resize',size);size();
-new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(tour);
+if(hasTour)new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(tour);
 function progress(){if(window.__fixP!=null)return window.__fixP;if(PV)return(performance.now()/1000*.022)%1;const r=tour.getBoundingClientRect(),tot=tour.offsetHeight-innerHeight;return cl(-r.top/tot)}
 const v3=new THREE.Vector3(),v4=new THREE.Vector3();
 let sh0=0,ft=16,aq=0;function shadows(){renderer.shadowMap.needsUpdate=true}[300,1500,4000,8000].forEach(t=>setTimeout(shadows,t));
-function frame(now){requestAnimationFrame(frame);if(!vis)return;const dt=cl((now-last)/1000,0,.05);last=now;
+function frame(now){requestAnimationFrame(frame);if(xon){xframe(now);return}if(!vis)return;const dt=cl((now-last)/1000,0,.05);last=now;
  ft=ft*.94+dt*1000*.06;if(++aq>90&&!window.__fixP&&document.hasFocus()){aq=0;if(ft>24&&PR>.8){PR=Math.max(.75,PR-.25);renderer.setPixelRatio(PR);size()}else if(ft<12&&PR<Math.min(devicePixelRatio||1,mobile?1.25:1.5)){PR+=.25;renderer.setPixelRatio(PR);size()}}
  tgt=progress();const k=RM?1:1-Math.pow(.00003,dt);const d=tgt-ps;ps=cl(ps+d*k,0,1);
  const x=ps*(N-1),i=Math.min(N-2,Math.floor(x)),f=x-i,u=Math.min(.99999,(i+sm(f))/(N-1));
@@ -343,5 +344,60 @@ function frame(now){requestAnimationFrame(frame);if(!vis)return;const dt=cl((now
  if(window.__tourHud)window.__tourHud(st,v3.x,v3.z,ps);
  if(comp&&usePost){const t0=performance.now();comp.render();slow=slow*.9+(performance.now()-t0)*.1+0;if(++fc>40&&slow>70){usePost=false}}else renderer.render(scene,cam)}
 requestAnimationFrame(frame);
-window.__house={renderer,scene,cam,setP:p=>{ps=tgt=p;shadows()}};
+
+/* ---------- גלו את הבית: תוכנית אינטראקטיבית ---------- */
+const XR=[
+ {t:'המבואה',d:'כניסה בגובה מלא. הדלת נפתחת אל הסלון, והעין מגיעה עד הבריכה והים.',s:[['שטח','18 מ״ר'],['אור','דרום־מזרח'],['חומר','אבן וזכוכית']],h:[10,.6,10.2],p:[10,1.65,10.9],l:[9.6,1.4,3.2]},
+ {t:'הסלון',d:'חלל פתוח עם קיר זכוכית אל הבריכה. השמש נכנסת עמוק פנימה, והחדר נשאר רגוע.',s:[['שטח','62 מ״ר'],['אור','מערב, אל הים'],['חומר','אלון וזכוכית']],h:[6,.6,5.2],p:[8.3,1.6,5.6],l:[4.8,.9,2.4]},
+ {t:'המטבח',d:'אי ארוך, שיש לבן וחלון אל הגינה. כאן מתחיל הבוקר של הבית.',s:[['שטח','34 מ״ר'],['אור','בוקר מזרחי'],['חומר','שיש ועץ']],h:[16.5,.6,3.4],p:[12,1.6,4.2],l:[17.4,1.1,4.2]},
+ {t:'חדר השינה',d:'עץ חם, וילונות רכים ושקט. חדר שמאט את הקצב.',s:[['שטח','28 מ״ר'],['אור','רך, מסונן'],['חומר','עץ ובד']],h:[15.2,.6,10.2],p:[16.2,1.6,9.7],l:[13.5,.9,10.4]},
+ {t:'חדר הרחצה',d:'אמבט עצמאי מתחת לחלון, אבן ואור יום.',s:[['שטח','14 מ״ר'],['אור','יום, מלמעלה'],['חומר','אבן טבעית']],h:[18.8,.6,10],p:[18,1.6,10.6],l:[19.6,.7,10.1]},
+ {t:'הבריכה והים',d:'הסלון נפתח אל הדק, ומשם אל הבריכה. בערב השמש שוקעת ישר אל הים.',s:[['שטח','46 מ״ר'],['אור','שקיעה'],['חומר','דק ואבן']],h:[6.5,.4,-5],p:[13,2.2,-.5],l:[6.5,-.1,-5.5]}];
+const UPv=new THREE.Vector3(0,1,0),xpos=new THREE.Vector3(14,4.3,29),xlk=new THREE.Vector3(10,1.8,8),tp=new THREE.Vector3(),tl=new THREE.Vector3();
+let xmode='out',xi=0,xfov=46,xcf={c:1,r:1},xlast=performance.now(),xuser=false,xhinted=false,tcur=.86,ttar=.86,tapplied=-1;
+const mp={x:0,y:0};addEventListener('pointermove',e=>{mp.x=e.clientX/innerWidth*2-1;mp.y=e.clientY/innerHeight*2-1});
+const $x=id=>document.getElementById(id),xdots=$x('xdots'),xch=$x('xch'),xc=$x('xc');
+XR.forEach((r,i)=>{const b=document.createElement('button');b.className='xd hid';b.innerHTML=`${i+1}<span>${r.t}</span>`;b.setAttribute('aria-label',r.t);b.onclick=()=>{xuser=true;xroom(i)};xdots.appendChild(b);r.el=b;r.v=new THREE.Vector3(...r.h);
+ const c=document.createElement('button');c.textContent=r.t;c.onclick=()=>{xuser=true;xroom(i)};xch.appendChild(c);r.chip=c});
+const xtabs=[...document.querySelectorAll('.xt button')];xtabs.forEach(b=>b.onclick=()=>{xuser=true;xset(b.dataset.m)});
+function xset(m){xmode=m;xsec.dataset.m=m;xc.classList.remove('on');xtabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));XR.forEach(r=>r.chip.classList.remove('on'));XR.forEach(r=>r.el.classList.remove('on'));if(m!=='out'&&!xhinted){xhinted=true;setTimeout(()=>$x('xhint').classList.add('off'),3500)}if(m==='out')$x('xhint').classList.add('off')}
+function xroom(i){xi=(i+XR.length)%XR.length;xmode='room';xsec.dataset.m='room';xtabs.forEach(b=>b.setAttribute('aria-pressed','false'));const r=XR[xi];
+ $x('xrn').textContent='חדר 0'+(xi+1)+' / 0'+XR.length;$x('xh3').textContent=r.t;$x('xp').textContent=r.d;$x('xdl').innerHTML=r.s.map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('');
+ xc.classList.add('on');XR.forEach((q,k)=>{q.chip.classList.toggle('on',k===xi);q.el.classList.toggle('on',k===xi)});$x('xhint').classList.add('off')}
+$x('xcl').onclick=()=>{xuser=true;xset('plan')};$x('xpv').onclick=()=>xroom(xi-1);$x('xnx').onclick=()=>xroom(xi+1);
+addEventListener('keydown',e=>{if(!xon)return;if(e.key==='Escape'&&xmode==='room')xset('plan');else if(xmode==='room'&&e.key==='ArrowLeft')xroom(xi+1);else if(xmode==='room'&&e.key==='ArrowRight')xroom(xi-1)});
+const hm=(a,b,t)=>a+(b-a)*t,sst=(a,b,v)=>{const t=cl((v-a)/(b-a));return t*t*(3-2*t)};
+const cDay=new THREE.Color(0xcdd9e0),cNight=new THREE.Color(0x0b1322),cGold=new THREE.Color(0xf0b080),cSunW=new THREE.Color(0xfff0d8),cSunO=new THREE.Color(0xff8a40),cHD=new THREE.Color(0xdbeaff),cHN=new THREE.Color(0x4a6a9a);
+lights.forEach(l=>l.userData.b=l.intensity);
+function applyTime(t){
+ if(t==null){sun.position.set(-22,26,-28);sun.color.set(0xfff0d8);sun.intensity=4.4;hemi.intensity=.5;hemi.color.set(0xdbeaff);scene.environmentIntensity=.42;renderer.toneMappingExposure=.86;scene.backgroundIntensity=1;scene.fog.color.set(0xcdd9e0);lights.forEach(l=>l.intensity=l.userData.b);tapplied=-1;shadows();return}
+ const el=-6+70*Math.sin(Math.PI*t),az=(55+120*t)*Math.PI/180,e=Math.max(el,2)*Math.PI/180,R=60,d=sst(-4,14,el);
+ sun.position.set(10+R*Math.cos(e)*Math.sin(az),R*Math.sin(e),6+R*Math.cos(e)*Math.cos(az));
+ sun.color.copy(cSunW).lerp(cSunO,Math.pow(cl(1-el/32),1.6));sun.intensity=4.4*d;
+ hemi.intensity=.14+.36*d;hemi.color.copy(cHN).lerp(cHD,d);scene.environmentIntensity=.1+.32*d;renderer.toneMappingExposure=.86+(1-d)*.3;scene.backgroundIntensity=.035+.965*d;
+ scene.fog.color.copy(cNight).lerp(cDay,d).lerp(cGold,cl(1-Math.abs(el-4)/9)*.45);
+ lights.forEach(l=>l.intensity=l.userData.b*(1+(1-d)*1.5));
+ const hh=6+15*t,H2=Math.floor(hh),M2=Math.floor((hh-H2)*60);$x('xtv').textContent=String(H2).padStart(2,'0')+':'+String(M2).padStart(2,'0');tapplied=t;shadows()}
+$x('xtm').addEventListener('input',e=>{xuser=true;ttar=e.target.value/1000});
+function xpose(){
+ if(xmode==='plan'){const tv=Math.tan(17*Math.PI/180),D=Math.max(13.6/tv,14.2/(tv*cam.aspect));tp.set(10,D,5.1);tl.set(10,0,4.7);xfov=34}
+ else if(xmode==='room'){const r=XR[xi];tp.set(...r.p);tl.set(...r.l);const dir=v4.copy(tl).sub(tp).normalize(),rt=new THREE.Vector3().crossVectors(dir,UPv).normalize();tl.addScaledVector(rt,mp.x*.9).y+=-mp.y*.3;xfov=cam.aspect<.8?80:64}
+ else{tp.set(14+mp.x*1.8,4.3-mp.y*.6,29);tl.set(10,1.8,8);xfov=cam.aspect<.8?62:46}}
+function xframe(now){const dt=cl((now-xlast)/1000,0,.05);xlast=now;xpose();
+ const k=RM?1:1-Math.pow(.015,dt);xpos.lerp(tp,k);xlk.lerp(tl,k);cam.position.copy(xpos);cam.lookAt(xlk);
+ if(Math.abs(cam.fov-xfov)>.05){cam.fov=hm(cam.fov,xfov,k);cam.updateProjectionMatrix()}
+ const tc=xmode==='plan'?0:1,tr=xmode==='out'?1:0;xcf.c=hm(xcf.c,tc,1-Math.pow(.03,dt));xcf.r=hm(xcf.r,tr,1-Math.pow(.03,dt));
+ ceil.material.opacity=xcf.c;roof.material.opacity=xcf.r;ceil.visible=xcf.c>.01;roof.visible=xcf.r>.01;
+ if(Math.abs(tcur-ttar)>.0004){tcur+=(ttar-tcur)*(RM?1:1-Math.pow(.001,dt))}else tcur=ttar;if(tapplied!==tcur)applyTime(tcur);
+ const W=xgl.clientWidth,Hh=xgl.clientHeight;
+ for(const r of XR){v3.copy(r.v).project(cam);r.el.classList.toggle('hid',!(xmode==='plan'&&xcf.c<.35));r.el.style.transform=`translate(${((v3.x*.5+.5)*W).toFixed(1)}px,${((-v3.y*.5+.5)*Hh).toFixed(1)}px)`}
+ water.position.y=-.14+Math.sin(now/1000*1.4)*.008;mat.sea.normalMap.offset.set(now/1000*.004,now/1000*.002);mat.water.normalMap.offset.set(now/1000*.01,now/1000*.006);
+ renderer.render(scene,cam)}
+xsec.classList.add('rdy');
+new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(on===xon)return;xon=on;
+ if(on){xgl.appendChild(renderer.domElement);xlast=performance.now();ceil.visible=roof.visible=true;xcf.c=xcf.r=1;xpos.set(14,4.3,29);xlk.set(10,1.8,8);cam.fov=46;applyTime(tcur);size();
+  if(!xuser&&!RM)setTimeout(()=>{if(xon&&xmode==='out'&&!xuser)xset('plan')},2600);$x('xhint').classList.remove('off')}
+ else{host.appendChild(renderer.domElement);applyTime(null);cam.fov=60;size();xuser=false}},{threshold:.55}).observe(xsec);
+
+window.__house={applyTime,xset,xroom,ttarSet:v=>{ttar=v},renderer,scene,cam,setP:p=>{ps=tgt=p;shadows()}};
 document.documentElement.classList.add('glok');
