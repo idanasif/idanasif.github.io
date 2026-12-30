@@ -249,10 +249,6 @@ body{font-family:Assistant,Arial,sans-serif}
 .xd span{position:absolute;top:100%;margin-top:8px;white-space:nowrap;background:#24382d;color:#f3ecdc;font-size:14px;line-height:1.5;padding:2px 13px;border-radius:99px;pointer-events:none}
 .xb{position:absolute;z-index:7;inset-inline:clamp(12px,3vw,48px);bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;pointer-events:none}
 .xb>*{pointer-events:auto}
-.xch{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:2px;scrollbar-width:none;transition:opacity .4s}.xch::-webkit-scrollbar{display:none}
-#explore[data-m=out] .xch{opacity:0;pointer-events:none}
-.xch button{flex:none;border:1px solid rgba(246,242,234,.4);background:rgba(21,25,19,.7);color:#f6f2ea;backdrop-filter:blur(6px);border-radius:99px;padding:9px 18px;font-size:15px;cursor:pointer;transition:background .3s,color .3s}
-.xch button:hover,.xch button.on{background:#f3ecdc;color:#24382d}
 .xtm{display:flex;align-items:center;gap:12px;background:rgba(243,236,222,.95);color:#24382d;border-radius:99px;padding:9px 20px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
 .xtm svg{width:22px;height:22px;flex:none}.xtm input{width:clamp(130px,22vw,260px);accent-color:#a9824f;height:28px;margin:0}
 .xtm output{font:600 16px var(--sans);direction:ltr;min-width:48px;text-align:center}
@@ -265,7 +261,21 @@ body{font-family:Assistant,Arial,sans-serif}
 .xhint{position:absolute;z-index:6;left:50%;bottom:92px;transform:translateX(-50%);background:rgba(243,236,222,.96);color:#24382d;border-radius:99px;padding:10px 22px;font-size:16px;font-weight:600;white-space:nowrap;box-shadow:0 10px 40px rgba(0,0,0,.3);transition:opacity .6s;pointer-events:none;opacity:0}
 .xhint.on{opacity:1}
 .xld{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:rgba(15,18,16,.55);font-size:20px;letter-spacing:.05em;opacity:0;pointer-events:none;transition:opacity .35s}.xld.on{opacity:1}
-@media(max-width:900px){.xh{top:134px}.xh h2{font-size:30px}.xh p{display:none}.xt{top:78px}.xt button{padding:8px 14px;font-size:14px}.xback{top:78px;inset-inline-end:14px;padding:9px 14px;font-size:14px}.xi{top:78px;inset-inline-start:14px;width:min(250px,calc(100% - 136px));padding:10px 14px 12px}.xi h3{font-size:19px}.xi p{font-size:14px}.xb{bottom:14px;flex-direction:column;align-items:stretch}.xtm{justify-content:center}.xtm input{flex:1;width:auto}.xhint{bottom:136px;font-size:14px}.xgo{bottom:96px}.Lp{overflow-x:auto;overflow-y:hidden;direction:ltr;-webkit-overflow-scrolling:touch}.pw{left:0;top:calc(50% + 24px);transform:translateY(-50%);width:175vw}.xd{width:40px;height:40px;margin:-20px 0 0 -20px;font-size:15px}.xd span{font-size:12px;padding:1px 9px}}
+#explore .xnav,#explore .xmap{opacity:0;pointer-events:none;transition:opacity .5s}
+#explore[data-m=room] .xnav,#explore[data-m=room] .xmap{opacity:1}
+#explore[data-m=room] .xnav>*,#explore[data-m=room] .xmap>*{pointer-events:auto}
+.xnav{position:absolute;z-index:8;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:rgba(243,236,222,.96);border-radius:99px;padding:6px;box-shadow:0 10px 36px rgba(0,0,0,.35)}
+.xnav button{border:0;cursor:pointer;color:#24382d;background:none}
+.xnav .ar{width:54px;height:54px;border-radius:50%;background:#24382d;color:#f3ecdc;font-size:24px;line-height:1}.xnav .ar:hover{background:#a9824f}
+.xnav .nm{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:190px;height:54px;padding:0 20px;border-radius:99px;font:600 18px var(--sans);text-align:center}.xnav .nm small{display:block;font:500 13px var(--sans);color:#8f6d3f;margin-top:-2px}.xnav .nm:hover{background:rgba(36,56,45,.08)}
+.xmap{position:absolute;z-index:8;inset-inline-end:clamp(12px,3vw,48px);bottom:22px;width:230px;border-radius:10px;overflow:hidden;box-shadow:0 10px 36px rgba(0,0,0,.4);border:2px solid rgba(243,236,222,.9);background:#f1eee6}
+.xmap img{display:block;width:100%}.xmap .xdots{position:absolute;inset:0}
+.xm{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid #fff;background:rgba(21,25,19,.85);padding:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4)}.xm.on{background:#a9824f;width:26px;height:26px;margin:-13px 0 0 -13px}
+.xgrid{position:absolute;inset:0;z-index:12;background:rgba(15,18,16,.82);backdrop-filter:blur(8px);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .35s;padding:20px}
+.xgrid.on{opacity:1;pointer-events:auto}
+.xgrid div{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:min(760px,100%)}
+.xgrid button{border:1px solid rgba(246,242,234,.35);background:rgba(243,236,222,.95);color:#24382d;border-radius:14px;padding:18px 10px;font:600 18px var(--sans);cursor:pointer}.xgrid button:hover,.xgrid button.on{background:#a9824f;color:#fff}
+@media(max-width:900px){.xnav{bottom:84px}.xnav .ar{width:50px;height:50px}.xnav .nm{min-width:150px;height:50px;font-size:17px}.xmap{width:118px;bottom:148px;border-width:1.5px;opacity:.9}.xm{width:14px;height:14px;margin:-7px 0 0 -7px}.xm.on{width:18px;height:18px;margin:-9px 0 0 -9px}.xgrid div{grid-template-columns:repeat(2,1fr)}.xhint{bottom:210px}.xh{top:134px}.xh h2{font-size:30px}.xh p{display:none}.xt{top:78px}.xt button{padding:8px 14px;font-size:14px}.xback{top:78px;inset-inline-end:14px;padding:9px 14px;font-size:14px}.xi{top:78px;inset-inline-start:14px;width:min(250px,calc(100% - 136px));padding:10px 14px 12px}.xi h3{font-size:19px}.xi p{font-size:14px}.xb{bottom:14px;flex-direction:column;align-items:stretch}.xtm{justify-content:center}.xtm input{flex:1;width:auto}.xgo{bottom:96px}.Lp{overflow-x:auto;overflow-y:hidden;direction:ltr;-webkit-overflow-scrolling:touch}.pw{left:0;top:calc(50% + 24px);transform:translateY(-50%);width:175vw}.xd{width:40px;height:40px;margin:-20px 0 0 -20px;font-size:15px}.xd span{font-size:12px;padding:1px 9px}}
 </style>
 <meta property="og:type" content="website"><meta property="og:title" content="אופק אדריכלות"><meta property="og:description" content="אתר הדגמה לסטודיו אדריכלות בדוי: צילומי בתים, כרטיסי פרויקטים שנערמים בגלילה, עקרונות עבודה וטופס פנייה."><meta property="og:image" content="https://asifweb.com/img/og-studio.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://asifweb.com/demos/studio/"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
@@ -293,7 +303,10 @@ body{font-family:Assistant,Arial,sans-serif}
  <div class="xi" id="xi"><h3 id="xit"></h3><p id="xip"></p></div>
  <div class="xhint" id="xhint"></div>
  <div class="xld" id="xld">טוענים את החדר…</div>
- <div class="xb"><div class="xch" id="xch"></div>
+ <div class="xnav"><button class="ar" id="xpv" aria-label="החדר הקודם">›</button><button class="nm" id="xnm"></button><button class="ar" id="xnx" aria-label="החדר הבא">‹</button></div>
+ <div class="xmap"><img src="img/plan.webp" alt=""><div class="xdots" id="xmd"></div></div>
+ <div class="xgrid" id="xgrid"><div id="xgd"></div></div>
+ <div class="xb">
   <label class="xtm"><svg viewBox="0 0 24 24" fill="none" stroke="#a9824f" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><input id="xtm" type="range" min="7" max="22" step="0.25" value="18.5" aria-label="שעה ביום"><output id="xtv">18:30</output></label></div>
 </section>
 
@@ -425,61 +438,77 @@ const $=i=>document.getElementById(i),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const R=[
 {id:'entry',n:'הכניסה',x:49.6,y:81.3,u:.42,t:'מבואה גבוהה עם דלת עץ מסתובבת, קירות אבן טבעית וגרם מדרגות צף. כבר מהדלת רואים דרך הבית עד לים.'},
 {id:'living',n:'הסלון',x:40.8,y:49.3,u:.3,t:'חלל פתוח עם ספות רחבות, חלונות מהרצפה עד התקרה ונוף לשקיעה. הסלון נפתח אל המטבח ואל הטרסה.'},
-{id:'kitchen',n:'המטבח',x:57,y:52,u:.42,t:'אי שיש גדול, ארונות עץ אלון ושולחן אוכל ארוך מול הים. מקום לבישול ולארוח בלי להפסיק לדבר.'},
-{id:'bedroom',n:'חדר השינה',x:71.7,y:50.7,u:.3,t:'חדר שינה הורים עם נוף לים, חדר ארונות פתוח וחדר רחצה צמוד. וילונות שקופים מחממים את אור השקיעה.'},
-{id:'bath',n:'חדר הרחצה',x:78.3,y:73,u:.5,t:'אמבט עומד מול החלון, כיור כפול מאבן ומקלחת זכוכית. חומרים טבעיים ואור רך.'},
-{id:'pool',n:'הבריכה והטרסה',x:70,y:16.4,u:.5,t:'בריכת אינסוף, דק עץ ומיטות שיזוף. הטרסה הקרובה לבית מתאימה לארוחה בחוץ עד הערב.'}];
-let mode='out',cur=0,three=null,tex={},auto=true,idle=0,lon=0,lat=0,fov=62,on=false;
+{id:'kitchen',n:'המטבח',x:57,y:52,u:0.68,t:'אי שיש גדול, ארונות עץ אלון ושולחן אוכל ארוך מול הים. מקום לבישול ולארח בלי להפסיק לדבר.'},
+{id:'terrace',n:'הטרסה המקורה',x:46,y:25,u:0.3,t:'פינת ישיבה וארוחה מקורה, בין הסלון לבריכה. אפשר לשבת בחוץ גם בחום וגם בגשם.'},
+{id:'pool',n:'הבריכה',x:70,y:16.4,u:.5,t:'בריכת אינסוף, דק עץ ומיטות שיזוף. מקום לסיים בו את היום מול השקיעה.'},
+{id:'bedroom',n:'חדר שינה הורים',x:71.7,y:50.7,u:.3,t:'חדר שינה עם נוף לים, חדר ארונות פתוח וחדר רחצה צמוד. וילונות שקופים מחממים את אור השקיעה.'},
+{id:'bath',n:'חדר רחצה הורים',x:78.3,y:73,u:.5,t:'אמבט עומד מול החלון, כיור כפול מאבן ומקלחת זכוכית. חומרים טבעיים ואור רך.'},
+{id:'bed2',n:'חדר שינה נוסף',x:24,y:22,u:0.65,t:'חדר שינה שקט בכנף הפרטית של הבית, עם חלון לגינה ועץ חם.'},
+{id:'office',n:'חדר עבודה',x:24,y:34,u:0.5,t:'שולחן עבודה מעץ מול החלון, ספרייה בנויה וכורסה לקריאה. פינה שקטה לעבוד בה מהבית.'},
+{id:'closet',n:'חדר ארונות',x:19,y:46,u:0.5,t:'ארונות עץ מהרצפה עד התקרה עם תאורה חמה, אי מגירות ומראה גדולה.'},
+{id:'guest',n:'חדר רחצה אורחים',x:18,y:73,u:0.5,t:'חדר רחצה קטן ואלגנטי עם כיור צף, אבן טבעית ומקלחת זכוכית.'},
+{id:'garden',n:'הגינה והחזית',x:26,y:92,u:0.4,t:'גינה ים־תיכונית עם עצי זית ודקלים, שביל אבן וכניסה מסודרת לבית.'}];
+let mode='out',cur=0,three=null,tex={},auto=true,idle=0,lon=0,lat=0,fov=64,on=false,order=[];
 /* שעה ביום */
 function applyTime(){const h=+$('xtm').value;$('xtv').textContent=String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h%1)*60)).padStart(2,'0');
  const p=h<=13?0:h<=18.5?(h-13)/5.5:h<=21?1+(h-18.5)/2.5:2;
  $('xd1').style.opacity=Math.min(p,1);$('xd2').style.opacity=Math.max(p-1,0);
- $('xtd').style.opacity=p<1?(1-p)*.55:0;$('xtn').style.opacity=p>1?(p-1)*.7:0;}
+ $('xtd').style.opacity=p<1?(1-p)*.55:0;$('xtn').style.opacity=p>1?(p-1)*.7:0}
 $('xtm').addEventListener('input',applyTime);applyTime();
 /* מצבים */
 function setMode(m){mode=m;S.dataset.m=m;document.querySelectorAll('.xt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===(m==='room'?'plan':m)));
- if(m==='room'){on=true;loop()}else on=false;
- const h=$('xhint');if(m==='plan'){if(innerWidth<900){const L=document.querySelector('.Lp');L.scrollLeft=(L.scrollWidth-L.clientWidth)/2}h.textContent='לחצו על נקודה כדי להיכנס לחדר';h.classList.add('on');setTimeout(()=>h.classList.remove('on'),4500)}else if(m!=='room')h.classList.remove('on')}
+ $('xgrid').classList.remove('on');if(m==='room'){on=true;loop()}else on=false;
+ const h=$('xhint');if(m==='plan'){if(innerWidth<900){const L=document.querySelector('.Lp');L.scrollLeft=(L.scrollWidth-L.clientWidth)/2}h.textContent='לחצו על מספר כדי להיכנס לחדר';h.classList.add('on');setTimeout(()=>h.classList.remove('on'),4500)}else if(m!=='room')h.classList.remove('on')}
 document.querySelectorAll('.xt button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
 $('xgo').addEventListener('click',()=>setMode('plan'));
 $('xback').addEventListener('click',()=>setMode('plan'));
-/* נקודות ותפריט חדרים */
-R.forEach((r,i)=>{const d=document.createElement('button');d.className='xd';d.style.left=r.x+'%';d.style.top=r.y+'%';d.innerHTML=(i+1)+'<span>'+r.n+'</span>';d.setAttribute('aria-label',r.n);d.addEventListener('click',()=>enter(i));$('xdots').appendChild(d);
- const c=document.createElement('button');c.textContent=r.n;c.addEventListener('click',()=>enter(i));$('xch').appendChild(c)});
+/* נקודות בתוכנית, מפה קטנה ורשימה */
+R.forEach((r,i)=>{const mk=(host,cls,txt)=>{const d=document.createElement('button');d.className=cls;d.style.left=r.x+'%';d.style.top=r.y+'%';d.setAttribute('aria-label',r.n);d.addEventListener('click',()=>enter(i));if(txt)d.innerHTML=txt;$(host).appendChild(d)};
+ mk('xdots','xd',(i+1)+'<span>'+r.n+'</span>');mk('xmd','xm');
+ const g=document.createElement('button');g.textContent=r.n;g.addEventListener('click',()=>enter(i));$('xgd').appendChild(g)});
 $('xit').addEventListener('click',()=>$('xi').classList.toggle('min'));
-/* צופה 360 */
+$('xnm').addEventListener('click',()=>$('xgrid').classList.add('on'));
+$('xgrid').addEventListener('click',e=>{if(e.target===$('xgrid')||e.target.parentNode===$('xgrid'))$('xgrid').classList.remove('on')});
+$('xpv').addEventListener('click',()=>enter((cur+R.length-1)%R.length));
+$('xnx').addEventListener('click',()=>enter((cur+1)%R.length));
+/* צופה 360: כדור מלא, עם השלמה רכה לתקרה ולרצפה */
 async function boot(){if(three)return three;const T=await import('three');const cv=$('xcv');
  const ren=new T.WebGLRenderer({canvas:cv,antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
  const sc=new T.Scene(),cam=new T.PerspectiveCamera(fov,1,.1,10);
- const geo=new T.CylinderGeometry(1,1,2*Math.PI*1024/3828,128,1,true);
- const mat=new T.MeshBasicMaterial({side:T.BackSide});const mesh=new T.Mesh(geo,mat);sc.add(mesh);
- const ld=new T.TextureLoader();
- three={T,ren,sc,cam,mat,ld};return three}
-function tx(id){return new Promise((ok,no)=>{if(tex[id])return ok(tex[id]);three.ld.load('img/pano-'+id+'.webp',t=>{t.colorSpace=three.T.SRGBColorSpace;t.wrapS=three.T.RepeatWrapping;t.repeat.x=-1;t.offset.x=1;t.anisotropy=4;tex[id]=t;ok(t)},undefined,no)})}
-async function enter(i){cur=i;const r=R[i];$('xld').classList.add('on');
- try{await boot();const t=await tx(r.id);three.mat.map=t;three.mat.needsUpdate=true;lon=r.u*360;lat=0;fov=window.innerWidth<900?70:62;auto=true;idle=0;
-  $('xit').textContent=r.n;$('xip').textContent=r.t;$('xi').classList.remove('min');clearTimeout(enter.tm);enter.tm=setTimeout(()=>$('xi').classList.add('min'),7000);
-  document.querySelectorAll('.xch button').forEach((b,k)=>b.classList.toggle('on',k===i));
-  setMode('room');const h=$('xhint');h.textContent='גררו עם האצבע כדי להסתובב ב-360 מעלות';h.classList.add('on');setTimeout(()=>h.classList.remove('on'),5000);
-  tx(R[(i+1)%R.length].id).catch(()=>0);
- }catch(e){S.dataset.m='plan'}
+ const mat=new T.MeshBasicMaterial({side:T.BackSide});sc.add(new T.Mesh(new T.SphereGeometry(1,72,48),mat));
+ three={T,ren,sc,cam,mat};return three}
+function load(src){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=src})}
+async function tx(id){if(tex[id])return tex[id];const im=await load('img/pano-'+id+'.webp'),W=3072,H=1536,bh=Math.round(W*im.height/im.width*(96/ (96))),bandH=Math.round(H*96/180);
+ const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),y0=(H-bandH)/2;
+ /* השלמה: שורת הקצה נמתחת ומטושטשת */
+ g.filter='blur(60px)';g.drawImage(im,0,0,im.width,6,-80,-60,W+160,y0+60+30);g.drawImage(im,0,im.height-6,im.width,6,-80,y0+bandH-30,W+160,y0+60+30);g.filter='none';
+ g.drawImage(im,0,y0,W,bandH);
+ const gt=g.createLinearGradient(0,y0-30,0,y0+30);
+ const t=new three.T.CanvasTexture(c);t.colorSpace=three.T.SRGBColorSpace;t.wrapS=three.T.RepeatWrapping;t.repeat.x=-1;t.offset.x=1;t.anisotropy=4;
+ tex[id]=t;const ids=Object.keys(tex);if(ids.length>4){const k=ids.find(x=>x!==id&&x!==R[cur].id);tex[k].dispose();delete tex[k]}return t}
+async function enter(i){cur=i;const r=R[i];$('xld').classList.add('on');$('xgrid').classList.remove('on');
+ try{await boot();const t=await tx(r.id);three.mat.map=t;three.mat.needsUpdate=true;lon=r.u*360;lat=0;fov=window.innerWidth<900?72:64;auto=true;idle=0;
+  $('xit').textContent=r.n;$('xip').textContent=r.t;$('xi').classList.remove('min');clearTimeout(enter.tm);enter.tm=setTimeout(()=>$('xi').classList.add('min'),6000);
+  $('xnm').innerHTML=r.n+'<small>'+(i+1)+' מתוך '+R.length+'</small>';
+  document.querySelectorAll('#xmd .xm').forEach((b,k)=>b.classList.toggle('on',k===i));
+  const first=mode!=='room';setMode('room');if(first){const h=$('xhint');h.textContent='גררו כדי להסתובב ולהסתכל למעלה ולמטה';h.classList.add('on');setTimeout(()=>h.classList.remove('on'),5000)}
+  tx(R[(i+1)%R.length].id).catch(()=>0)
+ }catch(e){setMode('plan')}
  $('xld').classList.remove('on')}
-function size(){if(!three)return;const cv=$('xcv'),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;three.ren.setSize(w,h,false);three.cam.aspect=w/h;three.cam.updateProjectionMatrix()}
-addEventListener('resize',size);
+function size(){if(!three)return;const cv=$('xcv'),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;if(cv.width!==Math.round(w*three.ren.getPixelRatio())||cv.height!==Math.round(h*three.ren.getPixelRatio())){three.ren.setSize(w,h,false);three.cam.aspect=w/h;three.cam.updateProjectionMatrix()}}
 function loop(){if(!on||!three)return;requestAnimationFrame(loop);size();
  if(auto&&++idle>30)lon+=.07;
- const lim=Math.max(0,Math.atan(1.68/2*0.96)*57.3-fov/2-4);lat=cl(lat,-lim,lim);
+ lat=cl(lat,-78,78);
  three.cam.fov=fov;three.cam.updateProjectionMatrix();
  const ph=(90-lat)*Math.PI/180,th=-lon*Math.PI/180;three.cam.lookAt(Math.sin(ph)*Math.sin(th),Math.cos(ph),-Math.sin(ph)*Math.cos(th));
  three.ren.render(three.sc,three.cam)}
 (()=>{const cv=$('xcv');let d=null,pts=new Map(),pd=0;
  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);d=[e.clientX,e.clientY];auto=false;if(pts.size===2){const[a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
  cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
-  if(pts.size===2){const[a,b]=[...pts.values()],n=Math.hypot(a[0]-b[0],a[1]-b[1]);fov=cl(fov-(n-pd)*.12,38,85);pd=n;return}
+  if(pts.size===2){const[a,b]=[...pts.values()],n=Math.hypot(a[0]-b[0],a[1]-b[1]);fov=cl(fov-(n-pd)*.12,35,90);pd=n;return}
   const k=fov/cv.clientHeight;lon-=(e.clientX-d[0])*k;lat+=(e.clientY-d[1])*k;d=[e.clientX,e.clientY]});
  const up=e=>{pts.delete(e.pointerId);d=pts.size?[...pts.values()][0]:null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
- cv.addEventListener('wheel',e=>{e.preventDefault();fov=cl(fov+e.deltaY*.04,38,85)},{passive:false})})();
-/* טעינה מוקדמת של הפנורמה הראשונה כשהסקציה קרובה */
+ cv.addEventListener('wheel',e=>{e.preventDefault();fov=cl(fov+e.deltaY*.04,35,90)},{passive:false})})();
 new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();boot().then(()=>tx('living')).catch(()=>0)}},{rootMargin:'600px'}).observe(S);
 }
 </script>
