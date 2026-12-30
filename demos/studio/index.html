@@ -316,6 +316,11 @@ body{font-family:Assistant,Arial,sans-serif}
 
 @media(max-width:900px){.Lp{overflow:hidden!important}.pw{left:50%!important;top:calc(50% - 20px)!important;transform:translate(-50%,-50%)!important;width:calc(100vw - 16px)!important}
 .xd{width:26px!important;height:26px!important;margin:-13px 0 0 -13px!important;font-size:12px!important;border-width:1.5px}.xd::before{content:"";position:absolute;inset:-9px}.xd::after{inset:-4px}}
+
+.x360{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 26px 14px;border-radius:22px;background:rgba(16,20,16,.42);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;pointer-events:none;opacity:0;transition:opacity .5s}
+.x360 svg{width:84px;height:56px;animation:x360 2.4s ease-in-out infinite}.x360 b{font:500 24px var(--sans);letter-spacing:.04em}.x360 span{font-size:14px;opacity:.9}
+@keyframes x360{0%,100%{transform:translateX(-12px)}50%{transform:translateX(12px)}}
+#explore[data-m=room] .x360.on{opacity:1}
 </style>
 <meta property="og:type" content="website"><meta property="og:title" content="אופק אדריכלות"><meta property="og:description" content="אתר הדגמה לסטודיו אדריכלות בדוי: צילומי בתים, כרטיסי פרויקטים שנערמים בגלילה, עקרונות עבודה וטופס פנייה."><meta property="og:image" content="https://asifweb.com/img/og-studio.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://asifweb.com/demos/studio/"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
@@ -333,6 +338,7 @@ body{font-family:Assistant,Arial,sans-serif}
  <button class="xback" id="xback">→ לתוכנית</button>
  <div class="xi" id="xi"><h3 id="xit"></h3><p id="xip"></p></div>
  <div class="xhint" id="xhint"></div>
+ <div class="x360" id="x360" aria-hidden="true"><svg viewBox="0 0 120 80" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="60" cy="48" rx="46" ry="16"/><path d="M14 40l-1-10 9 4M106 40l1-10-9 4"/><path d="M30 22c9-8 51-8 60 0" /></svg><b>360°</b><span>גררו כדי להסתובב</span></div>
  <div class="xld" id="xld">טוענים את החדר…</div>
  <div class="xnav"><button class="ar" id="xpv" aria-label="החדר הקודם">›</button><button class="nm" id="xnm"></button><button class="ar" id="xnx" aria-label="החדר הבא">‹</button></div>
  <div class="xmap"><img src="img/plan.webp" alt=""><div class="xdots" id="xmd"></div></div>
@@ -430,7 +436,7 @@ const R=[
 {id:'closet',n:'חדר ארונות',x:19,y:46,u:0.5,t:'ארונות עץ מהרצפה עד התקרה עם תאורה חמה, אי מגירות ומראה גדולה.'},
 {id:'guest',n:'חדר רחצה אורחים',x:18,y:73,u:0.5,t:'חדר רחצה קטן ואלגנטי עם כיור צף, אבן טבעית ומקלחת זכוכית.'},
 {id:'garden',n:'הגינה והחזית',x:26,y:92,u:0.4,t:'גינה ים־תיכונית עם עצי זית ודקלים, שביל אבן וכניסה מסודרת לבית.'}];
-let tm=0,vx=0,vy=0,mode='out',cur=0,three=null,auto=true,idle=0,lon=0,lat=0,fov=64,on=false,order=[];
+let learned=false,tm=0,vx=0,vy=0,mode='out',cur=0,three=null,auto=true,idle=0,lon=0,lat=0,fov=64,on=false,order=[];
 /* שעה ביום: תמונות אמיתיות של כל חדר בבוקר, בשקיעה ובלילה */
 let tmix=[0,0,0];
 function applyTime(){const h=+$('xtm').value;$('xtv').textContent=String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h%1)*60)).padStart(2,'0');
@@ -445,7 +451,7 @@ function applyTime(){const h=+$('xtm').value;$('xtv').textContent=String(Math.fl
 $('xtm').addEventListener('input',applyTime);applyTime();
 /* מצבים */
 function setMode(m){mode=m;S.dataset.m=m;document.querySelectorAll('.xt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===(m==='room'?'plan':m)));
- $('xgrid').classList.remove('on');if(m==='room'){on=true;loop()}else on=false;
+ $('xgrid').classList.remove('on');if(m!=='room')$('x360').classList.remove('on');if(m==='room'){on=true;loop()}else on=false;
  const h=$('xhint');if(m==='plan'){h.textContent='לחצו על מספר כדי להיכנס לחדר';h.classList.add('on');setTimeout(()=>h.classList.remove('on'),4500)}else if(m!=='room')h.classList.remove('on')}
 document.querySelectorAll('.xt button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
 $('xgo').addEventListener('click',()=>setMode('plan'));
@@ -496,29 +502,29 @@ function setBlend(){if(!three||!three.mat.uniforms)return;const id=R[cur].id;let
  const u=three.mat.uniforms;u.a.value=ta;u.b.value=tb;u.m.value=ta===tb?0:m}
 function tx(id,s=1){return new Promise(ok=>{const t=tget(id,s);if(t)return ok(t);const w=()=>{const k=id+SF[s];if(tcache[k])ok(tcache[k]);else if(tpend[k]===null)ok(null);else setTimeout(w,60)};w()})}
 async function enter(i){cur=i;const r=R[i];$('xld').classList.add('on');$('xgrid').classList.remove('on');
- try{await boot();await tx(r.id,1);setBlend();tdrop();lon=r.u*360;lat=0;fov=window.innerWidth<900?72:64;auto=true;idle=0;
+ try{await boot();await tx(r.id,1);setBlend();tdrop();lon=r.u*360;lat=0;fov=window.innerWidth<900?72:64;auto=false;idle=0;
   $('xit').textContent=r.n;$('xip').textContent=r.t;$('xi').classList.remove('min');clearTimeout(enter.tm);enter.tm=setTimeout(()=>$('xi').classList.add('min'),6000);
   $('xnm').innerHTML=r.n+'<small>'+(i+1)+' מתוך '+R.length+'</small>';
   document.querySelectorAll('#xmd .xm').forEach((b,k)=>b.classList.toggle('on',k===i));
-  const first=mode!=='room';setMode('room');if(first){const h=$('xhint');h.textContent='החליקו עם האצבע כדי להסתובב';h.classList.add('on');setTimeout(()=>h.classList.remove('on'),5000)}
+  const first=mode!=='room';setMode('room');if(!learned)$('x360').classList.add('on');
   tx(R[(i+1)%R.length].id,1).catch(()=>0)
  }catch(e){setMode('plan')}
  $('xld').classList.remove('on')}
 function size(){if(!three)return;const cv=$('xcv'),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;if(cv.width!==Math.round(w*three.ren.getPixelRatio())||cv.height!==Math.round(h*three.ren.getPixelRatio())){three.ren.setSize(w,h,false);three.cam.aspect=w/h;three.cam.updateProjectionMatrix()}}
 function loop(){if(!on||!three)return;requestAnimationFrame(loop);size();
- if(auto&&++idle>30)lon+=.07;
+ 
  if(!auto&&!document.querySelector('#xcv:active')&&(Math.abs(vx)>.01||Math.abs(vy)>.01)){lon+=vx;lat+=vy;vx*=.93;vy*=.93}
  lat=cl(lat,-78,78);
  three.cam.fov=fov;three.cam.updateProjectionMatrix();
  const ph=(90-lat)*Math.PI/180,th=-lon*Math.PI/180;three.cam.lookAt(Math.sin(ph)*Math.sin(th),Math.cos(ph),-Math.sin(ph)*Math.cos(th));
  three.ren.render(three.sc,three.cam)}
 (()=>{const cv=$('xcv');let d=null,pts=new Map(),pd=0;
- cv.addEventListener('pointerdown',e=>{vx=vy=0;cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);d=[e.clientX,e.clientY];auto=false;if(pts.size===2){const[a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+ cv.addEventListener('pointerdown',e=>{vx=vy=0;learned=true;$('x360').classList.remove('on');cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);d=[e.clientX,e.clientY];auto=false;if(pts.size===2){const[a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
  cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
   if(pts.size===2){const[a,b]=[...pts.values()],n=Math.hypot(a[0]-b[0],a[1]-b[1]);fov=cl(fov-(n-pd)*.12,35,90);pd=n;return}
   const k=fov/cv.clientHeight,m=innerWidth<900?(e.pointerType==='touch'?2.6:1.8):1.3,dx=(e.clientX-d[0])*k*m,dy=(e.clientY-d[1])*k*m;lon-=dx;lat+=dy;vx=-dx;vy=dy;tm=performance.now();d=[e.clientX,e.clientY]});
  const up=e=>{if(performance.now()-tm>90){vx=vy=0}pts.delete(e.pointerId);d=pts.size?[...pts.values()][0]:null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
- cv.addEventListener('wheel',e=>{e.preventDefault();fov=cl(fov+e.deltaY*.04,35,90)},{passive:false})})();
+ cv.addEventListener('wheel',e=>{e.preventDefault();$('x360').classList.remove('on');learned=true;fov=cl(fov+e.deltaY*.04,35,90)},{passive:false})})();
 new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();boot().then(()=>{applyTime();return tx('living',1)}).catch(()=>0)}},{rootMargin:'600px'}).observe(S);
 }
 </script>
