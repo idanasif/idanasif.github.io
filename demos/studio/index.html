@@ -313,6 +313,9 @@ body{font-family:Assistant,Arial,sans-serif}
 @media(max-width:900px){.xh{top:104px}.xback{top:100px}.xi{top:100px}}
 @media(max-width:520px){.hd{padding:10px 14px!important}.hd .cta{white-space:nowrap;padding:9px 14px!important;font-size:14px!important}.logo{font-size:23px!important}.logo span{font-size:23px!important}}
 .xi h3,.xi p{text-shadow:0 1px 3px rgba(0,0,0,.85),0 2px 24px rgba(0,0,0,.7)}
+
+@media(max-width:900px){.Lp{overflow:hidden!important}.pw{left:50%!important;top:calc(50% - 20px)!important;transform:translate(-50%,-50%)!important;width:calc(100vw - 16px)!important}
+.xd{width:26px!important;height:26px!important;margin:-13px 0 0 -13px!important;font-size:12px!important;border-width:1.5px}.xd::before{content:"";position:absolute;inset:-9px}.xd::after{inset:-4px}}
 </style>
 <meta property="og:type" content="website"><meta property="og:title" content="אופק אדריכלות"><meta property="og:description" content="אתר הדגמה לסטודיו אדריכלות בדוי: צילומי בתים, כרטיסי פרויקטים שנערמים בגלילה, עקרונות עבודה וטופס פנייה."><meta property="og:image" content="https://asifweb.com/img/og-studio.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://asifweb.com/demos/studio/"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
@@ -443,7 +446,7 @@ $('xtm').addEventListener('input',applyTime);applyTime();
 /* מצבים */
 function setMode(m){mode=m;S.dataset.m=m;document.querySelectorAll('.xt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===(m==='room'?'plan':m)));
  $('xgrid').classList.remove('on');if(m==='room'){on=true;loop()}else on=false;
- const h=$('xhint');if(m==='plan'){if(innerWidth<900){const L=document.querySelector('.Lp');L.scrollLeft=(L.scrollWidth-L.clientWidth)/2}h.textContent='לחצו על מספר כדי להיכנס לחדר';h.classList.add('on');setTimeout(()=>h.classList.remove('on'),4500)}else if(m!=='room')h.classList.remove('on')}
+ const h=$('xhint');if(m==='plan'){h.textContent='לחצו על מספר כדי להיכנס לחדר';h.classList.add('on');setTimeout(()=>h.classList.remove('on'),4500)}else if(m!=='room')h.classList.remove('on')}
 document.querySelectorAll('.xt button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
 $('xgo').addEventListener('click',()=>setMode('plan'));
 $('xback').addEventListener('click',()=>setMode('plan'));
