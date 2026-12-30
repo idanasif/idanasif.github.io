@@ -321,12 +321,69 @@ body{font-family:Assistant,Arial,sans-serif}
 .x360 svg{width:84px;height:56px;animation:x360 2.4s ease-in-out infinite}.x360 b{font:500 24px var(--sans);letter-spacing:.04em}.x360 span{font-size:14px;opacity:.9}
 @keyframes x360{0%,100%{transform:translateX(-12px)}50%{transform:translateX(12px)}}
 #explore[data-m=room] .x360.on{opacity:1}
+
+/* v3: מראה יוקרתי */
+::selection{background:#a9824f;color:#fff}
+:focus-visible{outline:1.5px solid #c9a365;outline-offset:3px}
+html{scrollbar-width:thin;scrollbar-color:#a9824f #1a1d17}
+#sp{position:fixed;top:0;left:0;right:0;height:2px;z-index:90;background:linear-gradient(90deg,#8f6d3f,#e6cf9f);transform-origin:right;transform:scaleX(0);pointer-events:none}
+.hd{transition:background .5s,border-color .5s,color .5s,backdrop-filter .5s,box-shadow .5s}
+.hd nav a{transition:color .3s}.hd nav a::after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:1px;background:#a9824f;transform:scaleX(0);transition:transform .5s var(--e)}.hd nav a:hover::after{transform:scaleX(1)}
+.hd.top{background:linear-gradient(to bottom,rgba(10,13,10,.55),rgba(10,13,10,.18))!important;border-bottom:1px solid rgba(255,255,255,.14)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:none!important;color:#fff}
+.hd.top .logo,.hd.top .logo b,.hd.top nav a{color:#fff}.hd.top .logo span{color:#e8d3a6}
+.hd.top .cta{background:transparent;border:1px solid rgba(232,211,166,.7);color:#f6ecd2}.hd.top .cta:hover{background:#e8d3a6;color:#1b241d}
+.cta{border:1px solid transparent;letter-spacing:.1em;transition:background .4s,color .4s,border-color .4s,transform .4s}
+.cta:hover{background:#a9824f;color:#fff}
+.btn{letter-spacing:.12em;border:1px solid #c9a365!important;transition:background .4s,color .4s,transform .4s var(--e)}.btn:hover{background:#c9a365!important;color:#111!important}
+.ct .btn{background:transparent!important;color:#f1eee7!important}.ct .btn:hover{background:#c9a365!important;color:#111!important}
+.ct form{border-color:rgba(232,211,166,.28);backdrop-filter:blur(8px)}
+.ct input:focus,.ct textarea:focus,.ct select:focus{border-color:#e8d3a6}
+.pc .n{color:#a9824f}.pc h3{position:relative;display:inline-block}.pc h3::after{content:"";position:absolute;inset-inline-start:0;bottom:-4px;height:1px;width:100%;background:#a9824f;transform:scaleX(0);transform-origin:right;transition:transform .7s var(--e)}.pc:hover h3::after{transform:scaleX(1)}
+/* סיור */
+#explore{--g:rgba(12,16,12,.5);--gb:rgba(226,198,146,.5);--gold:#e6cf9f}
+.xt,.xnav,.xtm,.xback,.xmap,.xhint,.xgo,.x360{border:1px solid var(--gb)!important;border-radius:3px!important;background:var(--g)!important;backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 10px 40px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12)!important;letter-spacing:.08em}
+.xt{padding:3px;gap:0}.xt button{border-radius:2px!important;font-size:13px;letter-spacing:.14em;padding:10px 20px;color:rgba(255,255,255,.7)!important;background:none!important;position:relative;transition:color .3s}
+.xt button[aria-pressed=true]{color:#fff!important;background:rgba(230,207,159,.16)!important}
+.xt button[aria-pressed=true]::after{content:"";position:absolute;inset-inline:16px;bottom:5px;height:1px;background:var(--gold)}
+.xgo{display:flex;align-items:center;gap:14px;font:400 16px var(--sans);letter-spacing:.2em;padding:17px 36px;color:#fff!important;transition:background .5s,color .5s,gap .5s var(--e)}
+.xgo svg{transition:transform .5s var(--e)}.xgo:hover{background:var(--gold)!important;color:#171d17!important;gap:20px}.xgo:hover svg{transform:translateX(-4px)}
+.xnav{padding:4px;gap:0;border-radius:3px}
+.xnav .ar{width:48px;height:48px;border-radius:2px!important;display:grid;place-items:center;color:var(--gold)!important;transition:background .3s,color .3s}.xnav .ar:hover{background:rgba(230,207,159,.18)!important;color:#fff!important}
+.xnav .nm{font:400 16px var(--sans);letter-spacing:.12em;border-radius:2px;border-inline:1px solid rgba(226,198,146,.28);border-radius:0;min-width:190px}.xnav .nm small{font-size:11px;letter-spacing:.22em;color:var(--gold)!important}
+.xback{display:flex;align-items:center;gap:8px;font:400 13px var(--sans);letter-spacing:.14em;padding:11px 18px;color:#fff!important;transition:background .4s,color .4s}.xback:hover{background:var(--gold)!important;color:#171d17!important}
+.xtm{padding:9px 20px;gap:14px;border-radius:3px}.xtm svg{stroke:var(--gold)}
+.xtm output{font:400 15px var(--sans);letter-spacing:.12em;min-width:44px}.xph{font:400 12px var(--sans);font-style:normal;letter-spacing:.2em;color:var(--gold);min-width:64px;text-align:start}
+.xtm input{-webkit-appearance:none;appearance:none;background:linear-gradient(to left,var(--gold) var(--p,50%),rgba(255,255,255,.28) var(--p,50%));height:2px;border-radius:2px;outline:0;margin:13px 0}
+.xtm input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fbf4e4;border:3px solid #a9824f;box-shadow:0 2px 10px rgba(0,0,0,.45);cursor:grab}
+.xtm input::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fbf4e4;border:3px solid #a9824f;box-shadow:0 2px 10px rgba(0,0,0,.45);cursor:grab}
+.xtm input::-moz-range-track{background:none}
+.xi{border:0!important}.xi h3{font:200 clamp(30px,3.4vw,46px)/1.05 var(--serif);letter-spacing:.01em}.xi h3::before{content:"";display:block;width:38px;height:1px;background:var(--gold);margin-bottom:14px}
+.xi p{font-weight:300;font-size:16px;line-height:1.7;letter-spacing:.02em}
+.xd{border:1.5px solid var(--gold);background:rgba(12,16,12,.62);font:300 17px var(--serif);color:#fff;box-shadow:0 4px 20px rgba(0,0,0,.4)}.xd:hover{background:var(--gold);color:#171d17}
+.xd::after{border-color:rgba(230,207,159,.7)}
+.xd span{background:rgba(12,16,12,.78);border:1px solid rgba(226,198,146,.4);border-radius:2px;font:400 13px var(--sans);letter-spacing:.1em;padding:3px 12px}
+.xmap{border-radius:3px!important}.xm{border-color:var(--gold);background:rgba(12,16,12,.8)}.xm.on{background:var(--gold)}
+.xgrid{background:rgba(10,13,10,.86)}.xgrid button{border:1px solid rgba(226,198,146,.4);border-radius:2px;background:rgba(255,255,255,.04);font:400 17px var(--sans);letter-spacing:.1em;padding:20px 10px;transition:background .3s,color .3s,border-color .3s}.xgrid button:hover,.xgrid button.on{background:var(--gold);color:#171d17;border-color:var(--gold)}
+.xhint{font:400 14px var(--sans);letter-spacing:.1em}
+.x360{border-radius:4px!important;padding:18px 30px 16px}.x360 svg{stroke:var(--gold)}.x360 b{font-weight:300;font-size:28px;letter-spacing:.14em}.x360 span{letter-spacing:.14em;font-size:13px}
+.xld{font-weight:300;letter-spacing:.3em;font-size:16px}
+.xh h2{font-weight:200;letter-spacing:-.01em}.xh .eye{letter-spacing:.34em}
+@media(min-width:901px){#explore[data-m=out]::before{content:"";position:absolute;inset:86px 22px 22px;border:1px solid rgba(255,255,255,.2);z-index:4;pointer-events:none}}
+@media(prefers-reduced-motion:no-preference){.Lo img{animation:kb 30s ease-in-out infinite alternate}@keyframes kb{to{transform:scale(1.07)}}}
+@media(max-width:900px){
+ .xt{bottom:calc(88px + env(safe-area-inset-bottom))}.xt button{padding:9px 16px;font-size:12px}
+ .xgo{padding:15px 28px;font-size:15px;bottom:calc(146px + env(safe-area-inset-bottom))}
+ .xnav .ar{width:48px;height:48px}.xnav .nm{min-width:0;width:min(44vw,180px);font-size:15px}
+ .xtm{gap:10px;padding:8px 14px}.xph{min-width:50px;font-size:11px}
+ .xi h3{font-size:30px}
+}
+.xgo,.x360 span,.xt button,.xhint{white-space:nowrap}.xhint{white-space:normal}.x360{padding-inline:26px}
 </style>
 <meta property="og:type" content="website"><meta property="og:title" content="אופק אדריכלות"><meta property="og:description" content="אתר הדגמה לסטודיו אדריכלות בדוי: צילומי בתים, כרטיסי פרויקטים שנערמים בגלילה, עקרונות עבודה וטופס פנייה."><meta property="og:image" content="https://asifweb.com/img/og-studio.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://asifweb.com/demos/studio/"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
 <div id="ld" aria-hidden="true"><b>אופק אדריכלות</b><i></i></div>
 <div id="cur" aria-hidden="true">צפייה</div>
-<header class="hd"><a class="logo" href="#top"><b>אופק</b><span>אדריכלות</span></a><nav aria-label="ראשי"><a href="#explore">סיור בבית</a><a href="#projects">פרויקטים</a><a href="#approach">הגישה</a><a href="#contact">צור קשר</a></nav><a class="cta" href="#contact">נתחיל לדבר</a></header>
+<div id="sp"></div><header class="hd top"><a class="logo" href="#top"><b>אופק</b><span>אדריכלות</span></a><nav aria-label="ראשי"><a href="#explore">סיור בבית</a><a href="#projects">פרויקטים</a><a href="#approach">הגישה</a><a href="#contact">צור קשר</a></nav><a class="cta" href="#contact">נתחיל לדבר</a></header>
 <main id="top">
 <section id="explore" data-m="out" aria-label="גלו את הבית">
  <div class="L Lo"><img id="xd0" src="img/day.webp" alt="" loading="lazy"><img id="xd1" src="img/sunset.webp" alt="" loading="lazy"><img id="xd2" src="img/night.webp" alt="" loading="lazy"></div>
@@ -334,17 +391,17 @@ body{font-family:Assistant,Arial,sans-serif}
  <div class="L Lr"><canvas id="xcv"></canvas></div>
   <div class="xh"><div class="eye">סיור אינטראקטיבי</div><h2>גלו את הבית,<br>חדר אחרי חדר</h2><p>היכנסו לבית, בחרו חדר, והסתובבו בו ב-360 מעלות. הזיזו את הסליידר כדי לראות אותו בשעות שונות של היום.</p></div>
  <div class="xt" role="group" aria-label="תצוגה"><button data-m="out" aria-pressed="true">מבט מבחוץ</button><button data-m="plan" aria-pressed="false">תוכנית הבית</button></div>
- <button class="xgo" id="xgo">היכנסו לבית ←</button>
- <button class="xback" id="xback">→ לתוכנית</button>
+ <button class="xgo" id="xgo"><span>היכנסו לבית</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+ <button class="xback" id="xback"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>לתוכנית</span></button>
  <div class="xi" id="xi"><h3 id="xit"></h3><p id="xip"></p></div>
  <div class="xhint" id="xhint"></div>
  <div class="x360" id="x360" aria-hidden="true"><svg viewBox="0 0 120 80" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="60" cy="48" rx="46" ry="16"/><path d="M14 40l-1-10 9 4M106 40l1-10-9 4"/><path d="M30 22c9-8 51-8 60 0" /></svg><b>360°</b><span>גררו כדי להסתובב</span></div>
  <div class="xld" id="xld">טוענים את החדר…</div>
- <div class="xnav"><button class="ar" id="xpv" aria-label="החדר הקודם">›</button><button class="nm" id="xnm"></button><button class="ar" id="xnx" aria-label="החדר הבא">‹</button></div>
+ <div class="xnav"><button class="ar" id="xpv" aria-label="החדר הקודם"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button class="nm" id="xnm"></button><button class="ar" id="xnx" aria-label="החדר הבא"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
  <div class="xmap"><img src="img/plan.webp" alt=""><div class="xdots" id="xmd"></div></div>
  <div class="xgrid" id="xgrid"><div id="xgd"></div></div>
  <div class="xb">
-  <label class="xtm"><svg viewBox="0 0 24 24" fill="none" stroke="#a9824f" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><input id="xtm" type="range" min="7" max="22" step="0.25" value="18.5" aria-label="שעה ביום"><output id="xtv">18:30</output></label></div>
+  <label class="xtm"><svg viewBox="0 0 24 24" fill="none" stroke="#a9824f" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><input id="xtm" type="range" min="7" max="22" step="0.25" value="18.5" aria-label="שעה ביום"><output id="xtv">18:30</output><em class="xph" id="xph"></em></label></div>
 </section>
 
 <section class="sec" id="about"><div class="eye rv">הסטודיו</div><p class="stm" id="stm">אנחנו מאמינים שבית טוב לא מתחיל בקירות, אלא באור, בנוף ובאנשים שיגורו בו. לכן כל פרויקט נבנה סביב אורח החיים שלכם, ולא סביב תבנית.</p></section>
@@ -404,7 +461,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 /* גלילה */
 const cp=$$('.pc'),pri=$$('.pri'),sti=$$('#st img');let lastI=-1;
 function frame(){
- const vh=innerHeight;
+ const vh=innerHeight;{const ex=document.getElementById('explore'),hd=document.querySelector('.hd');hd.classList.toggle('top',scrollY<vh-100&&ex.dataset.m!=='plan');document.getElementById('sp').style.transform='scaleX('+clamp(scrollY/(document.documentElement.scrollHeight-vh))+')'}
  // משפט
  const r=stm.getBoundingClientRect(),t=clamp((vh*.85-r.top)/(vh*.6+r.height));ws.forEach((w,i)=>w.classList.toggle('on',i/ws.length<t*1.15));
  // גישה
@@ -444,7 +501,7 @@ function applyTime(){const h=+$('xtm').value;$('xtv').textContent=String(Math.fl
  /* מצבים: 0 בוקר, 1 שקיעה, 2 לילה. החלפה קצרה כדי שלא יהיו שני חדרים שקופים זה על זה */
  let A=0,B=0,m=0;
  if(h<=16.5){A=B=0}else if(h<=17.5){A=0;B=1;m=sm(h-16.5)}else if(h<=19.5){A=B=1}else if(h<=20.5){A=1;B=2;m=sm(h-19.5)}else{A=B=2}
- tmix=[A,B,m];
+ tmix=[A,B,m];$('xph').textContent=h<11?'בוקר':h<15?'צהריים':h<17.5?'אחר הצהריים':h<19.5?'שקיעה':h<20.5?'ערב':'לילה';$('xtm').style.setProperty('--p',((h-7)/15*100)+'%');
  const p=A+m;
  $('xd0').style.opacity=1;$('xd1').style.opacity=Math.min(p,1);$('xd2').style.opacity=Math.max(p-1,0);
  if(three&&three.mat.uniforms){setBlend()}}
