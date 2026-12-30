@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script>if(/[?&]preview/.test(location.search))document.documentElement.classList.add("pv")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -227,9 +227,6 @@ body{font-family:Assistant,Arial,sans-serif}
 .pw{position:absolute;left:50%;top:calc(50% + 14px);transform:translate(-50%,-50%);width:min(96vw,calc((100svh - 210px)*1.7917));aspect-ratio:2752/1536}
 .pw img{width:100%;height:100%;display:block;border-radius:6px;box-shadow:0 18px 60px rgba(0,0,0,.22)}
 .Lr canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}.Lr canvas:active{cursor:grabbing}
-.xtd,.xtn{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0}
-.xtd{background:rgb(175,208,255);mix-blend-mode:soft-light}.xtn{background:rgb(6,14,44);mix-blend-mode:multiply}
-#explore[data-m=out] .xtd,#explore[data-m=out] .xtn{display:none}
 #explore::after{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(to bottom,rgba(10,12,9,.55),transparent 24%,transparent 70%,rgba(10,12,9,.6))}
 #explore[data-m=plan]::after{background:linear-gradient(to top,rgba(10,12,9,.5),transparent 22%)}
 .xh{position:absolute;z-index:5;top:92px;inset-inline-start:clamp(20px,5vw,80px);pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.6);transition:opacity .5s}
@@ -281,22 +278,13 @@ body{font-family:Assistant,Arial,sans-serif}
 <body>
 <div id="ld" aria-hidden="true"><b>אופק אדריכלות</b><i></i></div>
 <div id="cur" aria-hidden="true">צפייה</div>
-<header class="hd"><a class="logo" href="#top"><b>אופק</b><span>אדריכלות</span></a><nav aria-label="ראשי"><a href="#tour">סיור</a><a href="#explore">תוכנית</a><a href="#projects">פרויקטים</a><a href="#approach">הגישה</a><a href="#contact">צור קשר</a></nav><a class="cta" href="#contact">נתחיל לדבר</a></header>
+<header class="hd"><a class="logo" href="#top"><b>אופק</b><span>אדריכלות</span></a><nav aria-label="ראשי"><a href="#explore">סיור בבית</a><a href="#projects">פרויקטים</a><a href="#approach">הגישה</a><a href="#contact">צור קשר</a></nav><a class="cta" href="#contact">נתחיל לדבר</a></header>
 <main id="top">
-<section id="tour"><div class="ts"><video id="vd" muted playsinline preload="auto" poster="../villa/media2/walk.jpg" aria-label="סיור וידאו בתוך הבית"></video><canvas id="cv" aria-hidden="true"></canvas><div class="vg"></div>
- <div class="ti" id="ti"><h1><span class="l"><span>בואו ניכנס</span></span><span class="l"><span><em>הביתה</em></span></span></h1><p>סיור בבית שתכננו. גללו, והמצלמה תיכנס פנימה ותעבור מחדר לחדר.</p></div>
- <div class="rt" id="rt"><div class="rn" id="rn"></div><h2 id="rh"></h2><p id="rp"></p></div>
- <nav class="rail" id="rail" aria-label="חדרי הבית"></nav>
- <div class="ctl"><button id="auto" type="button" aria-pressed="false"><span id="aut">סיור אוטומטי</span></button><button id="snd" type="button" aria-pressed="false"><span id="snt">צליל כבוי</span></button></div>
- <div class="sc2">גללו<i></i></div>
- <audio id="au" preload="auto" src="../villa/media2/walk_audio.m4a"></audio></div></section>
-
 <section id="explore" data-m="out" aria-label="גלו את הבית">
  <div class="L Lo"><img id="xd0" src="img/day.webp" alt="" loading="lazy"><img id="xd1" src="img/sunset.webp" alt="" loading="lazy"><img id="xd2" src="img/night.webp" alt="" loading="lazy"></div>
  <div class="L Lp"><div class="pw"><img src="img/plan.webp" alt="תוכנית הבית מלמעלה" loading="lazy"><div class="xdots" id="xdots"></div></div></div>
  <div class="L Lr"><canvas id="xcv"></canvas></div>
- <div class="xtd" id="xtd"></div><div class="xtn" id="xtn"></div>
- <div class="xh"><div class="eye">סיור אינטראקטיבי</div><h2>גלו את הבית,<br>חדר אחרי חדר</h2><p>היכנסו לבית, בחרו חדר, והסתובבו בו ב-360 מעלות. הזיזו את הסליידר כדי לראות אותו בשעות שונות של היום.</p></div>
+  <div class="xh"><div class="eye">סיור אינטראקטיבי</div><h2>גלו את הבית,<br>חדר אחרי חדר</h2><p>היכנסו לבית, בחרו חדר, והסתובבו בו ב-360 מעלות. הזיזו את הסליידר כדי לראות אותו בשעות שונות של היום.</p></div>
  <div class="xt" role="group" aria-label="תצוגה"><button data-m="out" aria-pressed="true">מבט מבחוץ</button><button data-m="plan" aria-pressed="false">תוכנית הבית</button></div>
  <button class="xgo" id="xgo">היכנסו לבית ←</button>
  <button class="xback" id="xback">→ לתוכנית</button>
@@ -347,55 +335,6 @@ $('#stack').innerHTML=PJ.map((p,i)=>`<article class="pc" data-i="${i}"><div clas
 $$('.pc').forEach((c,i)=>c.querySelector('.im').prepend(IMG(PJ[i][0],1000,PJ[i][1])));
 IM.forEach(([id,a],i)=>{const m=IMG(id,1200,a);if(!i)m.classList.add('on');$('#st').appendChild(m)});
 
-/* סיור בבית: סרטון רציף שהגלילה מזיזה */
-const R=[
- ['חוץ','שער הכניסה','קווים נקיים של אבן גיר וזכוכית וגינה מעוצבת. כך מתחיל הסיור, בשעת השקיעה.',0],
- ['כניסה','דלת אלון ולובי','דלת אלון גבוהה נפתחת אל חלל מואר, עם נוף ישיר אל הים.',4.9],
- ['סלון','הלב של הבית','קיר זכוכית לכל האורך, רצפת אבן וספה רחבה מול הים.',9.9],
- ['מטבח','מטבח ופינת אוכל','אי רחב מאבן, תאורה חמה ושולחן ארוך שפונה אל הים.',14.9],
- ['חדר שינה','סוויטת הורים','מיטה מול השקיעה, וילונות פשתן וקיר זכוכית אל המרפסת.',19.9],
- ['בריכה','בריכת אינפיניטי','בריכה שנמשכת עד קו האופק, עם שזלונגים ודקלים.',24.7],
- ['פטיו','פטיו ואח','פינת ישיבה מקורה, אח בוער ושולחן ארוך, למפגשי ערב.',29.2]];
-const NR=R.length,vd=$('#vd'),au=$('#au'),rtE=$('#rt'),ti=$('#ti'),rail=$('#rail'),tour=$('#tour');
-const FR=matchMedia('(max-width:760px)').matches||/iPhone|iPad|iPod/.test(navigator.userAgent);
-const NF=362,FPS=12,fimg=new Array(NF+1),cv=$('#cv'),cx2=cv.getContext('2d');let cvW=0,cvH=0,lastDraw=-1;
-if(FR){document.documentElement.classList.add('fr');
- const order=[];for(const st of [16,8,4,2,1])for(let i=1;i<=NF;i+=st)if(!order.includes(i))order.push(i);
- let q=0;const next=()=>{if(q>=order.length)return;const i=order[q++],im=new Image();im.onload=()=>{fimg[i]=im;next()};im.onerror=next;im.src='frames/f'+String(i).padStart(3,'0')+'.webp'};
- for(let k=0;k<6;k++)next();
-}else vd.src='../villa/media2/walk.mp4';
-function nearest(i){for(let d=0;d<NF;d++){if(fimg[i-d])return fimg[i-d];if(fimg[i+d])return fimg[i+d]}return null}
-function sizeCv(){const d=Math.min(devicePixelRatio||1,2);cvW=Math.round(innerWidth*d);cvH=Math.round(innerHeight*d);cv.width=cvW;cv.height=cvH;lastDraw=-1}
-function cover(im,al){if(!im)return;const sc=Math.max(cvW/im.width,cvH/im.height),w=im.width*sc,h=im.height*sc;cx2.globalAlpha=al;cx2.drawImage(im,(cvW-w)/2,(cvH-h)/2,w,h)}
-function drawF(t){const f=clamp(t*FPS,0,NF-1.001),a=Math.floor(f),m=f-a,k=a+'_'+Math.round(m*10)+'_'+(fimg[a+1]?1:0)+(fimg[a+2]?1:0);if(k===lastDraw)return;lastDraw=k;
- cx2.globalAlpha=1;cover(nearest(a+1),1);if(m>.05)cover(nearest(a+2),m);cx2.globalAlpha=1}
-if(FR){sizeCv();addEventListener('resize',sizeCv)}
-let dur=30,pos=0,curR=-1,snd=false,anim=null,autoOn=false,lastTgt=0,lastMv=0;
-R.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.textContent=r[0];b.setAttribute('aria-label',r[0]);b.onclick=()=>{stopAuto();jumpTo(i)};rail.appendChild(b)});
-vd.addEventListener('loadedmetadata',()=>{dur=vd.duration||30});
-const tTop=()=>tour.getBoundingClientRect().top+scrollY,tLen=()=>tour.offsetHeight-innerHeight;
-const yOf=t=>tTop()+clamp(t/dur)*tLen();
-function setRoom(i){if(i===curR)return;const first=curR<0;curR=i;const w=()=>{$('#rn').textContent='0'+(i+1)+' / 0'+NR;$('#rh').textContent=R[i][1];$('#rp').textContent=R[i][2];rtE.classList.remove('sw')};[...rail.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));if(first||RM)w();else{rtE.classList.add('sw');setTimeout(w,320)}}
-function glide(y,ms,lin,done){cancelAnimationFrame(anim);const y0=scrollY,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/ms),e=lin?k:(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2);scrollTo(0,y0+(y-y0)*e);if(k<1)anim=requestAnimationFrame(st);else{anim=null;done&&done()}};anim=requestAnimationFrame(st)}
-function jumpTo(i){const y=yOf(R[i][3]);glide(y,Math.max(900,Math.min(6000,Math.abs(y-scrollY)/Math.max(1,tLen())*dur*520)),false)}
-function stopAuto(){if(!autoOn)return;autoOn=false;$('#auto').setAttribute('aria-pressed','false');$('#aut').textContent='סיור אוטומטי';cancelAnimationFrame(anim)}
-$('#auto').onclick=()=>{
- if(autoOn){stopAuto();return}
- autoOn=true;$('#auto').setAttribute('aria-pressed','true');$('#aut').textContent='עצור סיור';
- const end=tTop()+tLen(),run=()=>{const left=Math.max(0,(end-scrollY)/tLen())*dur;glide(end,Math.max(1500,left*1000),true,stopAuto)};
- if(scrollY<tTop()-10||scrollY>end-40){scrollTo(0,tTop());setTimeout(run,500)}else run()};
-$('#snd').onclick=()=>{snd=!snd;$('#snd').setAttribute('aria-pressed',snd);$('#snt').textContent=snd?'צליל פעיל':'צליל כבוי';if(!snd)au.pause()};
-['wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(autoOn)stopAuto()},{passive:true}));
-function tourFrame(){
- const r=tour.getBoundingClientRect(),L=tLen(),p=clamp(-r.top/L);
- const tgt=p*dur;pos+=(tgt-pos)*.3;if(Math.abs(tgt-pos)<.004)pos=tgt;
- if(FR)drawF(pos);else if(Math.abs(vd.currentTime-pos)>.012&&!vd.seeking&&vd.readyState>=1)vd.currentTime=clamp(pos,0,dur-.03);
- let ri=0;for(let i=0;i<NR;i++)if(pos>=R[i][3]-1.2)ri=i;setRoom(ri);
- const a=R[ri][3],bb=ri<NR-1?R[ri+1][3]:dur;rail.style.setProperty('--f',clamp((ri+clamp((pos-a)/(bb-a)))/(NR-1)));
- ti.style.opacity=1-clamp(p/.05);rtE.style.opacity=clamp((p-.04)/.05);
- const now=performance.now(),mv=Math.abs(tgt-pos)>.02||Math.abs(tgt-lastTgt)>.001;lastTgt=tgt;if(mv)lastMv=now;
- const inT=r.top<innerHeight*.5&&r.bottom>innerHeight*.5;
- if(snd&&inT&&now-lastMv<250&&tgt>=pos-.01){if(au.paused)au.play().catch(()=>{});if(Math.abs(au.currentTime-pos)>.6)au.currentTime=pos}else if(!au.paused)au.pause()}
 /* משפט שנדלק מילה אחרי מילה */
 const stm=$('#stm');stm.innerHTML=stm.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const ws=$$('#stm span');
 /* פתיחה */
@@ -416,7 +355,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 /* גלילה */
 const cp=$$('.pc'),pri=$$('.pri'),sti=$$('#st img');let lastI=-1;
 function frame(){
- const vh=innerHeight;tourFrame();
+ const vh=innerHeight;
  // משפט
  const r=stm.getBoundingClientRect(),t=clamp((vh*.85-r.top)/(vh*.6+r.height));ws.forEach((w,i)=>w.classList.toggle('on',i/ws.length<t*1.15));
  // גישה
@@ -448,12 +387,18 @@ const R=[
 {id:'closet',n:'חדר ארונות',x:19,y:46,u:0.5,t:'ארונות עץ מהרצפה עד התקרה עם תאורה חמה, אי מגירות ומראה גדולה.'},
 {id:'guest',n:'חדר רחצה אורחים',x:18,y:73,u:0.5,t:'חדר רחצה קטן ואלגנטי עם כיור צף, אבן טבעית ומקלחת זכוכית.'},
 {id:'garden',n:'הגינה והחזית',x:26,y:92,u:0.4,t:'גינה ים־תיכונית עם עצי זית ודקלים, שביל אבן וכניסה מסודרת לבית.'}];
-let mode='out',cur=0,three=null,tex={},auto=true,idle=0,lon=0,lat=0,fov=64,on=false,order=[];
-/* שעה ביום */
+let mode='out',cur=0,three=null,auto=true,idle=0,lon=0,lat=0,fov=64,on=false,order=[];
+/* שעה ביום: תמונות אמיתיות של כל חדר בבוקר, בשקיעה ובלילה */
+let tmix=[0,0,0];
 function applyTime(){const h=+$('xtm').value;$('xtv').textContent=String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h%1)*60)).padStart(2,'0');
- const p=h<=13?0:h<=18.5?(h-13)/5.5:h<=21?1+(h-18.5)/2.5:2;
- $('xd1').style.opacity=Math.min(p,1);$('xd2').style.opacity=Math.max(p-1,0);
- $('xtd').style.opacity=p<1?(1-p)*.55:0;$('xtn').style.opacity=p>1?(p-1)*.7:0}
+ const sm=k=>k*k*(3-2*k);
+ /* מצבים: 0 בוקר, 1 שקיעה, 2 לילה. החלפה קצרה כדי שלא יהיו שני חדרים שקופים זה על זה */
+ let A=0,B=0,m=0;
+ if(h<=16.5){A=B=0}else if(h<=17.5){A=0;B=1;m=sm(h-16.5)}else if(h<=19.5){A=B=1}else if(h<=20.5){A=1;B=2;m=sm(h-19.5)}else{A=B=2}
+ tmix=[A,B,m];
+ const p=A+m;
+ $('xd0').style.opacity=1;$('xd1').style.opacity=Math.min(p,1);$('xd2').style.opacity=Math.max(p-1,0);
+ if(three&&three.mat.uniforms){setBlend()}}
 $('xtm').addEventListener('input',applyTime);applyTime();
 /* מצבים */
 function setMode(m){mode=m;S.dataset.m=m;document.querySelectorAll('.xt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===(m==='room'?'plan':m)));
@@ -471,28 +416,49 @@ $('xnm').addEventListener('click',()=>$('xgrid').classList.add('on'));
 $('xgrid').addEventListener('click',e=>{if(e.target===$('xgrid')||e.target.parentNode===$('xgrid'))$('xgrid').classList.remove('on')});
 $('xpv').addEventListener('click',()=>enter((cur+R.length-1)%R.length));
 $('xnx').addEventListener('click',()=>enter((cur+1)%R.length));
-/* צופה 360: כדור מלא, עם השלמה רכה לתקרה ולרצפה */
+/* צופה 360: כדור מלא, תמונה לכל שעה, והשלמה רכה לתקרה ולרצפה */
+const SF=['-day','','-night'];
 async function boot(){if(three)return three;const T=await import('three');const cv=$('xcv');
- const ren=new T.WebGLRenderer({canvas:cv,antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
+ const ren=new T.WebGLRenderer({canvas:cv,antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputColorSpace=T.LinearSRGBColorSpace;
  const sc=new T.Scene(),cam=new T.PerspectiveCamera(fov,1,.1,10);
- const mat=new T.MeshBasicMaterial({side:T.BackSide});sc.add(new T.Mesh(new T.SphereGeometry(1,72,48),mat));
+ const mat=new T.ShaderMaterial({side:T.BackSide,uniforms:{a:{value:null},b:{value:null},m:{value:0}},
+  vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'uniform sampler2D a,b;uniform float m;varying vec2 v;void main(){vec2 u=vec2(1.-v.x,v.y);gl_FragColor=vec4(mix(texture2D(a,u).rgb,texture2D(b,u).rgb,m),1.);}'});
+ sc.add(new T.Mesh(new T.SphereGeometry(1,72,48),mat));
  three={T,ren,sc,cam,mat};return three}
 function load(src){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=src})}
-async function tx(id){if(tex[id])return tex[id];const im=await load('img/pano-'+id+'.webp'),W=3072,H=1536,bh=Math.round(W*im.height/im.width*(96/ (96))),bandH=Math.round(H*96/180);
- const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),y0=(H-bandH)/2;
- /* השלמה: שורת הקצה נמתחת ומטושטשת */
- g.filter='blur(60px)';g.drawImage(im,0,0,im.width,6,-80,-60,W+160,y0+60+30);g.drawImage(im,0,im.height-6,im.width,6,-80,y0+bandH-30,W+160,y0+60+30);g.filter='none';
+/* תקרה ורצפה: צבע ממוצע של שולי התמונה, מתמזג בעדינות לקוטב */
+function cap(g,im,W,y0,top){const sh=Math.min(40,im.height/12|0),sy=top?0:im.height-sh,c=document.createElement('canvas');c.width=24;c.height=1;const k=c.getContext('2d');k.drawImage(im,0,sy,im.width,sh,0,0,24,1);
+ const d=k.getImageData(0,0,24,1).data;let r=0,gg=0,b=0;for(let i=0;i<24;i++){r+=d[i*4];gg+=d[i*4+1];b+=d[i*4+2]}r/=24;gg/=24;b/=24;
+ const h=top?y0:g.canvas.height-y0,yy=top?0:g.canvas.height-h;
+ /* מרכז: ממוצע. פס מעל התמונה: צבע מקומי מטושטש */
+ g.fillStyle=`rgb(${r|0},${gg|0},${b|0})`;g.fillRect(0,yy,W,h);
+ const e=document.createElement('canvas');e.width=W;e.height=Math.max(2,h|0);const q=e.getContext('2d');q.filter='blur(40px)';q.drawImage(c,0,0,24,1,-120,0,W+240,e.height);q.filter='none';
+ const gr=q.createLinearGradient(0,top?e.height:0,0,top?0:e.height);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.85,'rgba(0,0,0,0)');q.globalCompositeOperation='destination-in';q.fillStyle=gr;q.fillRect(0,0,W,e.height);q.globalCompositeOperation='source-over';
+ g.drawImage(e,0,yy)}
+function mkTex(im){const W=2560,H=1280,bandH=Math.round(H*96/180),y0=(H-bandH)/2;
+ const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ cap(g,im,W,y0+8,true);cap(g,im,W,y0+8,false);
  g.drawImage(im,0,y0,W,bandH);
- const gt=g.createLinearGradient(0,y0-30,0,y0+30);
- const t=new three.T.CanvasTexture(c);t.colorSpace=three.T.SRGBColorSpace;t.wrapS=three.T.RepeatWrapping;t.repeat.x=-1;t.offset.x=1;t.anisotropy=4;
- tex[id]=t;const ids=Object.keys(tex);if(ids.length>4){const k=ids.find(x=>x!==id&&x!==R[cur].id);tex[k].dispose();delete tex[k]}return t}
+ /* מעבר רך בקו החיבור */
+ const t=new three.T.CanvasTexture(c);t.wrapS=three.T.RepeatWrapping;t.anisotropy=4;t.generateMipmaps=true;t.minFilter=three.T.LinearMipmapLinearFilter;return t}
+const tcache={},tpend={};
+function tget(id,s){const k=id+SF[s];if(tcache[k])return tcache[k];if(!tpend[k]){tpend[k]=load('img/pano-'+id+SF[s]+'.webp').then(im=>{tcache[k]=mkTex(im);delete tpend[k];if(R[cur]&&R[cur].id===id)setBlend();return tcache[k]}).catch(()=>{tpend[k]=null})}return null}
+function tdrop(){const keep=new Set([R[cur].id]);Object.keys(tcache).forEach(k=>{const id=k.split('-')[0];if(!keep.has(id)&&Object.keys(tcache).length>6){tcache[k].dispose();delete tcache[k]}})}
+function setBlend(){if(!three||!three.mat.uniforms)return;const id=R[cur].id;let[A,B,m]=tmix;
+ const need=[A];if(m>0&&B!==A)need.push(B);need.forEach(s=>tget(id,s));
+ let ta=tcache[id+SF[A]],tb=tcache[id+SF[B]];
+ const any=tcache[id]||tcache[id+'-day']||tcache[id+'-night'];
+ if(!ta)ta=any;if(!tb)tb=ta;if(!ta)return;
+ const u=three.mat.uniforms;u.a.value=ta;u.b.value=tb;u.m.value=ta===tb?0:m}
+function tx(id,s=1){return new Promise(ok=>{const t=tget(id,s);if(t)return ok(t);const w=()=>{const k=id+SF[s];if(tcache[k])ok(tcache[k]);else if(tpend[k]===null)ok(null);else setTimeout(w,60)};w()})}
 async function enter(i){cur=i;const r=R[i];$('xld').classList.add('on');$('xgrid').classList.remove('on');
- try{await boot();const t=await tx(r.id);three.mat.map=t;three.mat.needsUpdate=true;lon=r.u*360;lat=0;fov=window.innerWidth<900?72:64;auto=true;idle=0;
+ try{await boot();await tx(r.id,1);setBlend();tdrop();lon=r.u*360;lat=0;fov=window.innerWidth<900?72:64;auto=true;idle=0;
   $('xit').textContent=r.n;$('xip').textContent=r.t;$('xi').classList.remove('min');clearTimeout(enter.tm);enter.tm=setTimeout(()=>$('xi').classList.add('min'),6000);
   $('xnm').innerHTML=r.n+'<small>'+(i+1)+' מתוך '+R.length+'</small>';
   document.querySelectorAll('#xmd .xm').forEach((b,k)=>b.classList.toggle('on',k===i));
   const first=mode!=='room';setMode('room');if(first){const h=$('xhint');h.textContent='גררו כדי להסתובב ולהסתכל למעלה ולמטה';h.classList.add('on');setTimeout(()=>h.classList.remove('on'),5000)}
-  tx(R[(i+1)%R.length].id).catch(()=>0)
+  tx(R[(i+1)%R.length].id,1).catch(()=>0)
  }catch(e){setMode('plan')}
  $('xld').classList.remove('on')}
 function size(){if(!three)return;const cv=$('xcv'),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;if(cv.width!==Math.round(w*three.ren.getPixelRatio())||cv.height!==Math.round(h*three.ren.getPixelRatio())){three.ren.setSize(w,h,false);three.cam.aspect=w/h;three.cam.updateProjectionMatrix()}}
@@ -509,7 +475,7 @@ function loop(){if(!on||!three)return;requestAnimationFrame(loop);size();
   const k=fov/cv.clientHeight;lon-=(e.clientX-d[0])*k;lat+=(e.clientY-d[1])*k;d=[e.clientX,e.clientY]});
  const up=e=>{pts.delete(e.pointerId);d=pts.size?[...pts.values()][0]:null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  cv.addEventListener('wheel',e=>{e.preventDefault();fov=cl(fov+e.deltaY*.04,35,90)},{passive:false})})();
-new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();boot().then(()=>tx('living')).catch(()=>0)}},{rootMargin:'600px'}).observe(S);
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();boot().then(()=>{applyTime();return tx('living',1)}).catch(()=>0)}},{rootMargin:'600px'}).observe(S);
 }
 </script>
 </body>
