@@ -12,8 +12,8 @@ var fs='precision mediump float;uniform vec2 res,m;uniform float t,sy;'+
 'float r1=pow(1.-abs(sin(q.x*3.0+q.y*2.2+sin(q.y*1.4+t*.18)*1.5)),7.);'+
 'float r2=pow(1.-abs(sin(q.x*1.7-q.y*2.6+t*.12)),12.);'+
 'vec2 mm=(m-.5)*vec2(ar,1.)*2.4;float d=length((uv-.5)*vec2(ar,1.)*2.4-mm);float L=exp(-d*d*1.4);'+
-'vec3 gold=mix(vec3(.5,.28,.02),vec3(1.,.84,.4),r1);'+
-'vec3 col=vec3(.03,.027,.02)+gold*(r1*.17+r2*.08+f*.03)*(.5+L*1.5);col+=vec3(1.,.8,.35)*L*.05;'+
+'vec3 gold=mix(vec3(0.020,0.196,0.500),vec3(0.400,0.620,1.000),r1);'+
+'vec3 col=vec3(0.030,0.027,0.020)+gold*(r1*.17+r2*.08+f*.03)*(.5+L*1.5);col+=vec3(0.350,0.588,1.000)*L*.05;'+
 'float vg=smoothstep(1.8,.2,length(uv-.5)*1.7);col*=.45+.55*vg;gl_FragColor=vec4(col,1.);}';
 function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
 var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);

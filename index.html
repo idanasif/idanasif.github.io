@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>בניית אתרים לעסקים | דפי נחיתה, חנויות אונליין וזימון תורים · אסיף ווב</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%2309090b'/%3E%3Crect x='9' y='11' width='5' height='26' fill='%23ffffff'/%3E%3Cpath d='M18 37 27.5 11h2.5L39 37' fill='none' stroke='%23f3eee3' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%2309090b'/%3E%3Crect x='9' y='11' width='5' height='26' fill='%23ffffff'/%3E%3Cpath d='M18 37 27.5 11h2.5L39 37' fill='none' stroke='%23e3e9f3' stroke-width='5'/%3E%3C/svg%3E">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="עידן אסיף">
 <link rel="canonical" href="https://asifweb.com/">
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Manrope:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#09090b;--box:#121216;--line:rgba(255,255,255,.08);--ink:#f6f4ef;--mute:#9d9aa6;--y:#f2ac14;--y2:#ffc93c;--p:#ffc93c;--p2:#ffe08a;--ease:cubic-bezier(.2,.7,.1,1)}
+:root{color-scheme:dark;--bg:#09090b;--box:#121216;--line:rgba(255,255,255,.08);--ink:#eff2f6;--mute:#9d9aa6;--y:#1465f2;--y2:#3c84ff;--p:#3c84ff;--p2:#8ab5ff;--ease:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Heebo,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -68,9 +68,9 @@ button{cursor:pointer}
 .sep{position:relative;display:block;overflow:hidden;line-height:0;pointer-events:none}
 .ch{height:80px}.ch svg{display:block;width:100%;height:100%}
 .s4{background:#09090b;height:130px}
-.ch .ln{fill:none;stroke:#ffc93c;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.3,.7,.2,1)}
+.ch .ln{fill:none;stroke:#3c84ff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.3,.7,.2,1)}
 .ch.in .ln,.s4.in .ln{stroke-dashoffset:0}
-.ch .pt,.s4 .pt{position:absolute;left:1.6%;margin-top:-8px;width:16px;height:16px;background:#ffc93c;transform:rotate(45deg) scale(0);transition:transform .5s 2s cubic-bezier(.3,1.6,.4,1);box-shadow:0 0 22px #ffc93c}
+.ch .pt,.s4 .pt{position:absolute;left:1.6%;margin-top:-8px;width:16px;height:16px;background:#3c84ff;transform:rotate(45deg) scale(0);transition:transform .5s 2s cubic-bezier(.3,1.6,.4,1);box-shadow:0 0 22px #3c84ff}
 .ch.in .pt,.s4.in .pt{transform:rotate(45deg) scale(1)}
 .s4 .pt{top:10.8%}
 @media(max-width:640px){.ch{height:52px}.s4{height:80px}.ch .pt,.s4 .pt{width:11px;height:11px}}
@@ -81,7 +81,7 @@ button{cursor:pointer}
 <style>
 .sv .sl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}
 .sv .sl li{position:relative;padding-inline-start:22px;font-size:15px;line-height:1.4;color:#2a2730;font-weight:600}
-.sv .sl li::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:11px;height:11px;border-radius:50%;background:var(--c2,var(--c,#f2ac14))}
+.sv .sl li::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:11px;height:11px;border-radius:50%;background:var(--c2,var(--c,#1465f2))}
 .sv p{font-size:16px;line-height:1.6}
 @media(max-width:640px){
  .svc .sv,.svc .sv.c7{flex-direction:column!important;align-items:stretch!important}
@@ -111,8 +111,8 @@ button{cursor:pointer}
 <style>
 .dot,.ring{position:fixed;top:0;left:0;z-index:95;pointer-events:none;border-radius:50%;opacity:0}
 .dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--y)}
-.ring{width:44px;height:44px;margin:-22px 0 0 -22px;border:1.5px solid rgba(242,172,20,.6);transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .35s,border-color .35s}
-.ring.big{width:96px;height:96px;margin:-48px 0 0 -48px;background:rgba(255,201,60,.18);border-color:var(--p)}
+.ring{width:44px;height:44px;margin:-22px 0 0 -22px;border:1.5px solid rgba(20,101,242,.6);transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .35s,border-color .35s}
+.ring.big{width:96px;height:96px;margin:-48px 0 0 -48px;background:rgba(60,132,255,.18);border-color:var(--p)}
 .ring.big::after{content:"צפייה";position:absolute;inset:0;display:grid;place-items:center;font:700 13px Heebo,sans-serif;color:#fff}
 @media(hover:none){.dot,.ring{display:none}}
 </style>
@@ -142,21 +142,21 @@ button{cursor:pointer}
 <style>
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:130px;padding-bottom:clamp(30px,5vh,60px);overflow:hidden}
 .orb{position:absolute;width:min(60vw,780px);aspect-ratio:1;border-radius:50%;opacity:.55;pointer-events:none;z-index:-1}
-.o1{background:radial-gradient(circle,var(--p),rgba(255,201,60,.4) 50%,transparent 70%);top:-20%;left:-12%;animation:dr1 16s ease-in-out infinite alternate}
-.o2{background:radial-gradient(circle,var(--y),rgba(242,172,20,.3) 50%,transparent 70%);bottom:-40%;right:-10%;opacity:.45;animation:dr2 18s ease-in-out infinite alternate}
+.o1{background:radial-gradient(circle,var(--p),rgba(60,132,255,.4) 50%,transparent 70%);top:-20%;left:-12%;animation:dr1 16s ease-in-out infinite alternate}
+.o2{background:radial-gradient(circle,var(--y),rgba(20,101,242,.3) 50%,transparent 70%);bottom:-40%;right:-10%;opacity:.45;animation:dr2 18s ease-in-out infinite alternate}
 @keyframes dr1{to{transform:translate(18%,12%) scale(1.1)}}
 @keyframes dr2{to{transform:translate(-14%,-10%) scale(1.15)}}
-.spot{position:absolute;inset:0;z-index:-1;background:radial-gradient(500px circle at var(--mx,50%) var(--my,40%),rgba(255,201,60,.22),transparent 60%);pointer-events:none}
+.spot{position:absolute;inset:0;z-index:-1;background:radial-gradient(500px circle at var(--mx,50%) var(--my,40%),rgba(60,132,255,.22),transparent 60%);pointer-events:none}
 .hero h1{font-size:clamp(58px,11.5vw,188px);font-weight:900;letter-spacing:-.055em;line-height:.88}
-.hero h1{opacity:0}.hero h1 .l2{display:block;color:#ffc93c;-webkit-text-stroke:0}.hero h1 .l2 *{color:#ffc93c;-webkit-text-stroke:0}
-.hero h1 .l3{display:block;background:linear-gradient(90deg,#ffc93c,#ffe08a 55%,#ffffff);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sh 6s ease-in-out infinite alternate}
-.hero h1 .l3 .w>span{background:linear-gradient(90deg,#ffc93c,#ffe08a 55%,#ffffff);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.hero h1{opacity:0}.hero h1 .l2{display:block;color:#3c84ff;-webkit-text-stroke:0}.hero h1 .l2 *{color:#3c84ff;-webkit-text-stroke:0}
+.hero h1 .l3{display:block;background:linear-gradient(90deg,#3c84ff,#8ab5ff 55%,#ffffff);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sh 6s ease-in-out infinite alternate}
+.hero h1 .l3 .w>span{background:linear-gradient(90deg,#3c84ff,#8ab5ff 55%,#ffffff);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
 @keyframes sh{to{background-position:100% 0}}
 .rot{position:relative;display:inline-grid;vertical-align:top;overflow:hidden;padding-bottom:.08em}
 .rot>span{grid-area:1/1;transform:translateY(105%) rotate(4deg);opacity:0;transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .6s;white-space:nowrap}
 .rot>span.on{transform:none;opacity:1}
 .rot>span.out{transform:translateY(-105%) rotate(-4deg);opacity:0}
-.hero h1 .l2::after{content:"";display:inline-block;width:.09em;height:.72em;background:#ffc93c;margin-inline-start:.08em;vertical-align:baseline;animation:blink 1s steps(2) infinite}
+.hero h1 .l2::after{content:"";display:inline-block;width:.09em;height:.72em;background:#3c84ff;margin-inline-start:.08em;vertical-align:baseline;animation:blink 1s steps(2) infinite}
 @keyframes blink{to{opacity:0}}
 
 .hb{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px;margin-top:clamp(28px,4vh,48px);padding-top:26px;border-top:1px solid var(--line)}
@@ -168,10 +168,40 @@ button{cursor:pointer}
 @keyframes wh{60%{transform:translateY(18px);opacity:0}100%{opacity:0}}
 @media(max-width:760px){.scroll{display:none}}
 </style>
+<style>
+#intro{position:relative;z-index:5;height:300vh;background:#040816}
+#intro .ist{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#ic{position:absolute;inset:0;width:100%;height:100%;display:block}
+.icap{position:absolute;left:0;right:0;bottom:5%;padding:0 20px;text-align:center;color:#fff;text-shadow:0 2px 14px #000,0 0 6px #000;opacity:0;visibility:hidden}
+.icap.hi{bottom:auto;top:60%}
+.icap .ih{text-wrap:balance;margin:0;font-size:clamp(27px,5vw,52px);font-weight:800;line-height:1.12}
+.icap p:not(.ih){margin:6px auto 0;font-size:clamp(15px,2vw,19px);color:#cfdcff}
+.iskip{position:absolute;top:calc(12px + env(safe-area-inset-top));left:14px;padding:8px 16px;border-radius:99px;border:1px solid #ffffff55;background:#0a1430cc;color:#fff;font-weight:700;font-size:14px;text-decoration:none}
+.ibrand{position:absolute;top:calc(18px + env(safe-area-inset-top));right:18px;color:#fff;font-weight:800;font-size:18px;direction:ltr}
+#ibar{position:absolute;top:0;left:0;right:0;height:3px;background:#3c84ff;transform-origin:right;transform:scaleX(0)}
+html.in-journey header,html.in-journey nav{visibility:hidden}
+#big{background:#09090b;color:#fff;padding:clamp(96px,8vw,104px) 0 40px;position:relative;z-index:4}
+#big>h2{margin:0 0 6px;padding:0 22px;text-align:center;font-size:clamp(30px,4.6vw,52px);font-weight:900;line-height:1.1}
+#big>p{margin:0 0 26px;padding:0 22px;text-align:center;color:#b9b5c4}
+#big .row{display:grid;grid-template-columns:repeat(3,minmax(0,320px));gap:28px;justify-content:center;padding:0 22px}
+#big article{text-align:center}
+#big .scrn{display:block;position:relative;height:min(500px,48svh);border-radius:26px;overflow:hidden;border:6px solid #1b2130;background:#111}
+#big .scrn img{display:block;width:100%;height:auto;will-change:transform}
+#big h3{margin:14px 0 2px;font-size:22px}
+#big article p{margin:0 0 12px;color:#b9b5c4;font-size:15px}
+.bgo,.go{display:inline-block;padding:10px 20px;border-radius:99px;background:#1f66e5;color:#fff;font-weight:800;font-size:15px;text-decoration:none}
+.card .go{position:absolute;top:14px;left:14px;z-index:6;box-shadow:0 4px 18px #0009}
+#big .bmore{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px;padding:0 16px}
+#big .bmore button{font:inherit;font-weight:700;font-size:15px;padding:10px 18px;border-radius:99px;border:1px solid #ffffff33;background:transparent;color:#fff;cursor:pointer}
+@media(min-width:761px){.card .pic .lng{width:min(62%,430px)!important;left:0;right:0;margin-inline:auto}.card.act .pic>img:first-child:not(.lng){filter:blur(18px) brightness(.45)}}
+@media(max-width:760px){#big .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:0 11%;justify-content:flex-start}#big article{flex:0 0 100%;scroll-snap-align:center}#big .scrn{height:52svh}}
+</style><section id="intro" aria-label="פתיחה"><div class="ist"><canvas id="ic" aria-hidden="true"></canvas><div id="ibar"></div><div class="ibrand">ASIF WEB</div><a class="iskip" href="#big">דילוג לעבודות ↓</a>
+<div class="icap hi"><p class="ih">הלקוח הבא שלך כבר מחפש אותך</p><p>תן לו סיבה לבחור בך ↓</p></div><div class="icap hi"><p class="ih">אתרים לעסקים, בהתאמה אישית</p></div><div class="icap"><p class="ih">אתר רספונסיבי ונעים לעין</p><p>מתאים לכל סוג של מסך</p></div></div></section>
+<section id="big" aria-label="העבודות המרכזיות"><h2>חלק מהפרויקטים שלי</h2><p>כל אתר גולל את עצמו. לחיצה נכנסת לאתר האמיתי.</p><div class="row"><article><a class="scrn" href="https://www.popo-kids.com" target="_blank" rel="noopener" aria-label="כניסה לאתר POPO KIDS"><img src="img/popo-long.webp" alt="צילום האתר POPO KIDS"></a><h3>POPO KIDS</h3><p>סדרת אנימציה ואתר של 32 עמודים, עם חנות</p><a class="bgo" href="https://www.popo-kids.com" target="_blank" rel="noopener">כניסה לאתר ←</a></article><article><a class="scrn" href="demos/carpentry/" target="_blank" rel="noopener" aria-label="כניסה לאתר ברוש · נגרות"><img src="img/l-carpentry.webp" alt="צילום האתר ברוש · נגרות"></a><h3>ברוש · נגרות</h3><p>הלקוח מעצב רהיט בתלת מימד ומקבל מחיר</p><a class="bgo" href="demos/carpentry/" target="_blank" rel="noopener">כניסה לאתר ←</a></article><article><a class="scrn" href="demos/studio/" target="_blank" rel="noopener" aria-label="כניסה לאתר אופק אדריכלות"><img src="img/l-studio.webp" alt="צילום האתר אופק אדריכלות"></a><h3>אופק אדריכלות</h3><p>סטודיו לאדריכלות, עם סיור בתוך הבית</p><a class="bgo" href="demos/studio/" target="_blank" rel="noopener">כניסה לאתר ←</a></article></div><div class="bmore" aria-label="לראות לפי קטגוריה"><button type="button" id="bpause" aria-pressed="false">עצירת התנועה</button></div></section>
 <section class="hero" id="top">
   <div class="orb o1"></div><div class="orb o2"></div><div class="spot" id="spot"></div>
   <div class="wrap">
-    <div id="logoSlot" aria-hidden="true"></div>
+    <div id="logoSlot" aria-hidden="true"><video id="heroLogo" src="img/hero-logo.mp4" muted autoplay playsinline preload="auto"></video></div>
     <span class="eye fd">אסיף ווב · אתרים לעסקים</span>
     <h1 class="split" style="margin-top:20px" aria-label="עסק שעובד מסביב לשעון"><span class="l1">עסק</span><span class="l2"><span class="rot" id="rot"><span class="on">שעובד</span></span></span><span class="l3">מסביב לשעון</span></h1>
     <div class="hb">
@@ -181,6 +211,24 @@ button{cursor:pointer}
   </div>
   <div class="scroll" aria-hidden="true"><span>גללו</span><i></i></div>
 </section>
+<section class="svc" id="services"><div class="wrap">
+  <h2 class="split one">איך אני יכול <em>לעזור לעסק שלך?</em></h2>
+  <div class="sg"><a class="sv c1" href="#work" data-tab="land"><span class="sim sx"><div class="sc"><div class="ph3"><div class="ph3s"><div class="ph3in"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="im"></i><i class="b2"></i><i class="b3"></i><b class="bt"></b><i class="im"></i><i class="b2"></i><i class="b3"></i></div><span class="ntch"></span></div></div><span class="chip c-a">פנייה חדשה ✓</span><span class="chip c-b">טופס נשלח</span></div></span><span class="sb"><span class="n">01</span><h3>דף נחיתה</h3><p>דף נחיתה הוא עמוד אחד, ממוקד, שנבנה למטרה אחת בלבד: שמי שנכנס יפנה אליכם. הוא מציג את העסק או המוצר בצורה קצרה ומושכת, מראה למה כדאי לבחור בכם, ומסתיים בכפתור או בטופס. מתאים להשקת מוצר, לפרסום ברשת, או לעסק קטן שרוצה להתחיל מהר ובמחיר נוח.</p><ul class="sl"><li>כותרת חזקה והסבר קצר על העסק</li><li>חוות דעת ותמונות שבונות אמון</li><li>טופס או כפתור וואטסאפ לפנייה מיידית</li></ul><span class="ex">לדוגמה<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a><a class="sv c2" href="#work" data-tab="biz"><span class="sim sx"><div class="sc"><div class="win w3"><i class="bar"></i><i class="ln"></i></div><div class="win w2"><i class="bar"></i><i class="ln"></i><i class="ln s"></i></div><div class="win w1"><i class="bar"></i><div class="hr"><b></b><i></i><i class="s"></i><u></u></div></div><span class="cur"></span></div></span><span class="sb"><span class="n">02</span><h3>אתר תדמית לעסק</h3><p>אתר תדמית הוא הפנים של העסק באינטרנט. כמה עמודים קצרים וברורים: מי אנחנו, מה אנחנו עושים, עבודות קודמות ואיך יוצרים קשר. הוא לא מנסה לספר הכול, אלא להציג את העסק יפה וליצור ביטחון אצל הלקוח, כדי שיבחר בכם. אפשר להוסיף עמוד מפורט לכל שירות או מוצר.</p><ul class="sl"><li>עמוד בית ועמוד על העסק</li><li>עמוד נפרד לכל שירות או מוצר</li><li>גלריה, חוות דעת ודרכי יצירת קשר</li></ul><span class="ex">לדוגמה<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a><a class="sv c3" href="#work" data-tab="shop"><span class="sim sx"><div class="sc"><div class="prd"><div class="orbp"></div><b>₪129</b><i></i><button class="add"><span class="t1">הוספה לסל</span><span class="t2">נוסף ✓</span></button></div><span class="cart"><em>1</em></span></div></span><span class="sb"><span class="n">03</span><h3>חנות אונליין</h3><p>חנות אונליין היא אתר שמציג את המוצרים שלכם ומאפשר לקנות אותם ישר מהמסך. הלקוח בוחר מוצר, מוסיף לעגלה, משלם בצורה מאובטחת ומקבל אישור. אפשר למכור מוצרים פיזיים שנשלחים אליו, מוצרים דיגיטליים כמו קובץ או קורס שמגיעים מיד אחרי התשלום, וגם שירותים.</p><ul class="sl"><li>דף לכל מוצר עם תמונות ומחיר</li><li>עגלת קניות ותשלום מאובטח</li><li>הזמנות מסודרות שאתם רואים ומנהלים</li></ul><span class="ex">לדוגמה<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a><a class="sv c4" href="demos/booking/" target="_blank" rel="noopener"><span class="sim sx"><div class="sc"><div class="cal"><div class="cg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="pick"></i></div></div><span class="chip c-a">התור נקבע ✓</span><span class="chip c-b">14:30</span></div></span><span class="sb"><span class="n">04</span><h3>אתר עם זימון תורים</h3><p>אתר שבו הלקוחות קובעים תור לבד, בכל שעה ובלי להתקשר. אתם מגדירים ימים ושעות עבודה, אורך כל טיפול והמחיר. הלקוח רואה רק שעות פנויות ובוחר, והתור נכנס ליומן שלכם. בלי כפילויות ובלי שיחות מיותרות. מתאים למספרות, קוסמטיקה, ציפורניים, מרפאות, מאמנים ועוד.</p><ul class="sl"><li>יומן מסודר עם כל התורים</li><li>הלקוח רואה רק שעות פנויות</li><li>קביעה בכמה לחיצות, ללא התקשרות</li></ul><span class="ex">לנסות<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a><a class="sv c5" href="https://www.youtube.com/@popo-kids12" target="_blank" rel="noopener"><span class="sim sx"><div class="sc"><div class="film f1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="film f2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></div></span><span class="sb"><span class="n">05</span><h3>סרטון אנימציה לעסק</h3><p>סרטון קצר שמספר את הסיפור של העסק או של המוצר בעזרת דמויות מצוירות, קול ומוזיקה. אנימציה תופסת תשומת לב מהר יותר מטקסט, ואפשר לשתף אותה בקלות. מתאים לסרטון הסבר על שירות, לפרסומת קצרה או לסדרה שלמה, כמו הסדרה פופו.</p><ul class="sl"><li>תסריט ודמויות שמתאימים לעסק</li><li>קול, מוזיקה ואפקטים</li><li>סרטון מוכן לאתר וליוטיוב</li></ul><span class="ex">לצפייה<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a><a class="sv c6" href="https://www.youtube.com/@popo-kids12" target="_blank" rel="noopener"><span class="sim sx"><div class="sc"><div class="vid"><span class="play sm"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><div class="pg"><i></i></div></div><span class="chip c-a">מנוי חדש +</span><span class="bell">🔔</span></div></span><span class="sb"><span class="n">06</span><h3>הקמה וניהול ערוץ יוטיוב</h3><p>ערוץ יוטיוב שנבנה מאפס, כך שייראה מקצועי ויהיה קל למצוא אותו. כולל לוגו, תמונת רקע, תיאור וכותרות שעוזרים להציג את הסרטונים למי שמחפש. אחר כך אפשר להמשיך להעלות סרטונים, בדיוק כמו בערוץ של פופו.</p><ul class="sl"><li>לוגו ותמונת רקע לערוץ</li><li>תיאורים וכותרות שעוזרים להתגלות</li><li>הגדרה מסודרת של הערוץ</li><li>ניהול שוטף והעלאת סרטונים</li></ul><span class="ex">לערוץ של פופו<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a>
+<a class="sv c7" href="demos/dashboard/" target="_blank" rel="noopener"><span class="sim sx"><div class="sc"><div class="dsh"><div class="bars"><i style="--h:38%;--d:0.0s"></i><i style="--h:55%;--d:0.1s"></i><i style="--h:42%;--d:0.2s"></i><i style="--h:70%;--d:0.4s"></i><i style="--h:60%;--d:0.5s"></i><i style="--h:88%;--d:0.6s"></i><i style="--h:72%;--d:0.7s"></i></div><svg class="ln2" viewBox="0 0 120 40"><path d="M2 32 L22 26 L42 30 L62 16 L82 20 L102 6 L118 10" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><div class="dn"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5"/><circle cx="18" cy="18" r="14" fill="none" stroke="#1465f2" stroke-width="5" stroke-linecap="round" pathLength="1"/></svg></div></div></div></span><span class="sb"><span class="n">07</span><h3>דשבורד ומעקב נתונים</h3><p>מסך אחד שמרכז את כל המידע על האתר: כמה אנשים נכנסו, מאיפה הגיעו, באיזה מכשיר ובאיזו מדינה הם נמצאים, ומה הם ראו. במקום לבדוק בכל מקום בנפרד, אתם רואים הכול במבט אחד, ויודעים מה עובד ומה כדאי לשפר.</p><ul class="sl"><li>כניסות לפי יום, מדינה ומכשיר</li><li>מאיפה הגיעו הלקוחות</li><li>מה הם ראו ומה כדאי לשפר</li></ul><span class="ex">לראות דשבורד חי<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a></div></div></section>
+<div class="sep ch s1" aria-hidden="true" style="background:#09090b"><svg viewBox="0 0 1200 110" preserveAspectRatio="none"><path d="M0 0H1200V96L1080 90 990 98 860 72 770 80 630 48 540 56 400 26 300 34 160 10 22 6H0Z" fill="#e6ebf3"/><path class="ln" pathLength="1" d="M1200 96L1080 90 990 98 860 72 770 80 630 48 540 56 400 26 300 34 160 10 22 6"/></svg><span class="pt" style="top:11%"></span></div>
+<section class="work" id="work"><div class="wrap">
+  <div class="wh">
+    <div><span class="eye">עבודות</span><h2 class="split">איך עזרתי<br>לעסקים לגדול</h2></div>
+    <div class="tabs" role="tablist" aria-label="תחומים" id="tabs"><span class="ind" id="ind"></span></div>
+  </div>
+  <div class="panel" id="panel" role="tabpanel"></div>
+  <p class="wnote">חלק מהעבודות כאן הן אתרי הדגמה שבניתי כדי להראות מה אפשר, ולא לקוחות אמיתיים. הן מסומנות כך.</p>
+</div></section>
+
+<style>
+.wnote{color:var(--mute);font-size:15px;margin-top:22px}
+</style>
+
 
 <style>
 .mq{overflow:hidden;color:var(--ink);padding-block:22px;direction:ltr;border-block:1px solid var(--line);background:#0c0c10}
@@ -191,10 +239,10 @@ button{cursor:pointer}
 <div class="mq" aria-hidden="true"><div class="t" id="mq"></div></div>
 
 <style>
-.svc{background:#f3efe6;color:#0d0c10;padding-block:clamp(48px,6vw,84px)}
+.svc{background:#e6ebf3;color:#0d0c10;padding-block:clamp(48px,6vw,84px)}
 .svc h2{font-size:clamp(46px,7.4vw,112px);font-weight:900;letter-spacing:-.05em;line-height:.92;margin:0 0 clamp(24px,3vw,36px)}
-.svc h2 em{font-style:normal;background:linear-gradient(90deg,#8a6500,#b08400 55%,#9a7200);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
-.svc h2 em .w>span{background:linear-gradient(90deg,#8a6500,#b08400 55%,#9a7200);-webkit-background-clip:text;background-clip:text;color:transparent}
+.svc h2 em{font-style:normal;background:linear-gradient(90deg,#00338a,#0041b0 55%,#00389a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.svc h2 em .w>span{background:linear-gradient(90deg,#00338a,#0041b0 55%,#00389a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;align-items:stretch}
 .sv{grid-column:span 2;position:relative;display:flex;flex-direction:column;border-radius:28px;background:#fff;border:1px solid rgba(13,12,16,.08);text-decoration:none;overflow:hidden;isolation:isolate;transition:transform .5s var(--ease),box-shadow .5s}
 
@@ -227,7 +275,7 @@ button{cursor:pointer}
 .sv .ex{margin-top:auto;padding-top:16px;font-weight:800;font-size:15px;display:flex;gap:8px;align-items:center;color:var(--c2,var(--c))}
 .sv .ex svg{width:16px;height:16px;transition:transform .4s var(--ease)}
 .sv:hover .ex svg{transform:translateX(-5px)}
-.sv.c1{--c:#f2ac14;--c2:#8a6f00}.sv.c2{--c:#3a3f47;--c2:#1c1f24}.sv.c3{--c:#ffc93c;--c2:#8a6f00}.sv.c4{--c:#6b717b;--c2:#2a2d33}.sv.c5{--c:#f1c40f;--c2:#7a6200}.sv.c6{--c:#2b2f36;--c2:#14161a}.sv.c7{--c:#cfc9b0;--c2:#5f5a44}.badd.yt{color:#fff}
+.sv.c1{--c:#1465f2;--c2:#00338a}.sv.c2{--c:#3a3f47;--c2:#1c1f24}.sv.c3{--c:#3c84ff;--c2:#00338a}.sv.c4{--c:#6b717b;--c2:#2a2d33}.sv.c5{--c:#0f62f1;--c2:#002d7a}.sv.c6{--c:#2b2f36;--c2:#14161a}.sv.c7{--c:#b0bbcf;--c2:#5f5a44}.badd.yt{color:#fff}
 .sv.c7{grid-column:3/span 2}
 @media(max-width:1000px){.sg{grid-template-columns:1fr 1fr}.sv{grid-column:span 1}.sv.c7{grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}}
 @media(max-width:700px){.sv.c7 .sim{flex:0 0 34%;min-height:200px}}
@@ -250,7 +298,7 @@ button{cursor:pointer}
  .how{padding-block:70px!important}
  .how h2{margin-bottom:26px}
  .stp5{gap:0!important;position:relative;padding-inline-start:46px!important}
- .stp5::before{content:"";position:absolute;top:10px;bottom:10px;right:15px;width:2px;background:rgba(255,201,60,.3)}
+ .stp5::before{content:"";position:absolute;top:10px;bottom:10px;right:15px;width:2px;background:rgba(60,132,255,.3)}
  .stp5 .sp{background:none!important;border:0!important;border-radius:0;padding:0 0 22px!important;min-height:0;overflow:visible}
  .stp5 .sp:hover{transform:none;translate:none;box-shadow:none}
  .stp5 .sp::before,.stp5 .sp i.ln{display:none}
@@ -260,11 +308,11 @@ button{cursor:pointer}
  .stp5 .sp p{font-size:15px}
 }
 /* section colors */
-.how{background:linear-gradient(180deg,#15110b,#1a150d);padding-block:clamp(52px,7vw,96px)!important}
+.how{background:linear-gradient(180deg,#0b0f15,#0d121a);padding-block:clamp(52px,7vw,96px)!important}
 .how .eye{color:var(--y2)}
 .how h2 em{color:var(--y)}
 .how .sp{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
-.how .sp b{-webkit-text-stroke-color:rgba(255,201,60,.45)}
+.how .sp b{-webkit-text-stroke-color:rgba(60,132,255,.45)}
 .how .sp p{color:#c9c2dc}
 #contact{padding-top:clamp(36px,4vw,56px)}
 .cdirect{display:grid;gap:10px;margin-top:30px;max-width:420px}
@@ -276,22 +324,22 @@ button{cursor:pointer}
 .fh{font-size:17px}
 </style>
 <style>
-.promo{position:relative;overflow:hidden;background:linear-gradient(100deg,#f2ac14,#ffc93c 50%,#f2ac14);color:#0a0a0a;padding:clamp(26px,4vw,48px) 0}
+.promo{position:relative;overflow:hidden;background:linear-gradient(100deg,#1465f2,#3c84ff 50%,#1465f2);color:#0a0a0a;padding:clamp(26px,4vw,48px) 0}
 .promo::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:pshine 3.8s ease-in-out infinite}
 @keyframes pshine{60%,100%{transform:translateX(120%)}}
 .promo .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:clamp(18px,3vw,44px);align-items:center}
-.pbadge{display:inline-flex;align-items:center;gap:8px;background:#0a0a0a;color:#ffc93c;font-weight:800;font-size:14px;padding:7px 16px;border-radius:999px}
-.pbadge i{width:8px;height:8px;border-radius:50%;background:#f2ac14;animation:pdot 1.2s infinite}
+.pbadge{display:inline-flex;align-items:center;gap:8px;background:#0a0a0a;color:#3c84ff;font-weight:800;font-size:14px;padding:7px 16px;border-radius:999px}
+.pbadge i{width:8px;height:8px;border-radius:50%;background:#1465f2;animation:pdot 1.2s infinite}
 @keyframes pdot{50%{opacity:.25;transform:scale(1.6)}}
 .promo h2{font-size:clamp(34px,5.4vw,78px);font-weight:900;letter-spacing:-.045em;line-height:.95;margin-top:14px}
 .promo h2 del{font-size:.5em;opacity:.55;font-weight:700;margin-inline-start:10px}
 .promo p{font-size:clamp(16px,1.4vw,19px);font-weight:600;margin-top:12px;max-width:44ch}
 .pright{display:grid;gap:16px;justify-items:center}
 .pcd{display:flex;gap:8px;direction:ltr}
-.pcd div{background:#0a0a0a;color:#ffc93c;border-radius:14px;min-width:68px;padding:10px 6px 8px;text-align:center}
+.pcd div{background:#0a0a0a;color:#3c84ff;border-radius:14px;min-width:68px;padding:10px 6px 8px;text-align:center}
 .pcd b{display:block;font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
 .pcd span{display:block;font-size:12px;margin-top:5px;opacity:.8}
-.pbtn{display:inline-flex;align-items:center;justify-content:center;height:62px;padding:0 34px;border-radius:999px;background:#0a0a0a;color:#ffc93c;font-weight:900;font-size:19px;text-decoration:none;animation:ppulse 1.8s infinite;transition:transform .3s}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;height:62px;padding:0 34px;border-radius:999px;background:#0a0a0a;color:#3c84ff;font-weight:900;font-size:19px;text-decoration:none;animation:ppulse 1.8s infinite;transition:transform .3s}
 .pbtn:hover{transform:scale(1.05)}
 @keyframes ppulse{0%{box-shadow:0 0 0 0 rgba(10,10,10,.45)}70%,100%{box-shadow:0 0 0 18px rgba(10,10,10,0)}}
 @media(max-width:820px){.promo .wrap{grid-template-columns:1fr}.pright{justify-items:stretch}.pcd{justify-content:center}.pbtn{width:100%}}
@@ -326,10 +374,7 @@ button{cursor:pointer}
 <script>(function(){var e=document.getElementById('promo');if(!e)return;var end=new Date('2026-12-27T23:59:00+02:00').getTime();
 function t(){var d=end-Date.now();if(d<=0){e.remove();return}var m=Math.floor(d/60000);document.getElementById('pd').textContent=Math.floor(m/1440);document.getElementById('ph').textContent=Math.floor(m%1440/60);document.getElementById('pm').textContent=m%60}
 t();setInterval(t,30000)})()</script>
-<section class="svc" id="services"><div class="wrap">
-  <h2 class="split one">אז מה <em>העסק שלך צריך?</em></h2>
-  <div class="sg"><a class="sv c1" href="#work" data-tab="land"><span class="sim sx"><div class="sc"><div class="ph3"><div class="ph3s"><div class="ph3in"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="im"></i><i class="b2"></i><i class="b3"></i><b class="bt"></b><i class="im"></i><i class="b2"></i><i class="b3"></i></div><span class="ntch"></span></div></div><span class="chip c-a">פנייה חדשה ✓</span><span class="chip c-b">טופס נשלח</span></div></span><span class="sb"><span class="n">01</span><h3>דפי נחיתה</h3><p>דף נחיתה הוא עמוד אחד, ממוקד, שנבנה למטרה אחת בלבד: שמי שנכנס יפנה אליכם. הוא מציג את העסק או המוצר בצורה קצרה ומושכת, מראה למה כדאי לבחור בכם, ומסתיים בכפתור או בטופס. מתאים להשקת מוצר, לפרסום ברשת, או לעסק קטן שרוצה להתחיל מהר ובמחיר נוח.</p><ul class="sl"><li>כותרת חזקה והסבר קצר על העסק</li><li>חוות דעת ותמונות שבונות אמון</li><li>טופס או כפתור וואטסאפ לפנייה מיידית</li></ul><span class="ex">לדוגמה<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a><a class="sv c2" href="#work" data-tab="biz"><span class="sim sx"><div class="sc"><div class="win w3"><i class="bar"></i><i class="ln"></i></div><div class="win w2"><i class="bar"></i><i class="ln"></i><i class="ln s"></i></div><div class="win w1"><i class="bar"></i><div class="hr"><b></b><i></i><i class="s"></i><u></u></div></div><span class="cur"></span></div></span><span class="sb"><span class="n">02</span><h3>אתרים לעסקים</h3><p>אתר תדמית הוא הפנים של העסק באינטרנט. כמה עמודים קצרים וברורים: מי אנחנו, מה אנחנו עושים, עבודות קודמות ואיך יוצרים קשר. הוא לא מנסה לספר הכול, אלא להציג את העסק יפה וליצור ביטחון אצל הלקוח, כדי שיבחר בכם. אפשר להוסיף עמוד מפורט לכל שירות או מוצר.</p><ul class="sl"><li>עמוד בית ועמוד על העסק</li><li>עמוד נפרד לכל שירות או מוצר</li><li>גלריה, חוות דעת ודרכי יצירת קשר</li></ul><span class="ex">לדוגמה<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a><a class="sv c3" href="#work" data-tab="shop"><span class="sim sx"><div class="sc"><div class="prd"><div class="orbp"></div><b>₪129</b><i></i><button class="add"><span class="t1">הוספה לסל</span><span class="t2">נוסף ✓</span></button></div><span class="cart"><em>1</em></span></div></span><span class="sb"><span class="n">03</span><h3>חנויות אונליין</h3><p>חנות אונליין היא אתר שמציג את המוצרים שלכם ומאפשר לקנות אותם ישר מהמסך. הלקוח בוחר מוצר, מוסיף לעגלה, משלם בצורה מאובטחת ומקבל אישור. אפשר למכור מוצרים פיזיים שנשלחים אליו, מוצרים דיגיטליים כמו קובץ או קורס שמגיעים מיד אחרי התשלום, וגם שירותים.</p><ul class="sl"><li>דף לכל מוצר עם תמונות ומחיר</li><li>עגלת קניות ותשלום מאובטח</li><li>הזמנות מסודרות שאתם רואים ומנהלים</li></ul><span class="ex">לדוגמה<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a><a class="sv c4" href="demos/booking/" target="_blank" rel="noopener"><span class="sim sx"><div class="sc"><div class="cal"><div class="cg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="pick"></i></div></div><span class="chip c-a">התור נקבע ✓</span><span class="chip c-b">14:30</span></div></span><span class="sb"><span class="n">04</span><h3>אתר עם זימון תורים</h3><p>אתר שבו הלקוחות קובעים תור לבד, בכל שעה ובלי להתקשר. אתם מגדירים ימים ושעות עבודה, אורך כל טיפול והמחיר. הלקוח רואה רק שעות פנויות ובוחר, והתור נכנס ליומן שלכם. בלי כפילויות ובלי שיחות מיותרות. מתאים למספרות, קוסמטיקה, ציפורניים, מרפאות, מאמנים ועוד.</p><ul class="sl"><li>יומן מסודר עם כל התורים</li><li>הלקוח רואה רק שעות פנויות</li><li>קביעה בכמה לחיצות, ללא התקשרות</li></ul><span class="ex">לנסות<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a><a class="sv c5" href="https://www.youtube.com/@popo-kids12" target="_blank" rel="noopener"><span class="sim sx"><div class="sc"><div class="film f1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="film f2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></div></span><span class="sb"><span class="n">05</span><h3>סרטוני אנימציה</h3><p>סרטון קצר שמספר את הסיפור של העסק או של המוצר בעזרת דמויות מצוירות, קול ומוזיקה. אנימציה תופסת תשומת לב מהר יותר מטקסט, ואפשר לשתף אותה בקלות. מתאים לסרטון הסבר על שירות, לפרסומת קצרה או לסדרה שלמה, כמו הסדרה פופו.</p><ul class="sl"><li>תסריט ודמויות שמתאימים לעסק</li><li>קול, מוזיקה ואפקטים</li><li>סרטון מוכן לאתר וליוטיוב</li></ul><span class="ex">לצפייה<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a><a class="sv c6" href="https://www.youtube.com/@popo-kids12" target="_blank" rel="noopener"><span class="sim sx"><div class="sc"><div class="vid"><span class="play sm"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><div class="pg"><i></i></div></div><span class="chip c-a">מנוי חדש +</span><span class="bell">🔔</span></div></span><span class="sb"><span class="n">06</span><h3>הקמת ערוץ יוטיוב</h3><p>ערוץ יוטיוב שנבנה מאפס, כך שייראה מקצועי ויהיה קל למצוא אותו. כולל לוגו, תמונת רקע, תיאור וכותרות שעוזרים להציג את הסרטונים למי שמחפש. אחר כך אפשר להמשיך להעלות סרטונים, בדיוק כמו בערוץ של פופו.</p><ul class="sl"><li>לוגו ותמונת רקע לערוץ</li><li>תיאורים וכותרות שעוזרים להתגלות</li><li>הגדרה מסודרת של הערוץ</li></ul><span class="ex">לערוץ של פופו<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a>
-<a class="sv c7" href="demos/dashboard/" target="_blank" rel="noopener"><span class="sim sx"><div class="sc"><div class="dsh"><div class="bars"><i style="--h:38%;--d:0.0s"></i><i style="--h:55%;--d:0.1s"></i><i style="--h:42%;--d:0.2s"></i><i style="--h:70%;--d:0.4s"></i><i style="--h:60%;--d:0.5s"></i><i style="--h:88%;--d:0.6s"></i><i style="--h:72%;--d:0.7s"></i></div><svg class="ln2" viewBox="0 0 120 40"><path d="M2 32 L22 26 L42 30 L62 16 L82 20 L102 6 L118 10" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><div class="dn"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5"/><circle cx="18" cy="18" r="14" fill="none" stroke="#f2ac14" stroke-width="5" stroke-linecap="round" pathLength="1"/></svg></div></div></div></span><span class="sb"><span class="n">07</span><h3>דשבורד ניהול</h3><p>מסך אחד שמרכז את כל המידע על האתר: כמה אנשים נכנסו, מאיפה הגיעו, באיזה מכשיר ובאיזו מדינה הם נמצאים, ומה הם ראו. במקום לבדוק בכל מקום בנפרד, אתם רואים הכול במבט אחד, ויודעים מה עובד ומה כדאי לשפר.</p><ul class="sl"><li>כניסות לפי יום, מדינה ומכשיר</li><li>מאיפה הגיעו הלקוחות</li><li>מה הם ראו ומה כדאי לשפר</li></ul><span class="ex">לראות דשבורד חי<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></span></a></div></div></section>
+
 
 <style>
 .work{padding-block:clamp(52px,7vw,96px)}
@@ -343,7 +388,7 @@ t();setInterval(t,30000)})()</script>
 .panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .panel .card:first-child{grid-column:1/-1}
 .card{position:relative;border-radius:28px;overflow:hidden;background:var(--box);border:1px solid var(--line);text-decoration:none;display:block;transition:border-color .4s;contain:paint}
-.card:hover{border-color:rgba(255,201,60,.6)}
+.card:hover{border-color:rgba(60,132,255,.6)}
 .card .pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
 .panel .card:first-child .pic{aspect-ratio:21/9}
 .card .pic img,.card .pic video{width:100%;height:100%;object-fit:cover;object-position:top;transform:scale(1.06);transition:transform 1.4s var(--ease)}
@@ -362,40 +407,29 @@ t();setInterval(t,30000)})()</script>
 .card .hit{position:absolute;inset:0;z-index:3;border:0;background:transparent}
 @media(max-width:760px){.panel{grid-template-columns:1fr}.panel .card:first-child .pic,.card .pic{aspect-ratio:16/10}.card .pic img,.card .pic video{transform:none!important}.card .pic::after{display:none}.card .meta{position:relative;padding:18px 20px 20px;align-items:center}.card h3{font-size:28px}.card p{font-size:15px;margin-top:6px}.arrow{opacity:1;transform:none;width:48px;height:48px;flex:none}}
 </style>
-<div class="sep ch s1" aria-hidden="true" style="background:#09090b"><svg viewBox="0 0 1200 110" preserveAspectRatio="none"><path d="M0 0H1200V96L1080 90 990 98 860 72 770 80 630 48 540 56 400 26 300 34 160 10 22 6H0Z" fill="#f3efe6"/><path class="ln" pathLength="1" d="M1200 96L1080 90 990 98 860 72 770 80 630 48 540 56 400 26 300 34 160 10 22 6"/></svg><span class="pt" style="top:11%"></span></div>
-<section class="work" id="work"><div class="wrap">
-  <div class="wh">
-    <div><span class="eye">עבודות</span><h2 class="split">איך עזרתי<br>לעסקים לגדול</h2></div>
-    <div class="tabs" role="tablist" aria-label="תחומים" id="tabs"><span class="ind" id="ind"></span></div>
-  </div>
-  <div class="panel" id="panel" role="tabpanel"></div>
-  <p class="wnote">חלק מהעבודות כאן הן אתרי הדגמה שבניתי כדי להראות מה אפשר, ולא לקוחות אמיתיים. הן מסומנות כך.</p>
-</div></section>
 
-<style>
-.wnote{color:var(--mute);font-size:15px;margin-top:22px}
-</style>
+
 
 
 
 <style>
-.about{background:#f7f0e2;color:#1a140b;padding-block:clamp(52px,7vw,92px)}
+.about{background:#e2eaf7;color:#0b101a;padding-block:clamp(52px,7vw,92px)}
 .ab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px);align-items:center}
-.ph{position:relative;aspect-ratio:4/5;border-radius:32px;overflow:hidden;background:linear-gradient(150deg,#1a140d,#2b1f12 55%,#241a0e);display:grid;place-items:center;box-shadow:0 50px 80px -40px rgba(120,50,10,.55)}
+.ph{position:relative;aspect-ratio:4/5;border-radius:32px;overflow:hidden;background:linear-gradient(150deg,#0d121a,#121b2b 55%,#0e1624);display:grid;place-items:center;box-shadow:0 50px 80px -40px rgba(10,50,120,.55)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph .mono{width:46%;height:auto;filter:drop-shadow(0 0 30px rgba(255,255,255,.2))}
 .ph::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.18);border-radius:22px;pointer-events:none}
 .about h2{font-size:clamp(44px,6.4vw,96px);font-weight:900;letter-spacing:-.05em;line-height:.92}
-.about h2 em{font-style:normal;color:#a86f00}
+.about h2 em{font-style:normal;color:#003ea8}
 .about .tx{display:grid;gap:12px;margin-top:28px;font-size:clamp(17px,1.35vw,20px);line-height:1.65;color:#3a3348;max-width:52ch}
 .about .tx b{color:#0f1520}
 .plinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.plinks a{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;background:#0c1118;color:#fff;font-weight:800;text-decoration:none;transition:transform .3s var(--ease)}.plinks a:hover{transform:translateY(-3px)}.plinks a.yt{background:#ff2d2d}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .facts span{background:#fff;border:1px solid rgba(18,13,31,.08);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px}
-.facts span i{font-style:normal;color:#a86f00;margin-inline-end:6px}
+.facts span i{font-style:normal;color:#003ea8;margin-inline-end:6px}
 @media(max-width:860px){.ab{grid-template-columns:1fr}.ph{max-width:380px;width:100%;margin-inline:auto}}
 </style>
-<div class="sep ch s2" aria-hidden="true" style="background:#f7f0e2"><svg viewBox="0 0 1200 110" preserveAspectRatio="none"><path d="M0 0H1200V100C900 98 600 90 400 60S100 10 22 8L0 8Z" fill="#09090b"/><path class="ln" pathLength="1" d="M1200 100C900 98 600 90 400 60S100 10 22 8"/></svg><span class="pt" style="top:7%"></span></div>
+<div class="sep ch s2" aria-hidden="true" style="background:#e2eaf7"><svg viewBox="0 0 1200 110" preserveAspectRatio="none"><path d="M0 0H1200V100C900 98 600 90 400 60S100 10 22 8L0 8Z" fill="#09090b"/><path class="ln" pathLength="1" d="M1200 100C900 98 600 90 400 60S100 10 22 8"/></svg><span class="pt" style="top:7%"></span></div>
 <section class="about" id="about"><div class="wrap ab">
   <div class="ph"><svg class="mono" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs><g fill="url(#lgP)"><rect x="3" y="5" width="42" height="2.6" rx="1.3"/><rect x="3" y="40.4" width="42" height="2.6" rx="1.3"/><rect x="7" y="11" width="6" height="26" rx="1"/></g><path d="M18 37 27.4 11h3.2L40 37" fill="none" stroke="url(#lgP)" stroke-width="6"/></svg></div>
   <div>
@@ -421,14 +455,14 @@ t();setInterval(t,30000)})()</script>
 .stp5 .sp{min-height:280px;padding:140px 22px 26px;justify-content:flex-start}
 .stp5 .sp b{font-size:130px;top:-6px}
 .stp5 .sp h3{font-size:23px}
-.stp5 .sp:not(:last-child)::after{content:'';position:absolute;top:50%;left:-14px;width:14px;height:2px;background:rgba(255,201,60,.4)}
+.stp5 .sp:not(:last-child)::after{content:'';position:absolute;top:50%;left:-14px;width:14px;height:2px;background:rgba(60,132,255,.4)}
 .sp{position:relative;border-radius:28px;padding:30px;background:var(--box);border:1px solid var(--line);overflow:hidden;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;transition:border-color .45s,box-shadow .45s,translate .5s cubic-bezier(.2,.8,.2,1),background-color .45s}
-.sp::before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(260px circle at var(--mx,50%) var(--my,30%),rgba(255,201,60,.22),transparent 65%);opacity:0;transition:opacity .45s;pointer-events:none}
+.sp::before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(260px circle at var(--mx,50%) var(--my,30%),rgba(60,132,255,.22),transparent 65%);opacity:0;transition:opacity .45s;pointer-events:none}
 .sp i.ln{position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--p),var(--y));transform:scaleX(0);transform-origin:right;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
-.sp:hover{border-color:rgba(255,201,60,.6);translate:0 -10px;box-shadow:0 24px 50px -18px rgba(242,172,20,.45)}
+.sp:hover{border-color:rgba(60,132,255,.6);translate:0 -10px;box-shadow:0 24px 50px -18px rgba(20,101,242,.45)}
 .sp:hover::before{opacity:1}.sp:hover i.ln{transform:scaleX(1)}
-.sp b{position:absolute;top:-10px;inset-inline-end:14px;font:900 170px/1 Heebo,sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(255,201,60,.45);letter-spacing:-.06em;transition:-webkit-text-stroke-color .4s,color .5s,transform .6s cubic-bezier(.2,.8,.2,1),text-shadow .5s;transform-origin:70% 20%}
-.sp:hover b{-webkit-text-stroke-color:var(--y);color:rgba(255,201,60,.18);transform:scale(1.08) rotate(-4deg);text-shadow:0 0 40px rgba(255,201,60,.35)}
+.sp b{position:absolute;top:-10px;inset-inline-end:14px;font:900 170px/1 Heebo,sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(60,132,255,.45);letter-spacing:-.06em;transition:-webkit-text-stroke-color .4s,color .5s,transform .6s cubic-bezier(.2,.8,.2,1),text-shadow .5s;transform-origin:70% 20%}
+.sp:hover b{-webkit-text-stroke-color:var(--y);color:rgba(60,132,255,.18);transform:scale(1.08) rotate(-4deg);text-shadow:0 0 40px rgba(60,132,255,.35)}
 .sp h3,.sp p{transition:translate .5s cubic-bezier(.2,.8,.2,1)}
 .sp:hover h3{translate:0 -4px;color:var(--y)}.sp:hover p{translate:0 -4px;transition-delay:.04s}
 @media(hover:none),(prefers-reduced-motion:reduce){.sp:hover{translate:none}.sp:hover b{transform:none}}
@@ -436,7 +470,7 @@ t();setInterval(t,30000)})()</script>
 .sp p{color:var(--mute);position:relative}
 @media(max-width:1100px){.stp5{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:860px){.stp,.stp5{grid-template-columns:1fr}.sp,.stp5 .sp{min-height:0;padding-top:70px}.stp5 .sp b{font-size:90px}.stp5 .sp::after{display:none}}
 </style>
-<div class="sep ch s3" aria-hidden="true" style="background:#15110b"><svg viewBox="0 0 1200 110" preserveAspectRatio="none"><path d="M0 0H1200V90L800 88 600 84 420 66 250 30 22 8 0 8Z" fill="#f7f0e2"/><path class="ln" pathLength="1" d="M1200 90L800 88 600 84 420 66 250 30 22 8"/></svg><span class="pt" style="top:7%"></span></div>
+<div class="sep ch s3" aria-hidden="true" style="background:#0b0f15"><svg viewBox="0 0 1200 110" preserveAspectRatio="none"><path d="M0 0H1200V90L800 88 600 84 420 66 250 30 22 8 0 8Z" fill="#e2eaf7"/><path class="ln" pathLength="1" d="M1200 90L800 88 600 84 420 66 250 30 22 8"/></svg><span class="pt" style="top:7%"></span></div>
 <section class="how" id="how"><div class="wrap">
   <h2 class="split">מהשיחה הראשונה<br><em>ועד שהאתר שלך באוויר</em></h2>
   <ol class="stp5"><li class="sp"><i class="ln"></i><b>1</b><h3>שיחה ואפיון</h3><p>מדברים, מבינים מה העסק צריך, ומאפיינים את האתר יחד.</p></li><li class="sp"><i class="ln"></i><b>2</b><h3>סוגרים הכול</h3><p>מחיר, לוחות זמנים וכל הפרטים הקטנים. בלי הפתעות.</p></li><li class="sp"><i class="ln"></i><b>3</b><h3>יוצאים לעבודה</h3><p>עיצוב ובנייה. אתם רואים כל שלב בקישור.</p></li><li class="sp"><i class="ln"></i><b>4</b><h3>תיקונים</h3><p>אתם מעירים, אני מתקן, עד שזה בדיוק כמו שרציתם.</p></li><li class="sp"><i class="ln"></i><b>5</b><h3>המוצר אצלכם</h3><p>האתר באוויר, עם כתובת משלכם, ומופיע בגוגל.</p></li></ol>
@@ -468,10 +502,10 @@ footer button{background:none;border:0;color:var(--mute);text-decoration:underli
 .huge{font:700 clamp(24px,3.4vw,44px)/1 Manrope,Heebo,sans-serif;letter-spacing:.5em;opacity:.55;direction:ltr;white-space:nowrap;-webkit-text-stroke:0!important;text-align:center;color:#6f7f8c;margin-top:clamp(26px,3vw,40px);padding-bottom:6px;user-select:none}
 .huge .hl{display:inline-block;animation:hwave 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*.14s);will-change:transform}
 .huge .hs{display:inline-block;width:.32em}
-@keyframes hwave{0%,100%{transform:translateY(.06em);color:#b89200;text-shadow:none}
-45%{transform:translateY(-.16em);color:#ffc93c;text-shadow:0 .08em .5em rgba(242,172,20,.45),0 0 .3em rgba(184,146,0,.3)}}
+@keyframes hwave{0%,100%{transform:translateY(.06em);color:#0043b8;text-shadow:none}
+45%{transform:translateY(-.16em);color:#3c84ff;text-shadow:0 .08em .5em rgba(20,101,242,.45),0 0 .3em rgba(0,67,184,.3)}}
 </style>
-<div class="sep s4 ch" aria-hidden="true" id="chart" style="background:#09090b"><svg viewBox="0 0 1200 130" preserveAspectRatio="none"><path d="M0 0H1200V112L1040 98 930 108 790 74 680 84 540 52 420 62 270 30 150 40 22 14V0Z" fill="#1a150d"/><path class="ln" pathLength="1" d="M1200 112L1040 98 930 108 790 74 680 84 540 52 420 62 270 30 150 40 22 14"/></svg><span class="pt"></span></div>
+<div class="sep s4 ch" aria-hidden="true" id="chart" style="background:#09090b"><svg viewBox="0 0 1200 130" preserveAspectRatio="none"><path d="M0 0H1200V112L1040 98 930 108 790 74 680 84 540 52 420 62 270 30 150 40 22 14V0Z" fill="#0d121a"/><path class="ln" pathLength="1" d="M1200 112L1040 98 930 108 790 74 680 84 540 52 420 62 270 30 150 40 22 14"/></svg><span class="pt"></span></div>
 <section class="faq" id="faq" aria-label="שאלות נפוצות"><div class="wrap"><h2>שאלות <em>שכל בעל עסק שואל</em></h2><div class="fql"><details class="fq"><summary>כמה עולה לבנות אתר לעסק?</summary><p>המחיר תלוי בסוג האתר ובמה שהוא צריך לעשות. דף נחיתה הוא הזול והמהיר ביותר, אתר לעסק גדול יותר, וחנות אונליין או אתר עם זימון תורים דורשים יותר עבודה. אחרי שיחה קצרה על העסק שלכם תקבלו הצעת מחיר ברורה, בלי הפתעות ובלי תשלומים נסתרים.</p></details><details class="fq"><summary>כמה זמן לוקח לבנות אתר?</summary><p>דף נחיתה יכול להיות מוכן תוך ימים ספורים. אתר לעסק לוקח בדרך כלל שבוע עד שבועיים, וחנות אונליין או מערכת תורים לוקחות קצת יותר. אתם רואים הדגמה של האתר בזמן הבנייה ואומרים מה לשנות, עד שהכול בדיוק כמו שרציתם.</p></details><details class="fq"><summary>מה ההבדל בין אתר תדמית לחנות אונליין?</summary><p>אתר תדמית מציג את העסק, מה אתם עושים ואיך יוצרים קשר, אבל לא מוכר ישירות. חנות אונליין מציגה מוצרים ומאפשרת ללקוח לבחור, לשלם ולקבל אישור הזמנה ישר באתר.</p></details><details class="fq"><summary>האם האתר יתאים גם לטלפון?</summary><p>כן. כל אתר שאני בונה מתאים למסכים של טלפון, טאבלט ומחשב, כי רוב הלקוחות היום נכנסים מהטלפון. בודקים את זה בכל שלב.</p></details><details class="fq"><summary>האם האתר יופיע בגוגל?</summary><p>כל אתר נבנה עם הבסיס שגוגל אוהבת: כותרות נכונות, תיאור לכל עמוד, מהירות טעינה גבוהה, מפת אתר וחיבור לכלי של גוגל. אפשר גם להוסיף תוכן שעוזר לאתר לעלות בחיפוש, כמו עמודים לכל שירות ושאלות נפוצות.</p></details><details class="fq"><summary>האם אפשר לקבוע תורים ישר מהאתר?</summary><p>כן. אפשר לבנות אתר שבו הלקוחות רואים שעות פנויות וקובעים תור לבד, בכל שעה, בלי להתקשר. התורים נכנסים ליומן שלכם בצורה מסודרת.</p></details><details class="fq"><summary>מי מתחזק את האתר אחרי שהוא באוויר?</summary><p>אפשר להמשיך לעבוד יחד: לעדכן מחירים, להוסיף תמונות ועמודים ולשפר לפי מה שרואים בנתונים. אתם לא נשארים לבד אחרי שהאתר עולה.</p></details><details class="fq"><summary>איך מתחילים?</summary><p>שולחים הודעה בוואטסאפ או ממלאים את הטופס בעמוד. אני חוזר אליכם, שואל כמה שאלות על העסק, ומראה לכם איך האתר ייראה.</p></details></div></div></section>
 <style>
 .faq{padding:clamp(48px,7vw,96px) 0}
@@ -513,7 +547,7 @@ footer button{background:none;border:0;color:var(--mute);text-decoration:underli
 <footer><div class="wrap"><span>© <span id="yr">2026</span> אסיף ווב · <a href="https://wa.me/972506598774" target="_blank" rel="noopener" style="color:inherit">וואטסאפ</a> · <a href="mailto:idanasif123@gmail.com" style="color:inherit">idanasif123@gmail.com</a></span><a href="/privacy.html" style="color:inherit;margin-inline-end:14px">מדיניות פרטיות</a><a href="/terms.html" style="color:inherit;margin-inline-end:14px">תנאי שימוש</a><button type="button" id="acc">הצהרת נגישות</button></div></footer>
 
 <style>
-dialog{border:0;padding:0;background:#111115;color:var(--ink);border-radius:30px;width:min(960px,94vw);max-height:90vh;overflow:auto;box-shadow:0 60px 140px -40px rgba(255,201,60,.35);outline:1px solid var(--line)}
+dialog{border:0;padding:0;background:#111115;color:var(--ink);border-radius:30px;width:min(960px,94vw);max-height:90vh;overflow:auto;box-shadow:0 60px 140px -40px rgba(60,132,255,.35);outline:1px solid var(--line)}
 dialog::backdrop{background:rgba(5,5,8,.8);backdrop-filter:blur(8px)}
 dialog[open]{animation:pop .5s var(--ease)}
 @keyframes pop{from{opacity:0;transform:translateY(40px) scale(.96)}}
@@ -611,6 +645,7 @@ const P={
 };
 {const W=P.web,by=n=>n.map(k=>W.find(x=>x.t===k)).filter(Boolean);
  P.biz=by(['POPO KIDS','ברוש · נגרות','זעתר','ברק','אופק אדריכלות','לוי ושות׳']);P.land=by(['נועה','קופי','חומר']);P.shop=by(['מלח','עלה','פול']);delete P.web}
+Object.values(P).flat().forEach(p=>{if(p.vid)return;const m=(p.url||'').match(/demos\/(\w+)/);if(m){p.lg='img/l-'+m[1]+'.webp';p.go='demos/'+m[1]+'/';delete p.fr}else if(p.t==='POPO KIDS'){p.lg='img/popo-long.webp';p.go='https://www.popo-kids.com';delete p.fr}});
 let cur='biz';
 const tabs=$('#tabs'),ind=$('#ind'),panel=$('#panel');
 tabs.insertAdjacentHTML('beforeend',CATS.map(([id,n])=>`<button role="tab" type="button" data-c="${id}" aria-selected="${id===cur}">${n}</button>`).join(''));
@@ -621,14 +656,14 @@ function tilt(){if(!matchMedia('(hover:hover)').matches||RM)return;$$('.card').f
 const MOB=matchMedia('(max-width:760px)').matches||matchMedia('(hover:none)').matches;
 let pvCur=null,lastScr=0;addEventListener('scroll',()=>{lastScr=performance.now()},{passive:true});
 function stopPv(c){if(!c)return;c.classList.remove('act','ld');cancelAnimationFrame(c._raf);c._raf=null;const w=c.querySelector('.frw');if(w){w.classList.remove('on');const f=w.querySelector('iframe');if(f){try{f.contentWindow.scrollTo(0,0)}catch(e){}setTimeout(()=>{if(!c.classList.contains('act'))w.innerHTML=''},500)}}const l=c.querySelector('.lng');if(l)l.style.setProperty('--ty','0px')}
-function runScroll(c,getY,setY,max){let last=performance.now(),y=getY(),wait=0;const sp=MOB?110:520;
+function runScroll(c,getY,setY,max){let last=performance.now(),y=getY(),wait=0;const sp=c.querySelector('.lng')?95:MOB?110:520;
   const step=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;const M=max();
     if(wait>0){wait-=dt;if(wait<=0&&y>=M-2){y=0;setY(0)}}
     else{y=Math.min(M,y+sp*dt);setY(y);if(y>=M-1)wait=1.4}
     c._raf=requestAnimationFrame(step)};c._raf=requestAnimationFrame(step)}
 function startPv(c){if(RM)return;if(performance.now()-LS<500){clearTimeout(c._d);c._d=setTimeout(()=>startPv(c),520);return}if(pvCur&&pvCur!==c)stopPv(pvCur);pvCur=c;c.classList.add('act');
   const pic=c.querySelector('.pic'),w=c.querySelector('.frw'),l=c.querySelector('.lng');
-  if(l){const go=()=>{const s=pic.clientWidth/l.naturalWidth;runScroll(c,()=>0,y=>{l.style.setProperty('--ty',(-y*s)+'px')},()=>Math.max(0,l.naturalHeight-pic.clientHeight/s))};l.complete&&l.naturalWidth?go():l.onload=go;return}
+  if(l){const go=()=>{const s=(l.clientWidth||pic.clientWidth)/l.naturalWidth;runScroll(c,()=>0,y=>{l.style.setProperty('--ty',(-y*s)+'px')},()=>Math.max(0,l.naturalHeight-pic.clientHeight/s))};l.complete&&l.naturalWidth?go():l.onload=go;return}
   if(!w)return;
   const VW=MOB?390:1440,sc=pic.clientWidth/VW,VH=Math.round(pic.clientHeight/sc);
   let f=w.querySelector('iframe');
@@ -642,7 +677,7 @@ let LS=0;addEventListener('scroll',()=>{LS=performance.now()},{passive:true});
 let WQ=[],WB=0;function runWQ(){if(WB||!WQ.length)return;WB=1;const c=WQ.shift(),go=()=>{if(performance.now()-LS<700){WQ.unshift(c);WB=0;setTimeout(runWQ,500);return}warm(c);setTimeout(()=>{WB=0;runWQ()},2200)};'requestIdleCallback' in window?requestIdleCallback(go,{timeout:2500}):setTimeout(go,400)}
 function previews(){const cards=$$('.card').filter(c=>c.querySelector('.isfr,.islg'));
   if('IntersectionObserver' in window){const wio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){wio.unobserve(e.target);WQ.push(e.target);runWQ()}}),{rootMargin:'500px 0px'});cards.forEach(c=>wio.observe(c))}
-  if(!MOB){cards.forEach(c=>{let tm=0;c.addEventListener('pointerenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(performance.now()-lastScr>250)startPv(c)},380)});c.addEventListener('pointerleave',()=>{clearTimeout(tm);stopPv(c)})})}
+  if(!MOB&&!cards.some(c=>c.querySelector('.lng'))){cards.forEach(c=>{let tm=0;c.addEventListener('pointerenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(performance.now()-lastScr>250)startPv(c)},380)});c.addEventListener('pointerleave',()=>{clearTimeout(tm);stopPv(c)})})}
   else{if(window.__pvio)__pvio.disconnect();const vis=new Map();
     window.__pvio=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.intersectionRatio));let best=null,br=.6;vis.forEach((r,c)=>{if(r>br&&document.contains(c)){br=r;best=c}});
       if(best!==pvCur){if(best)startPv(best);else{stopPv(pvCur);pvCur=null}}},{threshold:[0,.3,.6,.8,1]});cards.forEach(c=>__pvio.observe(c))}}
@@ -684,7 +719,7 @@ function czInit(panel){
   }
   ctl.addEventListener('click',e=>{const b=e.target.closest('.czb');if(b)go(+b.dataset.d,e.clientX,e.clientY)});
   let x0=0,y0=0,dx=0,down=false,t0=0,lock=0;
-  panel.addEventListener('pointerdown',e=>{if(busy||e.target.closest('.czc'))return;down=true;moved=false;lock=0;x0=e.clientX;y0=e.clientY;dx=0;t0=performance.now()});
+  panel.addEventListener('pointerdown',e=>{if(busy||e.target.closest('.czc,.go'))return;down=true;moved=false;lock=0;x0=e.clientX;y0=e.clientY;dx=0;t0=performance.now()});
   panel.addEventListener('pointermove',e=>{if(!down||busy)return;const ax=e.clientX-x0,ay=e.clientY-y0;
     if(!lock&&(Math.abs(ax)>8||Math.abs(ay)>8))lock=Math.abs(ax)>Math.abs(ay)?1:2;
     if(lock!==1)return;dx=ax;moved=true;if(G)G.set(cards[i],{x:dx*.55,rotateY:dx*.14,rotateZ:dx*.02,scale:1-Math.min(.1,Math.abs(dx)/1800),transformPerspective:900})});
@@ -701,7 +736,7 @@ function draw(anim){
     <div class="pic${p.fr?' isfr':''}${p.lg?' islg':''}" style="--bg:url('${p.img}')">${p.vid?`<video src="${p.vid}" poster="${p.img}" muted loop playsinline preload="none" aria-hidden="true"></video>`:`<img src="${p.img}" alt="" loading="lazy"${p.fit?' style="object-fit:contain;object-position:center;transform:none;background:#fff"':''}>`}${p.lg?`<img class="lng" src="${p.lg}" alt="" loading="lazy">`:''}${p.fr?`<div class="frw" data-fr="${p.fr}"></div><span class="spin" aria-hidden="true"></span>`:''}${p.fr||p.lg?`<span class="pvh" aria-hidden="true">${matchMedia('(hover:none)').matches?'תצוגה חיה':'העבירו את העכבר לגלילה'}</span>`:''}</div>
     <span class="tag ${p.live?'live':''}">${p.tag}</span>
     <div class="meta"><div><h3>${p.t}</h3><p>${p.d}</p></div><span class="arrow" aria-hidden="true">${ARR}</span></div>
-    <button class="hit" type="button" data-i="${i}" aria-label="פרטים על ${esc(p.t)}"></button></article>`).join('');
+    <button class="hit" type="button" data-i="${i}" aria-label="פרטים על ${esc(p.t)}"></button>${p.go?`<a class="go" href="${p.go}" target="_blank" rel="noopener" aria-label="כניסה לאתר ${esc(p.t)}">כניסה לאתר ←</a>`:''}</article>`).join('');
   $$('.card video').forEach(v=>{const c=v.closest('.card');c.addEventListener('pointerenter',()=>v.play().catch(()=>{}));c.addEventListener('pointerleave',()=>v.pause())});
   if(matchMedia('(hover:none)').matches)$$('.card video').forEach(v=>v.play().catch(()=>{}));
   tilt();previews();const CZ=czInit(panel);
@@ -792,8 +827,8 @@ addEventListener('load',()=>ST.refresh());
 <script>document.querySelectorAll('.sp').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}))</script>
 <script>(()=>{const io=new IntersectionObserver((en,o)=>{en.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.4});document.querySelectorAll('.ch').forEach(c=>io.observe(c))})()</script>
 <div id="ck" role="dialog" aria-label="הודעת עוגיות" hidden style="position:fixed;inset-inline:12px;bottom:12px;z-index:9999;max-width:520px;margin-inline:auto;background:#18181d;color:#f2f2f5;border:1px solid #333;border-radius:16px;padding:16px 18px;font:15px/1.6 Heebo,Arial,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.5)">
-<p style="margin:0 0 12px">האתר משתמש בעוגיות לניתוח אנונימי של הביקורים, כדי לשפר אותו. תוכלו לאשר או לסרב. <a href="/privacy.html" style="color:#f2ac14">מדיניות פרטיות</a></p>
-<div style="display:flex;gap:10px"><button type="button" id="ckY" style="flex:1;height:44px;border:0;border-radius:999px;background:#f2ac14;color:#111;font:700 15px Heebo,Arial,sans-serif;cursor:pointer">מאשר</button><button type="button" id="ckN" style="flex:1;height:44px;border:1px solid #555;border-radius:999px;background:transparent;color:#f2f2f5;font:600 15px Heebo,Arial,sans-serif;cursor:pointer">לא תודה</button></div></div>
+<p style="margin:0 0 12px">האתר משתמש בעוגיות לניתוח אנונימי של הביקורים, כדי לשפר אותו. תוכלו לאשר או לסרב. <a href="/privacy.html" style="color:#1465f2">מדיניות פרטיות</a></p>
+<div style="display:flex;gap:10px"><button type="button" id="ckY" style="flex:1;height:44px;border:0;border-radius:999px;background:#1465f2;color:#111;font:700 15px Heebo,Arial,sans-serif;cursor:pointer">מאשר</button><button type="button" id="ckN" style="flex:1;height:44px;border:1px solid #555;border-radius:999px;background:transparent;color:#f2f2f5;font:600 15px Heebo,Arial,sans-serif;cursor:pointer">לא תודה</button></div></div>
 <script>
 (function(){var ID='G-WSQ7310XEH',K='aw_consent',b=document.getElementById('ck');
 function load(){if(window.__ga)return;window.__ga=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',ID,{anonymize_ip:true})}
@@ -803,10 +838,11 @@ function set(x){try{localStorage.setItem(K,x)}catch(e){}b.hidden=true;if(x==='ye
 document.getElementById('ckY').onclick=function(){set('yes')};document.getElementById('ckN').onclick=function(){set('no')};
 })();
 </script>
+
 <style>
 /* תנועה נוספת */
-#sp{position:fixed;top:0;right:0;height:3px;width:100%;transform:scaleX(0);transform-origin:right;background:linear-gradient(90deg,#a86f00,#ffc93c);z-index:200;pointer-events:none}
-#glow{position:fixed;left:0;top:0;width:480px;height:480px;margin:-240px 0 0 -240px;border-radius:50%;background:radial-gradient(circle,rgba(242,172,20,.13),transparent 65%);pointer-events:none;z-index:1;will-change:transform;mix-blend-mode:screen}
+#sp{position:fixed;top:0;right:0;height:3px;width:100%;transform:scaleX(0);transform-origin:right;background:linear-gradient(90deg,#003ea8,#3c84ff);z-index:200;pointer-events:none}
+#glow{position:fixed;left:0;top:0;width:480px;height:480px;margin:-240px 0 0 -240px;border-radius:50%;background:radial-gradient(circle,rgba(20,101,242,.13),transparent 65%);pointer-events:none;z-index:1;will-change:transform;mix-blend-mode:screen}
 .svc h2 em,.how h2 em{background-size:220% 100%}
 .sv{transition:transform .5s var(--ease),box-shadow .5s var(--ease)}.sv:hover{transform:translateY(-8px)}
 @media(prefers-reduced-motion:reduce){.orb{animation:none}}
@@ -826,29 +862,29 @@ G.utils.toArray('.faq details').forEach(function(e,i){G.from(e,{y:30,duration:.8
 })();
 </script>
 <style>
-:root{--gold:linear-gradient(115deg,#9a5b00 0%,#f7c531 22%,#fff3b0 38%,#f2a50c 55%,#ffd75e 72%,#a8650a 100%)}
+:root{--gold:linear-gradient(115deg,#00389a 0%,#317af7 22%,#b0cdff 38%,#0c60f2 55%,#5e99ff 72%,#0a44a8 100%)}
 .btn,.cta,.tabs .ind,.arrow,.chips button[aria-pressed=true],#ckY{background:var(--gold)!important;background-size:260% 100%!important;animation:foil 7s ease-in-out infinite alternate}
 @keyframes foil{to{background-position:100% 0}}
-.hero h1 .l2,.hero h1 .l2 *{color:#ffc93c}
+.hero h1 .l2,.hero h1 .l2 *{color:#3c84ff}
 #orbcv{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .hero .wrap{position:relative;z-index:2}
 .lab{position:relative;background:#07070a;padding:clamp(80px,12vw,160px) 0;overflow:hidden}
-.lab::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 40% at 50% 0%,rgba(242,172,20,.16),transparent 70%);pointer-events:none}
+.lab::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 40% at 50% 0%,rgba(20,101,242,.16),transparent 70%);pointer-events:none}
 .lab .wrap{position:relative}
 .lab .lh{font-size:clamp(34px,6.4vw,92px);font-weight:900;letter-spacing:-.045em;line-height:.98;margin:18px 0 18px}
 .lab .lh em{font-style:normal;background:var(--gold);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s ease-in-out infinite alternate}
 .lab .ls{max-width:560px;color:#b3b0bb;font-size:clamp(16px,1.6vw,19px);line-height:1.7;margin:0 0 44px}
 .lg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .lt{position:relative;border-radius:26px;background:#0d0d12;border:1px solid rgba(255,255,255,.1);overflow:hidden;display:flex;flex-direction:column;transition:border-color .5s,transform .6s var(--ease),box-shadow .6s}
-.lt:hover{border-color:rgba(242,172,20,.55);box-shadow:0 30px 80px -30px rgba(242,172,20,.45);transform:translateY(-6px)}
-.lv{position:relative;aspect-ratio:1/1.05;background:radial-gradient(70% 60% at 50% 40%,#1a1710,#0a0a0d)}
+.lt:hover{border-color:rgba(20,101,242,.55);box-shadow:0 30px 80px -30px rgba(20,101,242,.45);transform:translateY(-6px)}
+.lv{position:relative;aspect-ratio:1/1.05;background:radial-gradient(70% 60% at 50% 40%,#10141a,#0a0a0d)}
 .lv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
 .lc{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px}
 .lc b{font-size:22px;font-weight:800}.lc span{color:#a8a5b0;font-size:15.5px;line-height:1.65}
-.hint{align-self:flex-start;margin-top:6px;font-style:normal;font-size:13px;font-weight:700;color:#f2ac14;padding:5px 12px;border:1px solid rgba(242,172,20,.4);border-radius:999px}
+.hint{align-self:flex-start;margin-top:6px;font-style:normal;font-size:13px;font-weight:700;color:#1465f2;padding:5px 12px;border:1px solid rgba(20,101,242,.4);border-radius:999px}
 @media(max-width:900px){.lg{grid-template-columns:1fr}.lv{aspect-ratio:1/.9}}
 .sv{position:relative}
-.sv::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(242,172,20,.22),transparent 60%);opacity:0;transition:opacity .4s}
+.sv::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(20,101,242,.22),transparent 60%);opacity:0;transition:opacity .4s}
 .sv:hover::after{opacity:1}
 @media(prefers-reduced-motion:reduce){.btn,.cta,.tabs .ind,.arrow,.lab .lh em{animation:none}}
 </style>
@@ -858,16 +894,16 @@ G.utils.toArray('.faq details').forEach(function(e,i){G.from(e,{y:30,duration:.8
 })();
 </script>
 <style>
-.svc .sv .sim.sx{height:230px!important;aspect-ratio:auto!important;margin:10px 10px 0!important;border-radius:20px;background:radial-gradient(70% 75% at 50% 35%,rgba(242,172,20,.30),rgba(10,10,13,0) 70%),#0b0b0f!important;perspective:700px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.07)}
-.sim.sx::before{display:none}.sim.sx::after{height:1px;background:linear-gradient(90deg,transparent,#f2ac14,transparent);opacity:.7}
+.svc .sv .sim.sx{height:230px!important;aspect-ratio:auto!important;margin:10px 10px 0!important;border-radius:20px;background:radial-gradient(70% 75% at 50% 35%,rgba(20,101,242,.30),rgba(10,10,13,0) 70%),#0b0b0f!important;perspective:700px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.07)}
+.sim.sx::before{display:none}.sim.sx::after{height:1px;background:linear-gradient(90deg,transparent,#1465f2,transparent);opacity:.7}
 .sx .sc{position:relative;width:100%;height:100%;display:grid;place-items:center;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
 .sx i,.sx b,.sx u{display:block;text-decoration:none}
-.sx .chip{position:absolute;padding:6px 12px;border-radius:999px;background:rgba(20,20,26,.92);border:1px solid rgba(242,172,20,.5);color:#ffd75e;font-weight:800;font-size:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:translateZ(60px);white-space:nowrap}
+.sx .chip{position:absolute;padding:6px 12px;border-radius:999px;background:rgba(20,20,26,.92);border:1px solid rgba(20,101,242,.5);color:#5e99ff;font-weight:800;font-size:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:translateZ(60px);white-space:nowrap}
 .sx .chip.c-a{top:18%;right:8%;animation:pop 5s ease-in-out infinite}.sx .chip.c-b{bottom:16%;left:8%;animation:pop 5s ease-in-out 2.4s infinite;color:#fff;border-color:rgba(255,255,255,.2)}
 @keyframes pop{0%,8%{opacity:0;transform:translateZ(60px) translateY(14px) scale(.8)}18%,70%{opacity:1;transform:translateZ(60px) translateY(0) scale(1)}85%,100%{opacity:0;transform:translateZ(60px) translateY(-8px) scale(.95)}}
-.sx .play{position:absolute;z-index:3;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#ffd75e,#f2a50c);color:#111;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(242,172,20,.6);animation:ring 2s infinite;transform:translateZ(50px)}
+.sx .play{position:absolute;z-index:3;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#5e99ff,#0c60f2);color:#111;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(20,101,242,.6);animation:ring 2s infinite;transform:translateZ(50px)}
 .sx .play svg{width:24px;height:24px;margin-inline-start:-2px}.sx .play.sm{position:relative;width:42px;height:42px;transform:none}
-@keyframes ring{70%{box-shadow:0 0 0 22px rgba(242,172,20,0)}100%{box-shadow:0 0 0 0 rgba(242,172,20,0)}}
+@keyframes ring{70%{box-shadow:0 0 0 22px rgba(20,101,242,0)}100%{box-shadow:0 0 0 0 rgba(20,101,242,0)}}
 /* c1 */
 .ph3{transform:translateZ(20px) rotateY(-14deg) rotateX(6deg);animation:flt 6s ease-in-out infinite}
 @keyframes flt{50%{translate:0 -8px}}
@@ -875,51 +911,51 @@ G.utils.toArray('.faq details').forEach(function(e,i){G.from(e,{y:30,duration:.8
 .ntch{position:absolute;top:5px;left:50%;width:30px;height:6px;margin-left:-15px;border-radius:4px;background:#000}
 .ph3in{display:grid;gap:8px;padding:20px 9px 9px;animation:scr 9s ease-in-out infinite}
 @keyframes scr{0%,12%{transform:none}45%,60%{transform:translateY(-70px)}90%,100%{transform:none}}
-.ph3in .b1{height:16px;border-radius:5px;background:linear-gradient(90deg,#ffd75e,#f2a50c)}.ph3in .b2{height:6px;border-radius:3px;background:rgba(255,255,255,.22)}.ph3in .b3{height:6px;width:60%;border-radius:3px;background:rgba(255,255,255,.14)}
-.ph3in .im{height:38px;border-radius:8px;background:linear-gradient(135deg,#2c2c38,#1a1a22)}.ph3in .bt{height:20px;border-radius:10px;background:#f2ac14;animation:bpulse 1.6s infinite}
-@keyframes bpulse{50%{transform:scale(1.08);box-shadow:0 0 16px rgba(242,172,20,.7)}}
+.ph3in .b1{height:16px;border-radius:5px;background:linear-gradient(90deg,#5e99ff,#0c60f2)}.ph3in .b2{height:6px;border-radius:3px;background:rgba(255,255,255,.22)}.ph3in .b3{height:6px;width:60%;border-radius:3px;background:rgba(255,255,255,.14)}
+.ph3in .im{height:38px;border-radius:8px;background:linear-gradient(135deg,#2c2c38,#1a1a22)}.ph3in .bt{height:20px;border-radius:10px;background:#1465f2;animation:bpulse 1.6s infinite}
+@keyframes bpulse{50%{transform:scale(1.08);box-shadow:0 0 16px rgba(20,101,242,.7)}}
 /* c2 */
 .win{position:absolute;width:150px;height:104px;border-radius:12px;background:#14141b;border:1px solid rgba(255,255,255,.14);overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.5)}
 .win .bar{height:14px;background:#1d1d26;border-bottom:1px solid rgba(255,255,255,.08)}
 .win .ln{height:6px;margin:10px;border-radius:3px;background:rgba(255,255,255,.14)}.win .ln.s{width:50%}
 .w3{transform:translateZ(-50px) translate(28px,-22px);opacity:.55;animation:fl1 7s ease-in-out infinite}.w2{transform:translateZ(0) translate(8px,-4px);opacity:.85;animation:fl1 7s ease-in-out -2s infinite}
-.w1{transform:translateZ(55px) translate(-18px,18px);animation:fl1 7s ease-in-out -4s infinite;border-color:rgba(242,172,20,.55)}
+.w1{transform:translateZ(55px) translate(-18px,18px);animation:fl1 7s ease-in-out -4s infinite;border-color:rgba(20,101,242,.55)}
 @keyframes fl1{50%{translate:0 -7px}}
-.w1 .hr{padding:10px;display:grid;gap:7px}.w1 .hr b{height:20px;border-radius:6px;background:linear-gradient(90deg,#ffd75e,#f2a50c)}.w1 .hr i{height:6px;border-radius:3px;background:rgba(255,255,255,.2)}.w1 .hr i.s{width:55%}.w1 .hr u{width:44px;height:14px;border-radius:7px;background:#fff}
+.w1 .hr{padding:10px;display:grid;gap:7px}.w1 .hr b{height:20px;border-radius:6px;background:linear-gradient(90deg,#5e99ff,#0c60f2)}.w1 .hr i{height:6px;border-radius:3px;background:rgba(255,255,255,.2)}.w1 .hr i.s{width:55%}.w1 .hr u{width:44px;height:14px;border-radius:7px;background:#fff}
 .cur{position:absolute;width:20px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Cpath d='M2 1l15 12h-7l4 9-3 1.5-4-9-5 5z' fill='%23fff' stroke='%23111' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transform:translateZ(90px);filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));animation:cm 6s ease-in-out infinite}
 @keyframes cm{0%,100%{translate:40px 40px}50%{translate:-20px 8px}}
 /* c3 */
 .prd{position:relative;width:128px;padding:14px;border-radius:18px;background:#14141b;border:1px solid rgba(255,255,255,.14);display:grid;justify-items:center;gap:8px;transform:translateZ(20px);box-shadow:0 20px 50px rgba(0,0,0,.55)}
-.orbp{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff6c8,#ffd75e 28%,#f2a50c 58%,#6b3d00);box-shadow:0 12px 24px rgba(242,172,20,.35);animation:spinp 6s ease-in-out infinite}
+.orbp{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#c8dcff,#5e99ff 28%,#0c60f2 58%,#00276b);box-shadow:0 12px 24px rgba(20,101,242,.35);animation:spinp 6s ease-in-out infinite}
 @keyframes spinp{50%{transform:translateY(-6px) rotate(10deg)}}
 .prd b{font-size:18px;color:#fff;font-weight:900}.prd>i{width:60%;height:5px;border-radius:3px;background:rgba(255,255,255,.14)}
-.add{position:relative;width:100%;height:30px;border:0;border-radius:15px;background:linear-gradient(90deg,#f2a50c,#ffd75e);color:#111;font:800 12px Heebo,Arial;overflow:hidden}
+.add{position:relative;width:100%;height:30px;border:0;border-radius:15px;background:linear-gradient(90deg,#0c60f2,#5e99ff);color:#111;font:800 12px Heebo,Arial;overflow:hidden}
 .add span{position:absolute;inset:0;display:grid;place-items:center}.add .t1{animation:t1 4s infinite}.add .t2{animation:t2 4s infinite;background:#3ad07a;color:#04200f}
 @keyframes t1{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}@keyframes t2{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}
 .cart{position:absolute;top:16%;left:14%;width:38px;height:38px;border-radius:12px;background:#1d1d26;border:1px solid rgba(255,255,255,.16);transform:translateZ(60px)}
 .cart::before{content:"";position:absolute;inset:10px 9px 12px;border:2px solid #fff;border-top:0;border-radius:0 0 6px 6px}
-.cart em{position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;background:#f2ac14;color:#111;font:900 11px/18px Heebo;text-align:center;font-style:normal;animation:bump 4s infinite}
+.cart em{position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;background:#1465f2;color:#111;font:900 11px/18px Heebo;text-align:center;font-style:normal;animation:bump 4s infinite}
 @keyframes bump{0%,48%{transform:scale(0)}55%{transform:scale(1.4)}62%,100%{transform:scale(1)}}
 /* c4 */
 .cal{padding:12px;border-radius:16px;background:#14141b;border:1px solid rgba(255,255,255,.14);transform:translateZ(15px) rotateY(10deg);box-shadow:0 20px 50px rgba(0,0,0,.55)}
 .cg{display:grid;grid-template-columns:repeat(7,18px);gap:6px;position:relative}.cg i{height:18px;border-radius:5px;background:rgba(255,255,255,.1)}
 .cg i:nth-child(4n){background:rgba(255,255,255,.04)}
-.cg .pick{position:absolute;grid-column:3;grid-row:2;width:18px;height:18px;left:calc(2*24px);top:24px;background:linear-gradient(135deg,#ffd75e,#f2a50c);animation:pk 5s ease-in-out infinite}
-@keyframes pk{0%,10%{transform:scale(0);opacity:0}25%{transform:scale(1.5);opacity:1}35%,85%{transform:scale(1.15);opacity:1;box-shadow:0 0 20px rgba(242,172,20,.8)}100%{transform:scale(0);opacity:0}}
+.cg .pick{position:absolute;grid-column:3;grid-row:2;width:18px;height:18px;left:calc(2*24px);top:24px;background:linear-gradient(135deg,#5e99ff,#0c60f2);animation:pk 5s ease-in-out infinite}
+@keyframes pk{0%,10%{transform:scale(0);opacity:0}25%{transform:scale(1.5);opacity:1}35%,85%{transform:scale(1.15);opacity:1;box-shadow:0 0 20px rgba(20,101,242,.8)}100%{transform:scale(0);opacity:0}}
 /* c5 */
 .film{position:absolute;display:flex;gap:8px;width:max-content;transform:translateZ(0) rotate(-8deg)}.film i{width:52px;height:68px;border-radius:8px;background:linear-gradient(135deg,#2b2b36,#16161d);border:1px solid rgba(255,255,255,.12)}
-.film i:nth-child(3n){background:linear-gradient(135deg,#f2a50c,#7a4a00)}.film i:nth-child(4n+1){background:linear-gradient(135deg,#3b3b4a,#1b1b24)}
+.film i:nth-child(3n){background:linear-gradient(135deg,#0c60f2,#002d7a)}.film i:nth-child(4n+1){background:linear-gradient(135deg,#3b3b4a,#1b1b24)}
 .f1{top:22%;animation:fs 14s linear infinite}.f2{bottom:20%;animation:fs 18s linear infinite reverse;opacity:.7;transform:rotate(-8deg) translateZ(-20px)}
 @keyframes fs{from{translate:-30% 0}to{translate:30% 0}}
 /* c6 */
 .vid{position:relative;width:150px;height:96px;border-radius:14px;background:linear-gradient(135deg,#2a2a36,#14141b);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;transform:translateZ(20px);box-shadow:0 20px 50px rgba(0,0,0,.55)}
-.vid .pg{position:absolute;left:10px;right:10px;bottom:9px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}.vid .pg i{height:100%;background:#f2ac14;animation:prg 6s linear infinite}
+.vid .pg{position:absolute;left:10px;right:10px;bottom:9px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}.vid .pg i{height:100%;background:#1465f2;animation:prg 6s linear infinite}
 @keyframes prg{from{width:0}to{width:100%}}
 .bell{position:absolute;top:14%;left:18%;font-size:26px;transform:translateZ(70px);transform-origin:top center;animation:rng 3s ease-in-out infinite}
 @keyframes rng{0%,60%,100%{rotate:0deg}65%{rotate:18deg}72%{rotate:-16deg}80%{rotate:10deg}88%{rotate:-6deg}}
 /* c7 */
 .dsh{position:relative;width:200px;height:124px;border-radius:16px;background:#14141b;border:1px solid rgba(255,255,255,.14);padding:14px;transform:translateZ(15px) rotateY(-8deg);box-shadow:0 20px 50px rgba(0,0,0,.55);display:grid;grid-template-columns:1fr 46px;gap:10px}
-.bars{display:flex;align-items:flex-end;gap:7px;height:100%}.bars i{flex:1;height:var(--h);border-radius:4px 4px 0 0;background:linear-gradient(180deg,#ffd75e,#a8650a);transform-origin:bottom;animation:gr 4s ease-in-out var(--d) infinite}
+.bars{display:flex;align-items:flex-end;gap:7px;height:100%}.bars i{flex:1;height:var(--h);border-radius:4px 4px 0 0;background:linear-gradient(180deg,#5e99ff,#0a44a8);transform-origin:bottom;animation:gr 4s ease-in-out var(--d) infinite}
 @keyframes gr{0%{transform:scaleY(0)}30%,90%{transform:scaleY(1)}100%{transform:scaleY(0)}}
 .ln2{position:absolute;left:14px;right:72px;top:12px;height:36px;width:auto;overflow:visible}.ln2 path{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 4s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(255,255,255,.6))}
 @keyframes dr{0%{stroke-dashoffset:1}40%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
@@ -933,11 +969,11 @@ document.querySelectorAll('.sim.sx').forEach(function(e){var h=e.closest('.sv');
 <style>
 .mk{position:absolute;top:14px;inset-inline-start:14px;z-index:3;pointer-events:none}.mk span{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(10,10,13,.8);border:1px solid rgba(255,255,255,.14);font-size:12.5px;font-weight:700;color:#e9e6ee}
 .shopbar{position:absolute;inset-inline:14px;bottom:14px;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 14px;border-radius:16px;background:rgba(14,14,19,.88);border:1px solid rgba(255,255,255,.12);pointer-events:none}
-.shopbar small{display:block;font-size:12px;color:#a8a5b0}.shopbar b{font-size:18px;font-weight:900}.shopbar i{font-style:normal;font-weight:800;font-size:13px;padding:9px 16px;border-radius:999px;background:linear-gradient(90deg,#f2a50c,#ffd75e);color:#111}
+.shopbar small{display:block;font-size:12px;color:#a8a5b0}.shopbar b{font-size:18px;font-weight:900}.shopbar i{font-style:normal;font-weight:800;font-size:13px;padding:9px 16px;border-radius:999px;background:linear-gradient(90deg,#0c60f2,#5e99ff);color:#111}
 @media(max-width:760px){
 .sep{height:64px!important;position:relative;overflow:hidden}.sep svg,.sep .pt{display:none!important}
-.sep::before{content:"";position:absolute;left:-10%;right:-10%;top:0;height:100%;background:var(--sf,#f3efe6);border-radius:0 0 50% 50%/0 0 100% 100%}
-.sep::after{content:"";position:absolute;left:-10%;right:-10%;top:0;height:100%;border-radius:0 0 50% 50%/0 0 100% 100%;border-bottom:2px solid #f2ac14;opacity:.85}}
+.sep::before{content:"";position:absolute;left:-10%;right:-10%;top:0;height:100%;background:var(--sf,#e6ebf3);border-radius:0 0 50% 50%/0 0 100% 100%}
+.sep::after{content:"";position:absolute;left:-10%;right:-10%;top:0;height:100%;border-radius:0 0 50% 50%/0 0 100% 100%;border-bottom:2px solid #1465f2;opacity:.85}}
 </style>
 <script>document.querySelectorAll('.sep').forEach(function(e){var p=e.querySelector('svg path');if(p)e.style.setProperty('--sf',p.getAttribute('fill'))});</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liq" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".010 .035" numOctaves="2" seed="4" result="n"/><feDisplacementMap id="liqd" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -957,40 +993,40 @@ T.forEach(function(el){el.addEventListener('pointermove',function(e){mv(e.client
 </style>
 <style>
 @media(max-width:760px){
-.sep::before{border-bottom:2px solid rgba(242,172,20,.22)}
-.sep::after{border-bottom:3px solid #ffd75e;opacity:1;filter:drop-shadow(0 0 6px #f2ac14);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 16%,transparent 26%);mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 16%,transparent 26%);-webkit-mask-size:400% 100%;mask-size:400% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:sepRun 3.4s linear infinite}
+.sep::before{border-bottom:2px solid rgba(20,101,242,.22)}
+.sep::after{border-bottom:3px solid #5e99ff;opacity:1;filter:drop-shadow(0 0 6px #1465f2);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 16%,transparent 26%);mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 16%,transparent 26%);-webkit-mask-size:400% 100%;mask-size:400% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:sepRun 3.4s linear infinite}
 @keyframes sepRun{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}}
 @media(max-width:760px) and (prefers-reduced-motion:reduce){.sep::after{animation:none;-webkit-mask-image:none;mask-image:none;opacity:.6}}
 </style>
 <style>
 @media(max-width:760px){
-.sep::before{border-bottom:3px solid rgba(242,172,20,.45)}
-.sep::after{border-bottom:5px solid #ffe08a;filter:drop-shadow(0 0 4px #fff3b0) drop-shadow(0 0 12px #f2ac14) drop-shadow(0 0 22px rgba(242,172,20,.8));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%,#000 52%,transparent 72%);mask-image:linear-gradient(90deg,transparent 0,#000 40%,#000 52%,transparent 72%);-webkit-mask-size:220% 100%;mask-size:220% 100%;animation:sepRun 2.8s linear infinite}
+.sep::before{border-bottom:3px solid rgba(20,101,242,.45)}
+.sep::after{border-bottom:5px solid #8ab5ff;filter:drop-shadow(0 0 4px #b0cdff) drop-shadow(0 0 12px #1465f2) drop-shadow(0 0 22px rgba(20,101,242,.8));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%,#000 52%,transparent 72%);mask-image:linear-gradient(90deg,transparent 0,#000 40%,#000 52%,transparent 72%);-webkit-mask-size:220% 100%;mask-size:220% 100%;animation:sepRun 2.8s linear infinite}
 .sep{height:76px!important}}
 /* שאלות ותשובות */
 .faq{background:#07070a;position:relative;overflow:hidden;padding:clamp(64px,9vw,130px) 0}
-.faq::before{content:"";position:absolute;inset:0;background:radial-gradient(45% 40% at 85% 10%,rgba(242,172,20,.14),transparent 70%),radial-gradient(40% 35% at 5% 90%,rgba(242,172,20,.09),transparent 70%);pointer-events:none}
+.faq::before{content:"";position:absolute;inset:0;background:radial-gradient(45% 40% at 85% 10%,rgba(20,101,242,.14),transparent 70%),radial-gradient(40% 35% at 5% 90%,rgba(20,101,242,.09),transparent 70%);pointer-events:none}
 .faq .wrap{position:relative}
 .faq h2{font-size:clamp(38px,7vw,96px);font-weight:900;letter-spacing:-.045em;line-height:.98;margin:0 0 clamp(28px,4vw,56px)}
 .faq h2 em{font-style:normal;background:var(--gold);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s ease-in-out infinite alternate}
 .fql.fx{display:block;max-width:none}
 .fa{position:relative;border-top:1px solid rgba(255,255,255,.12);transition:background .6s}
 .fa:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
-.fa::before{content:"";position:absolute;inset-inline:0;top:-1px;height:2px;background:linear-gradient(90deg,transparent,#ffe08a 20%,#f2ac14 60%,transparent);transform:scaleX(0);transform-origin:right;transition:transform .9s cubic-bezier(.2,.7,.1,1);box-shadow:0 0 18px rgba(242,172,20,.8)}
+.fa::before{content:"";position:absolute;inset-inline:0;top:-1px;height:2px;background:linear-gradient(90deg,transparent,#8ab5ff 20%,#1465f2 60%,transparent);transform:scaleX(0);transform-origin:right;transition:transform .9s cubic-bezier(.2,.7,.1,1);box-shadow:0 0 18px rgba(20,101,242,.8)}
 .fa.on::before{transform:scaleX(1)}
-.fa::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(242,172,20,.10),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.fa::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(20,101,242,.10),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
 .fa:hover::after,.fa.on::after{opacity:1}
-.fa.on{background:linear-gradient(90deg,rgba(242,172,20,.07),transparent 70%)}
+.fa.on{background:linear-gradient(90deg,rgba(20,101,242,.07),transparent 70%)}
 .fq-b{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(14px,3vw,40px);padding:clamp(20px,3vw,34px) clamp(4px,1vw,14px);position:relative;z-index:1}
 .fq-n{font:900 clamp(34px,5vw,64px)/1 Heebo,Arial;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.28);transition:all .6s cubic-bezier(.2,.7,.1,1);min-width:1.6em}
-.fa.on .fq-n,.fa:hover .fq-n{color:#f2ac14;-webkit-text-stroke:1.2px #f2ac14;text-shadow:0 0 28px rgba(242,172,20,.55)}
+.fa.on .fq-n,.fa:hover .fq-n{color:#1465f2;-webkit-text-stroke:1.2px #1465f2;text-shadow:0 0 28px rgba(20,101,242,.55)}
 .fq-q{font-size:clamp(18px,2.4vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.25;transition:color .4s,transform .6s cubic-bezier(.2,.7,.1,1)}
-.fa:hover .fq-q{transform:translateX(-8px)}.fa.on .fq-q{color:#ffe08a}
+.fa:hover .fq-q{transform:translateX(-8px)}.fa.on .fq-q{color:#8ab5ff}
 .fq-i{position:relative;width:clamp(40px,4.4vw,56px);height:clamp(40px,4.4vw,56px);border-radius:50%;border:1.5px solid rgba(255,255,255,.25);transition:all .6s cubic-bezier(.2,.7,.1,1);flex:none}
 .fq-i::before,.fq-i::after{content:"";position:absolute;left:50%;top:50%;width:38%;height:2px;margin:-1px 0 0 -19%;background:#fff;border-radius:1px;transition:transform .6s cubic-bezier(.2,.7,.1,1),background .3s}
 .fq-i::after{transform:rotate(90deg)}
-.fa:hover .fq-i{border-color:#f2ac14}
-.fa.on .fq-i{background:var(--gold);border-color:transparent;transform:rotate(180deg);box-shadow:0 0 30px rgba(242,172,20,.55)}
+.fa:hover .fq-i{border-color:#1465f2}
+.fa.on .fq-i{background:var(--gold);border-color:transparent;transform:rotate(180deg);box-shadow:0 0 30px rgba(20,101,242,.55)}
 .fa.on .fq-i::before,.fa.on .fq-i::after{background:#111}.fa.on .fq-i::after{transform:rotate(0)}
 .fq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s cubic-bezier(.2,.7,.1,1)}
 .fa.on .fq-a{grid-template-rows:1fr}
@@ -1012,14 +1048,14 @@ f.addEventListener('pointermove',function(e){var r=f.getBoundingClientRect();f.s
 setTimeout(function(){set(F[0],true)},600)})();
 </script>
 <style>
-#sp{top:84px!important;height:3px!important;border-radius:0 0 3px 3px;box-shadow:0 0 12px rgba(242,172,20,.7)}
+#sp{top:84px!important;height:3px!important;border-radius:0 0 3px 3px;box-shadow:0 0 12px rgba(20,101,242,.7)}
 @media(max-width:899px){#sp{top:84px!important}}
 </style>
 <style>
 #logoSlot{height:clamp(90px,15vh,150px);width:100%;pointer-events:none}
 @media(max-width:899px){#logoSlot{height:25svh}.hero{padding-top:84px!important}}
 </style>
-<style>.cta{background:linear-gradient(135deg,#b9780a 0%,#e9a211 38%,#f7bd2c 70%,#e29a0c 100%)!important;background-size:100% 100%!important;animation:none!important}</style>
+<style>.cta{background:linear-gradient(135deg,#0a4ab9 0%,#1160e9 38%,#2c76f7 70%,#0c5ae2 100%)!important;background-size:100% 100%!important;animation:none!important}</style>
 <style>.cta,.cta form{transform:none!important}</style>
 <style>
 @media(max-width:760px){
@@ -1027,13 +1063,13 @@ setTimeout(function(){set(F[0],true)},600)})();
 .panel.cz .card{position:absolute!important;top:0;right:0;left:0;width:100%;visibility:hidden;pointer-events:none;will-change:transform}
 .panel.cz .card.on{visibility:visible;pointer-events:auto}
 .czc{position:absolute;left:0;right:0;bottom:0;height:54px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.czb{width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,201,60,.55);background:rgba(255,255,255,.04);color:#ffc93c;display:grid;place-items:center;flex:none;cursor:pointer}
+.czb{width:54px;height:54px;border-radius:50%;border:1px solid rgba(60,132,255,.55);background:rgba(255,255,255,.04);color:#3c84ff;display:grid;place-items:center;flex:none;cursor:pointer}
 .czb.flip svg{transform:scaleX(-1)}
-.czb:active{background:#ffc93c;color:#0a0a0a}
+.czb:active{background:#3c84ff;color:#0a0a0a}
 .czd{display:flex;gap:7px;flex:1;justify-content:center}
 .czd i{height:6px;width:14px;border-radius:6px;background:rgba(255,255,255,.2);transition:width .6s cubic-bezier(.2,.7,.1,1),background .4s}
-.czd i.on{width:42px;background:linear-gradient(90deg,#ffc93c,#fff0b0);box-shadow:0 0 12px rgba(255,201,60,.6)}
-.czr{position:absolute;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;border:3px solid #ffd75e;box-shadow:0 0 34px rgba(255,201,60,.8),inset 0 0 34px rgba(255,201,60,.5);pointer-events:none;z-index:6;opacity:0}
+.czd i.on{width:42px;background:linear-gradient(90deg,#3c84ff,#b0cdff);box-shadow:0 0 12px rgba(60,132,255,.6)}
+.czr{position:absolute;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;border:3px solid #5e99ff;box-shadow:0 0 34px rgba(60,132,255,.8),inset 0 0 34px rgba(60,132,255,.5);pointer-events:none;z-index:6;opacity:0}
 }
 </style>
 <style>
@@ -1046,11 +1082,26 @@ html{background:#09090b}body{background:transparent!important}
 <script src="js/bg.js?v=1" defer></script>
 <style>
 @media(max-width:760px){
-.sep.s2{background:radial-gradient(ellipse 60% 100% at 50% 0,transparent calc(100% - 1px),#f7f0e2 100%)!important}
+.sep.s2{background:radial-gradient(ellipse 60% 100% at 50% 0,transparent calc(100% - 1px),#e2eaf7 100%)!important}
 .sep.s2::before{background:transparent!important}
 .sep.s4::before{background:transparent!important}
 }
 </style>
 <script src="js/a11y.js?v=1" defer></script>
+<style>
+.hero .wrap{z-index:auto!important}
+#logoSlot{height:auto!important;display:flex;justify-content:center}
+#heroLogo{width:min(76vw,340px,36vh);aspect-ratio:1;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent);mask-image:radial-gradient(closest-side,#000 82%,transparent)}
+.btn,.btn i,.cta,.pill .btn,.chips button[aria-pressed=true],#ckY,.tabs button[aria-selected=true]{color:#fff!important}
+#load,#load .wm{color:#fff!important}#load .mono rect{fill:#fff!important}#load .mono path{stroke:#fff!important}#load .mono g{fill:#fff!important}
+:root{--gold:linear-gradient(115deg,#0a2f9a 0%,#2f6bff 30%,#6ea2ff 45%,#1c50e0 70%,#0a2f9a 100%)!important}
+</style>
+<script>(()=>{const v=document.getElementById('heroLogo');if(!v)return;v.muted=true;v.pause();new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();v.currentTime=0;v.play().catch(()=>{})}},{threshold:.6}).observe(v);v.addEventListener('click',()=>{v.currentTime=0;v.play()})})();</script>
+<script>(()=>{const RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;let paused=RMq,vis=false,last=performance.now(),t=0;
+const sec=document.getElementById('big'),imgs=[...sec.querySelectorAll('.scrn img')],b=document.getElementById('bpause');
+const label=()=>{b.textContent=paused?'הפעלת התנועה':'עצירת התנועה';b.setAttribute('aria-pressed',paused)};label();b.onclick=()=>{paused=!paused;label()};
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(sec);
+const step=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;if(vis&&!paused){t+=dt;imgs.forEach(i=>{const max=Math.max(0,i.offsetHeight-i.parentNode.clientHeight),p=(t*55/(max||1))%2.3;i.style.transform=`translateY(${-max*Math.min(1,p>1.15?Math.max(0,2.15-p):p)}px)`})}requestAnimationFrame(step)};requestAnimationFrame(step);
+document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{const tab=document.querySelector('#tabs [data-c="'+x.dataset.go+'"]');if(tab)tab.click();document.getElementById('work').scrollIntoView({behavior:RMq?'auto':'smooth'})})})()</script><script src="js/intro.js"></script>
 </body>
 </html>
