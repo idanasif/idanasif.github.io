@@ -380,6 +380,23 @@ html{scrollbar-width:thin;scrollbar-color:#a9824f #1a1d17}
 .xgo,.x360 span,.xt button,.xhint{white-space:nowrap}.xhint{white-space:normal}.x360{padding-inline:26px}
 /* צילום אחד לכל שעות היום, עם גוון לפי השעה */
 #xd1{filter:sepia(.28) saturate(1.3) brightness(.86) contrast(1.05)}#xd2{filter:brightness(.38) saturate(.75) hue-rotate(12deg) contrast(1.15)}
+
+/* הבית בתלת ממד */
+.h3d{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .6s;direction:ltr}
+.h3d canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.h3d canvas:active{cursor:grabbing}
+.h3d .xdots{pointer-events:none}.h3d .xd{pointer-events:auto;width:36px;height:36px;margin:-18px 0 0 -18px;font-size:14px}.h3d .xd::after{inset:-5px}.h3d .xd span{direction:rtl;margin-top:6px;opacity:0;transition:opacity .25s}.h3d .xd:hover span,.h3d .xd:focus-visible span{opacity:1}
+.Lp.d3{background:radial-gradient(120% 90% at 50% 45%,#3c4a3c,#141914)!important;overflow:hidden!important}.Lp.d3 .pw{display:none}.Lp.d3 .h3d{opacity:1;pointer-events:auto}
+@media(max-width:900px){.h3d{top:150px;bottom:150px}.h3d .xd{width:30px;height:30px;margin:-15px 0 0 -15px;font-size:13px}}
+/* מעברים בין חדרים */
+.drs{position:absolute;inset:0;overflow:hidden;pointer-events:none;direction:ltr}
+.xdoor{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer;pointer-events:auto;color:#fff;font:500 14px var(--sans);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.xdoor i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(20,26,20,.45);border:1.5px solid #fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 6px 24px rgba(0,0,0,.35);position:relative;transition:background .3s}
+.xdoor i::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);animation:xp 2s infinite}
+.xdoor:hover i{background:var(--gold)}.xdoor svg{width:22px;height:22px}
+.xdoor b{font-weight:500;direction:rtl;white-space:nowrap;background:rgba(20,26,20,.6);border-radius:3px;padding:3px 10px}
+@media(prefers-reduced-motion:reduce){.xdoor i::after{animation:none}}
+.xdoor.edge{flex-direction:row;gap:6px;font-size:12px}.xdoor.edge.r{flex-direction:row-reverse}.xdoor.edge i{width:34px;height:34px}.xdoor.edge i::after{display:none}.xdoor.edge.l svg{transform:rotate(-90deg)}.xdoor.edge.r svg{transform:rotate(90deg)}
+@media(max-width:900px){#explore .xhint{width:max-content;max-width:calc(100vw - 24px);font-size:12px;letter-spacing:.04em;padding:8px 12px}.h3d{top:120px;bottom:120px}}
 </style>
 <meta property="og:type" content="website"><meta property="og:title" content="אופק אדריכלות"><meta property="og:description" content="אתר הדגמה לסטודיו אדריכלות בדוי: צילומי בתים, כרטיסי פרויקטים שנערמים בגלילה, עקרונות עבודה וטופס פנייה."><meta property="og:image" content="https://asifweb.com/img/og-studio.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://asifweb.com/demos/studio/"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
@@ -389,8 +406,8 @@ html{scrollbar-width:thin;scrollbar-color:#a9824f #1a1d17}
 <main id="top">
 <section id="explore" data-m="out" aria-label="גלו את הבית">
  <div class="L Lo"><img id="xd0" src="https://images.unsplash.com/photo-1766603636700-e9d80473f40f?auto=format&fit=crop&w=2000&q=80" alt="" loading="lazy"><img id="xd1" src="https://images.unsplash.com/photo-1766603636700-e9d80473f40f?auto=format&fit=crop&w=2000&q=80" alt="" loading="lazy"><img id="xd2" src="https://images.unsplash.com/photo-1766603636700-e9d80473f40f?auto=format&fit=crop&w=2000&q=80" alt="" loading="lazy"></div>
- <div class="L Lp"><div class="pw"><img src="img/plan.webp" alt="תוכנית הבית מלמעלה" loading="lazy"><div class="xdots" id="xdots"></div></div></div>
- <div class="L Lr"><canvas id="xcv"></canvas></div>
+ <div class="L Lp"><div class="pw"><img src="img/plan.webp" alt="תוכנית הבית מלמעלה" loading="lazy"><div class="xdots" id="xdots"></div></div><div class="h3d"><canvas id="hcv" aria-label="דגם תלת ממדי של הבית. גררו כדי לסובב"></canvas><div class="xdots" id="hpins"></div></div></div>
+ <div class="L Lr"><canvas id="xcv"></canvas><div class="drs" id="drs"></div></div>
   <div class="xh"><div class="eye">סיור אינטראקטיבי</div><h2>גלו את הבית,<br>חדר אחרי חדר</h2><p>היכנסו לבית, בחרו חדר, והסתובבו בו ב-360 מעלות. הזיזו את הסליידר כדי לראות אותו בשעות שונות של היום.</p></div>
  <div class="xt" role="group" aria-label="תצוגה"><button data-m="out" aria-pressed="true">מבט מבחוץ</button><button data-m="plan" aria-pressed="false">תוכנית הבית</button></div>
  <button class="xgo" id="xgo"><span>היכנסו לבית</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
@@ -509,9 +526,49 @@ function applyTime(){const h=+$('xtm').value;$('xtv').textContent=String(Math.fl
  if(three&&three.mat.uniforms){setBlend()}}
 $('xtm').addEventListener('input',applyTime);applyTime();
 /* מצבים */
+/* דגם הבית בתלת ממד. אם הדפדפן לא תומך, נשארת תמונת התוכנית */
+let house=null,houseP=null,seen=true;
+function loadHouse(){if(houseP)return houseP;
+ const pins=R.map((r,i)=>{const d=document.createElement('button');d.className='xd';d.innerHTML=(i+1)+'<span>'+r.n+'</span>';d.setAttribute('aria-label',r.n);d.addEventListener('click',()=>house?house.flyTo(i):enter(i));$('hpins').appendChild(d);return d});
+ return houseP=import('./dollhouse.js').then(m=>m.createHouse({canvas:$('hcv'),rooms:R,pins,onPick:i=>enter(i)})).then(h=>{house=h;document.querySelector('.Lp').classList.add('d3');if(mode==='plan'){h.start();hint()}return h}).catch(e=>{console.warn('house',e);$('hpins').textContent=''})}
+function hint(){const h=$('xhint');h.textContent=house?'גררו כדי לסובב · לחצו על חדר כדי להיכנס':'לחצו על מספר כדי להיכנס לחדר';h.classList.add('on');clearTimeout(hint.t);hint.t=setTimeout(()=>h.classList.remove('on'),4500)}
+new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(house)seen&&mode==='plan'?house.start():house.stop()}).observe(S);
+/* מעברים: לכל חדר נקודות על הדלתות. שני המספרים הם המקום בתמונה */
+const DOORS={entry:[['living',.25,.54],['terrace',.545,.55],['bedroom',.81,.53],['garden',.04,.56]],
+ living:[['terrace',.11,.58],['bed2',.29,.45],['entry',.42,.46],['kitchen',.70,.58],['pool',.93,.55]],
+ kitchen:[['terrace',.11,.56],['living',.45,.57],['entry',.575,.48]],
+ terrace:[['pool',.09,.63],['living',.47,.55],['kitchen',.585,.54],['garden',.90,.60]],
+ pool:[['living',.245,.53],['terrace',.74,.55],['bedroom',.92,.52]],
+ bedroom:[['pool',.10,.55],['closet',.625,.49],['bath',.73,.49],['entry',.86,.49]],
+ bath:[['bedroom',.075,.45]],
+ bed2:[['office',.49,.48],['garden',.87,.55]],
+ office:[['garden',.57,.46],['closet',.775,.43],['bed2',.87,.45]],
+ closet:[['guest',.27,.50],['office',.47,.47]],
+ guest:[['closet',.04,.50]],
+ garden:[['entry',.575,.50]]};
+let drs=[],walking=false;
+/* לאן מסתכלים כשנכנסים לחדר */
+const VIEW={entry:.54,living:.55,kitchen:.64,terrace:.5,pool:.5,bedroom:.36,bath:.44,bed2:.6,office:.45,closet:.57,guest:.43,garden:.55};
+function doors(){$('drs').textContent='';drs=(DOORS[R[cur].id]||[]).map(([to,u,v])=>{const j=R.findIndex(r=>r.id===to),el=document.createElement('button');el.className='xdoor';
+  el.innerHTML='<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></i><b>'+R[j].n+'</b>';
+  el.setAttribute('aria-label','מעבר אל '+R[j].n);el.addEventListener('click',()=>walk(j,u,v));$('drs').appendChild(el);
+  const ph=(90-(.5-v)*96)*Math.PI/180,th=(u-.25)*2*Math.PI;return{el,u,d:[Math.sin(ph)*Math.sin(th),Math.cos(ph),-Math.sin(ph)*Math.cos(th)]}})}
+function walk(j,u,v){if(walking)return;walking=true;learned=true;$('x360').classList.remove('on');vx=vy=0;
+ const from={lon,lat,fov},dl=(((.25-u)*360-lon)%360+540)%360-180,tl=(.5-v)*96,t0=performance.now(),ms=matchMedia('(prefers-reduced-motion: reduce)').matches?0:650;
+ $('drs').textContent='';drs=[];
+ (function step(now){const k=ms?cl((now-t0)/ms):1,e=k*k*(3-2*k);lon=from.lon+dl*e;lat=from.lat+(tl-from.lat)*e;fov=from.fov+(34-from.fov)*e;
+  if(k<1)return requestAnimationFrame(step);enter(j).then(()=>walking=false)})(t0)}
+function placeDoors(){if(!drs.length)return;const cv=$('xcv'),v=new three.T.Vector3(),f=new three.T.Vector3();three.cam.updateMatrixWorld();three.cam.getWorldDirection(f);
+ const W=cv.clientWidth,H=cv.clientHeight,side={};
+ for(const o of drs){const turn=((((.25-o.u)*360-lon)%360)+540)%360-180;v.set(...o.d);const front=v.dot(f)>.25;v.project(three.cam);o.x=(v.x+1)/2*W;o.y=(1-v.y)/2*H;o.turn=turn;
+  o.in=front&&o.x>46&&o.x<W-46&&o.y>40&&o.y<H-40;
+  if(!o.in){const k=turn>0?'l':'r';if(!side[k]||Math.abs(turn)<Math.abs(side[k].turn))side[k]=o}}
+ for(const o of drs){const edge=!o.in&&(side.l===o?'l':side.r===o?'r':'');o.el.style.display=o.in||edge?'':'none';o.el.className='xdoor'+(edge?' edge '+edge:'');
+  if(o.in)o.el.style.transform='translate('+o.x+'px,'+o.y+'px) translate(-50%,-26px)';
+  else if(edge)o.el.style.transform='translate('+(edge==='l'?10:W-10)+'px,'+H*.56+'px) translate('+(edge==='l'?'0':'-100%')+',-50%)'}}
 function setMode(m){mode=m;S.dataset.m=m;document.querySelectorAll('.xt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===(m==='room'?'plan':m)));
  $('xgrid').classList.remove('on');if(m!=='room')$('x360').classList.remove('on');if(m==='room'){on=true;loop()}else on=false;
- const h=$('xhint');if(m==='plan'){h.textContent='לחצו על מספר כדי להיכנס לחדר';h.classList.add('on');setTimeout(()=>h.classList.remove('on'),4500)}else if(m!=='room')h.classList.remove('on')}
+ const h=$('xhint');if(m==='plan'){loadHouse();if(house&&seen)house.start();hint()}else{if(house)house.stop();h.classList.remove('on')}}
 document.querySelectorAll('.xt button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
 $('xgo').addEventListener('click',()=>setMode('plan'));
 $('xback').addEventListener('click',()=>setMode('plan'));
@@ -561,7 +618,7 @@ function setBlend(){if(!three||!three.mat.uniforms)return;const id=R[cur].id;let
  const u=three.mat.uniforms;u.a.value=ta;u.b.value=tb;u.m.value=ta===tb?0:m}
 function tx(id,s=1){return new Promise(ok=>{const t=tget(id,s);if(t)return ok(t);const w=()=>{const k=id+SF[s];if(tcache[k])ok(tcache[k]);else if(tpend[k]===null)ok(null);else setTimeout(w,60)};w()})}
 async function enter(i){cur=i;const r=R[i];$('xld').classList.add('on');$('xgrid').classList.remove('on');
- try{await boot();await tx(r.id,1);setBlend();tdrop();lon=r.u*360;lat=0;fov=window.innerWidth<900?72:64;auto=false;idle=0;
+ try{await boot();await tx(r.id,1);setBlend();tdrop();lon=(.25-(VIEW[r.id]??.5))*360;lat=0;fov=window.innerWidth<900?72:64;doors();if(!learned){clearTimeout(enter.h);enter.h=setTimeout(()=>$('x360').classList.remove('on'),2800)}auto=false;idle=0;
   $('xit').textContent=r.n;$('xip').textContent=r.t;$('xi').classList.remove('min');clearTimeout(enter.tm);enter.tm=setTimeout(()=>$('xi').classList.add('min'),6000);
   $('xnm').innerHTML=r.n+'<small>'+(i+1)+' מתוך '+R.length+'</small>';
   document.querySelectorAll('#xmd .xm').forEach((b,k)=>b.classList.toggle('on',k===i));
@@ -576,7 +633,7 @@ function loop(){if(!on||!three)return;requestAnimationFrame(loop);size();
  lat=cl(lat,-78,78);
  three.cam.fov=fov;three.cam.updateProjectionMatrix();
  const ph=(90-lat)*Math.PI/180,th=-lon*Math.PI/180;three.cam.lookAt(Math.sin(ph)*Math.sin(th),Math.cos(ph),-Math.sin(ph)*Math.cos(th));
- three.ren.render(three.sc,three.cam)}
+ three.ren.render(three.sc,three.cam);placeDoors()}
 (()=>{const cv=$('xcv');let d=null,pts=new Map(),pd=0;
  cv.addEventListener('pointerdown',e=>{vx=vy=0;learned=true;$('x360').classList.remove('on');cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);d=[e.clientX,e.clientY];auto=false;if(pts.size===2){const[a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
  cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
@@ -584,7 +641,7 @@ function loop(){if(!on||!three)return;requestAnimationFrame(loop);size();
   const k=fov/cv.clientHeight,m=innerWidth<900?(e.pointerType==='touch'?2.6:1.8):1.3,dx=(e.clientX-d[0])*k*m,dy=(e.clientY-d[1])*k*m;lon-=dx;lat+=dy;vx=-dx;vy=dy;tm=performance.now();d=[e.clientX,e.clientY]});
  const up=e=>{if(performance.now()-tm>90){vx=vy=0}pts.delete(e.pointerId);d=pts.size?[...pts.values()][0]:null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  cv.addEventListener('wheel',e=>{e.preventDefault();$('x360').classList.remove('on');learned=true;fov=cl(fov+e.deltaY*.04,35,90)},{passive:false})})();
-new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();boot().then(()=>{applyTime();return tx('living',1)}).catch(()=>0)}},{rootMargin:'600px'}).observe(S);
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();boot().then(()=>{applyTime();loadHouse();return tx('living',1)}).catch(()=>0)}},{rootMargin:'600px'}).observe(S);
 }
 </script>
 </body>
