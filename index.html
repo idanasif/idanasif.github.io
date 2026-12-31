@@ -140,7 +140,7 @@ button{cursor:pointer}
 </div></header>
 
 <style>
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:130px;padding-bottom:clamp(30px,5vh,60px);overflow:hidden}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:130px;padding-bottom:clamp(30px,5vh,60px);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 200px);mask-image:linear-gradient(transparent,#000 200px)}
 .orb{position:absolute;width:min(60vw,780px);aspect-ratio:1;border-radius:50%;opacity:.55;pointer-events:none;z-index:-1}
 .o1{background:radial-gradient(circle,var(--p),rgba(60,132,255,.4) 50%,transparent 70%);top:-20%;left:-12%;animation:dr1 16s ease-in-out infinite alternate}
 .o2{background:radial-gradient(circle,var(--y),rgba(20,101,242,.3) 50%,transparent 70%);bottom:-40%;right:-10%;opacity:.45;animation:dr2 18s ease-in-out infinite alternate}
@@ -177,13 +177,14 @@ button{cursor:pointer}
 .icap .ih{text-wrap:balance;margin:0;font-size:clamp(27px,5vw,52px);font-weight:800;line-height:1.12}
 .icap p:not(.ih){margin:6px auto 0;font-size:clamp(15px,2vw,19px);color:#cfdcff}
 .icap.top{bottom:auto;top:clamp(86px,14%,160px);padding:0 16px}
-.icap.top .ih{font-size:clamp(46px,min(13vw,12vh),104px);font-weight:900;line-height:1.08}
+.icap.top .ih span{display:block;white-space:nowrap}
+.icap.top .ih{font-size:clamp(32px,min(11.2vw,12vh),104px);font-weight:900;line-height:1.08}
 .icap.top p:not(.ih){margin-top:16px;font-size:clamp(22px,min(6vw,4vh),32px);font-weight:700;color:#fff}
 .iskip{position:absolute;top:calc(12px + env(safe-area-inset-top));left:14px;padding:8px 16px;border-radius:99px;border:1px solid #ffffff55;background:#0a1430cc;color:#fff;font-weight:700;font-size:14px;text-decoration:none}
 .ibrand{position:absolute;top:calc(18px + env(safe-area-inset-top));right:18px;color:#fff;font-weight:800;font-size:18px;direction:ltr}
 #ibar{position:absolute;top:0;left:0;right:0;height:3px;background:#3c84ff;transform-origin:right;transform:scaleX(0)}
 html.in-journey header,html.in-journey nav{visibility:hidden}
-#big{background:#09090b;color:#fff;padding:clamp(96px,8vw,104px) 0 40px;position:relative;z-index:4}
+#big{background:linear-gradient(#09090b calc(100% - 260px),rgba(9,9,11,0));color:#fff;padding:clamp(96px,8vw,104px) 0 150px;position:relative;z-index:4}
 #big>h2{margin:0 0 6px;padding:0 22px;text-align:center;font-size:clamp(30px,4.6vw,52px);font-weight:900;line-height:1.1}
 #big>p{margin:0 0 26px;padding:0 22px;text-align:center;color:#b9b5c4}
 #big .row{display:grid;grid-template-columns:repeat(3,minmax(0,320px));gap:28px;justify-content:center;padding:0 22px}
@@ -199,7 +200,7 @@ html.in-journey header,html.in-journey nav{visibility:hidden}
 @media(min-width:761px){.card .pic .lng{width:min(62%,430px)!important;left:0;right:0;margin-inline:auto}.card.act .pic>img:first-child:not(.lng){filter:blur(18px) brightness(.45)}}
 @media(max-width:760px){#big .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:0 11%;justify-content:flex-start}#big article{flex:0 0 100%;scroll-snap-align:center}#big .scrn{height:52svh}}
 </style><section id="intro" aria-label="פתיחה"><div class="ist"><canvas id="ic" aria-hidden="true"></canvas><div id="ibar"></div><div class="ibrand">ASIF WEB</div><a class="iskip" href="#big">דילוג לעבודות ↓</a>
-<div class="icap top"><p class="ih">הלקוח הבא שלך כבר מחפש אותך</p><p>תן לו סיבה לבחור בך ↓</p></div><div class="icap hi"><p class="ih">אתרים לעסקים, בהתאמה אישית</p></div><div class="icap"><p class="ih">אתר רספונסיבי ונעים לעין</p><p>מתאים לכל סוג של מסך</p></div></div></section>
+<div class="icap top"><p class="ih"><span>הלקוח הבא שלך</span> <span>כבר מחפש אותך</span></p><p>תן לו סיבה לבחור בך ↓</p></div><div class="icap hi"><p class="ih">אתרים לעסקים, בהתאמה אישית</p></div><div class="icap"><p class="ih">אתר רספונסיבי ונעים לעין</p><p>מתאים לכל סוג של מסך</p></div></div></section>
 <section id="big" aria-label="העבודות המרכזיות"><h2>חלק מהפרויקטים שלי</h2><p>כל אתר גולל את עצמו. לחיצה נכנסת לאתר האמיתי.</p><div class="row"><article><a class="scrn" href="https://www.popo-kids.com" target="_blank" rel="noopener" aria-label="כניסה לאתר POPO KIDS"><img src="img/popo-long.webp" alt="צילום האתר POPO KIDS"></a><h3>POPO KIDS</h3><p>סדרת אנימציה ואתר של 32 עמודים, עם חנות</p><a class="bgo" href="https://www.popo-kids.com" target="_blank" rel="noopener">כניסה לאתר ←</a></article><article><a class="scrn" href="demos/carpentry/" target="_blank" rel="noopener" aria-label="כניסה לאתר ברוש · נגרות"><img src="img/l-carpentry.webp" alt="צילום האתר ברוש · נגרות"></a><h3>ברוש · נגרות</h3><p>הלקוח מעצב רהיט בתלת מימד ומקבל מחיר</p><a class="bgo" href="demos/carpentry/" target="_blank" rel="noopener">כניסה לאתר ←</a></article><article><a class="scrn" href="demos/studio/" target="_blank" rel="noopener" aria-label="כניסה לאתר אופק אדריכלות"><img src="img/l-studio.webp" alt="צילום האתר אופק אדריכלות"></a><h3>אופק אדריכלות</h3><p>סטודיו לאדריכלות, עם סיור בתוך הבית</p><a class="bgo" href="demos/studio/" target="_blank" rel="noopener">כניסה לאתר ←</a></article></div><div class="bmore" aria-label="לראות לפי קטגוריה"><button type="button" id="bpause" aria-pressed="false">עצירת התנועה</button></div></section>
 <section class="hero" id="top">
   <div class="orb o1"></div><div class="orb o2"></div><div class="spot" id="spot"></div>
@@ -869,7 +870,7 @@ G.utils.toArray('.faq details').forEach(function(e,i){G.from(e,{y:30,duration:.8
 .btn,.cta,.tabs .ind,.arrow,.chips button[aria-pressed=true],#ckY{background:var(--gold)!important;background-size:260% 100%!important;animation:foil 7s ease-in-out infinite alternate}
 @keyframes foil{to{background-position:100% 0}}
 .hero h1 .l2,.hero h1 .l2 *{color:#3c84ff}
-#orbcv{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#orbcv{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}
 .hero .wrap{position:relative;z-index:2}
 .lab{position:relative;background:#07070a;padding:clamp(80px,12vw,160px) 0;overflow:hidden}
 .lab::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 40% at 50% 0%,rgba(20,101,242,.16),transparent 70%);pointer-events:none}
@@ -891,7 +892,7 @@ G.utils.toArray('.faq details').forEach(function(e,i){G.from(e,{y:30,duration:.8
 .sv:hover::after{opacity:1}
 @media(prefers-reduced-motion:reduce){.btn,.cta,.tabs .ind,.arrow,.lab .lh em{animation:none}}
 </style>
-<script type="module" src="js/fx.js?v=20261221i"></script>
+<script type="module" src="js/fx.js?v=20261231b"></script>
 <script>
 (function(){var G=window.gsap;document.querySelectorAll('.sv').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
 })();
@@ -1082,7 +1083,7 @@ html{background:#09090b}body{background:transparent!important}
 .sep.s1,.sep.s3,.sep.s4{background:transparent!important}
 .hero{background:transparent}
 </style>
-<script src="js/bg.js?v=1" defer></script>
+<script src="js/bg.js?v=20261231b" defer></script>
 <style>
 @media(max-width:760px){
 .sep.s2{background:radial-gradient(ellipse 60% 100% at 50% 0,transparent calc(100% - 1px),#e2eaf7 100%)!important}
@@ -1090,7 +1091,7 @@ html{background:#09090b}body{background:transparent!important}
 .sep.s4::before{background:transparent!important}
 }
 </style>
-<script src="js/a11y.js?v=1" defer></script>
+<script src="js/a11y.js?v=20261231b" defer></script>
 <style>
 .hero .wrap{z-index:auto!important}
 #logoSlot{height:auto!important;display:flex;justify-content:center}
@@ -1105,6 +1106,6 @@ const sec=document.getElementById('big'),imgs=[...sec.querySelectorAll('.scrn im
 const label=()=>{b.textContent=paused?'הפעלת התנועה':'עצירת התנועה';b.setAttribute('aria-pressed',paused)};label();b.onclick=()=>{paused=!paused;label()};
 new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(sec);
 const step=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;if(vis&&!paused){t+=dt;imgs.forEach(i=>{const max=Math.max(0,i.offsetHeight-i.parentNode.clientHeight),p=(t*55/(max||1))%2.3;i.style.transform=`translateY(${-max*Math.min(1,p>1.15?Math.max(0,2.15-p):p)}px)`})}requestAnimationFrame(step)};requestAnimationFrame(step);
-document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{const tab=document.querySelector('#tabs [data-c="'+x.dataset.go+'"]');if(tab)tab.click();document.getElementById('work').scrollIntoView({behavior:RMq?'auto':'smooth'})})})()</script><script src="js/intro.js"></script>
+document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{const tab=document.querySelector('#tabs [data-c="'+x.dataset.go+'"]');if(tab)tab.click();document.getElementById('work').scrollIntoView({behavior:RMq?'auto':'smooth'})})})()</script><script src="js/intro.js?v=20261231b"></script>
 </body>
 </html>
