@@ -493,6 +493,7 @@ t();setInterval(t,30000)})()</script>
 .cta input,.cta textarea{height:54px;border-radius:14px;border:1px solid var(--line);background:#16161b;color:var(--ink);padding:0 16px;font:16px Heebo,sans-serif;transition:border-color .25s}
 .cta textarea{height:92px;padding:14px 16px;resize:none}
 .cta input:focus,.cta textarea:focus{outline:0;border-color:var(--p)}
+.cta textarea{height:auto;min-height:118px;padding:14px 16px;line-height:1.5;resize:vertical}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips button{height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#16161b;font-size:14.5px;transition:background .25s,color .25s}
 .chips button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#0a0a0a}
@@ -537,10 +538,10 @@ footer button{background:none;border:0;color:var(--mute);text-decoration:underli
       </div>
       <form id="form" novalidate>
         <b class="fh">או השאירו פרטים:</b>
-        <div class="chips" id="need" role="group" aria-label="מה צריך"><button type="button" aria-pressed="true">דף נחיתה</button><button type="button" aria-pressed="false">אתר לעסק</button><button type="button" aria-pressed="false">חנות</button><button type="button" aria-pressed="false">מערכת תורים</button></div>
+        <div class="chips" id="need" role="group" aria-label="מה צריך"><button type="button" aria-pressed="true">בניית אתר</button><button type="button" aria-pressed="false">יצירת סרטון לעסק</button><button type="button" aria-pressed="false">דשבורד</button></div>
         <label>שם<input id="fn" autocomplete="name"></label>
         <label>טלפון או מייל לחזרה<input id="fc" autocomplete="tel" dir="auto"></label>
-        <label><span id="fmL">מה תרצו לקדם?</span><input id="fm" placeholder="למשל: סדנת אפייה לילדים בירושלים"></label>
+        <label><span id="fmL">פרטו מה בדיוק אתם צריכים</span><textarea id="fm" rows="4" placeholder="למשל: אתר לסדנת אפייה, עם תמונות והרשמה"></textarea></label>
         <input id="fh" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
         <p class="lead" style="font-size:13px;opacity:.7;margin:4px 0">בשליחה אתם מאשרים שאחזור אליכם בנוגע לפנייה. הפרטים לא יועברו לאף גורם אחר. <a href="/privacy.html" style="color:inherit;text-decoration:underline">מדיניות פרטיות</a></p>
         <p class="err" id="ferr" aria-live="polite"></p>
@@ -769,7 +770,7 @@ D.addEventListener('close',()=>D.querySelectorAll('video').forEach(v=>v.pause())
 const W=['דפי נחיתה','✦','אתרים לעסקים','✦','חנויות אונליין','✦','סרטוני אנימציה','✦'];
 $('#mq').innerHTML=[...W,...W,...W,...W].map(w=>`<span class="${w==='✦'?'s':''}">${w}</span>`).join('');
 
-const FQ={'דף נחיתה':['מה תרצו לקדם?','למשל: סדנת אפייה לילדים בירושלים'],'אתר לעסק':['על העסק, במשפט','למשל: משרד עורכי דין בתל אביב'],'חנות':['מה תרצו למכור?','למשל: תכשיטים בעבודת יד'],'מערכת תורים':['איזה עסק, ואיך קובעים תורים היום?','למשל: מספרה, היום הכול בטלפון']};
+const FQ={'בניית אתר':['פרטו מה בדיוק אתם צריכים','למשל: אתר לסדנת אפייה, עם תמונות והרשמה'],'יצירת סרטון לעסק':['פרטו מה בדיוק אתם צריכים','למשל: סרטון אנימציה קצר שמציג את המוצר'],'דשבורד':['פרטו מה בדיוק אתם צריכים','למשל: לראות במקום אחד כניסות, פניות ומכירות']};
 $('#need').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#need button').forEach(x=>x.setAttribute('aria-pressed',x===b));const q=FQ[b.textContent.trim()];if(q){const L=$('#fmL'),I=$('#fm');L.textContent=q[0];I.placeholder=q[1];[L,I].forEach(el=>el.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'}))}});
 $('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#fn').value.trim(),c=$('#fc').value.trim(),m=$('#fm').value.trim(),E=$('#ferr'),B=$('#form button[type=submit]');
   if(!n){E.textContent='כתבו שם';$('#fn').focus();return}
