@@ -169,7 +169,9 @@ button{cursor:pointer}
 @media(max-width:760px){.scroll{display:none}}
 </style>
 <style>
-#intro{position:relative;z-index:5;height:300vh;background:transparent}
+#opening{position:relative;z-index:6;display:block;background:#000}
+#intro{position:relative;z-index:5;height:200vh;background:transparent}
+html.in-open header,html.in-open nav{visibility:hidden}
 #intro .ist{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #ic{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
 .icap{position:absolute;left:0;right:0;bottom:5%;padding:0 20px;text-align:center;color:#fff;text-shadow:0 2px 14px #000,0 0 6px #000;opacity:0;visibility:hidden}
@@ -200,8 +202,9 @@ html.in-journey header,html.in-journey nav{visibility:hidden}
 #big .bmore button{font:inherit;font-weight:700;font-size:15px;padding:10px 18px;border-radius:99px;border:1px solid #ffffff33;background:transparent;color:#fff;cursor:pointer}
 @media(min-width:761px){.card .pic .lng{width:min(62%,430px)!important;left:0;right:0;margin-inline:auto}.card.act .pic>img:first-child:not(.lng){filter:blur(18px) brightness(.45)}}
 @media(max-width:760px){#big .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:0 11%;justify-content:flex-start}#big article{flex:0 0 100%;scroll-snap-align:center}#big .scrn{height:52svh}}
-</style><section id="intro" aria-label="פתיחה"><div class="ist"><canvas id="ic" aria-hidden="true"></canvas><div id="ibar"></div><div class="ibrand">ASIF WEB</div><a class="iskip" href="#big">דילוג לעבודות ↓</a>
-<div class="icap top"><p class="ih"><span>הלקוח הבא שלך</span> <span>כבר מחפש אותך</span></p><p>תן לו סיבה לבחור בך ↓</p></div><div class="icap hi"><p class="ih">אתרים לעסקים, בהתאמה אישית</p></div><div class="icap"><p class="ih">אתרים רספונסיביים ונוחים לגלישה</p><p>מותאמים לכל סוגי המסכים</p></div></div></section>
+</style><section id="opening" aria-label="פתיחה"></section>
+<section id="intro" aria-label="אתרים לכל מסך"><div class="ist"><canvas id="ic" aria-hidden="true"></canvas><div id="ibar"></div><div class="ibrand">ASIF WEB</div>
+<div class="icap"><p class="ih">אתרים רספונסיביים ונוחים לגלישה</p><p>מותאמים לכל סוגי המסכים</p></div></div></section>
 <section class="hero" id="top">
   <div class="orb o1"></div><div class="orb o2"></div><div class="spot" id="spot"></div>
   <div class="wrap">
@@ -1096,7 +1099,6 @@ html{background:#09090b}body{background:transparent!important}
 .hero{background:transparent}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(transparent,#09090b);pointer-events:none;z-index:0}.hero .hb{position:relative;z-index:1}
 </style>
-<script src="js/bg.js?v=20261231b" defer></script>
 <style>
 @media(max-width:760px){
 .sep.s2{background:radial-gradient(ellipse 60% 100% at 50% 0,transparent calc(100% - 1px),#e2eaf7 100%)!important}
@@ -1119,6 +1121,25 @@ const sec=document.getElementById('big'),imgs=[...sec.querySelectorAll('.scrn im
 const label=()=>{b.textContent=paused?'הפעלת התנועה':'עצירת התנועה';b.setAttribute('aria-pressed',paused)};label();b.onclick=()=>{paused=!paused;label()};
 new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(sec);
 const step=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;if(vis&&!paused){t+=dt;imgs.forEach(i=>{const max=Math.max(0,i.offsetHeight-i.parentNode.clientHeight),p=(t*55/(max||1))%2.3;i.style.transform=`translateY(${-max*Math.min(1,p>1.15?Math.max(0,2.15-p):p)}px)`})}requestAnimationFrame(step)};requestAnimationFrame(step);
-document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{const tab=document.querySelector('#tabs [data-c="'+x.dataset.go+'"]');if(tab)tab.click();document.getElementById('work').scrollIntoView({behavior:RMq?'auto':'smooth'})})})()</script><script src="js/intro.js?v=20261231b"></script>
+document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{const tab=document.querySelector('#tabs [data-c="'+x.dataset.go+'"]');if(tab)tab.click();document.getElementById('work').scrollIntoView({behavior:RMq?'auto':'smooth'})})})()</script><script src="js/opening.js?v=20270101"></script><script src="js/devices.js?v=20270101"></script>
+<style>
+/* צבע אחיד לכל האתר: שחור עם זוהר כחול, כמו בפתיחה */
+@font-face{font-family:michro;src:url(fonts/michroma-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:rub;src:url(fonts/rubik-hebrew-900-normal.woff2) format('woff2');font-weight:900;font-display:swap}
+html{background:#000}body{background:transparent!important}#silk{display:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 90% 55% at 50% 45%,rgba(20,101,242,.24),transparent 70%),#000}
+#big,.svc,.about,.how,.faq,.work,#contact,footer{background:transparent!important}
+.hero::after{display:none}
+.svc,.about{color:#eff2f6!important}
+.svc h2 em,.svc h2 em .w>span{background:linear-gradient(90deg,#3c84ff,#8ab5ff 55%,#fff)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.about h2 em{color:#5e99ff!important}
+.svc .sv,.svc .sv.c7{background:#0c111f!important;border:1px solid rgba(138,181,255,.18)!important;color:#eff2f6!important}
+.svc .sb,.svc .sv h3,.svc .sv h3 *{color:#fff!important}.svc .sb{background:transparent!important}
+.svc .sv p,.svc .sv li,.svc .sv .ex{color:#c3cbe0!important}.svc .sv .n,.svc .sv .go,.svc .sv .ex~*{color:#8ab5ff!important}
+.about .tx{color:#c3cbe0!important}.about .tx b{color:#fff!important}
+.sep,.sep.s0,.sep.s1,.sep.s2,.sep.s3,.sep.s4,.sep.ch.s2{background:transparent!important}
+.sep::before{background:transparent!important}
+.sep.s0 svg path[fill]:not([fill="none"]),.sep.s2 svg path[fill]:not([fill="none"]),.sep.s1 svg path:not(.ln),.sep.s3 svg path:not(.ln),.sep.s4 svg path:not(.ln){fill:transparent}
+</style>
 </body>
 </html>
