@@ -434,7 +434,7 @@ t();setInterval(t,30000)})()</script>
 .facts span i{font-style:normal;color:#003ea8;margin-inline-end:6px}
 @media(max-width:860px){.ab{grid-template-columns:1fr}.ph{max-width:380px;width:100%;margin-inline:auto}}
 </style>
-<div class="sep ch s2" aria-hidden="true" style="background:#e2eaf7"><svg viewBox="0 0 1200 110" preserveAspectRatio="none"><path d="M0 0H1200V100C900 98 600 90 400 60S100 10 22 8L0 8Z" fill="#09090b"/><path class="ln" pathLength="1" d="M1200 100C900 98 600 90 400 60S100 10 22 8"/></svg><span class="pt" style="top:7%"></span></div>
+<div class="sep ch s2" aria-hidden="true"><svg viewBox="0 0 1200 110" preserveAspectRatio="none"><path d="M0 110V96C300 -6 900 -6 1200 96V110Z" fill="#e2eaf7"/><path d="M0 96C300 -6 900 -6 1200 96" fill="none" stroke="#3c84ff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
 <section class="about" id="about"><div class="wrap ab">
   <div class="ph"><img src="img/idan.webp" width="731" height="1098" alt="עידן אסיף, בונה אתרים מירושלים" loading="lazy"></div>
   <div>
@@ -526,6 +526,15 @@ footer button{background:none;border:0;color:var(--mute);text-decoration:underli
 .fq p{color:var(--mute);padding:0 0 20px;font-size:16px;line-height:1.7}
 </style>
 <style>.sg .sv,.sg .sv.c7{grid-column:span 2;width:auto;justify-self:stretch}.sg .sl li b{font-weight:900}@media(max-width:1000px){.sg{grid-template-columns:1fr}.sg .sv,.sg .sv.c7{grid-column:1/-1;width:100%;max-width:520px;justify-self:center}.svc .sv .sim.sx{height:180px!important}}</style>
+<style>
+/* המעבר לחלק "אני עידן": הקשת הפוכה, כמו כיפה */
+.sep.ch.s2{background:transparent!important;margin-bottom:-1px}
+@media(max-width:760px){
+.sep.ch.s2{background:radial-gradient(ellipse 60% 100% at 50% 100%,#e2eaf7 calc(100% - 1px),transparent 100%)!important}
+.sep.ch.s2::before,.sep.ch.s2::after{top:auto;bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0;border-bottom:0}
+.sep.ch.s2::before{border-top:3px solid rgba(20,101,242,.45)}
+.sep.ch.s2::after{border-top:5px solid #8ab5ff}}
+</style>
 <section id="contact">
   <div class="cta">
     <div class="wrap">
