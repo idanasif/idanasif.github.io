@@ -437,7 +437,7 @@ t();setInterval(t,30000)})()</script>
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .facts span{background:#fff;border:1px solid rgba(18,13,31,.08);border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px}
 .facts span i{font-style:normal;color:#003ea8;margin-inline-end:6px}
-@media(max-width:860px){.ab{grid-template-columns:1fr}.ph{max-width:380px;width:100%;margin-inline:auto}}
+@media(max-width:860px){.ab{grid-template-columns:1fr}.ph{max-width:270px;width:100%;margin-inline:auto}}
 </style>
 <div class="sep ch s2" aria-hidden="true"><svg viewBox="0 0 1200 110" preserveAspectRatio="none"><path d="M0 110V96C300 -6 900 -6 1200 96V110Z" fill="#e2eaf7"/><path d="M0 96C300 -6 900 -6 1200 96" fill="none" stroke="#3c84ff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
 <section class="about" id="about"><div class="wrap ab">
@@ -1117,6 +1117,7 @@ html{background:#09090b}body{background:transparent!important}
 #load,#load .wm{color:#fff!important}#load .mono rect{fill:#fff!important}#load .mono path{stroke:#fff!important}#load .mono g{fill:#fff!important}
 :root{--gold:linear-gradient(115deg,#0a2f9a 0%,#2f6bff 30%,#6ea2ff 45%,#1c50e0 70%,#0a2f9a 100%)!important}
 </style>
+<style>@media(max-width:760px){#logoSlot{display:none!important}.hero#top{min-height:0!important;padding-top:96px!important;padding-bottom:36px!important;-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent)}.hero#top .scroll{display:none}}</style>
 <script>(()=>{const v=document.getElementById('heroLogo');if(!v)return;v.muted=true;v.pause();new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();v.currentTime=0;v.play().catch(()=>{})}},{threshold:.6}).observe(v);v.addEventListener('click',()=>{v.currentTime=0;v.play()})})();</script>
 <script>(()=>{const RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;let paused=RMq,vis=false,last=performance.now(),t=0;
 const sec=document.getElementById('big'),imgs=[...sec.querySelectorAll('.scrn img')],b=document.getElementById('bpause');
