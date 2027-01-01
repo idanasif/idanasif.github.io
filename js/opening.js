@@ -4,7 +4,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root=host.attachShadow({mode:'open'});
 root.innerHTML=`<style>
 *{margin:0;padding:0;box-sizing:border-box}
-#track{height:300vh;position:relative;color:#fff;font:16px/1.4 system-ui,-apple-system,Arial,sans-serif;direction:rtl}
+#track{height:100vh;height:100svh;position:relative;color:#fff;font:16px/1.4 system-ui,-apple-system,Arial,sans-serif;direction:rtl}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px 0}
 #glow{position:absolute;left:50%;top:38%;width:520px;height:520px;margin:-260px;border-radius:50%;background:radial-gradient(circle,rgba(20,101,242,.45),transparent 65%);opacity:0;transition:opacity .8s}
 #box{position:relative;width:250px;height:510px;flex:none;perspective:1000px}
@@ -75,7 +75,7 @@ root.innerHTML=`<style>
 #hint{top:64px}
 .nope{}</style>
 <div id="track"><div id="stage">
- <div id="glow"></div><a id="skip" href="#big">דילוג לעבודות ↓</a>
+ <div id="glow"></div>
  <div id="box"><div id="ph" role="img" aria-label="אתר שנבנה מחלקים בתוך טלפון">
   <div class="p" id="body"><i style="left:-2px;top:100px;height:30px"></i><i style="left:-2px;top:148px;height:52px"></i><i style="right:-2px;top:140px;height:76px"></i></div>
   <div id="scr">
@@ -100,7 +100,7 @@ root.innerHTML=`<style>
   </div>
  </div></div>
  <div class="txt"><div id="name">ASIF WEB</div><div id="sub">כל חלקי הפאזל של העסק שלך<br>מתחברים לאתר אחד</div></div>
- <div class="hint" id="hint">גללו למטה לאט ↓</div><div id="flash"></div><div id="ring"></div>
+<div id="flash"></div><div id="ring"></div>
 </div></div>
 `;
 if(RM)root.querySelector('#track').style.height='100vh';
@@ -110,7 +110,7 @@ let r=7;const rnd=(a,b)=>{r=(r*9301+49297)%233280;return a+(b-a)*r/233280};
 const els=[...root.querySelectorAll('.p:not(.below)')].map((d,i)=>({d,x:rnd(-220,220),y:rnd(-320,320),z:rnd(-500,380),rx:rnd(-220,220),ry:rnd(-220,220),rz:rnd(-140,140),w:i?rnd(0,.35):0}));
 let p=0,boom=false,s=1,timer;
 const ease=t=>1-Math.pow(1-t,3),cl=t=>Math.max(0,Math.min(1,t));
-function fit(){s=Math.min(1,(stage.offsetHeight-176)/510);const b=$('#box');b.style.zoom=s}
+function fit(){const ck=document.getElementById('ck'),c=ck&&!ck.hidden?ck.offsetHeight+14:0;stage.style.paddingBottom=(c+12)+'px';s=Math.min(1,(stage.offsetHeight-c-176)/510);$('#box').style.zoom=s}
 function draw(){
  const t=cl(p/.72);
  els.forEach(e=>{const k=1-ease(cl((t-e.w)/(1-e.w)));e.d.style.transform=k?`translate3d(${e.x*k}px,${e.y*k}px,${e.z*k}px) rotateX(${e.rx*k}deg) rotateY(${e.ry*k}deg) rotateZ(${e.rz*k}deg)`:''});
@@ -118,13 +118,21 @@ function draw(){
 }
 function count(on){clearInterval(timer);const n=root.querySelectorAll('[data-n]');if(!on){n.forEach(e=>e.textContent=0);return}let i=0;timer=setInterval(()=>{i++;n.forEach(e=>e.textContent=Math.round(e.dataset.n*i/30));if(i>=30)clearInterval(timer)},45)}
 function tick(){
- const h=$('#track').offsetHeight-stage.offsetHeight;p=RM?1:(h>0?cl(-host.getBoundingClientRect().top/h):0);draw();
- document.documentElement.classList.toggle('in-open',!RM&&host.getBoundingClientRect().bottom>innerHeight*.6&&scrollY<host.offsetHeight);
- $('#hint').style.opacity=p>.05?0:1;
- if(p>=.72&&!boom){boom=true;stage.classList.add('boomed','go');count(true);navigator.vibrate&&navigator.vibrate(40);setTimeout(()=>stage.classList.remove('go'),850)}
- if(p<.68&&boom){boom=false;stage.classList.remove('boomed','go');count(false)}
+ draw();
+ document.documentElement.classList.toggle('in-open',!RM&&host.getBoundingClientRect().bottom>innerHeight*.6);
+  if(p>=.72&&!boom){boom=true;stage.classList.add('boomed','go');count(true);navigator.vibrate&&navigator.vibrate(40);setTimeout(()=>stage.classList.remove('go'),850)}
 }
 addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{fit();tick()});
-fit();tick();
-$('#skip').onclick=e=>{e.preventDefault();document.getElementById('big').scrollIntoView({behavior:'smooth'})};
+/* מתנגן לבד, מיד אחרי מסך הטעינה */
+fit();draw();
+const ck=document.getElementById('ck');if(ck)new MutationObserver(fit).observe(ck,{attributes:true,attributeFilter:['hidden']});setTimeout(fit,800);
+const load=document.getElementById('load'),born=performance.now();let t0=0;
+const ready=()=>!load||!load.isConnected||getComputedStyle(load).display==='none'||getComputedStyle(load).visibility==='hidden'||performance.now()-born>6000;
+function play(now){
+ if(RM){p=1;tick();return}
+ if(!t0&&ready())t0=now;
+ if(t0)p=Math.min(1,(now-t0)/3400);
+ tick();if(p<1)requestAnimationFrame(play);
+}
+requestAnimationFrame(play);
 })();
